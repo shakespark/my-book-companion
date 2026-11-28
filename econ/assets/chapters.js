@@ -1,0 +1,138 @@
+// 全站目录。tools/gen_chapters.py 生成，别手改节表；每页的 t、d 和 EC_READY 由 tools/accept.py 填（重新生成时保留）。tools/lint.py 从这里读页和节。
+// EC_PARTS：本站给全书分的六段（原书没有「部」）。EC_CHAPTERS：n 章号（0 是 Prologue，9 是 Epilogue），en 原书章名，zh 译本章名（照抄），t 本站章名，part 所在的段。
+// EC_SECS：每章的节，节就是原书和译本一一对应的小标题；§0 是章首（第一个小标题之前）。k 节号（data-sec 写它），lab 显示的节号，
+//   p 段号范围（source/text/NN.txt 的 [k]），w 英文词数，enh 原书小标题，en 原文开头几个词，zh 译本小标题（照抄），zs 这一节在译本里开头的几个字（读者在译本电子书里搜它），
+//   zw 译本字数，t 本站中文节名（SECS.tsv 没填时是译本小标题），tier 档（先读 / 有空 / 可跳过），line 这一节起什么作用。
+// EC_PAGES：页。secs 这一页包含的节，need（sim：有模拟器，light：轻量页；lint 查），t 本站标题（不超过 10 个字），d 一句话（不超过 24 个字，不剧透）。
+window.EC_PARTS = [
+  { n: 0, zh: "开头：两个孩子" },
+  { n: 1, zh: "差距有多大、从哪来" },
+  { n: 2, zh: "没有市场时怎么合作" },
+  { n: 3, zh: "市场和别的制度" },
+  { n: 4, zh: "大自然的账" },
+  { n: 5, zh: "政府、福祉和投票" },
+];
+window.EC_CHAPTERS = [
+  { n: 0, part: 0, en: "Prologue", zh: "引言", t: "两个孩子的世界" },
+  { n: 1, part: 1, en: "Macroeconomic history", zh: "第一章 宏观经济史", t: "宏观经济史" },
+  { n: 2, part: 2, en: "Trust", zh: "第二章 信任", t: "信任" },
+  { n: 3, part: 2, en: "Communities", zh: "第三章 社区", t: "社区" },
+  { n: 4, part: 3, en: "Markets", zh: "第四章 市场", t: "市场" },
+  { n: 5, part: 3, en: "Science and Technology as institutions", zh: "第五章 作为制度的Science和Technology", t: "科学和技术" },
+  { n: 6, part: 3, en: "Households and firms", zh: "第六章 家庭和企业", t: "家庭和企业" },
+  { n: 7, part: 4, en: "Sustainable economic development", zh: "第七章 可持续的经济发展", t: "可持续的发展" },
+  { n: 8, part: 5, en: "Social well-being and democratic government", zh: "第八章 社会福祉和民主政府", t: "福祉和民主政府" },
+  { n: 9, part: 5, en: "Epilogue", zh: "后记", t: "后记" },
+];
+window.EC_SECS = {
+  "00": [
+    {"k": "1", "lab": "§1", "p": [1, 2], "w": 283, "zw": 578, "t": "贝基的世界", "tier": "先读", "enh": "Becky’s world", "en": "Becky, who is 10 years old, lives with", "zh": "贝基的世界", "zs": "10岁的贝基与她的父母和", "line": "美国郊区一家：收入、资产、保险，盼下一代更富"},
+    {"k": "2", "lab": "§2", "p": [3, 8], "w": 660, "zw": 1199, "t": "德丝塔的世界", "tier": "先读", "enh": "Desta’s world", "en": "Desta, who is about 10 years old, lives", "zh": "德丝塔的世界", "zs": "10岁的德丝塔与她的父母", "line": "埃塞俄比亚村里一家：公地、亲族借贷、荒年、早婚"},
+    {"k": "3", "lab": "§3", "p": [9, 24], "w": 2372, "zw": 4706, "t": "经济学家怎么干活", "tier": "有空", "enh": "The economist’s agenda", "en": "That the lives people are able to construct", "zh": "经济学家的讨论议题", "zs": "世界各地人们的生活有巨大", "line": "两个孩子本质相似；解释先于预测；模型和计量的局限"},
+  ],
+  "01": [
+    {"k": "0", "lab": "§0", "p": [1, 2], "w": 343, "zw": 680, "t": "一万一千年的长镜头", "tier": "有空", "enh": "（章首，第一个小标题之前）", "en": "I said one of the things we need", "zh": "章首（第一个小标题之前）", "zs": "我曾经说过，如果我们想要", "line": "戴蒙德：欧亚大陆的地理便宜，美洲是移植来的"},
+    {"k": "1", "lab": "§1", "p": [3, 10], "w": 1149, "zw": 2179, "t": "GDP这把尺子", "tier": "有空", "enh": "GDP as measuring rod", "en": "In order to talk of success and failure,", "zh": "以GDP为量杆", "zs": "为了像我们现在这样讨论成", "line": "GDP是流量不是财富；两千年不涨，两百年拉开"},
+    {"k": "2", "lab": "§2", "p": [11, 26], "w": 2221, "zw": 4222, "t": "近因：资本、知识、人口", "tier": "有空", "enh": "Proximate causes behind differences between Becky’s and Desta’s worlds", "en": "What enables people in Becky’s world to be", "zh": "贝基和德丝塔间的差异背后最有可能的原因", "zs": "是什么原因造成了生活在贝", "line": "三种资本和人口；良性恶性循环；全要素生产率"},
+    {"k": "3", "lab": "§3", "p": [27, 35], "w": 1115, "zw": 2180, "t": "深一层：制度", "tier": "先读", "enh": "Institutions", "en": "Economic historians such as Robert Fogel, David Landes,", "zh": "制度", "zs": "经济历史学家们", "line": "制度是深层原因；制度＝管理集体事务的安排"},
+  ],
+  "02": [
+    {"k": "0", "lab": "§0", "p": [1, 8], "w": 1248, "zw": 2490, "t": "两个条件和纳什均衡", "tier": "有空", "enh": "（章首，第一个小标题之前）", "en": "Imagine that a group of people have discovered", "zh": "章首（第一个小标题之前）", "zs": "设想一下，有一群人发现了", "line": "信任＝自我证实的信念；合作、不合作都可以是均衡"},
+    {"k": "1", "lab": "§1", "p": [9, 10], "w": 155, "zw": 283, "t": "一家人：靠感情", "tier": "有空", "enh": "Mutual affection", "en": "Consider the situation where the people involved care", "zh": "相互之间的感情", "zs": "考虑这样一种情形", "line": "家里靠感情和朝夕相见守约，但家做不了大生意"},
+    {"k": "2", "lab": "§2", "p": [11, 14], "w": 437, "zw": 881, "t": "良心靠得住几分", "tier": "有空", "enh": "Pro-social disposition", "en": "One such situation is where people are trustworthy,", "zh": "亲社会倾向", "zs": "有这样一种情况", "line": "人有守约的天性，可人人有价码，不能只靠它"},
+    {"k": "3", "lab": "§3", "p": [15, 18], "w": 418, "zw": 797, "t": "两个合伙人", "tier": "先读", "enh": "Laws and norms", "en": "There are two ways. One is to rely", "zh": "法律和规范", "zs": "这里有两种方法", "line": "法治和社会规范两条路；A 出原料 B 出手艺的数例"},
+    {"k": "4", "lab": "§4", "p": [19, 22], "w": 732, "zw": 1394, "t": "贝基的世界：靠法院", "tier": "有空", "enh": "External enforcement", "en": "Here is one possible way to ensure that", "zh": "外部的强制执行", "zs": "这里有一种可行的方法", "line": "外部执行要违约可验证，靠政府怕丢选票撑着"},
+    {"k": "5", "lab": "§5", "p": [23, 42], "w": 2874, "zw": 5742, "t": "德丝塔的世界：彼此罚", "tier": "先读", "enh": "Mutual enforcement", "en": "Although the law of contracts exists in Desta’s", "zh": "共同的强制执行", "zs": "尽管德丝塔的国家也有合同", "line": "冷酷策略让守约自利；不合作也是均衡，信念一变就崩"},
+    {"k": "6", "lab": "§6", "p": [43, 44], "w": 254, "zw": 504, "t": "社区认人，市场不认人", "tier": "先读", "enh": "Communities and markets", "en": "How did people who now interact with one", "zh": "社区和市场", "zs": "现在正在相互影响的人们", "line": "社区私人、排外；市场匿名、包容"},
+    {"k": "7", "lab": "§7", "p": [45, 51], "w": 834, "zw": 1685, "t": "公产和谁都能用的东西", "tier": "有空", "enh": "Property rights", "en": "Property rights to a commodity are the rights,", "zh": "产权", "zs": "一件物品的产权", "line": "公产有主能管住；开放获取没人付费，被用过头"},
+    {"k": "8", "lab": "§8", "p": [52, 54], "w": 435, "zw": 834, "t": "今天的水和明天的水", "tier": "可跳过", "enh": "Goods and services: classifications", "en": "It is good practice to distinguish one object", "zh": "商品和服务：分类", "zs": "当两件物品碰巧有所差异时", "line": "按日期、按情形区分商品；第 4 章缺市场时再讲"},
+    {"k": "9", "lab": "§9", "p": [55, 58], "w": 676, "zw": 1455, "t": "公共品和外部性", "tier": "有空", "enh": "Private goods, public goods, and externalities", "en": "By a private good economists mean a commodity", "zh": "私人品、公共品与外部性", "zs": "经济学家们所说的私人品是", "line": "公共品自发供给不足；外部性要靠税和补贴"},
+    {"k": "10", "lab": "§10", "p": [59, 64], "w": 1003, "zw": 1967, "t": "钱靠大家相信", "tier": "有空", "enh": "Money", "en": "By subsistence agriculture, economists mean self-sufficient agrarian households.", "zh": "货币", "zs": "提到生存农业时", "line": "货币替陌生人解决信任；币值靠自我证实的信心"},
+    {"k": "11", "lab": "§11", "p": [65, 73], "w": 1006, "zw": 2076, "t": "信任和增长：相关非因果", "tier": "有空", "enh": "Culture", "en": "The models we have been studying capture those", "zh": "文化", "zs": "我们一直在研究的这些模型", "line": "信任与增长同向，但不能当原因；文化是协调工具"},
+    {"k": "12", "lab": "§12", "p": [74, 82], "w": 1122, "zw": 2260, "t": "大家生几个：从众", "tier": "有空", "enh": "Socially influential behaviour", "en": "The fertility rate (TFR) in Desta’s world is", "zh": "社会性影响行为", "zs": "德丝塔所在世界的生育率", "line": "从众造成多个生育均衡；参照群体变宽带来人口转变"},
+  ],
+  "03": [
+    {"k": "0", "lab": "§0", "p": [1, 1], "w": 104, "zw": 199, "t": "几段关系捆在一起", "tier": "有空", "enh": "（章首，第一个小标题之前）", "en": "People throughout history have been known to devise", "zh": "章首（第一个小标题之前）", "zs": "纵观历史长河", "line": "开场：同一批人在几段关系里，有趣的是关系彼此捆着"},
+    {"k": "1", "lab": "§1", "p": [2, 8], "w": 1136, "zw": 2234, "t": "一个雇主，两个帮手", "tier": "先读", "enh": "Tied engagements", "en": "To see how ties can help, suppose that", "zh": "捆绑的约定", "zs": "为了看看这种捆绑是如何起", "line": "核心算例：捆起来毁一段丢两段，单独不成的那段也成了"},
+    {"k": "2", "lab": "§2", "p": [9, 11], "w": 283, "zw": 605, "t": "网络与信任", "tier": "有空", "enh": "Networks", "en": "The distinction between personal and impersonal transactions is", "zh": "人际网络", "zs": "个人交易和非个人交易之间", "line": "网络是传信息的渠道；信任越用越多（赫希曼）"},
+    {"k": "3", "lab": "§3", "p": [12, 12], "w": 145, "zw": 281, "t": "贝基父亲换工作", "tier": "有空", "enh": "Weak ties", "en": "Relationships can be strong or weak. One can", "zh": "弱关系", "zs": "关系可以是强的", "line": "弱关系连着更多的人和信息；贝基家的关系互不相干"},
+    {"k": "4", "lab": "§4", "p": [13, 15], "w": 683, "zw": 1405, "t": "生来就被锁住", "tier": "有空", "enh": "Strong ties", "en": "In Desta’s world ties are mostly strong because", "zh": "强关系", "zs": "在德丝塔的世界中", "line": "强关系为何又密又退不出；看得见，所以少逆选和道德风险"},
+  ],
+  "04": [
+    {"k": "0", "lab": "§0", "p": [1, 1], "w": 39, "zw": 89, "t": "市场和市场一样不一样", "tier": "有空", "enh": "（章首，第一个小标题之前）", "en": "Just as communities differ from one another, markets", "zh": "章首（第一个小标题之前）", "zs": "正如社区之间彼此不同那样", "line": "一句话开场：先定理想市场，再看现实差在哪"},
+    {"k": "1", "lab": "§1", "p": [2, 2], "w": 98, "zw": 192, "t": "理想市场是一把尺子", "tier": "先读", "enh": "Ideal markets", "en": "Economists refer to departures of markets from their", "zh": "理想市场", "zs": "经济学家把市场从其理想状", "line": "「市场失灵」的定义：理想市场是衡量别的制度的参照"},
+    {"k": "2", "lab": "§2", "p": [3, 15], "w": 2168, "zw": 4097, "t": "一个市场：供给和需求", "tier": "先读", "enh": "A single market", "en": "It helps to begin the formal study of", "zh": "单一市场", "zs": "将一种商品分离出来", "line": "全章的核心：两条曲线、均衡、规划者能做到的市场也能做到，接着是计划和市场的大论战"},
+    {"k": "3", "lab": "§3", "p": [16, 21], "w": 984, "zw": 1892, "t": "所有市场放在一起", "tier": "有空", "enh": "Interdependent markets", "en": "Marshall’s famous demand and supply curves mislead in", "zh": "相互依赖的市场", "zs": "马歇尔著名的需求和供给曲", "line": "每样东西、每个日子、每种情况都有市场的世界；拿它看出现实里缺了哪些市场"},
+    {"k": "4", "lab": "§4", "p": [22, 24], "w": 184, "zw": 377, "t": "帕累托效率", "tier": "先读", "enh": "The efficiency of ideal markets", "en": "Even though equilibrium in a market economy isn’t", "zh": "理想市场的效率", "zs": "尽管市场经济中的均衡并不", "line": "竞争均衡都有效率；这是赞成自由贸易的理论根据"},
+    {"k": "5", "lab": "§5", "p": [25, 26], "w": 341, "zw": 758, "t": "效率不等于公平", "tier": "先读", "enh": "Market failure", "en": "Just as communities can fail to advance the", "zh": "市场失灵", "zs": "正如社区有可能无法扩大其", "line": "市场失灵的第一个原因：公共品；有效率的分配可以很不公平"},
+    {"k": "6", "lab": "§6", "p": [27, 30], "w": 438, "zw": 925, "t": "垄断和规模经济", "tier": "先读", "enh": "Monopoly", "en": "The second reason is that in some industries", "zh": "垄断", "zs": "第二个原因在于", "line": "第二个原因：垄断。研发要靠利润，基础设施天生要大；德丝塔世界的路为什么修不起来"},
+    {"k": "7", "lab": "§7", "p": [31, 38], "w": 1101, "zw": 2249, "t": "萧条：预期自己成真", "tier": "有空", "enh": "Macroeconomic fluctuations", "en": "The third reason markets are far from ideal", "zh": "宏观经济波动", "zs": "市场远非理想的第三个原因", "line": "第三个原因：缺市场，预期可以自己成真，经济停在萧条里"},
+  ],
+  "05": [
+    {"k": "0", "lab": "§0", "p": [1, 5], "w": 428, "zw": 876, "t": "知识：头号公共品", "tier": "有空", "enh": "（章首，第一个小标题之前）", "en": "Institutions are public goods. The problem facing a", "zh": "章首（第一个小标题之前）", "zs": "制度是公共品", "line": "知识用不完、难排他，私人生产它的激励太低"},
+    {"k": "1", "lab": "§1", "p": [6, 9], "w": 445, "zw": 904, "t": "公款养研究", "tier": "有空", "enh": "（原书这里没有小标题，本站按段分的；从这句起）", "en": "Research and development (R&D) are inputs in the", "zh": "公款养研究", "zs": "研究和开发（研发）是生产", "line": "Science 的两个难处：骗子（逆选）和偷懒（道德风险）"},
+    {"k": "2", "lab": "§2", "p": [10, 14], "w": 529, "zw": 1073, "t": "优先权：赢家通吃", "tier": "先读", "enh": "（原书这里没有小标题，本站按段分的；从这句起）", "en": "In order to understand the version of piece", "zh": "优先权：赢家通吃", "zs": "为了理解在Science", "line": "全章核心：把研究变成竞赛，谁先公开谁拿荣誉"},
+    {"k": "3", "lab": "§3", "p": [15, 16], "w": 317, "zw": 664, "t": "优先权的来历", "tier": "有空", "enh": "（原书这里没有小标题，本站按段分的；从这句起）", "en": "Although the reasoning I have deployed in arriving", "zh": "优先权的来历", "zs": "尽管我在推出优先原则时所", "line": "学院、牛顿和莱布尼茨、印度诗人：规则比经济学早"},
+    {"k": "4", "lab": "§4", "p": [17, 19], "w": 459, "zw": 935, "t": "保密和专利", "tier": "有空", "enh": "（原书这里没有小标题，本站按段分的；从这句起）", "en": "There are limitations to Science. An exclusive dependence", "zh": "保密和专利", "zs": "Science也有其局限", "line": "Technology：用专利把知识变成能排他的东西"},
+    {"k": "5", "lab": "§5", "p": [20, 21], "w": 444, "zw": 976, "t": "科学靠规范，技术靠法", "tier": "先读", "enh": "（原书这里没有小标题，本站按段分的；从这句起）", "en": "Let me sum up in the language that", "zh": "科学靠规范，技术靠法", "zs": "让我们用前面几章中的语言", "line": "两种制度两种产品；金钱回报让两者混在一起"},
+    {"k": "6", "lab": "§6", "p": [22, 24], "w": 412, "zw": 865, "t": "启蒙运动做成了什么", "tier": "有空", "enh": "（原书这里没有小标题，本站按段分的；从这句起）", "en": "Despite the tensions, Science and Technology continue to", "zh": "启蒙运动做成了什么", "zs": "尽管存在这种紧张气氛", "line": "研发差距；欧洲的成就是把知识交给大众的制度"},
+  ],
+  "06": [
+    {"k": "0", "lab": "§0", "p": [1, 1], "w": 149, "zw": 300, "t": "家庭和企业图什么", "tier": "有空", "enh": "（章首，第一个小标题之前）", "en": "Communities and markets are overarching institutions. People operate", "zh": "章首（第一个小标题之前）", "zs": "社区和市场乃是包罗万象的", "line": "开场：不讲显而易见的用处，只挑能说明两个世界差别的"},
+    {"k": "1", "lab": "§1", "p": [2, 4], "w": 417, "zw": 864, "t": "四口人五千千卡", "tier": "有空", "enh": "Households", "en": "Among sedentary communities, the family is the institution", "zh": "家庭", "zs": "在固定居住的社区中", "line": "家庭是一起吃饭的单位；极穷时食物不平均分是不得已"},
+    {"k": "2", "lab": "§2", "p": [5, 8], "w": 548, "zw": 1150, "t": "消失的女性", "tier": "有空", "enh": "Gender inequalities", "en": "The considerations I have just outlined can’t on", "zh": "性别不平等", "zs": "我刚刚概述过的这些想法本", "line": "印度的性别失衡：嫁妆、养老、犁耕；女性地位和生育率"},
+    {"k": "3", "lab": "§3", "p": [9, 11], "w": 352, "zw": 768, "t": "寄养、公地和生育", "tier": "有空", "enh": "Property rights and fertility", "en": "We have now studied two factors that shape", "zh": "产权和生育", "zs": "我们现在已经对生育行为的", "line": "养孩子的成本由亲族分担、公地按人头分，刺激生育"},
+    {"k": "4", "lab": "§4", "p": [12, 16], "w": 963, "zw": 1988, "t": "村里互保为何不够", "tier": "先读", "enh": "Transaction needs of households / (i) Insurance", "en": "To insure oneself against a risk is to", "zh": "家庭的交易需要 / （i）保险", "zs": "人们投保以使自己免受风险", "line": "风险厌恶；村里风险一起来，大数定律让市场保得住"},
+    {"k": "5", "lab": "§5", "p": [17, 28], "w": 2047, "zw": 4068, "t": "平滑消费：身体当银行", "tier": "有空", "enh": "(ii) Borrowing, saving, and investing", "en": "If you don’t take out insurance, your income", "zh": "（ii）借贷、储蓄和投资", "zs": "如果你不借助于保险", "line": "利率从哪来；消费贴现率等于回报；德丝塔家的锯齿"},
+    {"k": "6", "lab": "§6", "p": [29, 29], "w": 156, "zw": 363, "t": "企业生生灭灭", "tier": "可跳过", "enh": "Firms", "en": "We define firms as institutions whose sole purpose", "zh": "企业", "zs": "我们将企业定义为一种制度", "line": "企业和金融机构的定义加一个数字，下一节都会用到"},
+    {"k": "7", "lab": "§7", "p": [30, 33], "w": 644, "zw": 1259, "t": "有限责任公司", "tier": "有空", "enh": "Limited liability and joint stock companies", "en": "As with infrastructure (Chapter 4), manufacturing industries and", "zh": "有限责任公司和股份公司", "zs": "与基础设施（第四章）相同", "line": "有限责任、股市、债务融资；远距离投资又分散风险"},
+  ],
+  "07": [
+    {"k": "0", "lab": "§0", "p": [1, 1], "w": 76, "zw": 149, "t": "增长能一直涨下去吗", "tier": "先读", "enh": "（章首，第一个小标题之前）", "en": "Economic growth is a good thing. It may", "zh": "章首（第一个小标题之前）", "zs": "经济发展是一件好事", "line": "抛出全章的问题：GDP 增长和可持续能否并存"},
+    {"k": "1", "lab": "§1", "p": [2, 4], "w": 594, "zw": 1120, "t": "两派各看一组数", "tier": "有空", "enh": "Conflicting viewpoints", "en": "The question is several decades old. If discussions", "zh": "互相矛盾的观点", "zs": "这个问题是几十年来的老生", "line": "生态学家与经济学家的分歧；账上没有自然资本"},
+    {"k": "2", "lab": "§2", "p": [5, 7], "w": 293, "zw": 678, "t": "自然也是资本", "tier": "可跳过", "enh": "Natural capital: classification", "en": "Natural capital is of direct use in consumption", "zh": "自然资本：分类", "zs": "自然资本可以在消费中被直", "line": "自然资本、生态系统服务的分类清单，后文不靠它"},
+    {"k": "3", "lab": "§3", "p": [8, 8], "w": 108, "zw": 188, "t": "两个小练习", "tier": "可跳过", "enh": "Two simple exercises in environmental economics", "en": "In order to demonstrate that economics is capable", "zh": "环境经济学中的两个简单实践", "zs": "为了证明经济学能够天衣无", "line": "只是预告下面两个例子"},
+    {"k": "4", "lab": "§4", "p": [9, 11], "w": 458, "zw": 842, "t": "上游砍树，下游买单", "tier": "有空", "enh": "Trade expansion and the environment", "en": "There should be little doubt today that, other", "zh": "贸易扩张和环境", "zs": "现在应该很少有人怀疑", "line": "外部性让穷人暗中补贴木材进口国"},
+    {"k": "5", "lab": "§5", "p": [12, 20], "w": 1557, "zw": 3020, "t": "一百年后的一块钱", "tier": "先读", "enh": "Discounting climate change", "en": "My second example concerns the emission of greenhouse", "zh": "对气候变化的贴现", "zs": "我的第二个例子和温室气体", "line": "贴现率决定管不管气候；消费会降就该用负贴现率"},
+    {"k": "6", "lab": "§6", "p": [21, 23], "w": 465, "zw": 907, "t": "GDP 不扣折旧", "tier": "先读", "enh": "GDP and the productive base", "en": "What we have just conducted are but a", "zh": "GDP和生产基础", "zs": "我们刚才所进行的不过是两", "line": "可持续的定义；GDP 涨时生产基础可能在缩"},
+    {"k": "7", "lab": "§7", "p": [24, 24], "w": 331, "zw": 727, "t": "价格为什么不报警", "tier": "有空", "enh": "Market prices as signals of resource scarcity", "en": "You could counter that a fixation on GDP", "zh": "作为资源稀缺信号的市场价格", "zs": "你也许会反对说", "line": "缺市场和外部性让自然被低估、被过度使用"},
+    {"k": "8", "lab": "§8", "p": [25, 25], "w": 265, "zw": 564, "t": "环境是奢侈品吗", "tier": "有空", "enh": "The environment: is it a luxury or necessity?", "en": "It isn’t uncommon to regard the environment as", "zh": "环境：是奢侈品还是必需品？", "zs": "将环境作为一种奢侈商品的", "line": "对穷人环境是生产要素；生态会突然崩溃"},
+    {"k": "9", "lab": "§9", "p": [26, 34], "w": 1165, "zw": 2218, "t": "影子价格和包容性财富", "tier": "有空", "enh": "Sustainable development: theory and evidence", "en": "Economic development is sustainable if, relative to its", "zh": "可持续发展：理论和证据", "zs": "如果相对于其人口而言", "line": "用影子价格加总资本，五步算生产基础变化"},
+    {"k": "10", "lab": "§10", "p": [35, 45], "w": 1545, "zw": 3162, "t": "表 2：八地三十年", "tier": "有空", "enh": "Has economic development in recent decades been sustainable?", "en": "Recently, economists at the World Bank have estimated", "zh": "近几十年的经济发展是可持续性的吗？", "zs": "近来，世界银行的经济学家", "line": "表 2：穷国 GDP 涨，人均生产基础不涨或缩"},
+  ],
+  "08": [
+    {"k": "0", "lab": "§0", "p": [1, 2], "w": 278, "zw": 598, "t": "鲍尔的清单", "tier": "有空", "enh": "（章首，第一个小标题之前）", "en": "During the 1970s, the economist Peter Bauer frequently", "zh": "章首（第一个小标题之前）", "zs": "在20世纪70年代", "line": "政府把本分做好，就没空瞎管经济；引出政府"},
+    {"k": "1", "lab": "§1", "p": [3, 7], "w": 917, "zw": 1912, "t": "穷国要不起民主吗", "tier": "有空", "enh": "Freedom and democracy", "en": "The government is an agency of its nation’s", "zh": "自由和民主", "zs": "政府是国家公民的代理机构", "line": "民主和增长的证据薄；拥护民主的两条理由"},
+    {"k": "2", "lab": "§2", "p": [8, 8], "w": 145, "zw": 248, "t": "福祉是什么", "tier": "可跳过", "enh": "Well-being: individual and social", "en": "What kinds of social institutions and what types", "zh": "福祉：个人的和社会的", "zs": "什么样的社会制度", "line": "给福祉下定义，借马歇尔三类自由；后两节展开"},
+    {"k": "3", "lab": "§3", "p": [9, 10], "w": 146, "zw": 296, "t": "目的和手段", "tier": "可跳过", "enh": "Constituents and determinants", "en": "Marshall’s classification can be broken up into smaller", "zh": "成分和决定因素", "zs": "马歇尔的这一分类可以被分", "line": "成分与决定因素；重提第七章的总括财富"},
+    {"k": "4", "lab": "§4", "p": [11, 12], "w": 200, "zw": 351, "t": "看你买什么，问你要什么", "tier": "有空", "enh": "Revealed and stated preferences", "en": "How is one to assess someone’s well-being? There", "zh": "显示偏好和陈述偏好", "zs": "人们如何来评估一个人的福", "line": "两种量福祉的办法：看选择、直接问"},
+    {"k": "5", "lab": "§5", "p": [13, 15], "w": 467, "zw": 922, "t": "有益品与家长作风", "tier": "先读", "enh": "Merit goods", "en": "There are aspects of well-being that can be", "zh": "公益品", "zs": "我们可以非常客观地对福祉", "line": "有益品比偏好更要紧，但「有益」可被独裁滥用"},
+    {"k": "6", "lab": "§6", "p": [16, 16], "w": 206, "zw": 406, "t": "给政策算总账", "tier": "可跳过", "enh": "Aggregation across people and policy evaluation", "en": "Social well-being is an aggregate of individual well-beings.", "zh": "人的总和和政策评估", "zs": "社会福祉是个人福祉的总和", "line": "影子价格也能评政策；只有结论，没有展开"},
+    {"k": "7", "lab": "§7", "p": [17, 21], "w": 349, "zw": 735, "t": "政府该补什么", "tier": "有空", "enh": "Functions of government", "en": "The government is a major actor in every", "zh": "政府的功能", "zs": "在当今的每一个经济体中", "line": "市场、社区、家庭都会失灵；政府补位、供有益品"},
+    {"k": "8", "lab": "§8", "p": [22, 23], "w": 554, "zw": 1078, "t": "平等的代价", "tier": "有空", "enh": "The equality-efficiency trade-off", "en": "The allocations of goods and services realized in", "zh": "公平和效率的权衡取舍", "zs": "市场和社区中所实现的对商", "line": "两个世界都不平等；自由能平分，财富难平分"},
+    {"k": "9", "lab": "§9", "p": [24, 26], "w": 533, "zw": 1080, "t": "社区和市场之间", "tier": "有空", "enh": "Market–community mediation", "en": "All societies rely on a mix of markets", "zh": "市场和社区之间的调解", "zs": "所有的社会都要依赖市场和", "line": "社区撑市场也卡市场；离开社区会伤到留下的人"},
+    {"k": "10", "lab": "§10", "p": [27, 29], "w": 435, "zw": 876, "t": "公与私，选票选什么", "tier": "可跳过", "enh": "Democratic voting rules", "en": "In a well-ordered society civic education seeks to", "zh": "民主投票规则", "zs": "在一个秩序井然的社会中", "line": "公私两域、最小国家对福利国家；投票规则定义"},
+    {"k": "11", "lab": "§11", "p": [30, 33], "w": 500, "zw": 1061, "t": "三个候选人", "tier": "先读", "enh": "Why voters should insist on ranking all candidates", "en": "Over the centuries people have devised many voting", "zh": "为什么投票者们应当坚持对所有的候选人进行排名", "zs": "几个世纪以来", "line": "表3：只投首选选出B，两两比较A都赢"},
+    {"k": "12", "lab": "§12", "p": [34, 40], "w": 1469, "zw": 2776, "t": "阿罗的不可能", "tier": "先读", "enh": "The impossibility of an ethically ideal voting rule", "en": "What are those ethical principles? One would be", "zh": "伦理上的理想投票规则的不可能性", "zs": "那些伦理原则究竟是什么呢", "line": "四条原则不能全保；作者选两两多数加计分"},
+  ],
+  "09": [
+    {"k": "0", "lab": "§0", "p": [1, 5], "w": 661, "zw": 1349, "t": "问题和挑战", "tier": "先读", "enh": "（章首，第一个小标题之前）", "en": "I have used Becky’s and Desta’s experiences to", "zh": "章首（第一个小标题之前）", "zs": "我运用了贝基和德丝塔的经", "line": "两个世界一种看法；能做的是帮社区自己找路"},
+  ],
+};
+window.EC_PAGES = [
+  { id: "in", ch: 0, secs: ["1", "2", "3"], need: [], t: "两个女孩", d: "两个相似的孩子，相差悬殊的日子" },
+  { id: "01", ch: 1, secs: ["0", "1", "2", "3"], need: [], t: "增长和贫富", d: "差距不到两百年，制度是深层答案" },
+  { id: "02a", ch: 2, secs: ["0", "1", "2", "3", "4", "5"], need: ["sim"], t: "信任", d: "信任是会自我证实的信念，要靠惩罚撑腰" },
+  { id: "02b", ch: 2, secs: ["6", "7", "8", "9", "10", "11", "12"], need: ["sim"], t: "社区和市场", d: "社区认人、市场不认人，处处可能有两个均衡" },
+  { id: "03", ch: 3, secs: ["0", "1", "2", "3", "4"], need: ["sim"], t: "捆在一起的关系", d: "关系捆在一起能救合作，也限制和谁打交道" },
+  { id: "04", ch: 4, secs: ["0", "1", "2", "3", "4", "5", "6", "7"], need: ["sim"], t: "市场", d: "理想市场是把尺子，现实走样三处" },
+  { id: "05", ch: 5, secs: ["0", "1", "2", "3", "4", "5", "6"], need: [], t: "科学和技术", d: "知识是公共品，名分和专利是两套付酬法" },
+  { id: "06", ch: 6, secs: ["0", "1", "2", "3", "4", "5", "6", "7"], need: [], t: "家庭和风险", d: "两个世界的家庭怎样分担风险、安排一生" },
+  { id: "07a", ch: 7, secs: ["0", "1", "2", "3", "4", "5"], need: ["sim"], t: "自然和贴现", d: "自然也是资本，管不管气候看贴现率" },
+  { id: "07b", ch: 7, secs: ["6", "7", "8", "9", "10"], need: [], t: "可持续发展", d: "要看人均家底缩没缩，GDP 会报平安" },
+  { id: "08a", ch: 8, secs: ["0", "1", "2", "3", "4", "5", "6"], need: [], t: "政府和民主", d: "支持民主不夸口，有益品要防家长作风" },
+  { id: "08b", ch: 8, secs: ["7", "8", "9", "10", "11", "12"], need: ["sim"], t: "分配和投票", d: "理想的投票规则不存在，作者选两两多数" },
+  { id: "ep", ch: 9, secs: ["0"], need: ["light"], t: "问题和挑战", d: "两个世界一种看法，没有灵丹妙药" },
+];
+window.EC_EXTRA = { "00": { t: "开读之前", d: "作者、林毅夫序言、全书地图、最短读法" } };
+window.EC_READY = ["00", "in", "01", "02a", "02b", "03", "04", "05", "06", "07a", "07b", "08a", "08b", "ep"];

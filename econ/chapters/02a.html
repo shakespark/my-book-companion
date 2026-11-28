@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章（上） · 大众经济学导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/ec.js"></script>
+<style>
+#sim-02a .cap { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+</style>
+</head>
+<body data-page="02a">
+<main>
+<h2>这一页在做什么</h2>
+<div class="gist"><p>第 2 章前半讲信任。两个人谈好一笔对双方都有利的买卖，凭什么相信对方会守约？作者的回答分两半：别人都守约时，守约要对每个人都划算；每个人还得相信别人会守约。两样齐了，「大家会守约」这个信念就自己证实自己。守约靠罚违约的人：贝基的世界靠法院，德丝塔的世界靠乡亲们彼此罚。好玩在两处：一笔合伙的账，算出人得多看重将来才肯守约；条件都齐了，互不信任也一样站得住。</p></div>
+<figure class="fig"><img src="../assets/img/02a-village.jpg" alt="一条红土路弯进绿色山坡，路边有篱笆、宽叶的香蕉类植物、几座圆顶草屋和电线杆，一头棕牛站在路上，远处有人走路，背后是高大的桉树林" loading="lazy">
+<figcaption>埃塞俄比亚南部多尔泽（Dorze）一带的村路，拍摄年份不确定。德丝塔生活在埃塞俄比亚西南部的一个村子。照片和本书无关。<span class="src">JosepMGracia，CC BY-SA 4.0，维基共享资源</span></figcaption></figure>
+<h2>读之前：这一页在全书的哪里</h2>
+<div class="linehere"></div>
+<p>第 1 章说，贝基和德丝塔的差距往深里找是制度。第 2 章从最底下问起：谈好的约定，凭什么信对方会守？贝基的父亲是律师，他的雇佣合同、养老金，连家里人去杂货店买东西，都有合同法罩着，大家也信政府会执行。德丝塔家离法院远，附近没有律师，为葬礼存钱靠 iddir（埃塞俄比亚的丧葬互助会），缺吃缺用靠乡亲互惠，守约靠彼此盯着、彼此罚。第 2 章后半把这两条路放大成社区和市场。</p>
+<div class="crux"><p>两个人谈好一笔对双方都有利的买卖，没有法院管着，一方凭什么相信另一方不会卷了钱走人？</p></div>
+<p class="lede">读的时候带着这几个问题，读完回来对照「检查一下理解」。</p>
+<ol class="qs">
+  <li>作者说信任要同时满足两个条件。是哪两个？为什么只有一个不够？<span class="sec">§0</span></li>
+  <li>靠法院执行合同，要哪些前提？贝基一家凭什么信政府会执行？<span class="sec">§4</span></li>
+  <li>A 守约每年多赚 1000，毁约一次多拿 4000。A 得多看重将来，才不毁约？<span class="sec">§5</span></li>
+  <li>就算人人都很看重将来，合作为什么还可能落空？<span class="sec">§5</span></li>
+</ol>
+<h2>分节地图</h2>
+<p class="lede">这一页是原书和译本第 2 章的前六节（§0–§5）。粗体是本站给的节名，后面是档和译本字数；下面一行是译本的小标题和这一节在译本电子书里开头的几个字（搜它就能跳过去），再下面是英文原书的小标题和开头几个词，翻纸书用。读完打个勾。</p>
+<ol class="secmap">
+  <li data-sec="0"><span class="what">信任的两个条件和纳什均衡的定义。作者紧接着说，从<span class="zhv">译本：「不合作也是一种纳什均衡」</span>起：社会一般不止一个均衡，落到哪个看历史。</span></li>
+  <li data-sec="1"><span class="what">很短：家里靠感情、靠朝夕相见守约。可一家人做不成需要各种手艺的事，信任的问题到了家与家之间又冒出来。</span></li>
+  <li data-sec="2"><span class="what">人天生有回报别人的倾向，违规了会内疚；可多数人都有个价码，谁值多少看不出来，所以哪个社会都不能只靠良心。</span></li>
+  <li data-sec="3"><span class="what">守约的两条路：法治和社会规范。然后是全章的算例：A 出原料，B 出手艺，各多赚 1000。这几个数后面一直要用，记下来。</span></li>
+  <li data-sec="4"><span class="what">贝基的世界：合同靠国家执行，前提是违约查得清。大家凭什么信政府会执行？作者给的一个答案是政府怕下次选举下台。</span></li>
+  <li data-sec="5"><span class="what">全章最长、最要紧。冷酷策略让守约变成自利，算出门槛 r 小于 1/4；从<span class="zhv">译本：「然而，这里却有一条坏消息」</span>起讲互不信任也是均衡。</span></li>
+</ol>
+<h2>先用中文过一遍：这一页的概念</h2>
+<p class="lede">先把这一页用到的几个概念用书外的例子讲一遍。作者拿它们推出什么，读原书时自己看。后面各页用到时会链回这里。</p>
+<div class="concept" id="c-nash-equilibrium">
+<h3><span class="sec">§0</span>纳什均衡和自我证实的信念 <span class="en">Nash equilibrium, self-confirming beliefs，译本：纳什均衡、自我强化的信任体系</span></h3>
+<p>一组做法，每人一种；别人都照自己那种做时，谁单独改都不划算，这组做法就叫纳什均衡。合租的公共冰箱：大家都不动别人的东西，你也犯不着偷吃；大家都偷吃，你一个人守规矩只会吃亏。两种都是均衡，一好一坏。</p>
+<p>作者把信任拆成两半：守约对每人划算（守约是均衡），每人也相信别人会守约。前一半给后一半撑腰，「大家会守约」这个信念就自己证实了自己。反过来，大家都信别人会耍滑头，「不守约」也一样自我证实。纳什均衡是博弈论（game theory）的基础概念，教科书标准。<a class="term" href="04.html#c-self-fulfilling">自我实现的预期</a>是同一个道理用到萧条上。</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 290" role="img" aria-label="左右两个圈。左边是合作的均衡：信对方会守约，所以守约对我划算，我守约，对方看在眼里，信念被证实，又转回第一格。右边是不合作的均衡：信对方会毁约，所以毁约对我划算，我也毁约，一样转得起来。中间一支箭头从左到右，写着信念一变：快；另一支从右到左，写着翻回来：慢得多">
+<defs><marker id="arr02aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-fg"/></marker></defs>
+<text x="150" y="26" text-anchor="middle" class="t-b">合作的均衡</text>
+<rect x="50" y="40" width="200" height="40" rx="6" class="box"/><text x="150" y="65" text-anchor="middle">信对方会守约</text>
+<rect x="50" y="120" width="200" height="40" rx="6" class="box"/><text x="150" y="145" text-anchor="middle">守约对我划算</text>
+<rect x="50" y="200" width="200" height="40" rx="6" class="box"/><text x="150" y="225" text-anchor="middle">我守约，对方看在眼里</text>
+<path d="M150 80 L150 116" class="ln" marker-end="url(#arr02aa)"/>
+<path d="M150 160 L150 196" class="ln" marker-end="url(#arr02aa)"/>
+<path d="M48 220 C 14 220, 14 60, 46 60" class="ln" marker-end="url(#arr02aa)"/>
+<text x="150" y="270" text-anchor="middle" class="t-m">信念被证实，又转回第一格</text>
+<text x="490" y="26" text-anchor="middle" class="t-b">不合作的均衡</text>
+<rect x="390" y="40" width="200" height="40" rx="6" class="box"/><text x="490" y="65" text-anchor="middle">信对方会毁约</text>
+<rect x="390" y="120" width="200" height="40" rx="6" class="box"/><text x="490" y="145" text-anchor="middle">毁约对我划算</text>
+<rect x="390" y="200" width="200" height="40" rx="6" class="box"/><text x="490" y="225" text-anchor="middle">我也毁约，对方看在眼里</text>
+<path d="M490 80 L490 116" class="ln" marker-end="url(#arr02aa)"/>
+<path d="M490 160 L490 196" class="ln" marker-end="url(#arr02aa)"/>
+<path d="M592 220 C 626 220, 626 60, 594 60" class="ln" marker-end="url(#arr02aa)"/>
+<text x="490" y="270" text-anchor="middle" class="t-m">一样转得起来</text>
+<path d="M254 56 L386 56" class="ln-a" marker-end="url(#arr02aa)"/>
+<text x="320" y="46" text-anchor="middle" class="t-m">信念一变：快</text>
+<path d="M386 140 L254 140" class="ln" marker-end="url(#arr02aa)"/>
+<text x="320" y="130" text-anchor="middle" class="t-m">翻回来：慢得多</text>
+</svg>
+<figcaption>本站示意图。§0 说合作和不合作都可以是纳什均衡，各自是一个自己转得起来的圈；§5 说信念一变，社会就能从左边翻到右边，翻回来要慢得多。</figcaption></figure>
+<p class="use"><b>在这一页：</b>§0 下定义；§5 说社会规范就是一个纳什均衡，再拿算例说明互不信任也是均衡。</p>
+</div>
+<div class="concept" id="c-enforcement">
+<h3><span class="sec">§3</span>外部执行和相互执行 <span class="en">external enforcement, mutual enforcement; rule of law, social norm，译本：外部的强制执行、共同的强制执行；法治、社会规范</span></h3>
+<p>守约要靠罚违约的人。罚的人可以是当事人以外的第三方：法院、警察，也可以是酋长、村里的长老，这叫外部执行，靠国家的那种就是法治。也可以是当事人和周围的人自己：你赖账，以后没人跟你做买卖、没人帮你收庄稼，这叫相互执行，撑着它的是社会规范。</p>
+<p>两种各有前提。外部执行要违约查得清（可验证），不然法官没法判；相互执行要谁守没守约大家看得见（可观察），还得人人看重以后的往来。这个分法是主流说法。作者在 §3 说，富国的人主要靠法治，穷国的人很大程度上靠社会规范。</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 330" role="img" aria-label="上下两格。上格是贝基的世界，外部执行：A 和 B 之间是书面合同，上方的法院、警察两支箭头指向双方，写着谁违约罚谁；旁注：政府怕下次选举下台，才肯认真执行合同；前提是违约查得清。下格是德丝塔的世界，相互执行：A 和 B 之间是口头约定，外面一圈虚线写着乡亲们都看得见谁守了约；旁注：谁违约，大家就不再跟他往来；前提是看重以后的往来">
+<defs><marker id="arr02ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-fg"/></marker></defs>
+<text x="20" y="24" class="t-b">贝基的世界：外部执行</text>
+<rect x="120" y="38" width="140" height="38" rx="6" class="f-soft"/><text x="190" y="62" text-anchor="middle">法院、警察</text>
+<rect x="20" y="112" width="100" height="38" rx="6" class="box"/><text x="70" y="136" text-anchor="middle">A 出原料</text>
+<rect x="260" y="112" width="100" height="38" rx="6" class="box"/><text x="310" y="136" text-anchor="middle">B 出手艺</text>
+<path d="M122 131 L258 131" class="ln"/><text x="190" y="124" text-anchor="middle" class="t-m">书面合同</text>
+<path d="M150 78 L95 108" class="ln" marker-end="url(#arr02ab)"/>
+<path d="M230 78 L285 108" class="ln" marker-end="url(#arr02ab)"/>
+<text x="190" y="98" text-anchor="middle" class="t-m">谁违约罚谁</text>
+<text x="384" y="52" class="t-m">政府怕下次选举下台，</text>
+<text x="384" y="70" class="t-m">才肯认真执行合同</text>
+<text x="384" y="136" class="t-m">前提：违约查得清</text>
+<text x="20" y="190" class="t-b">德丝塔的世界：相互执行</text>
+<rect x="10" y="204" width="362" height="112" rx="14" class="ln-d"/>
+<rect x="30" y="232" width="100" height="38" rx="6" class="box"/><text x="80" y="256" text-anchor="middle">A 出原料</text>
+<rect x="252" y="232" width="100" height="38" rx="6" class="box"/><text x="302" y="256" text-anchor="middle">B 出手艺</text>
+<path d="M132 251 L250 251" class="ln"/><text x="191" y="244" text-anchor="middle" class="t-m">口头约定</text>
+<text x="191" y="300" text-anchor="middle" class="t-m">乡亲们都看得见谁守了约</text>
+<text x="384" y="244" class="t-m">谁违约，大家就</text>
+<text x="384" y="262" class="t-m">不再跟他往来</text>
+<text x="384" y="300" class="t-m">前提：看重以后的往来</text>
+</svg>
+<figcaption>本站示意图，用 §3 的算例画两种执行。上格照 §4，下格照 §5。外部执行在富国也不是唯一的办法，见「本站怎么看」。</figcaption></figure>
+<p class="use"><b>在这一页：</b>§3 分出两条路，§4 讲贝基的世界怎么靠法院，§5 讲德丝塔的世界怎么靠彼此罚。</p>
+</div>
+<div class="concept" id="c-opportunity-cost">
+<h3><span class="sec">§3</span>机会成本 <span class="en">opportunity cost，译本：机会成本</span></h3>
+<p>一样东西拿去做这件事，就做不了别的；放弃的那些里最值钱的一项，就是做这件事的机会成本。周末接一个外包活挣 2000，机会成本不是零，是那个周末本来能换来的东西：另一个活的报酬，或者你看重的休息。</p>
+<p>算例里：A 的原料自己用值 4000，B 的时间在家干活值 2000，这是两人各自的机会成本。货卖得 8000，先把这两份补足，剩下 2000 对半分：A 拿 5000，B 拿 3000，各比不合伙多 1000。经济学里说划不划算，比的是机会成本，不是账面上花了多少。教科书标准。</p>
+<p class="use"><b>在这一页：</b>§3 的分账规则先补机会成本；§5 算毁约划不划算，也拿「不合伙」当基准。第 7 章讲资本的机会成本时会再用。</p>
+</div>
+<div class="concept" id="c-discounting">
+<h3><span class="sec">§5</span>贴现率 <span class="en">discount rate，译本：贴现率</span></h3>
+<p>明年的一块钱，今天不当一块钱算：对方明年还在不在、世道会不会变，都没准。贴现率 r 说的是打几折：明年的一块钱今天值 1/(1+r)，后年的值 1/(1+r)²，依此类推。今天的 800 和明年的 1000 在你看来一样，你的 r 就是 0.25：每晚一年，再打八折。</p>
+<p>每年 1000、一直拿下去，全加起来今天值 1000/r：r 是 0.1 值一万，r 是 0.25 值四千。r 越小，越看重将来。这里的 r 和银行利率不同，它装着人对将来的担心。贴现是教科书标准，r 该取多大有争议，第 7 章讲。</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="八根柱子，是 r 等于 0.25 时第 1 到第 8 年的 1000 折到今天的值：800、640、512、410、328、262、210、168。每根柱子外面有一个虚线框，表示票面上的 1000">
+<text x="20" y="24" class="t-b">每年 1000，r = 0.25：每晚一年，再打八折</text>
+<text x="20" y="48" class="t-m">虚线框：票面上的 1000；实心：折到今天的值</text>
+<rect x="30" y="70" width="50" height="150" class="ln-d"/><rect x="30" y="100" width="50" height="120" class="f-a"/><text x="55" y="94" text-anchor="middle">800</text>
+<rect x="105" y="70" width="50" height="150" class="ln-d"/><rect x="105" y="124" width="50" height="96" class="f-a"/><text x="130" y="118" text-anchor="middle">640</text>
+<rect x="180" y="70" width="50" height="150" class="ln-d"/><rect x="180" y="143" width="50" height="77" class="f-a"/><text x="205" y="137" text-anchor="middle">512</text>
+<rect x="255" y="70" width="50" height="150" class="ln-d"/><rect x="255" y="159" width="50" height="61" class="f-a"/><text x="280" y="153" text-anchor="middle">410</text>
+<rect x="330" y="70" width="50" height="150" class="ln-d"/><rect x="330" y="171" width="50" height="49" class="f-a"/><text x="355" y="165" text-anchor="middle">328</text>
+<rect x="405" y="70" width="50" height="150" class="ln-d"/><rect x="405" y="181" width="50" height="39" class="f-a"/><text x="430" y="175" text-anchor="middle">262</text>
+<rect x="480" y="70" width="50" height="150" class="ln-d"/><rect x="480" y="188" width="50" height="32" class="f-a"/><text x="505" y="182" text-anchor="middle">210</text>
+<rect x="555" y="70" width="50" height="150" class="ln-d"/><rect x="555" y="195" width="50" height="25" class="f-a"/><text x="580" y="189" text-anchor="middle">168</text>
+<text x="55" y="242" text-anchor="middle" class="t-m">第 1 年</text><text x="130" y="242" text-anchor="middle" class="t-m">第 2 年</text><text x="205" y="242" text-anchor="middle" class="t-m">第 3 年</text><text x="280" y="242" text-anchor="middle" class="t-m">第 4 年</text>
+<text x="355" y="242" text-anchor="middle" class="t-m">第 5 年</text><text x="430" y="242" text-anchor="middle" class="t-m">第 6 年</text><text x="505" y="242" text-anchor="middle" class="t-m">第 7 年</text><text x="580" y="242" text-anchor="middle" class="t-m">第 8 年</text>
+</svg>
+<figcaption>本站示意图：r = 0.25 时，以后每年的 1000 折到今天值多少。前八年加起来约 3329，一直加下去是 4000，也就是 1000 ÷ 0.25。</figcaption></figure>
+<p class="use"><b>在这一页：</b>§5 用它算 A 毁约以后每年少拿的 1000 折到今天值多少。书里说重要性每年按固定百分比 r 衰减，准确说是每年乘 1/(1+r)。</p>
+</div>
+<div class="concept" id="c-grim">
+<h3><span class="sec">§5</span>长期关系和冷酷策略 <span class="en">long-term relationship, grim strategy，译本：长期合作关系、冷酷策略</span></h3>
+<p>一次性的买卖，赖账最划算；年年打交道，就得算算以后。冷酷策略是最不留情的一种规矩：先合作，只要谁都没毁过约就一直合作；谁先毁一次，从下一年起永不再合作。断绝往来本身就是罚。</p>
+<p>它撑得住合作，靠的是一笔账：毁约一次多拿一笔，以后年年少拿的折到今天，要是比那一笔还多，守约就是自利。研究重复博弈（repeated games）的学者证明，只要够看重将来，这类规矩能撑起各种各样的合作，这组结论统称「无名氏定理」（folk theorem）。博弈论的标准结论。</p>
+<p class="use"><b>在这一页：</b>§5 用它证明 r 小于 1/4 时 A、B 都守约，再说德丝塔村里的罚是分级的。模拟器演的就是这笔账。</p>
+</div>
+<h2>动手：模拟器</h2>
+<p>先猜：A 年年守约，每年比不合伙多拿 1000；毁约一次，那年能多拿 4000，从此散伙。要是明年的一块钱在 A 眼里只值 8 毛，他守不守约？只值 9 毛呢？</p>
+<div class="sim" id="sim-02a">
+  <div class="sim-head"><span class="tag">模拟器</span><h3>守约还是毁约</h3><p class="desc">§3 的算例：A 出原料，B 出手艺，两人合伙。A 可以某一年把卖货的 8000 全拿走、从此散伙，也可以年年守约。改下面三项，看以后每年少拿的钱折到今天一共值多少，抵不抵得上毁约那年多拿的。打开页面时是书里那一组数，r 先放在 0.2。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>每一项是什么：「贴现率 r」是明年的一块钱 A 今天当几块算，r 是 0.25 就是只当 0.8 块，对方明年还在不在、局势会不会变，都算在里面。「守约每年多赚」是合伙比散伙每年多拿多少，书里是 1000。曲线是 A 毁约以后，从第 1 年起每年少拿的钱折到今天、逐年加起来，它最后逼近「每年多赚 ÷ r」；横线是毁约那年多拿的。曲线越过横线，守约划算。</p>
+<p>「账怎么算」差在哪：A 毁约那年拿走全部 8000。书里拿它和根本不合伙比，8000 减去原料自用的 4000，多拿 4000。可 A 要是守约，那年本来也拿 5000，毁约只比守约多拿 3000；以后每年少拿的 1000 不变。所以细算时门槛是 1000 ÷ 3000，r 小于 1/3，比书里的 1/4 宽一些。数变了，方向不变：够看重将来就守约，r 越大越守不住。第 3 章那两段关系，书里用的也是同一种算法。</p>
+<ol class="qs">
+  <li>试试看：打开时 r 是 0.2，曲线第 9 年越过 4000 的横线，最后逼近 5000，守约划算。把 r 改成 0.1，第几年越过？最后逼近多少？</li>
+  <li>试试看：r 选 0.25，曲线越来越贴近横线，画到第 40 年累计 3999，可永远碰不到，两边持平：这就是书里那条边界。再选 0.3，结论变成什么？</li>
+  <li>试试看：r 留在 0.3，把「账怎么算」换成「细算」：横线降到 3000，结论又变了，门槛成了 1/3。再试 r 选 1/3 和 0.4。</li>
+</ol>
+<p>B 那边不用算：她不干活，当年就少拿 1000，以后也拿不到，现在和将来都亏，所以书里说她的贴现率是多少都无所谓。还有一点模拟器演不出来：不管 r 多小，「双方都不信对方」也是均衡（§5）。模拟器只算「对方守约时，A 守不守」。</p>
+<h2>书里的人和研究</h2>
+<p class="lede">书里点名的人和研究，挑读懂这一页用得上的讲。按在书里出现的顺序排，节号是你在书里哪一节遇到他们。</p>
+<h3><span class="sec">§0</span>纳什和改进纳什均衡的三个人</h3>
+<div class="who"><div><b>约翰·纳什 John Nash</b><span class="en">1928–2015</span>美国数学家。1950 年的博士论文证明，这种均衡在很一般的情形下都存在；1994 年获诺贝尔经济学奖。§0 的均衡以他命名。</div></div>
+<p>书里说纳什是 The Beautiful Mind 里的那位。讲他半生的传记和电影都叫《美丽心灵》（A Beautiful Mind），传记 1998 年出版，电影 2001 年上映，原书少了个 A。作者又说，条件（1）这样表述不是纳什的，出自哈桑尼（John Harsanyi）、谢林（Thomas Schelling）、泽尔滕（Reinhard Selten）对纳什均衡的改进，书里没说各改了什么。其中泽尔滕的改进要求威胁在真走到那一步时也值得兑现，叫子博弈完美（subgame perfection），书里没用这个词。哈桑尼、泽尔滕 1994 年和纳什同获诺贝尔经济学奖，谢林 2005 年获奖。</p>
+<figure class="fig"><img src="../assets/img/02a-nash.jpg" alt="黑白近照：头发花白蓬乱的老人，眼睛略往上看，浅色西装、白衬衫、深色几何花纹领带，背景是浅色墙" loading="lazy">
+<figcaption>约翰·纳什，2006 年 11 月在德国科隆大学的一次博弈论研讨会上。<span class="src">Elke Wetzig（Elya），CC BY-SA 3.0，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§3</span>包买制</h3>
+<p>算例取自包买制（putting-out system，译本作包买主制）：商人把羊毛、棉纱这些原料发到农户家里，各家在家纺、织，再由商人收回成品去卖。作者说它在 17、18 世纪的欧洲很普遍，今天穷国的手工业里也常见；又说它本是一种庇护—依附关系（patron–client），这里当成合伙来看。A 有原料和门路、B 有手艺却进不了市场，正是这种格局。</p>
+<figure class="fig"><img src="../assets/img/02a-spinning.jpg" alt="手工上色的版画：农舍里，右边一位戴白帽的年轻女子站着摇大纺车纺毛线，左边一位老妇坐在凳上梳羊毛，中间一个女孩在灶前搅锅" loading="lazy">
+<figcaption>《约克郡服饰》（The Costume of Yorkshire，1814）第 29 幅「纺毛和梳毛」：英格兰约克郡的农家妇女在家纺羊毛。画上没说她们是不是在给商人干活。<span class="src">George Walker，CC0，维基共享资源</span></figcaption></figure>
+<figure class="fig"><img src="../assets/img/02a-putting-out.jpg" alt="黑白书页插图：中间方框写着 CLOTHIER，箭头连向四周的方框 Spinners、Weavers、Fullers、Dyers、Shearer、Dressers，下方是 Wool Markets or Raisers" loading="lazy">
+<figcaption>1921 年一本美国教科书里的图：家庭包工制（domestic system）下毛呢的生产。中间是呢绒商（Clothier），四周是纺工（Spinners）、织工（Weavers）、缩绒工（Fullers）、染工（Dyers）等，下面是羊毛市场或养羊的人（Wool Markets or Raisers）。呢绒商把羊毛分出去，各家在家干，再收回来。<span class="src">Leon C. Marshall、Leverett S. Lyon，公有领域，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§5</span>书里举的几个村子</h3>
+<p>书里先说「最近的一项研究」：尼日利亚的一组村子里，借贷几乎全在亲戚或同村人之间，不写合同，不定还款日期和数额，违约的不到一成。书里没点名，书后的延伸阅读也没列。本站查到相近的是乌德里（Christopher Udry）在尼日利亚北部扎里亚（Zaria）一带做的一年调查：他 1990 年的文章说，样本里的借贷几乎都在同村或亲族之内；1994 年的论文发现，还多少会随年景调整，借贷兼做保险。是不是书里那一项，书里没说。接着是尼日利亚的科夫亚人（Kofyar）：在各家田里集体干活，缺工罚一罐罐啤酒，不交就不帮你干、没人理你；还有巴西北部渔村保护渔场的规矩。</p>
+<h3><span class="sec">§5</span>奥曼、夏普利和长期关系的理论</h3>
+<div class="who"><div><b>罗伯特·奥曼 Robert Aumann</b><span class="en">1930–</span>生于德国的以色列数学家。2005 年和谢林同获诺贝尔经济学奖，评语是用博弈论加深了对冲突与合作的理解。书里说长期关系的理论由他和夏普利提出。</div></div>
+<p>书里说，长期关系的正式理论由奥曼和夏普利（Lloyd Shapley）提出，弗登伯格（Drew Fudenberg）、马斯金（Eric Maskin）、鲁宾斯坦（Ariel Rubinstein）等人扩展，作者讲的只是一个示例。这套理论叫重复博弈，核心结论俗称「无名氏定理」：1950 年代博弈论学者之间早就口耳相传，说不清最先是谁证的。夏普利 2012 年获诺贝尔经济学奖，马斯金 2007 年。</p>
+<figure class="fig"><img src="../assets/img/02a-aumann.jpg" alt="彩色近照：白发长白胡子、戴编织小圆帽的老人坐在阶梯教室里笑，深色西装，背景是虚化的听众和木桌" loading="lazy">
+<figcaption>罗伯特·奥曼，2006 年，在瑞士洛桑联邦理工学院（EPFL）。<span class="src">Rama，CC BY-SA 2.0 fr，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§5</span>分级制裁</h3>
+<p>书里说德丝塔的世界里看不到冷酷策略，罚是分级的：初犯轻罚，再犯加重，屡犯更重。作者的解释是推理：村里离不开长期关系，大家本来就看重将来，犯一次可能是失误或者试探，用不着一次就断交。书里没提奥斯特罗姆（Elinor Ostrom）。她 1990 年的《公共事物的治理之道》（Governing the Commons）从各地管得长久的灌区、渔场、山林里归纳出八条设计原则，其中一条就是分级制裁；她 2009 年获诺贝尔经济学奖，是第一位获这个奖的女性。一个从推理来，一个从案例来，落在同一处。</p>
+<h3><span class="sec">§5</span>萨赫勒的森林</h3>
+<p>萨赫勒（Sahel）是撒哈拉沙漠南缘一条东西走向的半干旱带。书里说，那里村社管林子的老办法被急于在农村立威的政府废掉了；官员不懂林业，也看不住谁从林子里拿走了什么，不少还腐败。老办法没了，靠法律管又没接上。书里没给出处，延伸阅读也没列。作者拿它说明 r 变大、社会规范垮掉以后，会留下多大的空当。</p>
+<figure class="fig"><img src="../assets/img/02a-sahel.jpg" alt="晴天，一片齐腰高的枯黄草地上散生着十几棵绿树，树冠不连成片，远处是更多树" loading="lazy">
+<figcaption>西非布基纳法索东部法达恩古尔马（Fada N’Gourma）以南的金合欢稀树草原，2002 年。照片和本书无关。<span class="src">Marco Schmidt，CC BY-SA 2.5，维基共享资源</span></figcaption></figure>
+<h2>原文里的词和句</h2>
+<p class="lede">读英文原书时值得停一下的词和句：熟词生义、Dasgupta 的英式说法和反话。灰色斜体是原句里连续的几个词，在英文电子书里搜它就能找到；标「每个字都认识」的，是每个词都眼熟、合起来意思却变了的，最容易读错。点「记下」收进词本。</p>
+<div class="entry"><div class="en">at the grandest level</div><div class="loc" data-p="1">… At the grandest level, it could …</div><div class="zh">往最大里说</div><div class="note">grand 在这里是规模、层次最高，不是「宏伟」。作者从一国的宪法说起，再往小里说到村里的水渠。</div></div>
+<div class="entry"><div class="en">take-it-or-leave-it offer</div><div class="loc" data-p="2">… a take-it-or-leave-it offer one party …</div><div class="zh">要么接受、要么拉倒的条件</div><div class="note">不讲价的一口价。第 4 章的理想市场里，买卖双方面对的都是这种价。</div></div>
+<div class="entry trap"><div class="en">he of …</div><div class="loc" data-p="4">… the mathematician John Nash – he of …</div><div class="zh">就是（某部作品里）的那位</div><div class="note">he of + 作品，是「就是那个……的人」。原书写的是 The Beautiful Mind，传记和电影的片名是 A Beautiful Mind。</div></div>
+<div class="entry"><div class="en">vacuous</div><div class="loc" data-p="4">… it is not a vacuous concept.</div><div class="zh">空洞的、没内容的</div><div class="note">纳什证明的是，这种均衡在现实情形里确实存在，不是一个碰不到的空概念。</div></div>
+<div class="entry trap"><div class="en">an awful lot of</div><div class="loc" data-p="6">… require an awful lot of coordination …</div><div class="zh">非常多的</div><div class="note">awful 在这里只加强语气，和「可怕」无关。</div></div>
+<div class="entry trap"><div class="en">have a price</div><div class="loc" data-p="13">… Most people have a price, but …</div><div class="zh">有个价码（给够了就能收买）</div><div class="note">不是「有价格」。后半句说难的是看不出谁值多少。</div></div>
+<div class="entry trap"><div class="en">coded term</div><div class="loc" data-p="15">… The coded term for one is …</div><div class="zh">行话里的叫法</div><div class="note">coded 不是「编码的」，是圈内人一听就懂的代称：一种叫法治，一种叫社会规范。</div></div>
+<div class="entry"><div class="en">hallowed by</div><div class="loc" data-p="17">… a sharing rule that is hallowed by …</div><div class="zh">（被传统）奉为正当的</div><div class="note">hallowed 原义是神圣的。这里是说这种分法由来已久、大家都认，A 拿它来说服 B。</div></div>
+<div class="entry trap"><div class="en">make a handsome living</div><div class="loc" data-p="19">… make a handsome living precisely because …</div><div class="zh">挣得很多</div><div class="note">handsome 形容钱数时是「可观的」，不是英俊。律师挣得多，正因为违约很难查清。</div></div>
+<div class="entry"><div class="en">fraught with</div><div class="loc" data-p="19">… verification is fraught with difficulties.</div><div class="zh">充满（麻烦）</div><div class="note">后面多接坏事：difficulties、danger、tension。</div></div>
+<div class="entry trap"><div class="en">there are X and there are X</div><div class="loc" data-p="21">… there are states and there are states.</div><div class="zh">国家和国家可不一样</div><div class="note">英语里强调「同是 X，差别大了」的说法：有的政府靠得住，有的靠不住。</div></div>
+<div class="entry trap"><div class="en">sober (动词)</div><div class="loc" data-p="21">… helps to sober the government into …</div><div class="zh">让（人）清醒、收敛</div><div class="note">sober 作动词，sober someone into doing 是「让人清醒过来，于是……」。这里说自由的媒体让政府不敢乱来。</div></div>
+<div class="entry trap"><div class="en">come the next election</div><div class="loc" data-p="21">… its rule, come the next election.</div><div class="zh">到下次选举时</div><div class="note">come + 时间放在句中，是「到了那个时候」。无能、腐败的政府，到下次选举就会下台。</div></div>
+<div class="entry trap"><div class="en">as it happens</div><div class="loc" data-p="24">… is fined (as it happens, in jars …</div><div class="zh">说来也巧，恰好是</div><div class="note">不是「当它发生时」。作者补一个有点好笑的细节：罚的是一罐罐啤酒。</div></div>
+<div class="entry trap"><div class="en">all well and good</div><div class="loc" data-p="25">… It is all well and good to …</div><div class="zh">说说倒容易（可是……）</div><div class="note">先让一步再挑毛病：说要罚违约的人容易，可凭什么让人相信真会罚？</div></div>
+<div class="entry trap"><div class="en">what someone is about</div><div class="loc" data-p="25">… from observing what they are about.</div><div class="zh">在干什么</div><div class="note">be about 在这里是「在忙什么、在搞什么」，不是「关于」。热带村子里房子挨着，谁在干什么别人都看得见。</div></div>
+<div class="entry trap"><div class="en">set against</div><div class="loc" data-p="31">… So, set against a single year’s gain …</div><div class="zh">和……相抵、放在天平另一头</div><div class="note">这里是：一年多拿的 4000，对着以后每年少拿的 1000。</div></div>
+<div class="entry"><div class="en">overkill</div><div class="loc" data-p="33">… Adopting grim would be an overkill …</div><div class="zh">下手过重</div><div class="note">原是军事词，指火力远超所需。村里人本来就看重将来，用不着犯一次就永远断交。</div></div>
+<div class="entry trap"><div class="en">bent on</div><div class="loc" data-p="37">… now more than ever bent on destroying …</div><div class="zh">一心要（做坏事）</div><div class="note">be bent on doing 多指执意做不好的事。这里说政府一心要拆掉社区的制度来立威。</div></div>
+<div class="entry"><div class="en">ominously</div><div class="loc" data-p="40">… Ominously, there are subtler pathways …</div><div class="zh">不祥的是</div><div class="note">句首副词，表示接下来要说一件更让人不安的事。</div></div>
+<h2>译本勘误</h2>
+<p class="lede">对着译本读这一章时，下面这些地方会把人读歪。方框里是译本的原句，在译本电子书里搜它就能找到；灰色斜体是英文原书那一处。只收意思错了、反了、漏了的，措辞上的出入不收。全书的勘误汇总在<a href="../zh.html">译本勘误</a>。</p>
+<div class="zherr" data-p="1"><h4><span class="sec">§0</span>iddir 没有留下来<span class="mark">术语</span></h4>
+<p class="loc">… create a rotating saving and credit association …</p>
+<p class="zhq"><span class="zhv">译本：「循环储蓄和信贷互助协会（社区保险计划）」</span></p>
+<p>原文括号里是 iddir，埃塞俄比亚的丧葬互助会。原书这里把它说成轮转储蓄信贷会，和引言、§5 说的为葬礼存钱对不上；当地的轮转储蓄会另叫 equb。译本两处都换成了社区保险，读者搜不到 iddir 这个词。</p></div>
+<div class="zherr" data-p="3"><h4><span class="sec">§0</span>是执行约定的每一步，不是谈判的每一步<span class="mark">误译</span></h4>
+<p class="loc">… at every stage of the agreed course …</p>
+<p class="zhq"><span class="zhv">译本：「在达成一致行动方案的过程中的各个阶段」</span></p>
+<p>agreed course of actions 是「约定好的那套做法」：协议已经谈成，说的是执行到哪一步，守约都还得划算。读成谈判过程的各个阶段，条件就落错了地方。</p></div>
+<div class="zherr" data-p="4"><h4><span class="sec">§0</span>三人是社会科学家，不是社会学家<span class="mark">误译</span></h4>
+<p class="loc">… three social scientists who refined …</p>
+<p class="zhq"><span class="zhv">译本：「这三位社会学家」</span></p>
+<p>social scientists 是社会科学家。哈桑尼、谢林、泽尔滕都是经济学家，先后获诺贝尔经济学奖，和社会学无关。</p></div>
+<div class="zherr" data-p="5"><h4><span class="sec">§0</span>desirable 是「好的」，不是「预期的」<span class="mark">误译</span></h4>
+<p class="loc">… Some yield desirable outcomes, others do not.</p>
+<p class="zhq"><span class="zhv">译本：「有些能够达到预期的结果」</span></p>
+<p>原文：社会通常不止一个均衡，有的结果好，有的不好。「达到预期」读不出好坏之分，而这正是这一章的要点：不合作也是均衡，而且是坏的那个。</p></div>
+<div class="zherr" data-p="11"><h4><span class="sec">§2</span>adapted 是进化上的适应<span class="mark">误译</span></h4>
+<p class="loc">… we are adapted to have …</p>
+<p class="zhq"><span class="zhv">译本：「我们都习惯性地拥有知恩图报的性格倾向」</span></p>
+<p>进化心理学家说的是：回报别人的倾向是自然选择留下的。下一句发展心理学家说它靠后天养成，作者说两种看法不互斥。译成习惯，两种看法就分不开了。同段的 role-modelling 是榜样示范。</p></div>
+<div class="zherr" data-p="12"><h4><span class="sec">§2</span>违规以后往往会给自己找理由<span class="mark">误译</span></h4>
+<p class="loc">… frequently the act will have been rationalized …</p>
+<p class="zhq"><span class="zhv">译本：「这种行为就会被他认为是合理的」</span></p>
+<p>原文：真违规了，通常会内疚或羞耻，但往往已经替自己找好了理由。frequently 修饰的是找理由，不是违规的次数。译本读成「犯得多了就觉得合理」，因果变了。</p></div>
+<div class="zherr" data-p="21"><h4><span class="sec">§4</span>到下次选举就会下台<span class="mark">误译</span></h4>
+<p class="loc">… its rule, come the next election.</p>
+<p class="zhq"><span class="zhv">译本：「下一届大选的来临」</span></p>
+<p>come the next election 是「到下次选举时」：政府相信，无能或腐败到下次选举就会丢掉政权。译本把「统治结束」和「大选来临」并成两件事，政府怕的是什么就看不清了，而这正是贝基一家信合同的根据。</p></div>
+<div class="zherr" data-p="24"><h4><span class="sec">§5</span>ostracism 是孤立，不是驱逐<span class="mark">误译</span></h4>
+<p class="loc">… subjected to social ostracism.</p>
+<p class="zhq"><span class="zhv">译本：「甚至被驱逐的惩罚」</span></p>
+<p>social ostracism 是社会孤立：没人理、不跟你来往，人还在村里。驱逐是赶出去，罚得重得多。科夫亚人是先罚啤酒，不交再不让参加集体劳动、不跟他来往，一步步加重。</p></div>
+<div class="zherr" data-p="25"><h4><span class="sec">§5</span>strong assumption 是要求很高的假设<span class="mark">误译</span></h4>
+<p class="loc">… No doubt this is a strong assumption …</p>
+<p class="zhq"><span class="zhv">译本：「这是一个非常有力的假设」</span></p>
+<p>strong assumption 是「很强、很苛刻的假设」：要求谁守没守约人人都看得见，现实里未必如此，作者是在承认它的毛病。「有力」听着像优点，意思反了。后半句的 as with 是「和可验证性一样」。</p></div>
+<div class="zherr" data-p="26"><h4><span class="sec">§5</span>patron 和 client 不是雇主和雇工<span class="mark">术语</span></h4>
+<p class="loc">… we now call him the patron …</p>
+<p class="zhq"><span class="zhv">译本：「现在我们将其称为雇主」</span></p>
+<p>patron、client 是庇护—依附关系的两方：一方有资源和门路，一方靠他，往来里掺着人情和依附，§3 说包买制本是这种关系（译本那里也作「主雇制」）。读成按工资雇人，就和科夫亚人那段说的「劳动不付工资」搅在一起了。</p></div>
+<div class="zherr" data-p="27"><h4><span class="sec">§5</span>合作的机会年年出现，不是年年上升<span class="mark">误译</span></h4>
+<p class="loc">… expected to arise over and over again …</p>
+<p class="zhq"><span class="zhv">译本：「被预期正在不断上升」</span></p>
+<p>arise over and over again 是「一次又一次地出现」：A 和 B 每年都有一次做买卖的机会。这是重复博弈的前提。说成年年上升，像在说收益年年涨，后面的算式就看不懂了。</p></div>
+<div class="zherr" data-p="27"><h4><span class="sec">§5</span>是「原则上能够」，不是「将会大体上成功」<span class="mark">误译</span></h4>
+<p class="loc">… the pair could in principle enter …</p>
+<p class="zhq"><span class="zhv">译本：「双方将会在大体上成功地达成长期合作关系」</span></p>
+<p>could in principle 是「原则上可能」：r 够小时，长期合作是站得住的一种结果，不是一定会成。译本丢了「可能」，就和 §5 后面说的「互不信任也是均衡」打架了。</p></div>
+<div class="zherr" data-p="31"><h4><span class="sec">§5</span>对着一年多拿的，是每年都少拿<span class="mark">漏译</span></h4>
+<p class="loc">… set against a single year’s gain …</p>
+<p class="zhq"><span class="zhv">译本：「抵消了1年内的收入4000美元之后」</span></p>
+<p>原文：一年多拿的 4000，对着的是从第 1 年起每年净亏 1000。译本漏了「每年」「从第 1 年起」，读成一次性亏 1000，后面那串 1000/(1+r) 的加法就接不上了。</p></div>
+<div class="zherr" data-p="35"><h4><span class="sec">§5</span>合不合作，只看彼此的信念<span class="mark">术语</span></h4>
+<p class="loc">… depends on mutual beliefs, nothing more.</p>
+<p class="zhq"><span class="zhv">译本：「所依赖的除了相互信任，别无其他」</span></p>
+<p>原文是 mutual beliefs：彼此对对方会怎么做的信念、预期。作者的论点是，信任靠一种会自己证实的信念撑着；都读成信任，就成了「信任靠信任」。译本全章的 belief 都要这样换回来读，§0 讲两个条件那里、§5 讲社会翻转那里也一样。</p></div>
+<div class="zherr" data-p="38"><h4><span class="sec">§5</span>bifurcation 通行译「分岔」<span class="mark">术语</span></h4>
+<p class="loc">… Mathematicians call the points at which …</p>
+<p class="zhq"><span class="zhv">译本：「数学家们将这个转变点称为」</span></p>
+<p>后面那个词原文是 bifurcations，数学里通行译分岔：参数越过某个值，系统的稳定状态突然变了。按译本的说法去搜，搜不到这个概念。</p></div>
+<div class="zherr" data-p="39"><h4><span class="sec">§5</span>是萨赫勒的森林，不是撒哈拉<span class="mark">误译</span></h4>
+<p class="loc">… protected Sahelian forests from unsustainable use …</p>
+<p class="zhq"><span class="zhv">译本：「撒哈拉地区的森林」</span></p>
+<p>Sahelian 是萨赫勒的：撒哈拉沙漠南缘的半干旱带，下一句译本自己也写萨赫勒。撒哈拉是沙漠，说那里的森林被村社管着，地方就不对了。</p></div>
+<div class="zherr" data-p="40"><h4><span class="sec">§5</span>原文没有「国家政权」<span class="mark">误译</span></h4>
+<p class="loc">… Ominously, there are subtler pathways …</p>
+<p class="zhq"><span class="zhv">译本：「国家政权能够通过微妙的途径」</span></p>
+<p>原文说的是社会自己就能从互信翻到互疑，用不着谁推，只要信念一变。萨赫勒那段才讲完政府毁掉村社的林子，译本这一加，读者会以为这里还在说政府。</p></div>
+<h2>读完：作者到底说了什么</h2>
+<p class="lede">下面是作者在这一页里的主张，本站按主张之间的逻辑重排，不按原书顺序；每条后面是节号，拿不准就回书里那一节再读一遍。</p>
+<div class="claims">
+  <div class="claim"><h4>信任要两样齐：别人守约时守约就划算，人人也信别人会守约</h4><p>光有信念不够，信念得有根据：别人都守约时，守约对每个人也划算，这就是根据，这组做法叫纳什均衡。光有划算也不够：要是人人都信别人会耍滑头，耍滑头对每个人也划算。两样齐了，「协议会被遵守」的信念就自我证实。</p><span class="sec" data-p="3 4 5">§0</span></div>
+<blockquote class="quote">If the two conditions are met, a system of beliefs that the agreement will be kept would be self-confirming.<cite>— §0。本站译：两个条件都满足，「协议会被遵守」这套信念就会自我证实。</cite></blockquote>
+  <div class="claim"><h4>社会通常不止一个均衡，落到哪个要看历史</h4><p>有的均衡结果好，有的不好。会走向哪一个，取决于人们过去某个时候信什么、后来又怎样修正，所以历史起作用。每个社会的根本问题，是建起让两个条件都成立的制度。</p><span class="sec" data-p="5 7">§0</span></div>
+  <div class="claim"><h4>守约靠罚违约的人：要么靠第三方，要么靠彼此</h4><p>家里靠感情，良心靠不全，所以各地都要罚无故毁约的人。富国的人主要靠法治，这要违约查得清，还要大家信政府会执行，在民主国家，一个答案是政府怕选举下台；穷国的人很大程度上靠社会规范，彼此盯着、彼此罚。</p><span class="sec" data-p="9 13 14 15 19 21 24">§1 §2 §3 §4 §5</span></div>
+  <div class="claim"><h4>够看重将来，冷酷策略能让守约变成自利</h4><p>算例里，A 毁约一年多拿 4000，以后每年少拿 1000，折到今天是 1000/r，所以 r 小于 1/4 时两人都守约，冷酷策略就是一种社会规范；r 再大，什么规矩都撑不住。德丝塔的村里罚是分级的，作者的解释是村里离不开长期关系，犯一次不必永远断交。</p><span class="sec" data-p="27 31 32 33 34 36">§5</span></div>
+  <div class="claim"><h4>条件都齐了，互不信任也是均衡，社会会翻过去</h4><p>就算 r 很小，人人都信别人会毁约，毁约也对人人划算。r 一升过门槛（内战让本钱可能被毁、政府要拆掉社区的制度），合作就散；就算什么都没变，谣言和宣传也能让信念翻转。翻过去可以很快，重建要慢得多，因为合作要大家协调到同一套规矩上。</p><span class="sec" data-p="35 37 40 41">§5</span></div>
+<blockquote class="quote">Whether they cooperate depends on mutual beliefs, nothing more.<cite>— §5。本站译：合不合作，只取决于彼此的信念，别无其他。</cite></blockquote>
+</div>
+<p class="sowhat"><b>合起来：</b>信任不能只靠良心，它是一种会自己证实的信念，要靠惩罚撑腰。贝基的世界把惩罚交给法院，德丝塔的世界靠乡亲们彼此罚，后者只在大家看重将来时管用；而且无论哪种，互不信任都一样站得住。</p>
+<h2>今天怎么看</h2>
+<p class="lede">书写于 2007 年，在 2008 年金融危机之前。下面挑出这一页里能被后来的研究或事情检验的说法，分「书里 / 当时 / 今天」几栏，并给一个结论。结论判的是标题里「书里的说法：」后面那一句。全书的这一节汇总在<a href="../today.html">今天怎么看</a>。</p>
+<ul class="verdicts"><li><span class="v ok">成立</span>后来的研究或事情支持这句话。</li><li><span class="v mid">部分成立</span>大方向对，细节或适用范围要改。</li><li><span class="v bad">被改写</span>后来的研究推翻了它、换了一种说法，或者情况变了。</li><li><span class="v dis">有争议</span>至今没有定论，两边各有代表性的研究或证据。</li></ul>
+<div class="today" data-verdict="成立"><h4>书里的说法：合作撑得住也不等于人们就会合作</h4><dl>
+  <dt>书里</dt><dd>够看重将来，社会规范就能撑住合作；可就算这样，互不信任也是均衡，合不合作只看彼此的信念。<span class="at" data-p="34 35">§5</span></dd>
+  <dt>当时</dt><dd>重复博弈的理论 1980 年代就成型了，实验室里的检验 2000 年代才多起来。Dal Bó 2005 年在《美国经济评论》上的实验发现，「下一轮还会继续」的可能越大，人们合作越多。</dd>
+  <dt>今天</dt><dd>Dal Bó 和 Fréchette 2018 年在《经济文献杂志》（JEL）上汇总了一批无限重复的囚徒困境实验：合作能作为均衡撑住时，人们确实更常合作；但光是均衡还不够，要等参数让合作经得起「对方会不会合作」这种不确定，多数人才合作。看重将来是一道坎，信不信对方是另一道，和 §5 的两半对得上。<span class="asof">核对于 2026-11。依据：Dal Bó, Fréchette, On the Determinants of Cooperation in Infinitely Repeated Games, Journal of Economic Literature 56(1), 2018（econpapers.repec.org 摘要页）。</span></dd>
+</dl></div>
+<div class="today" data-verdict="部分成立"><h4>书里的说法：村里的借贷几乎都在亲戚和同村人之间</h4><dl>
+  <dt>书里</dt><dd>德丝塔那里没有正规的信贷市场，村民靠互惠周转；尼日利亚的一项研究里，借贷几乎全在亲戚或同村人之间。<span class="at" data-p="23">§5</span></dd>
+  <dt>当时</dt><dd>穷人能指望的正规信贷主要是小额信贷，尤努斯（Muhammad Yunus）和格莱珉银行 2006 年获诺贝尔和平奖。肯尼亚的手机转账 M-Pesa 2007 年才上线。</dd>
+  <dt>今天</dt><dd>Jack 和 Suri 2014 年在《美国经济评论》上发现：肯尼亚用 M-Pesa 的家庭遇到收入冲击，消费基本不降，不用的家庭降约 7%，钱来自更多、更远的亲友汇款。两人 2016 年在《科学》上估计，M-Pesa 让约 19.4 万户、约 2% 的肯尼亚家庭脱了贫。靠的仍是亲友之间的互助，只是不必同村了。<span class="asof">核对于 2026-11。依据：Jack, Suri, Risk Sharing and Transactions Costs, American Economic Review 104(1), 2014（MIT DSpace）；Suri, Jack, The Long-run Poverty and Gender Impacts of Mobile Money, Science 354, 2016（MIT News 2016-12-08）。</span></dd>
+</dl></div>
+<div class="today" data-verdict="成立"><h4>书里的说法：信任重建起来比毁掉慢得多</h4><dl>
+  <dt>书里</dt><dd>社会可能只因信念改变就从互信翻到互疑；反过来也行，但要久得多，因为合作要大家协调到同一套规范上。<span class="at" data-p="40 41">§5</span></dd>
+  <dt>当时</dt><dd>这是作者的推理：不合作只要退出，合作还得大家协调到同一套规范上。书里没举例，也没给数据。</dd>
+  <dt>今天</dt><dd>Nunn 和 Wantchekon 2011 年在《美国经济评论》上把非洲的家户调查和奴隶贸易的历史记录对上：祖先所在族群被掳掠得多的人，今天对邻居、亲戚、地方政府都更不信任；搬离祖地的人也一样，说明这种不信任已经带在人身上（规范、信念）。几百年前毁掉的信任，今天还没长回来。<span class="asof">核对于 2026-11。依据：Nunn, Wantchekon, The Slave Trade and the Origins of Mistrust in Africa, American Economic Review 101(7), 2011（nber.org/papers/w14783）。</span></dd>
+  <dt>另一边</dt><dd>这项研究说明不信任能传很多代，没直接量「翻过去有多快」。书里说的「早上是朋友，中午成了仇人」，是模型里的一种可能，不是测出来的。</dd>
+</dl></div>
+<h2>本站怎么看</h2>
+<p class="lede">读完作者的主张，再看它站不站得住。每一块摆出三样：主流怎么看，作者怎么看，本站的评论。最后一句是本站对这一页的总体判断。</p>
+<div class="views"><h4>那道 1/4 的门槛</h4>
+<p><b>主流看法：</b>重复博弈的结论今天是教科书的标准内容：关系够长、违约看得见、人够看重将来，靠「以后不跟你玩了」就能撑住合作，用不着法院。实验大体支持，只是撑得住时，人们还要先信对方（见「今天怎么看」）。</p>
+<p><b>作者的看法：</b>算例里 r 小于 1/4，冷酷策略能让 A、B 守约；r 再大，什么规矩都撑不住。<span class="at" data-p="31 36">§5</span></p>
+<p class="ours"><b>本站的评论：</b>书里那笔账少减了一项（见模拟器），细算门槛是 1/3；数变了，方向不变。更值得留意的是 r 里装着什么：作者说的不只是耐心，还有「对方明年还在不在」「A 的本钱会不会被毁掉、被没收」。所以内战、政府拆社区制度会让合作散掉：人没变，将来变得靠不住了。程序员熟悉的例子：一个打算长期维护的开源项目，作者会认真回每个 issue，明天就弃坑的就不必了。模型里只有 A 有毁约的诱惑，B 不干活只是自己吃亏；现实里两边常常都有。</p></div>
+<div class="views"><h4>富国富在法治吗</h4>
+<p><b>主流看法：</b>「制度决定长期的贫富」是今天的主流看法之一：诺斯（Douglass North）1993 年获诺贝尔经济学奖；阿西莫格鲁（Daron Acemoglu）、约翰逊（Simon Johnson）、罗宾逊（James Robinson）2024 年因研究制度怎样形成、怎样影响繁荣获奖。也有经济学家认为地理、疾病环境或人力资本更要紧，谁因谁果至今在争。</p>
+<p><b>作者的看法：</b>富国的人主要靠法治，穷国的人很大程度上靠社会规范；「富国正因为几百年靠法治才富」，他说之后再研究，这一章没论证。<span class="at" data-p="15">§3</span></p>
+<p class="ours"><b>本站的评论：</b>两种执行不是二选一。贝基的世界里，许多生意靠的也是名声和回头客，法院是最后一道；德丝塔的世界里，长老、酋长也是第三方。今天还多了一种：电商平台的担保交易和评价，替互不认识的买卖双方做了一个私人的「外部执行者」。读这一章，把法治和社会规范当成两个端点，现实多在中间。</p></div>
+<div class="views"><h4>互不信任，也能站得住</h4>
+<p><b>主流看法：</b>一个经济能停在不止一个均衡上，今天是常见的想法：银行挤兑的模型里，大家都不去取钱，银行就没事；大家都去取，银行就真倒了。戴蒙德和迪布维格 1983 年的这个模型是 2022 年诺贝尔经济学奖表彰的研究之一。多重均衡的难处也是公认的：模型说两头都站得住，却不告诉你会落在哪头。</p>
+<p><b>作者的看法：</b>合不合作只看彼此的信念，他说自己早就知道这个结果，仍觉得它令人惊讶、不安。落到哪个均衡要靠历史，可这本书只偶尔提及。<span class="at" data-p="7 35">§0 §5</span></p>
+<p class="ours"><b>本站的评论：</b>这是全章最值得带走的一条：同样的人、同样的规矩，可以停在互信那头，也可以停在互疑那头，差别不在人品。它也提醒读这本书的方式：作者的模型擅长说明「为什么可能」，不擅长说明「为什么偏偏在这里」。后一问要靠历史和数据，「今天怎么看」里那项奴隶贸易和信任的研究就是一例。</p></div>
+<p class="verdict"><b>本站的总体看法：</b>这一页是全书的地基，也是书里最接近教科书的部分：纳什均衡、贴现、重复博弈都是标准内容，讲得比教科书更落地。要留心三处：1/4 是一个算例的数，细算是 1/3；「富国靠法治才富」这里只提出、没论证；多重均衡说明了可能，没说明会落在哪。</p>
+<h2>检查一下理解</h2>
+<p class="lede">先在心里答，再点开。答错的那题，回书里把对应那一节再读一遍。</p>
+<details class="check"><summary>1.（§0）只有「大家都信对方会守约」，为什么不够？</summary><p>信念得有根据。要是守约对谁都不划算，这个信念迟早被现实打破。条件（1）说别人守约时自己守约也划算，给信念撑腰。</p></details>
+<details class="check"><summary>2.（§0）只有「别人守约时，守约对每人划算」，为什么也不够？</summary><p>要是人人都信别人会耍滑头，耍滑头对每人也划算：不合作也是纳什均衡。还得人人相信别人会守约。</p></details>
+<details class="check"><summary>3.（§3）算例里 A、B 各拿多少？为什么各多赚 1000？</summary><p>货卖得 8000，先补两人的机会成本 4000 和 2000，剩下 2000 平分：A 拿 5000、B 拿 3000，各比不合伙多 1000。</p></details>
+<details class="check"><summary>4.（§4）靠法院执行合同，要两样前提，是哪两样？</summary><p>违约要查得清，不然法官没法判；大家要信政府真会执行合同。作者给的一个答案：在民主国家，政府怕下次选举下台，自由的媒体盯着它。</p></details>
+<details class="check"><summary>5.（§5）为什么 B 守不守约，和她的贴现率无关？</summary><p>她毁约，当年就少拿 1000，以后也没有合作，现在和将来都亏，怎么折算都不划算。</p></details>
+<details class="check"><summary>6.（§5）德丝塔村里的罚为什么是分级的，不是冷酷策略？</summary><p>作者的解释：村里除了长期关系没多少别的门路，人人看重将来；犯一次可能是失误或试探，一次就永远断交下手太重。他说冷酷策略多见于人们也能去正规市场的地方。</p></details>
+<details class="check"><summary>7.（§5）什么会让一个合作的社区翻到不合作？</summary><p>一是 r 升高：干旱引起争地、内战让本钱可能被毁、政府要拆掉社区的制度，人们不再指望将来，超过门槛就散。二是只有信念变了：谣言和宣传让人人都信别人会毁约。</p></details>
+<p>用一句话说这一页：</p>
+<textarea class="note" data-key="02a-oneline" rows="2" placeholder="比如：……"></textarea>
+<div class="ponder"><p>想一想：你自己的生活里，哪些约定靠的是合同和法院（租房、劳动合同、网购退款），哪些靠的是「以后还要打交道」（同事之间帮忙、老同学借钱、开源社区里的承诺）？换到一个谁都不认识的城市，后一种会怎样？</p>
+<textarea class="note" data-key="02a-ponder" rows="3"></textarea></div>
+<h2>精彩回顾</h2>
+<p class="lede">读过又忘了，从这里想起来。挑的是这一页最值得记住的例子和说法，不按原书顺序；每条后面是节号，想细看就回书里那一节。全书各页的这一节都收在<a href="../recap.html">全书回顾</a>。</p>
+<p class="recall-line"><b>一句话：</b>信任是一种会自己证实的信念：别人守约时守约要对人人划算，人人还得信别人会守约；够看重将来，彼此罚就撑得住，可互不信任也一样站得住。</p>
+<div class="recall">
+  <div class="item"><b>两个条件缺一不可</b><p>别人守约时，守约对每人划算；每人也信别人会守约。前一条给后一条撑腰；只有后一条是空信，只有前一条，不合作也站得住。</p><span class="sec">§0</span></div>
+  <div class="item"><b>A 出原料，B 出手艺</b><p>卖得 8000，先补两人的机会成本 4000 和 2000，剩下的对半分：A 拿 5000，B 拿 3000，各多赚 1000。全章的数都从这里来。</p><span class="sec">§3</span></div>
+  <div class="item"><b>律师挣得多，因为违约难查</b><p>美国每年花在律师、法官、保险理赔、警察上的约 2450 亿美元，约占 GDP 的 2%。外部执行并不便宜。</p><span class="sec">§4</span></div>
+  <div class="item"><b>1000/r 对 4000</b><p>A 毁约一年多拿 4000，以后每年少拿 1000，折到今天是 1000/r。r 小于 1/4，守约划算；冷酷策略就成了社会规范。</p><span class="sec">§5</span></div>
+  <div class="item"><b>缺工罚一罐啤酒</b><p>尼日利亚的科夫亚人在各家田里集体干活，缺了工罚啤酒，不交就不帮你干、没人理你。先罚得很轻，不交才加重。</p><span class="sec">§5</span></div>
+  <div class="item"><b>早上是朋友，中午成了仇人</b><p>什么都没变，只是信念变了，社会就能从互信翻到互疑；翻回来要慢得多。互不信任也是均衡，作者说他知道多年，仍觉得不安。</p><span class="sec">§5</span></div>
+</div>
+</main>
+<script>
+(() => {
+  // 守约还是毁约（§3、§5 的算例）。A 预支值 4000 的原料，B 做成能卖 8000 的货；守约时 A 每年比不合伙多拿 g（书里 1000）。
+  // 冷酷策略：A 第 0 年毁约，拿走全部 8000，从第 1 年起每年少拿 g。折到今天：g/(1+r) + g/(1+r)^2 + … = g/r。
+  // 毁约那年多拿 G：书里 G = 8000 − 4000（和不合伙比）= 4000；细算 G = 8000 − (4000 + g)（和守约那年比），g = 1000 时是 3000。
+  // 守约划算 ⇔ g/r > G ⇔ r < g/G。默认 r = 0.2、g = 1000、书里：5000 对 4000，第 9 年越过，门槛 1/4。确定性，没有随机数。
+  const root = document.getElementById("sim-02a");
+  if (!root || !window.EC) return;
+  const { h, chart } = window.EC;
+  const T = 40, EPS = 1e-6;
+  const BOOK = { r: 0.2, g: 1000, way: "book" };
+  const st = Object.assign({}, BOOK);
+  const RS = [0.05, 0.1, 0.2, 0.25, 0.3, 1 / 3, 0.4, 0.5];
+  const rname = (r) => (Math.abs(r - 1 / 3) < 1e-9 ? "1/3" : String(r));
+  const f2 = (x) => String(Math.round(x * 100) / 100);
+  const OPTS = {
+    r: { label: "贴现率 r", list: RS.map((r) => [String(r), `${rname(r)}（明年的一块钱今天值 ${f2(1 / (1 + r))} 块）`]) },
+    g: { label: "守约每年多赚", list: [["500", "500"], ["1000", "1000（书里）"], ["1500", "1500"]] },
+    way: { label: "账怎么算", list: [["book", "书里：和不合伙比"], ["fine", "细算：和守约那年比"]] },
+  };
+  const sels = {};
+  const ctrl = (k) => {
+    const s = h("select", { "aria-label": OPTS[k].label, onchange: () => { st[k] = k === "way" ? s.value : Number(s.value); draw(); } }, ...OPTS[k].list.map(([v, t]) => h("option", { value: v }, t)));
+    sels[k] = s;
+    return h("label", {}, OPTS[k].label, s);
+  };
+  const reset = h("button", { onclick: () => { Object.assign(st, BOOK); draw(); } }, "回到书里那一组");
+  const pic = h("div");
+  const stage = h("div", { class: "stage" }, h("p", { class: "cap" }, "横轴是 A 毁约以后的年数，纵轴是美元。实线是以后每年少拿的钱折到今天、逐年加起来；横线是毁约那年多拿的"), pic);
+  const narrate = h("div", { class: "narrate" });
+  const stats = h("div", { class: "stats" });
+  const body = root.querySelector(".sim-body");
+  body.innerHTML = "";
+  body.append(h("div", { class: "controls" }, ...Object.keys(OPTS).map(ctrl), reset), stage, narrate, stats);
+
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const frac = (a, b) => { const d = gcd(a, b); return `${a / d}/${b / d}`; };
+  function run() {
+    const { r, g, way } = st;
+    const G = way === "book" ? 4000 : 4000 - g;
+    const pv = g / r;
+    const cum = [0];
+    for (let t = 1; t <= T; t++) cum.push(cum[t - 1] + g / Math.pow(1 + r, t));
+    let cross = null;
+    if (pv > G + EPS) { let s = 0; for (let t = 1; t < 5000; t++) { s += g / Math.pow(1 + r, t); if (s > G + EPS) { cross = t; break; } } }
+    const verdict = Math.abs(pv - G) < EPS ? "持平" : pv > G ? "守约划算" : "毁约划算";
+    return { G, pv, cum, cross, verdict, thr: frac(g, G) };
+  }
+  function tell(x) {
+    const { r, g, way } = st;
+    const why = way === "book" ? "（书里的算法：8000 减原料自用的 4000）" : `（细算：8000 减守约那年本来就拿的 ${4000 + g}）`;
+    let s = `r 是 ${rname(r)}：明年的一块钱，A 今天只当 ${f2(1 / (1 + r))} 块算。守约的话，以后每年比散伙多拿 ${g}，一直拿下去折到今天值 ${Math.round(x.pv)}（${g} ÷ ${rname(r)}）；毁约那年能多拿 ${x.G}${why}。`;
+    if (x.verdict === "守约划算") s += `${Math.round(x.pv)} 比 ${x.G} 大，曲线第 ${x.cross} 年越过横线：毁约得不偿失，A 守约。`;
+    else if (x.verdict === "持平") s += `两边正好相等，曲线只会越来越贴近横线：这就是门槛，r 再小一点就守约，再大一点就毁约。`;
+    else s += `${Math.round(x.pv)} 比 ${x.G} 小，曲线永远到不了横线：A 毁约更划算，合作撑不住。`;
+    return s + `门槛是 r 小于 ${x.thr}（${g} ÷ ${x.G}）。画到第 ${T} 年，累计 ${Math.round(x.cum[T])}。`;
+  }
+  function draw() {
+    for (const k in sels) sels[k].value = String(st[k]);
+    const x = run();
+    const top = Math.ceil((Math.max(x.G, x.cum[T]) * 1.15) / 1000) * 1000;
+    const marks = x.cross && x.cross <= T ? [{ x: x.cross, label: `第 ${x.cross} 年越过` }] : [];
+    chart(pic, { series: [{ name: "以后少拿的，折到今天的累计", data: x.cum, c: 1 }], xlabel: "年", ylabel: "美元", dt: 1, ymin: 0, ymax: top, hlines: [{ y: x.G, label: `毁约那年多拿 ${x.G}` }], marks, title: "以后少拿的钱折到今天的累计，和毁约那年多拿的" });
+    narrate.textContent = tell(x);
+    stats.innerHTML = "";
+    const box = (v, l) => h("div", { class: "stat" }, h("div", { class: "v" }, v), h("div", { class: "l" }, l));
+    stats.append(box(String(Math.round(x.pv)), "以后每年少拿的，折到今天"), box(String(x.G), "毁约那年多拿"), box(x.thr, "守约的门槛：r 小于"), box(x.cross ? `第 ${x.cross} 年` : "到不了", "累计第几年越过横线"), box(x.verdict, "结论"));
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

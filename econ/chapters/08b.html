@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章（下） · 大众经济学导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/ec.js"></script>
+<style>
+#sim-08b .cap { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+#sim-08b .grp { margin-bottom: 6px; }
+#sim-08b .grp b { min-width: 3.5em; }
+#sim-08b .part2 { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body data-page="08b">
+<main>
+<h2>这一页在做什么</h2>
+<div class="gist"><p>第 8 章后半讲政府具体做什么，公民又怎样选出它。前三节说市场、社区、家庭都会失灵，要政府补位；不平等两个世界都有，拉平财富过了头会伤激励；社区撑着市场，也卡着市场。后三节是全书最像数学的地方：三个候选人、三种数票的办法，可能选出不同的人；阿罗证明没有十全十美的规则。好玩在于一张三行的小表，就把「多数人想要谁」这个问题问倒了。</p></div>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 330" role="img" aria-label="上排三个框：市场、社区、家庭，各写着它会怎样失灵，三支箭头都指向中间的政府框：征税、补贴、提供有益品，管分配，在社区和市场之间调解。下排三个框：选民各自排先后，箭头到投票规则，再到选出谁、哪套政策，最后一支箭头回到政府框">
+<defs><marker id="arr08ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-fg"/></marker></defs>
+<rect x="20" y="14" width="180" height="58" rx="6" class="box"/><text x="110" y="38" text-anchor="middle" class="t-b">市场</text><text x="110" y="60" text-anchor="middle" class="t-m">公共品不够、有外部性</text>
+<rect x="230" y="14" width="180" height="58" rx="6" class="box"/><text x="320" y="38" text-anchor="middle" class="t-b">社区</text><text x="320" y="60" text-anchor="middle" class="t-m">也供不足公共品</text>
+<rect x="440" y="14" width="180" height="58" rx="6" class="box"/><text x="530" y="38" text-anchor="middle" class="t-b">家庭</text><text x="530" y="60" text-anchor="middle" class="t-m">也会失和、伤到孩子</text>
+<path d="M110 74 L230 118" class="ln" marker-end="url(#arr08ba)"/>
+<path d="M320 74 L320 118" class="ln" marker-end="url(#arr08ba)"/>
+<path d="M530 74 L410 118" class="ln" marker-end="url(#arr08ba)"/>
+<rect x="150" y="120" width="340" height="76" rx="6" class="f-soft"/>
+<text x="320" y="144" text-anchor="middle" class="t-b">政府补位（§7–§9）</text>
+<text x="320" y="164" text-anchor="middle" class="t-m">征税、补贴、提供有益品，管分配</text>
+<text x="320" y="184" text-anchor="middle" class="t-m">在社区和市场之间调解</text>
+<rect x="20" y="250" width="180" height="58" rx="6" class="box"/><text x="110" y="274" text-anchor="middle" class="t-b">选民各自排先后</text><text x="110" y="296" text-anchor="middle" class="t-m">§10：投票是在选政策</text>
+<rect x="230" y="250" width="180" height="58" rx="6" class="box"/><text x="320" y="274" text-anchor="middle" class="t-b">投票规则</text><text x="320" y="296" text-anchor="middle" class="t-m">§11、§12：没有完美的</text>
+<rect x="440" y="250" width="180" height="58" rx="6" class="box"/><text x="530" y="274" text-anchor="middle" class="t-b">选出谁、哪套政策</text><text x="530" y="296" text-anchor="middle" class="t-m">再交给政府去做</text>
+<path d="M200 279 L228 279" class="ln" marker-end="url(#arr08ba)"/>
+<path d="M410 279 L438 279" class="ln" marker-end="url(#arr08ba)"/>
+<path d="M530 248 Q530 170 494 162" class="ln" marker-end="url(#arr08ba)"/>
+</svg>
+<figcaption>本站示意图：这一页的两半。上半是政府做什么，下半是公民怎么选出政府。§12 最后一段说，理想的政府也变不出来，因为政府由人来运转。</figcaption></figure>
+<h2>读之前：这一页在全书的哪里</h2>
+<div class="linehere"></div>
+<p>08a 问为什么要民主、福祉怎么量；这一页问政府做什么、公民怎么选。两个世界又对照一回：德丝塔那里，失和的家庭由社区来劝，法治不灵时社区让人活下去，贝基眼里的腐败在那里可能是人情义务；贝基那里，邻里常常没有社区，由政府的社工去管虐待孩子的大人，贫富差距近几十年拉得很大。后三节讲投票，§12 最后一段是全书正文的结尾。</p>
+<figure class="fig"><img src="../assets/img/08b-village-market.jpg" alt="晴天，红土坡地上的露天集市，上百人或坐或站，地上摊着货，有人撑着彩色阳伞，右边几座铁皮顶的木棚，远处是树林、香蕉树和连绵的山" loading="lazy">
+<figcaption>埃塞俄比亚南部琴查（Chencha）的集市日，2009 年 1 月。§9 讲社区和市场怎样互相成全，又怎样互相妨碍。照片和本书无关。<span class="src">Awaterl，公有领域，维基共享资源</span></figcaption></figure>
+<div class="heads-up"><p>§12 末尾说两两多数「看来最稳健」，出自作者和马斯金合写的研究（延伸阅读里列了），在社会选择理论里是一家之言，不是定论。§9 说人离开社区会伤到留下的人，也是作者自己一派的论点。</p></div>
+<div class="crux"><p>三个候选人，每个选民心里的先后都排得清清楚楚，「多数人想要谁」却可能根本没有答案。这是怎么回事？</p></div>
+<p class="lede">读的时候带着这几个问题，读完回来对照「检查一下理解」。</p>
+<ol class="qs">
+  <li>除了市场和社区，作者说还有哪种制度也会失灵，要政府去管？<span class="sec">§7</span></li>
+  <li>人们觉得公民权利该人人平等，却不这样看财富。作者猜是什么原因？<span class="sec">§8</span></li>
+  <li>表 3 里 A 两两对决都赢，为什么在法国式的选举里第一轮就出局？<span class="sec">§11</span></li>
+  <li>作者最后推荐哪条规则？他的根据是什么，用的是什么口气？<span class="sec">§12</span></li>
+</ol>
+<h2>分节地图</h2>
+<p class="lede">这一页是原书和译本第 8 章的后六节。粗体是本站给的节名，后面是档和译本字数；下面一行是译本的小标题和这一节在译本电子书里开头的几个字（搜它就能跳过去），再下面是英文原书的小标题和开头几个词，翻纸书用。读完打个勾。</p>
+<ol class="secmap">
+  <li data-sec="7"><span class="what">先给政府支出占 GDP 的比重，再列政府该补的缺口：市场、社区会失灵，家庭也会。<a href="08a.html#c-merit-goods">有益品</a> 08a 讲过。</span></li>
+  <li data-sec="8"><span class="what">不平等两个世界都有，穷地方只是看不出来。后半那个问题值得停下想：为什么权利能平分、财富不能？莫里斯在这里出场。</span></li>
+  <li data-sec="9"><span class="what">社区撑着市场，也会扼杀市场；人从社区走进市场，伤到的是留下的人。这是作者自己的论点，留意他怎样用「外部性」这个词。</span></li>
+  <li data-sec="10"><span class="what">可以跳过：公与私两个领域，最小国家和福利国家；末尾给「投票规则」下定义，后两节要用。</span></li>
+  <li data-sec="11"><span class="what">表 3：三组选民、两种规则。先自己数一遍首选票和两两对决，再看译本给规则起的名字（见「译本勘误」）。</span></li>
+  <li data-sec="12"><span class="what">全章最长、最要紧。四条原则，排名计分和两两多数各栽在哪一条，然后是阿罗定理；从<span class="zhv">译本：「这个结果既深刻，又令人失望」</span>起是作者的出路。</span></li>
+</ol>
+<h2>先用中文过一遍：这一页的概念</h2>
+<p class="lede">先把这一页用到的几个概念用书外的例子讲一遍。作者拿它们推出什么，读原书时自己看。后面各页用到时会链回这里。</p>
+<div class="concept" id="c-equality-efficiency">
+<h3><span class="sec">§8</span>公平和效率的权衡 <span class="en">equality-efficiency trade-off，译本：公平和效率的权衡取舍</span></h3>
+<p>一个团队的年终奖要是人人一样多，最卖力的人明年可能就没那么卖力了；全按业绩分，又有人因为运气差、分到难啃的项目而吃亏。整个社会也有这笔账：向挣得多的人多收税、补给挣得少的，分得平一些；可多干一份活的回报被拿走得越多，人们越不愿多干、多学、多冒险，能分的饼就做小了。</p>
+<p>把这笔账算成严格模型的是莫里斯 1971 年的最优所得税理论：政府看不见每个人的本事，只看得见收入，税率定多高，要在分配和激励之间权衡。有权衡是教科书的标准说法；权衡有多大，经济学家争得很凶，见「本站怎么看」。</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 300" role="img" aria-label="示意图，没有数。横轴是拉平财富的力度，纵轴是多少。一条线是整块饼，从左边高处开始，越往右降得越快；一条虚线是最穷那家分到的，先升后降。右边一个框写着：过了头，两条线一起往下，人人受损">
+<path d="M70 30 L70 250 L610 250" class="ln"/>
+<text x="76" y="24" class="t-m">多少</text>
+<text x="610" y="276" text-anchor="end" class="t-m">拉平财富的力度（税和补贴）→</text>
+<path d="M70 62 C250 64 400 92 600 205" class="s1"/>
+<text x="84" y="50" class="t-b">整块饼：拉得越狠，做得越小</text>
+<path d="M70 228 C180 172 260 152 320 152 C420 152 520 202 600 238" class="s2" stroke-dasharray="7 5"/>
+<text x="300" y="140" text-anchor="middle" class="t-b">最穷那家分到的</text>
+<text x="84" y="244" class="t-m">不管分配：最穷的分得少</text>
+<rect x="430" y="96" width="196" height="46" rx="6" class="f-soft"/>
+<text x="528" y="116" text-anchor="middle" class="t-m">过了头：两条线一起往下</text>
+<text x="528" y="134" text-anchor="middle" class="t-m">人人受损</text>
+</svg>
+<figcaption>本站示意图，形状是本站画的，没有数。书里只说拉平过了头，会把生产财富的激励削弱到人人受损的地步；最穷那家分到的先升后降（虚线），是本站按最优税收理论常见的讲法补的。</figcaption></figure>
+<p class="use"><b>在这一页：</b>§8 末尾两句话讲完这个权衡，前面先问为什么权利能平分、财富不能。效率的意思见<a class="term" href="04.html#c-pareto">帕累托效率</a>。</p>
+</div>
+<div class="concept" id="c-voting-rules">
+<h3><span class="sec">§11</span>三种数票的办法 <span class="en">plurality run-off, simple majority rule, rank-order rule，译本：排序复选制、简单多数规则、排名顺序规则</span></h3>
+<p>同一叠选票，可以有好几种数法。设每张票上写着一位选民心里的完整先后。</p>
+<p><b>两轮决选</b>：只数每张票上的第一名；没人过半，前两名再比一次。法国选总统用的是它，只是第二轮要再投一次票。<b>两两多数</b>：每两位候选人比一次，看多少张票把甲排在乙前面，谁对谁都赢谁当选，也叫孔多赛规则；它不是中文里常说的「简单多数」（过半或得票最多）。<b>排名计分</b>：第一名 3 分、第二名 2 分、第三名 1 分，总分最高者当选，也叫博尔达计数（Borda count）。</p>
+<p>只有两位候选人时，三种数法选出的是同一个人；三位以上，就可能各选各的。三种都是教科书里的标准规则，没有哪一种被公认最好。</p>
+<figure class="fig narrow"><img src="../assets/img/08b-ranked-ballot.jpg" alt="选票样张：一栏列着五组总统、副总统候选人和一行自填，右边六列从第一选择到第六选择，每人每个名次一个空圆圈" loading="lazy">
+<figcaption>美国缅因州的排序选票样张：每位候选人一行，每个名次一列，选民在格子里涂圈。这种票收得到选民的先后，§11 说该收的正是这个；不过它允许只排前几名，缅因州的算法也是逐轮淘汰末位，不是两两多数。<span class="src">作者不详，公有领域，维基共享资源</span></figcaption></figure>
+<p class="use"><b>在这一页：</b>§11 用表 3 比两轮决选和两两多数，§12 用同一组数讲排名计分。模拟器里可以自己改票。</p>
+</div>
+<div class="concept" id="c-condorcet-paradox">
+<h3><span class="sec">§12</span>孔多赛悖论 <span class="en">Condorcet paradox, transitivity，译本：孔多赛悖论、传递性原则</span></h3>
+<p>三个室友商量周末吃什么。甲：火锅＞烧烤＞日料；乙：烧烤＞日料＞火锅；丙：日料＞火锅＞烧烤。每个人自己的先后都排得好好的。两两表决：火锅对烧烤，甲丙赢，2 比 1；烧烤对日料，甲乙赢；日料对火锅，乙丙赢。多数的意见转成了一个圈，哪家都赢不下另外两家。</p>
+<p>传递性说的是：甲胜乙、乙胜丙，甲就该胜丙。每个人的排序都有传递性，加总以后的「多数」却可能没有。这时谁赢取决于先比哪一对：先比火锅和烧烤，胜者再对日料，日料赢；换个顺序就换个结果。谁定议程，谁就握着结果。</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 330" role="img" aria-label="上排三个框：甲，火锅大于烧烤大于日料；乙，烧烤大于日料大于火锅；丙，日料大于火锅大于烧烤。下面三个框围成三角：火锅指向烧烤，2 比 1；烧烤指向日料，2 比 1；日料指向火锅，2 比 1。箭头从赢的指向输的，转成一个圈">
+<defs><marker id="arr08bc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-fg"/></marker></defs>
+<rect x="20" y="14" width="190" height="58" rx="6" class="box"/><text x="115" y="38" text-anchor="middle" class="t-b">甲</text><text x="115" y="60" text-anchor="middle">火锅 ＞ 烧烤 ＞ 日料</text>
+<rect x="225" y="14" width="190" height="58" rx="6" class="box"/><text x="320" y="38" text-anchor="middle" class="t-b">乙</text><text x="320" y="60" text-anchor="middle">烧烤 ＞ 日料 ＞ 火锅</text>
+<rect x="430" y="14" width="190" height="58" rx="6" class="box"/><text x="525" y="38" text-anchor="middle" class="t-b">丙</text><text x="525" y="60" text-anchor="middle">日料 ＞ 火锅 ＞ 烧烤</text>
+<rect x="55" y="151" width="110" height="38" rx="6" class="f-soft"/><text x="110" y="175" text-anchor="middle" class="t-b">火锅</text>
+<rect x="275" y="151" width="110" height="38" rx="6" class="f-soft"/><text x="330" y="175" text-anchor="middle" class="t-b">烧烤</text>
+<rect x="165" y="271" width="110" height="38" rx="6" class="f-soft"/><text x="220" y="295" text-anchor="middle" class="t-b">日料</text>
+<path d="M167 170 L271 170" class="ln-a" marker-end="url(#arr08bc)"/>
+<text x="220" y="160" text-anchor="middle" class="t-m">2 比 1（甲、丙）</text>
+<path d="M318 192 L248 266" class="ln-a" marker-end="url(#arr08bc)"/>
+<text x="296" y="238" class="t-m">2 比 1（甲、乙）</text>
+<path d="M192 266 L122 192" class="ln-a" marker-end="url(#arr08bc)"/>
+<text x="144" y="238" text-anchor="end" class="t-m">2 比 1（乙、丙）</text>
+<rect x="430" y="150" width="196" height="84" rx="6" class="box"/>
+<text x="528" y="174" text-anchor="middle" class="t-m">箭头从赢的指向输的</text>
+<text x="528" y="196" text-anchor="middle" class="t-m">每个人自己的先后都顺</text>
+<text x="528" y="218" text-anchor="middle" class="t-m">多数的意见却转成一圈</text>
+</svg>
+<figcaption>本站示意图，例子是本站编的。§12 用表 3 的数造了一个一样的圈（64、66、70），图上不重画。</figcaption></figure>
+<p class="use"><b>在这一页：</b>§12 先用表 3 的数造出这样一个圈，再拿美国国会的议程说它不只是纸上的事。</p>
+</div>
+<div class="concept" id="c-arrow">
+<h3><span class="sec">§12</span>阿罗不可能定理 <span class="en">Arrow’s impossibility theorem，译本：阿罗的「不可能定理」</span></h3>
+<p>先写下任何好规则都该守的原则，再问有没有规则能在所有情况下全守住，这叫公理化方法（axiomatic approach）。作者用四条：一致性（人人都觉得甲比乙好，就别选乙）、匿名（一人一票，你是谁不要紧）、中立（不偏袒谁；甲乙之间选谁，只看大家怎么排甲和乙，不看丙）、传递性。阿罗定理说：候选人有三个或更多时，任何规则都会在某些投票组合下至少违反一条；只有两个候选人时，两两多数四条全守。</p>
+<p>要紧的是「某些」：不是每次选举都出事，是没有规则能保证永不出事。作者说他的四条和阿罗原版不完全一样（原版是无限制定义域、帕累托原则、无关选项独立、非独裁）。这是社会选择理论的基石，教科书的标准内容。</p>
+<p class="use"><b>在这一页：</b>§12 先让排名计分栽在中立、两两多数栽在传递，再给出定理和作者的出路。</p>
+</div>
+<h2>动手：模拟器</h2>
+<p>先猜：一百个选民，三个候选人。A 在两两对决里以 64 比 36 赢 B、以 66 比 34 赢 C。照法国选总统的办法（只数首选，没人过半就前两名再比），A 能当选吗？要是改成按名次打分呢？</p>
+<div class="sim" id="sim-08b">
+  <div class="sim-head"><span class="tag">模拟器</span><h3>选谁</h3><p class="desc">三组选民，每组心里有一种从最想要到最不想要的先后。改每组怎么排、有几个人，看三种规则各选出谁，两两多数会不会转圈。打开页面时是表 3 那一组：30、36、34。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>每一项是什么：「心里的先后」是这一组选民从最想要到最不想要的顺序，A &gt; B &gt; C 就是最想要 A、最不想要 C；「人数」是一百个选民里有几个这样排，第 3 组的人数自动补足 100。表 3 给的是百分比，§12 算分时改按 100 个选民算，所以百分比和人数在这里数值相同。「议程」那一行照 §12 美国国会的办法：先比一对，胜者再和第三位比。「作者的折中」是 §12 末尾他建议的规则：有两两多数的赢家就选他；没有，就在两两比赢对手最多的人里选总分最高的。下面那张图只动表 3 的第 2 组：36 个人里有几个把 A 和 C 的先后换了，B 仍是他们的最爱。</p>
+<ol class="qs">
+  <li>试试看：先看默认那一组。两轮决选选出谁，另两种规则选出谁？A 赢 B、赢 C 各是多少比多少，它在两轮决选里倒在哪一步？</li>
+  <li>试试看：把第 2 组的先后改成 B &gt; C &gt; A（§12 那 36 个人改了主意）。两两多数怎样了？排名计分现在选谁，三人各几分？「议程」那一行，三种顺序各选出谁？再看下面的图：从几个人改主意起开始转圈？排名计分的赢家在几个人时换成 B、几个人时换成 C？B 的分变过没有？</li>
+  <li>试试看：回到表 3，只把第 3 组改成 C &gt; B &gt; A。这一组的最爱还是 C，三种规则现在各选谁？两轮决选看得见这一组的变化吗？</li>
+</ol>
+<p>这个模拟器只演三个候选人、三组选民。阿罗定理说的是所有规则、所有排法，这里一次只看得到一个例子；作者在 §11 末尾自己也提醒过，单靠数字例子下结论靠不住。</p>
+<h2>书里的人和研究</h2>
+<p class="lede">书里点名的人和研究，挑读懂这一页用得上的讲。按在书里出现的顺序排，节号是你在书里哪一节遇到他们。</p>
+<h3><span class="sec">§7</span>政府花掉多少：书里的数</h3>
+<p>书里说政府支出占 GDP 的比重，德丝塔的世界 18%，贝基的世界 28%，欧盟 37%，包括公共生产、转移支付和还债付息。书里没给出处，延伸阅读也没列，没说是哪一年、哪一级政府。欧盟这个数偏低：欧盟统计局按全部各级政府算，1995 年是 53.3%，2019 年是 46.6%，2023 年是 49.0%。书里的口径可能只算了一部分政府，读的时候不必记这几个数。</p>
+<h3><span class="sec">§8</span>最富的一成拿走多少</h3>
+<p>书里说美国最富的 10% 家庭，1978 年「享有」GDP 的 32%，1998 年升到 41%，也没给出处。这两个数和经济学家 Thomas Piketty、Emmanuel Saez 用报税数据算的「前 10% 家庭拿到的收入份额」很接近。那是报税收入的份额，不是 GDP 的份额：GDP 里还有企业留存、政府收入这些不进个人报税表的部分。作者拿这组数说明贝基的世界贫富差距在拉大，紧接着补一句：德丝塔的世界也不平等，只是外人看不出来。后来的数见「今天怎么看」。</p>
+<h3><span class="sec">§8</span>弗里德和莫里斯</h3>
+<div class="who"><div><b>查尔斯·弗里德 Charles Fried</b><span class="en">1935–2024</span>美国法学家，生于布拉格，长年在哈佛法学院任教，1985–1989 年任美国联邦首席律师（Solicitor General，代表联邦政府在最高法院出庭）。书里借他的话说：不打扰别人这种权利用不完。</div></div>
+<div class="who"><div><b>詹姆斯·莫里斯 James Mirrlees</b><span class="en">1936–2018</span>英国经济学家，研究激励和最优税收，1996 年和维克里（William Vickrey）同获诺贝尔经济学奖。Dasgupta 的博士论文是他指导的。</div></div>
+<p>两人在 §8 撑的是同一个问题：为什么权利能人人一样，财富不能。弗里德那句话说明权利不稀缺：人人互不伤害、互不欺骗、互不打扰，这种「商品」用不完。书里没说这句出自他哪本书，延伸阅读也没列。莫里斯说明分财富时要顾及才能、激励、需要和应得；他后来还主持了英国税制的大型评估《莫里斯评论》（Mirrlees Review）。</p>
+<figure class="fig small"><img src="../assets/img/08b-mirrlees.jpg" alt="白发老人侧身向右微笑，深色西装、蓝色领带，背景是浅色墙" loading="lazy">
+<figcaption>詹姆斯·莫里斯，2010 年。<span class="src">中华民国总统府，CC BY 2.0，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§11</span>法国总统选举的两轮</h3>
+<p>作者拿法国总统选举当两轮决选的例子：第一轮没人过半，得票最多的两人两周后再比一轮。表 3 那种「只看首选会出事」的担心，法国人在 2002 年就领教过：左翼选票分散在好几位候选人身上，社会党的若斯潘（Lionel Jospin）第一轮以不到一个百分点之差排在极右翼的勒庞（Jean-Marie Le Pen）后面，没进第二轮；第二轮希拉克（Jacques Chirac）以八成多的票大胜勒庞。第一轮的票上，看不到投给小党的人第二想要谁。</p>
+<figure class="fig"><img src="../assets/img/08b-runoff-ballots.jpg" alt="棕色桌面上两张白色选票，分别印着 Nicolas SARKOZY 和 François HOLLANDE，后面一只印着 République Française 的浅蓝信封" loading="lazy">
+<figcaption>2012 年 5 月 6 日法国总统选举第二轮的两张选票（萨科齐、奥朗德）和装票的信封。一张票只印一个名字：选民只能说出最想要谁。<span class="src">Claude Truong-Ngoc，CC BY-SA 3.0，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§11</span>阿罗和他 1951 年的书</h3>
+<p>作者称阿罗 1951 年的专著《社会选择与个人价值》（Social Choice and Individual Values）是人文社科的伟大杰作之一，延伸阅读也列了它。这本书开创了社会选择理论：先定原则，再看规则。§12 的不可能定理就出自它。阿罗的人物卡在<a href="02b.html">第 2 章（下）</a>那一页，他在第 7 章表 2 的出处里也出现过。</p>
+<figure class="fig small"><img src="../assets/img/05-arrow.jpg" alt="黑白正面半身照：戴大框眼镜的白发老人咧嘴笑，深色西装、条纹衬衫、斜纹领带" loading="lazy">
+<figcaption>肯尼斯·阿罗，斯坦福大学，拍摄年份不确定。<span class="src">Linda A. Cicero / Stanford News Service，CC BY 3.0，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§12</span>孔多赛和会转圈的多数</h3>
+<div class="who"><div><b>孔多赛侯爵 Marquis de Condorcet</b><span class="en">1743–1794</span>法国数学家、哲学家，大革命时期的政治人物。书里说多数投票会转圈，是他在 18 世纪晚期指出的。</div></div>
+<p>他 1785 年论多数决定的概率的长文里，既提出了「谁对谁都赢就该当选」的标准，也发现这样的赢家可能不存在。两两多数因此常叫孔多赛规则，这样的赢家叫孔多赛赢家。同时代的博尔达（Jean-Charles de Borda）提出了按名次计分，孔多赛批评过这个办法，两种规则的争论从那时起就有了。大革命中孔多赛站在吉伦特派一边，1794 年死于狱中。</p>
+<figure class="fig small"><img src="../assets/img/08b-condorcet.jpg" alt="油画侧面像：面向左的男子，鹰钩鼻、双下巴，深色卷发垂到肩后，深色外套、黄绿色马甲、白色褶边领巾，暗橄榄绿背景" loading="lazy">
+<figcaption>孔多赛侯爵，佚名画家所绘肖像，年份不确定，藏巴黎卡纳瓦雷博物馆。<span class="src">佚名，公有领域，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§12</span>美国国会的议程</h3>
+<p>§12 说研究美国国会表决的政治学家发现，议程有时确实会左右结果，书里没点名，延伸阅读也没列。这方面最出名的是美国政治学家赖克（William Riker）。他常举 1956 年众议院的一次表决：一份联邦拨款建校的法案，被加上一条不给种族隔离学校拨款的修正案（鲍威尔修正案，Powell amendment），修正案通过了，整个法案却被否决。赖克先说这里有一个投票循环，或者有人策略性地投票，后来改了说法。政治学家 Gerry Mackie 2003 年在《Democracy Defended》里逐个重查这类案例，认为赖克这一例和文献里别的循环大多站不住。</p>
+<figure class="fig"><img src="../assets/img/08b-house-chamber.jpg" alt="从高处俯拍的空会场，一圈圈半圆形的棕色皮座椅排向前方的主席台，深蓝地毯，主席台后挂美国国旗，两侧墙上有肖像画" loading="lazy">
+<figcaption>华盛顿国会大厦里的美国众议院会场，拍摄年份不确定。<span class="src">美国众议院，公有领域，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§12</span>这两节从哪来：Dasgupta 和马斯金</h3>
+<div class="who"><div><b>埃里克·马斯金 Eric Maskin</b><span class="en">1950–</span>美国经济学家，研究机制设计和社会选择，2007 年和赫维茨、迈尔森同获诺贝尔经济学奖。正文没提他的名字。</div></div>
+<p>延伸阅读里写明，第 8 章讲投票的部分取自 Dasgupta 和马斯金 2004 年 3 月在《科学美国人》上的文章《The Fairest Vote of All》（最公平的投票）。§12 那句「可以证明，只要有某种规则管用，两两多数就管用」，是他们俩自己的研究，完整的证明 2008 年发表在《欧洲经济学会杂志》上，题目是《多数规则的稳健性》（On the Robustness of Majority Rule）。译本漏了这一句，见「译本勘误」。所以 §12 末尾的推荐，是作者在为自己的研究下判断，他也用了「看来」这样的口气。</p>
+<h2>原文里的词和句</h2>
+<p class="lede">读英文原书时值得停一下的词和句：熟词生义、Dasgupta 的英式说法和反话。灰色斜体是原句里连续的几个词，在英文电子书里搜它就能找到；标「每个字都认识」的，是每个词都眼熟、合起来意思却变了的，最容易读错。点「记下」收进词本。</p>
+<div class="entry"><div class="en">discreetly out of sight</div><div class="loc" data-p="22">… women are often discreetly out of sight.</div><div class="zh">不声不响地待在看不见的地方</div><div class="note">discreet 是「不张扬、低调」。作者说穷村子里女人吃的亏，外人来了也看不到。</div></div>
+<div class="entry trap"><div class="en">wax lyrical about</div><div class="loc" data-p="22">… imprudent to wax lyrical about communities …</div><div class="zh">对……大唱赞歌</div><div class="note">wax 在这里是古义「变得」（月亮的 wax and wane，盈亏），和蜡无关。wax lyrical 是说着说着就抒起情来。</div></div>
+<div class="entry trap"><div class="en">rail against</div><div class="loc" data-p="22">… and rail against markets at …</div><div class="zh">痛骂、猛烈抨击</div><div class="note">rail 作动词是「抱怨、责骂」，和铁轨无关。作者说一边歌颂社区一边痛骂市场是不明智的。</div></div>
+<div class="entry trap"><div class="en">leave each other alone</div><div class="loc" data-p="23">… each other, leaving each other alone?</div><div class="zh">互不打扰</div><div class="note">leave someone alone 是「别去烦他」，不是「不管他死活」。弗里德列的三样都是好事。</div></div>
+<div class="entry trap"><div class="en">deserts</div><div class="loc" data-p="23">… the related matter of deserts.</div><div class="zh">应得（的奖惩）</div><div class="note">读 di-ZERTS，重音在后，和 dessert（甜点）同音，不是沙漠。习语 get one’s just deserts，罪有应得。</div></div>
+<div class="entry trap"><div class="en">a commonplace</div><div class="loc" data-p="24">… work should be a commonplace.</div><div class="zh">人人都该知道的道理</div><div class="note">commonplace 作名词是「老生常谈」。should be 是说这本该是常识。</div></div>
+<div class="entry"><div class="en">air tight</div><div class="loc" data-p="24">No legal contract is air tight.</div><div class="zh">滴水不漏</div><div class="note">airtight 原义是密封、不透气。合同写得再细也有漏洞，作者说要靠社区里的合理期望补上。</div></div>
+<div class="entry trap"><div class="en">in an opposite vein</div><div class="loc" data-p="25">… In an opposite vein, the growth …</div><div class="zh">反过来说</div><div class="note">vein 是静脉、矿脉，引申为「路数、口气」。in a similar vein 是「同样地」。</div></div>
+<div class="entry"><div class="en">buy one’s way out of</div><div class="loc" data-p="25">… his way out of his long-term relationships …</div><div class="zh">花钱脱身、付出代价换自由</div><div class="note">原文给 buy 加了引号：不一定真掏钱，是付一笔代价离开。</div></div>
+<div class="entry trap"><div class="en">run-of-the-mill</div><div class="loc" data-p="25">… not run-of-the-mill externalities like …</div><div class="zh">寻常的、普普通通的</div><div class="note">原指磨坊里直接出来、没挑拣过的货。作者是说这类外部性评论里少见，不是说它不重要。</div></div>
+<div class="entry trap"><div class="en">one man’s … is another man’s …</div><div class="loc" data-p="26">… one man’s civic association in Becky’s …</div><div class="zh">在甲眼里是这个，在乙眼里是那个</div><div class="note">套的是谚语 one man’s meat is another man’s poison（甲之蜜糖，乙之砒霜）。</div></div>
+<div class="entry trap"><div class="en">a far cry from</div><div class="loc" data-p="30">… are a far cry from being ideal …</div><div class="zh">离……差得远</div><div class="note">不是「远处的哭喊」。常说 a far cry from perfect。</div></div>
+<div class="entry"><div class="en">a prisoner of</div><div class="loc" data-p="33">… is a prisoner of numerical examples.</div><div class="zh">被（数字例子）困住</div><div class="note">作者在自我批评：刚才的推理只靠一个例子，换个例子可能就不成立。</div></div>
+<div class="entry"><div class="en">not even the incumbent</div><div class="loc" data-p="35">… any candidate (not even the incumbent!)</div><div class="zh">连现任者也不能偏袒</div><div class="note">incumbent 是在任者。括号加感叹号，是作者在开玩笑。</div></div>
+<div class="entry trap"><div class="en">fall foul of</div><div class="loc" data-p="36">… the rule falls foul of a fourth</div><div class="zh">触犯、栽在</div><div class="note">foul 是犯规。fall foul of the law 是犯法。</div></div>
+<div class="entry trap"><div class="en">live with</div><div class="loc" data-p="39">… we simply have to live with Arrow’s …</div><div class="zh">只能接受、与之共处</div><div class="note">live with 一件坏事，是没法改变、只好忍着，口气是无奈。</div></div>
+<div class="entry trap"><div class="en">suggest itself</div><div class="loc" data-p="39">… one compromise that suggests itself is …</div><div class="zh">（某个主意）自然冒出来</div><div class="note">不是谁建议的，是顺着道理自己想到的。作者说这是「一种」折中。</div></div>
+<div class="entry"><div class="en">square the circle</div><div class="loc" data-p="40">Just as circles can’t be squared …</div><div class="zh">化圆为方（做不到的事）</div><div class="note">古希腊的尺规作图难题，1882 年被证明不可能。英语里 square the circle 就指不可能的事。</div></div>
+<div class="entry trap"><div class="en">stunted and wasted</div><div class="loc" data-p="40">Stunted and wasted lives aren’t caused …</div><div class="zh">被耽误、被糟蹋的人生</div><div class="note">双关：stunting（发育迟缓）和 wasting（消瘦）也是营养学里衡量儿童营养不良的两个指标。</div></div>
+<h2>译本勘误</h2>
+<p class="lede">对着译本读这一章时，下面这些地方会把人读歪。方框里是译本的原句，在译本电子书里搜它就能找到；灰色斜体是英文原书那一处。只收意思错了、反了、漏了的，措辞上的出入不收。全书的勘误汇总在<a href="../zh.html">译本勘误</a>。</p>
+<div class="zherr" data-p="19"><h4><span class="sec">§7</span>public bads 是「公害」<span class="mark">术语</span></h4>
+<p class="loc">… the production of public bads to …</p>
+<p class="zhq"><span class="zhv">译本：「都没法对生产劣等公共品进行限制」</span></p>
+<p>public bads 和公共品（public goods）相对：大家一起受害、谁也躲不开的东西，比如污染。不是「质量差的公共品」。第 7 章也用过这个词。</p></div>
+<div class="zherr" data-p="20"><h4><span class="sec">§7</span>会失灵的是「家庭」<span class="mark">误译</span></h4>
+<p class="loc">Families can also fail. Although …</p>
+<p class="zhq"><span class="zhv">译本：「家族也有可能失灵」</span></p>
+<p>原文说的是一户一户的家庭，同段讲的是虐待孩子的大人、需要帮助的孩子。「家族」会读成宗族、大家族，社区和政府管的是谁就弄错了。同段后面译本又用回了「家庭」。</p></div>
+<div class="zherr" data-p="21"><h4><span class="sec">§7</span>merit goods 是「有益品」<span class="mark">术语</span></h4>
+<p class="loc">… inadequate for supplying merit goods.</p>
+<p class="zhq"><span class="zhv">译本：「市场和社区在公益品的提供方面」</span></p>
+<p>merit goods 通行译「有益品」或「优效品」：专家认为对人有益、不该只看个人偏好的东西，如健康、教育。「公益品」会和公共品混，可同段原文正说有的有益品是私人品（个人健康）。概念 <a href="08a.html#c-merit-goods">08a 讲过</a>。</p></div>
+<div class="zherr" data-p="23"><h4><span class="sec">§8</span>是「人们没有这样主张」，不是劝告<span class="mark">误译</span></h4>
+<p class="loc">… don’t make the same claim over …</p>
+<p class="zhq"><span class="zhv">译本：「但千万不要在（总括）财富的分配问题上」</span></p>
+<p>原文在描述一个事实：人们视公民和政治自由人人平等为天经地义，对财富的分配却没有提出同样的主张。作者接着问为什么。译本说成「千万不要」，像在劝读者，下面的追问就接不上了。</p></div>
+<div class="zherr" data-p="23"><h4><span class="sec">§8</span>弗里德说的是「互不打扰」<span class="mark turn">译反</span></h4>
+<p class="loc">… each other, leaving each other alone?</p>
+<p class="zhq"><span class="zhv">译本：「不会相互不管不顾的人」</span></p>
+<p>弗里德举的三样都是好事：不互相伤害、不互相欺骗、互不打扰。这些用不完，所以这类权利能人人平等。译本把第三样说成了不管不顾，好事成了坏事，例子就反了。</p></div>
+<div class="zherr" data-p="24"><h4><span class="sec">§9</span>议事的地方是社区<span class="mark">误译</span></h4>
+<p class="loc">They form the institution where households …</p>
+<p class="zhq"><span class="zhv">译本：「合理期望使制度得以形成」</span></p>
+<p>They 指社区：社区本身就是各家商量事、交换商品和公共服务好坏消息的地方。译本把主语换成了合理期望，社区在这里起的作用就看不出来了。</p></div>
+<div class="zherr" data-p="25"><h4><span class="sec">§9</span>先走出去的是「年轻男子」<span class="mark">误译</span></h4>
+<p class="loc">… lesser ties in villages (young men) …</p>
+<p class="zhq"><span class="zhv">译本：「那些村庄中关系较疏远的人们（年轻人）」</span></p>
+<p>原文是 young men。作者的推理是：能抓住城里市场、甩开传统义务的多是年轻男人，留下的妇女、老人、孩子受损。译本后面也列了妇女、老人、儿童，但只写年轻人，「走的是男人、留下吃亏的是女人」这层对照就看不出了。</p></div>
+<div class="zherr" data-p="29"><h4><span class="sec">§10</span>投的是「可能的结果」<span class="mark">误译</span></h4>
+<p class="loc">… one votes for probable outcomes.</p>
+<p class="zhq"><span class="zhv">译本：「投票实际上是在为可能出现的政策投票」</span></p>
+<p>原文分三步：投给候选人，就是投给政策，更准确地说是投给政策可能带来的结果（作者刚把 outcomes 定义为商品和服务的生产和分配）。译本最后一步又写回了政策，这一层推进丢了。</p></div>
+<div class="zherr" data-p="31"><h4><span class="sec">§11</span>plurality run-off 是「两轮决选」<span class="mark">术语</span></h4>
+<p class="loc">… We will call the rule plurality run-off.</p>
+<p class="zhq"><span class="zhv">译本：「1.排序复选制：候选人B」</span></p>
+<p>原文是法国那种两轮制：只数首选，没人过半就前两名再比。中文「排序复选」一般指另一种规则：选民一次排出全部候选人、逐轮淘汰末位，即 §11 开头列的 instant run-off（译本「一次性选出法」）。本站用「两轮决选」。</p></div>
+<div class="zherr" data-p="32"><h4><span class="sec">§11</span>这里的「简单多数」是两两都赢<span class="mark">术语</span></h4>
+<p class="loc">… favours the simple majority rule, by …</p>
+<p class="zhq"><span class="zhv">译本：「简单多数规则是这样一种规则」</span></p>
+<p>中文的「简单多数」常指票数过半或得票最多。作者在这里自己下了定义：选民交出完整排名，两两对决都赢的人当选，也就是孔多赛规则。译本照字面译，读的时候要按作者的定义理解，否则 §12 的悖论就看不懂。</p></div>
+<div class="zherr" data-p="33"><h4><span class="sec">§11</span>axiomatic approach 是「公理化方法」<span class="mark">术语</span></h4>
+<p class="loc">… originated this axiomatic approach to voting …</p>
+<p class="zhq"><span class="zhv">译本：「近乎公理般的方法步骤」</span></p>
+<p>公理化方法是先写下规则必须满足的几条原则，再看哪些规则合格，§12 的四条原则就是这样来的。「近乎公理般」读起来像在说这方法不容置疑，意思偏了。</p></div>
+<div class="zherr" data-p="38"><h4><span class="sec">§12</span>是「有时」会违反<span class="mark">漏译</span></h4>
+<p class="loc">… must sometimes violate at least one …</p>
+<p class="zhq"><span class="zhv">译本：「一定会至少违反四个伦理原则之一」</span></p>
+<p>原文有 sometimes：任何规则总有某些排名组合会违反至少一条，不是每次选举都违反。漏了它，读者会以为所有选举都不公正。表 3 那组数下，两两多数四条都守住了。</p></div>
+<div class="zherr" data-p="39"><h4><span class="sec">§12</span>只能「与它共处」，口气是无奈<span class="mark">误译</span></h4>
+<p class="loc">… we simply have to live with …</p>
+<p class="zhq"><span class="zhv">译本：「我们似乎只需要简单承认阿罗定理的存在」</span></p>
+<p>have to live with 是没办法、只好接受。作者刚说这个结果令人失望；「只需要」读成了轻松，好像承认一下就没事了。</p></div>
+<div class="zherr" data-p="39"><h4><span class="sec">§12</span>漏了推荐两两多数的第一条根据<span class="mark">漏译</span></h4>
+<p class="loc">… It can be shown that whenever …</p>
+<p class="zhq"><span class="zhv">译本：「此外，简单多数规则在某些情况下奏效」</span></p>
+<p>这句之前，译本漏了一整句：可以证明，只要有某种规则在某类排名下管用，两两多数在那类排名下也管用。「此外」接的就是它。少了它，作者的推荐就只剩一条理由。</p></div>
+<div class="zherr" data-p="39"><h4><span class="sec">§12</span>是「看来」最稳健<span class="mark">漏译</span></h4>
+<p class="loc">… would appear to be the most robust …</p>
+<p class="zhq"><span class="zhv">译本：「仍将是所有投票规则中最健全的」</span></p>
+<p>原文 would appear，是有保留的判断；robust 是「稳健」：在更多种排名下都管用。译本去掉了保留，「健全」也读不出靠得住的范围更大这层意思。这是作者和马斯金自己的研究结论。</p></div>
+<div class="zherr" data-p="39"><h4><span class="sec">§12</span>是「自然想到的一种」折中<span class="mark">误译</span></h4>
+<p class="loc">… one compromise that suggests itself is …</p>
+<p class="zhq"><span class="zhv">译本：「一个不言自明的妥协方式」</span></p>
+<p>suggests itself 是顺着道理自然冒出来，one compromise 是「一种」折中。译本的「不言自明」把一个可以商量的建议说成了不证自明的道理。</p></div>
+<h2>读完：作者到底说了什么</h2>
+<p class="lede">下面是作者在这一页里的主张，本站按主张之间的逻辑重排，不按原书顺序；每条后面是节号，拿不准就回书里那一节再读一遍。</p>
+<div class="claims">
+  <div class="claim"><h4>政府要补的不只是市场的缺口</h4><p>市场和社区都供不足公共品，都管不住公害和外部性；家庭也会失灵，贝基的世界没有社区来劝，就由政府的社工出面。对有益品，作者说（理想的）政府应当征税，再直接提供或补贴私人去做。他讲的是政府应当做什么；§12 最后一段又说，理想的政府变不出来。</p><span class="sec" data-p="18 19 20 21 40">§7 §12</span></div>
+  <div class="claim"><h4>财富比权利难分得平</h4><p>穷村子里人人都穷，差别藏在吃几顿、睡什么、房子是泥是砖里，穷到极点时小差别也关乎生死，所以不能一边歌颂社区一边痛骂市场。人们视公民权利人人平等为天经地义，对财富却不这样主张；作者猜，是因为尊重权利不直接花谁的钱，重分财富却要有人让出。拉平过了头，人人受损。</p><span class="sec" data-p="22 23">§8</span></div>
+<blockquote class="quote">unlike wealth, democracy doesn’t have to be created, it has only to be protected.<cite>— §8。本站译：和财富不同，民主不必创造，只需保护。</cite></blockquote>
+  <div class="claim"><h4>社区撑着市场也卡着市场</h4><p>合同总有漏洞，社区里的合理期望补上它，社区也是交换消息、约束市场和政府的地方。可关系太密时离开的代价太高；反过来，城里的市场会让年轻男人甩开传统义务，留下的妇女、老人、孩子受损。作者说这种转移产生的是真正的外部性，政府该识别它、缓和打击。</p><span class="sec" data-p="24 25 26">§9</span></div>
+  <div class="claim"><h4>只投首选的选举压掉了信息</h4><p>三个以上候选人时，选民怎样排非首选的人很要紧。表 3 里 A 两两对决都赢，首选票却最少，两轮决选选出了 B。作者的直觉站在两两多数一边，又马上提醒：单靠一个数字例子不够，要从原则出发比较规则。</p><span class="sec" data-p="30 31 32 33">§11</span></div>
+  <div class="claim"><h4>理想的投票规则不存在</h4><p>排名计分违反中立，两两多数违反传递（孔多赛悖论），国会里议程有时会左右结果。阿罗定理：三个以上候选人时，任何规则有时都会违反四条中的一条。作者认为只能接受它；他说两两多数看来最稳健，建议采用，没人赢下所有对手时，在赢得最多的人里按计分定。</p><span class="sec" data-p="35 36 37 38 39">§12</span></div>
+<blockquote class="quote">ideal voting rules don’t exist, ideal markets are a pleasant myth<cite>— §12。本站译：理想的投票规则不存在，理想的市场是一个美好的神话。</cite></blockquote>
+</div>
+<p class="sowhat"><b>合起来：</b>政府是补其他制度缺口的那一层，可它由人来运转，也由人选出来。作者在这一页拆掉了三个「理想」：市场、投票规则、政府。他的收尾并不悲观：人间的苦难不是这些定理造成的，是人还没学会相处。</p>
+<p class="chapsum"><b>这一章合起来：</b>第 8 章讲政府。前半问为什么要民主、为谁谋福祉：民主和增长的关系证据不多，作者拥护民主，因为它本身就好，也没被证明妨碍增长；福祉可以看人们怎么选、问人们想要什么，有益品要靠专家判断，影子价格能给政策算账。后半问政府做什么、公民怎么选：补市场、社区、家庭的失灵，管分配但顾及激励，在社区和市场之间调解；投票规则没有十全十美的，作者选两两多数，转圈时看计分。</p>
+<h2>今天怎么看</h2>
+<p class="lede">书写于 2007 年，在 2008 年金融危机之前。下面挑出这一页里能被后来的研究或事情检验的说法，分「书里 / 当时 / 今天」几栏，并给一个结论。结论判的是标题里「书里的说法：」后面那一句。全书的这一节汇总在<a href="../today.html">今天怎么看</a>。</p>
+<ul class="verdicts"><li><span class="v ok">成立</span>后来的研究或事情支持这句话。</li><li><span class="v mid">部分成立</span>大方向对，细节或适用范围要改。</li><li><span class="v bad">被改写</span>后来的研究推翻了它、换了一种说法，或者情况变了。</li><li><span class="v dis">有争议</span>至今没有定论，两边各有代表性的研究或证据。</li></ul>
+<div class="today" data-verdict="部分成立"><h4>书里的说法：选民该给全部候选人排名才选得对人</h4><dl>
+  <dt>书里</dt><dd>三个以上候选人时，只记首选的选举压掉了选民对其他人的排序；作者主张交出完整排名，按两两多数来算。<span class="at" data-p="30 32">§11</span></dd>
+  <dt>当时</dt><dd>社会选择理论早就知道，收了排名、用逐轮淘汰末位的办法去算，也可能把两两都能赢的人提前淘汰。</dd>
+  <dt>今天</dt><dd>美国缅因州最先在州级选举用排序选票，阿拉斯加 2020 年公投通过、2022 年第一次用，两地都是逐轮淘汰末位。阿拉斯加 2022 年的国会众议员补选，三人里 Begich 首选最少（约 28%），第一轮出局，Peltola 最后以 51.5% 对 48.5% 胜 Palin；数学家 Jeanne Clelland 按选票上的排名算，Begich 两两对决能赢另外两人，正是表 3 里 A 的处境。2024 年阿拉斯加公投废除这套制度，以 50.1% 对 49.9% 没过；2026 年 11 月再投，初步结果也没过。排名收上来了，怎么算仍旧决定选出谁。<span class="asof">核对于 2026-11。依据：Clelland, Ranked Choice Voting and the Center Squeeze in the Alaska 2022 Special Election（arxiv.org/abs/2303.00108）；NPR 2022 年 8 月 31 日报道（npr.org）；Ballotpedia「Alaska Repeal Top-Four Ranked-Choice Voting Initiative (2024)」；Anchorage Daily News 2026 年 11 月 13 日报道（adn.com）。</span></dd>
+  <dt>另一边</dt><dd>支持排序选票的人会说，阿拉斯加这一例暴露的是逐轮淘汰这种算法的毛病，不是排名本身的；收上来的排名，换一种算法就能找出两两多数的赢家。</dd>
+</dl></div>
+<div class="today" data-verdict="成立"><h4>书里的说法：贝基的世界里贫富差距近几十年大大拉开了</h4><dl>
+  <dt>书里</dt><dd>美国最富的 10% 家庭，1978 年占 GDP 的 32%，1998 年升到 41%。<span class="at" data-p="22">§8</span></dd>
+  <dt>当时</dt><dd>这组数和 Piketty、Saez 用报税数据算的美国前 10% 收入份额接近，那是收入的份额，不是 GDP 的份额。</dd>
+  <dt>今天</dt><dd>Saez 按同一方法更新的序列里，前 10% 家庭的收入份额 2012 年到了 50.6%，2024 年是 48.3%；他写道，新冠危机也没有打断顶层份额的长期上升。书里那组数之后，差距又拉开了一大截。<span class="asof">核对于 2026-11。依据：Saez, Striking it Richer 2024 年更新（Saez 的个人主页 eml.berkeley.edu/~saez）；同一序列的 2017 年更新。</span></dd>
+  <dt>另一边</dt><dd>也有人认为报税数据夸大了上升：税法改了以后，更多收入改在个人报税表上申报，顶层份额看起来涨得更多。按这种说法调整，上升的幅度要小一些。依据：美国国会联合经济委员会 2019 年的说明《Measuring Income Concentration: A Guide for the Confused》（jec.senate.gov）。</dd>
+</dl></div>
+<h2>本站怎么看</h2>
+<p class="lede">读完作者的主张，再看它站不站得住。每一块摆出三样：主流怎么看，作者怎么看，本站的评论。最后一句是本站对这一页的总体判断。</p>
+<div class="views"><h4>权利真的不花钱吗</h4>
+<p><b>主流看法：</b>公平和效率要权衡，是教科书的标准说法，莫里斯的最优税收理论是它的骨架。争的是权衡有多陡：Peter Diamond 和 Saez 2011 年按这套理论算，认为美国最高边际税率可以比现在高得多；另一派认为高税率伤害工作和创业的证据更强。对着作者那句「民主只需保护」，常被提起的反驳是 Stephen Holmes 和 Cass Sunstein 1999 年的《权利的代价》（The Cost of Rights）：法院、警察、选举都要花纳税人的钱，权利也不免费。</p>
+<p><b>作者的看法：</b>尊重别人的公民权利不直接花谁的钱，重分财富却要有人让出，所以权利能人人平等、财富不能；拉平过了头，人人受损。<span class="at" data-p="23">§8</span></p>
+<p class="ours"><b>本站的评论：</b>作者用的是「It may be because」，这是一个猜测，他自己留了余地。和《权利的代价》放在一起看更清楚：不打扰别人确实用不完，可让这种权利落到实处的法院和警察要花钱，在德丝塔那样法治不灵的地方，这笔钱恰恰最缺。权利本身不稀缺，保护它的手段稀缺。重分财富难，难在代价落在看得见的具体的人身上，所以争得凶；这一点作者说对了。</p></div>
+<div class="views"><h4>人离开社区算不算外部性</h4>
+<p><b>主流看法：</b>发展经济学承认社会规范和人情网络很要紧，第 3 章的弱关系也是这一路。但把「人离开社区」本身算成外部性、要政府去缓和，是 Dasgupta 自己一派的看法，书里也只有推理和村里年轻男人这一类例子。另一面的研究也有：人类学家 Joseph Henrich 等人在十几个小型社会里做分钱实验，发现越融入市场的社会，人们对陌生人出价越公平。</p>
+<p><b>作者的看法：</b>社区撑着市场也卡着市场；人从社区转到市场，留下的人受损，这是真正的外部性。<span class="at" data-p="24 25 26">§9</span></p>
+<p class="ours"><b>本站的评论：</b>两边说的并不打架：市场让人对陌生人更讲规矩，也让人更容易离开熟人。作者提醒的是转型的账单落在谁身上：走出去的多是年轻男人，留下的是妇女、老人和孩子。中国读者对这个画面不陌生，外出打工的人多了，村里留下老人和孩子，两者相通。这张账单是真的，但不能拿它来反对市场；作者自己在 §8 也说，不能一边歌颂社区一边痛骂市场。</p></div>
+<div class="views"><h4>两两多数是最好的规则吗</h4>
+<p><b>主流看法：</b>社会选择理论里没有公认最好的规则，这正是阿罗定理的意思。两两多数（孔多赛规则）在理论家里支持者多，Dasgupta 和马斯金 2008 年证明它在最多种排名下守得住原则；博尔达计数也有坚定的辩护者，比如数学家 Donald Saari；还有人主张赞成投票（approval voting，每人可以给任意几位候选人打勾）。现实里的大选，多半仍是一张票写一个名字。</p>
+<p><b>作者的看法：</b>阿罗定理只能接受；两两多数看来最稳健，建议采用它，转圈时按计分定。<span class="at" data-p="39">§12</span></p>
+<p class="ours"><b>本站的评论：</b>作者推荐的是自己的研究结论，口气也收着：would appear，one compromise。他没展开的一点是：要用两两多数，选票就得收完整排名；阿拉斯加的例子说明，排名收上来以后用逐轮淘汰去算，仍会丢掉两两对决的信息。程序员可以拿它想一件小事：组里几个人给几种技术方案排了序，用哪种办法合并，结论可能不同。先说好怎么算，比算完再吵好。</p></div>
+<p class="verdict"><b>本站的总体看法：</b>§7、§8 是教科书的骨架加作者的提醒，站得住；§9 社区和市场之间的外部性是作者自己的论点，值得记住，但只有推理；§11、§12 讲投票是全书最扎实的一段，表 3 的毛病后来在真实选举里出现过。最后那句话最好：苦难不是定理造成的。</p>
+<h2>检查一下理解</h2>
+<p class="lede">先在心里答，再点开。答错的那题，回书里把对应那一节再读一遍。</p>
+<details class="check"><summary>1.（§7）作者说除了市场和社区，还有哪种制度也会失灵？贝基的世界为什么由政府来管？</summary><p>家庭。德丝塔的世界里，失和的家庭由社区规劝；贝基的世界邻里常常没有社区，这条路没了，就由政府的社工出面保护受虐的孩子，帮有破坏性的孩子改。</p></details>
+<details class="check"><summary>2.（§8）作者怎样解释「权利人人平等」和「财富不必平等」的差别？他的口气肯定吗？</summary><p>他猜尊重别人的公民和政治权利不直接花谁的钱，重分财富却要有人让出；弗里德说互不打扰用不完。他用的是「可能是因为」，是一种解释，不是定论。</p></details>
+<details class="check"><summary>3.（§9）人从社区走进市场，为什么会伤到留下的人？作者把它叫作什么？</summary><p>年轻男人去城里市场、甩开传统义务，留下的人觉得守约的好处变小，互惠的规范就松了，妇女、老人、孩子受损。作者说这是真正的外部性，只是不像污染那样常见于评论。</p></details>
+<details class="check"><summary>4.（§11）表 3 里 A 两两对决都赢，为什么两轮决选选不上它？</summary><p>A 的首选票只有 30%，排第三，第一轮就出局；B（36%）和 C（34%）进决选，B 以 66 比 34 胜。规则只看首选，大家把 A 排第二的信息被丢掉了。</p></details>
+<details class="check"><summary>5.（§12）排名计分违反了哪条原则？用书里的例子说。</summary><p>中立的第二部分：B 和 C 谁在前，只该看选民怎样排 B 和 C。第二组 36 人只把 A 和 C 换了位置，B 在 C 前没变，计分结果却从 B 在 C 前变成了 C 在 B 前。</p></details>
+<details class="check"><summary>6.（§12）阿罗定理说的是「任何规则每次选举都会违反某条原则」吗？</summary><p>不是。是候选人三个以上时，任何规则总有某些排名组合会违反至少一条。表 3 那组数下，两两多数四条都守住了。</p></details>
+<details class="check"><summary>7.（§12）作者最后建议什么规则？他的口气有多确定？</summary><p>两两多数；没人赢下所有对手时，在两两比赢对手最多的人里选计分最高的。他说两两多数「看来」最稳健，这是「一种」自然想到的折中，出自他和马斯金的研究，口气有保留。</p></details>
+<p>用一句话说这一页：</p>
+<textarea class="note" data-key="08b-oneline" rows="2" placeholder="比如：……"></textarea>
+<div class="ponder"><p>想一想：你参加过的投票（选班委、团队定方案、聚餐挑地方），用的是哪种数法？改成两两对决或者按名次打分，结果会不会变？是谁定的先比哪一对，有没有人因此暗中定了结果？</p>
+<textarea class="note" data-key="08b-ponder" rows="3"></textarea></div>
+<h2>精彩回顾</h2>
+<p class="lede">读过又忘了，从这里想起来。挑的是这一页最值得记住的例子和说法，不按原书顺序；每条后面是节号，想细看就回书里那一节。全书各页的这一节都收在<a href="../recap.html">全书回顾</a>。</p>
+<p class="recall-line"><b>一句话：</b>政府补市场、社区、家庭的缺口，还得顾及激励；选政府的投票规则没有十全十美的，作者挑了两两多数。</p>
+<div class="recall">
+  <div class="item"><b>家庭也会失灵</b><p>德丝塔那里，失和的家庭由社区来劝；贝基那里邻里常没有社区，政府的社工出面保护孩子。</p><span class="sec">§7</span></div>
+  <div class="item"><b>互不打扰用不完</b><p>弗里德说，人人互不伤害、互不打扰，这种「商品」不会用完。作者猜这就是权利能人人平等的原因；财富要有人让出，分起来就难。</p><span class="sec">§8</span></div>
+  <div class="item"><b>走出去的年轻男人</b><p>城里有了市场，年轻男人甩开村里的义务，留下的妇女、老人、孩子受损。作者说这是真正的外部性。</p><span class="sec">§9</span></div>
+  <div class="item"><b>30、36、34</b><p>A 两两对决都赢，首选票却最少，两轮决选第一轮就把它淘汰了，最后选出 B。</p><span class="sec">§11</span></div>
+  <div class="item"><b>多数会转圈</b><p>36 人只把 A 和 C 换了位置，多数就成了 A 胜 B、B 胜 C、C 又胜 A。先比哪一对，就定了谁赢。</p><span class="sec">§12</span></div>
+  <div class="item"><b>圆不能化方</b><p>理想的投票规则、市场、政府都不存在。可人间的苦难不是定理造成的，是人还没学会相处。</p><span class="sec">§12</span></div>
+</div>
+</main>
+<script>
+(() => {
+  // 选谁：三个候选人 A、B、C；三组选民，每组一种完整排序，按 100 个选民算（第 3 组 = 100 − 前两组）。
+  // 两轮决选：只数首选，过半直接当选；否则前两名决选（第二名并列时定不下）。两两多数：三对各比一次，赢下两个对手者当选；三人各赢一场是转圈。
+  // 排名计分：第一 3 分、第二 2 分、第三 1 分。议程：先比一对，胜者再和第三人比。作者的折中：有两两多数赢家就选他，否则在赢对手最多的人里选总分最高的。
+  // 图：表 3 第 2 组的 36 人里有 k 人从 B>A>C 改成 B>C>A，k = 0–36，三人总分 A = 230 − k、B = 202、C = 168 + k。默认表 3：30 / 36 / 34，选出 B、A、A。确定性，没有随机数。
+  const root = document.getElementById("sim-08b");
+  if (!root || !window.EC) return;
+  const { h, chart } = window.EC;
+  const CS = ["A", "B", "C"];
+  const RANKS = ["ABC", "ACB", "BAC", "BCA", "CAB", "CBA"];
+  const show = (r) => r.split("").join(" > ");
+  const BOOK = { r: ["ABC", "BAC", "CAB"], n: [30, 36], k: 0 };
+  const st = { r: BOOK.r.slice(), n: BOOK.n.slice(), k: BOOK.k };
+  const groups = () => [[st.r[0], st.n[0]], [st.r[1], st.n[1]], [st.r[2], 100 - st.n[0] - st.n[1]]];
+  const gk = (k) => [["ABC", 30], ["BAC", 36 - k], ["BCA", k], ["CAB", 34]];
+  const prefer = (g, x, y) => g.reduce((s, [r, n]) => s + (r.indexOf(x) < r.indexOf(y) ? n : 0), 0);
+  const pairW = (g, x, y) => { const a = prefer(g, x, y), b = prefer(g, y, x); return a > b ? x : b > a ? y : null; };
+  const firsts = (g) => { const c = { A: 0, B: 0, C: 0 }; g.forEach(([r, n]) => { c[r[0]] += n; }); return c; };
+  const borda = (g) => { const s = { A: 0, B: 0, C: 0 }; g.forEach(([r, n]) => r.split("").forEach((x, i) => { s[x] += n * (3 - i); })); return s; };
+  const top = (s, pool = CS) => { const m = Math.max(...pool.map((x) => s[x])); return pool.filter((x) => s[x] === m); };
+  const win = (t) => (t.length === 1 ? t[0] : t.join("、") + " 并列");
+  function runoff(g) {
+    const fc = firsts(g), o = CS.slice().sort((x, y) => fc[y] - fc[x]);
+    const fs = `首选 A ${fc.A}、B ${fc.B}、C ${fc.C}`;
+    if (fc[o[0]] * 2 > 100) return { v: o[0], why: `${fs}；${o[0]} 第一轮就过半` };
+    if (fc[o[1]] === fc[o[2]]) return { v: "定不下", why: `${fs}；没人过半，第二名 ${o[1]} 和 ${o[2]} 并列，决选名单定不下` };
+    const x = o[0], y = o[1], w = pairW(g, x, y);
+    return { v: w || "打平", why: `${fs}；没人过半，${x} 和 ${y} 决选，${prefer(g, x, y)} 比 ${prefer(g, y, x)}` };
+  }
+  function cond(g) {
+    const wins = { A: 0, B: 0, C: 0 }, parts = [];
+    [["A", "B"], ["A", "C"], ["B", "C"]].forEach(([x, y]) => {
+      const a = prefer(g, x, y), b = prefer(g, y, x);
+      if (a === b) { parts.push(`${x} 和 ${y} 打平 ${a}:${b}`); return; }
+      const [w, l, p, q] = a > b ? [x, y, a, b] : [y, x, b, a];
+      wins[w]++; parts.push(`${w} 胜 ${l} ${p}:${q}`);
+    });
+    const cw = CS.find((x) => wins[x] === 2) || null;
+    const cycle = !cw && CS.every((x) => wins[x] === 1);
+    return { cw, wins, cycle, v: cw || (cycle ? "转圈" : "没有赢家"), why: parts.join("，") };
+  }
+  function comp(c, s) {
+    if (c.cw) return { v: c.cw, why: `${c.cw} 两两都赢，就选它` };
+    const most = Math.max(...CS.map((x) => c.wins[x])), pool = CS.filter((x) => c.wins[x] === most);
+    return { v: win(top(s, pool)), why: `没人两两都赢：在赢得最多的 ${pool.join("、")} 里比总分` };
+  }
+  const agenda = (g, a, b, c) => { const w1 = pairW(g, a, b); return w1 ? pairW(g, w1, c) || "打平" : "打平"; };
+
+  const sels = [], nums = [];
+  let third = null;
+  function setN(i, v) {
+    let x = Math.round(Number(v));
+    if (!Number.isFinite(x)) return;
+    x = Math.max(0, Math.min(100, x));
+    st.n[i] = x;
+    if (st.n[0] + st.n[1] > 100) st.n[i] = 100 - st.n[1 - i];
+    draw();
+  }
+  const grp = (i) => {
+    const s = h("select", { "aria-label": `第 ${i + 1} 组心里的先后`, onchange: () => { st.r[i] = s.value; draw(); } }, ...RANKS.map((r) => h("option", { value: r }, show(r))));
+    sels[i] = s;
+    const kids = [h("b", {}, `第 ${i + 1} 组`), h("label", {}, "心里的先后", s)];
+    if (i < 2) {
+      const n = h("input", { type: "number", min: "0", max: "100", step: "1", "aria-label": `第 ${i + 1} 组人数`, oninput: () => setN(i, n.value) });
+      nums[i] = n;
+      kids.push(h("label", {}, "人数", n));
+    } else {
+      third = h("span", { class: "cap" });
+      kids.push(third);
+    }
+    return h("div", { class: "controls grp" }, ...kids);
+  };
+  const reset = h("button", { onclick: () => { st.r = BOOK.r.slice(); st.n = BOOK.n.slice(); st.k = BOOK.k; draw(); drawK(); } }, "回到表 3 那一组");
+  const preset = h("button", { onclick: () => { st.r = BOOK.r.slice(); st.n = BOOK.n.slice(); st.r[1] = "BCA"; draw(); } }, "§12：第 2 组改成 B > C > A");
+  const tbody = h("tbody");
+  const table = h("div", { class: "table-wrap" }, h("table", { class: "terms" }, h("thead", {}, h("tr", {}, h("th", {}, "规则"), h("th", {}, "怎么数"), h("th", {}, "选出"))), tbody));
+  const narrate = h("div", { class: "narrate" });
+  const stats = h("div", { class: "stats" });
+  const kSel = h("select", { "aria-label": "第 2 组里改了主意的人数", onchange: () => { st.k = Number(kSel.value); drawK(); } }, ...Array.from({ length: 37 }, (_, k) => h("option", { value: String(k) }, String(k))));
+  const pic = h("div"), narr2 = h("div", { class: "narrate" }), stats2 = h("div", { class: "stats" });
+  const part2 = h("div", { class: "part2" },
+    h("p", { class: "cap" }, h("b", {}, "表 3 的第 2 组慢慢改主意："), "36 个人里有几个把 A 和 C 的先后换了（B 仍是最爱）。横轴是换了的人数，纵轴是排名计分的总分。这张图不跟着上面的设置变。"),
+    h("div", { class: "controls" }, h("label", {}, "第 2 组 36 人里，把 A 和 C 换了位置的人数", kSel)),
+    pic, narr2, stats2);
+  const body = root.querySelector(".sim-body");
+  body.innerHTML = "";
+  body.append(grp(0), grp(1), grp(2), h("div", { class: "controls" }, reset, preset), table, narrate, stats, part2);
+
+  const box = (v, l) => h("div", { class: "stat" }, h("div", { class: "v" }, v), h("div", { class: "l" }, l));
+  const row = (a, b, c) => h("tr", {}, h("td", {}, a), h("td", {}, b), h("td", {}, c));
+  function draw() {
+    for (let i = 0; i < 3; i++) sels[i].value = st.r[i];
+    for (let i = 0; i < 2; i++) if (Number(nums[i].value) !== st.n[i] || nums[i].value === "") nums[i].value = String(st.n[i]);
+    const g = groups(), n3 = g[2][1];
+    third.textContent = `人数 ${n3}（100 减去前两组）`;
+    const ro = runoff(g), c = cond(g), s = borda(g), bw = win(top(s)), cp = comp(c, s);
+    const ORD = [["A", "B", "C"], ["A", "C", "B"], ["B", "C", "A"]], outs = ORD.map(([a, b, x]) => agenda(g, a, b, x));
+    const ag = ORD.map(([a, b, x], i) => `先比 ${a} 和 ${b}、胜者再对 ${x}：选出 ${outs[i]}`);
+    tbody.replaceChildren(
+      row("两轮决选", ro.why, ro.v),
+      row("两两多数", c.why, c.v),
+      row("排名计分", `总分 A ${s.A}、B ${s.B}、C ${s.C}`, bw),
+      row("作者的折中", cp.why, cp.v),
+      row("议程", ag.join("；"), "看顺序"));
+    const same = outs.every((x) => x === outs[0]);
+    let t = `一共 100 个选民：第 1 组 ${st.n[0]} 人是 ${show(st.r[0])}，第 2 组 ${st.n[1]} 人是 ${show(st.r[1])}，第 3 组 ${n3} 人是 ${show(st.r[2])}。`;
+    t += c.cycle ? "两两多数转圈了：多数的意见没有一个头，谁先和谁比，结果就跟着变。" : outs.includes("打平") ? "议程里有一对打平，这种比法选不出人。" : same ? `三种议程选出的都是 ${outs[0]}：多数的意见不转圈时，先比哪一对不要紧。` : "议程的顺序一换，结果就变。";
+    if (ro.v !== c.v && c.cw && CS.includes(ro.v)) t += `两两都赢的是 ${c.cw}，两轮决选却选了 ${ro.v}：它只看首选。`;
+    narrate.textContent = t;
+    stats.replaceChildren(box(ro.v, "两轮决选选出"), box(c.v, "两两多数选出"), box(bw, "排名计分选出"), box(cp.v, "作者的折中选出"));
+  }
+  function drawK() {
+    kSel.value = String(st.k);
+    const S = { A: [], B: [], C: [] };
+    for (let k = 0; k <= 36; k++) { const s = borda(gk(k)); CS.forEach((x) => S[x].push(s[x])); }
+    const marks = [{ x: 17, label: Math.abs(st.k - 17) < 6 ? "" : "17 人起转圈" }];
+    if (st.k !== 17) marks.push({ x: st.k, label: `${st.k} 人` });
+    chart(pic, { series: CS.map((x, i) => ({ name: `${x} 的总分`, data: S[x], c: i + 1, dash: x === "B" })), xlabel: "换了先后的人数", ylabel: "总分", dt: 1, ymin: 160, ymax: 240, marks, title: "第 2 组改主意的人数和三人的排名计分总分" });
+    const g = gk(st.k), s = borda(g), c = cond(g);
+    let t = `第 2 组有 ${36 - st.k} 人还是 B > A > C，${st.k} 人改成 B > C > A。总分 A ${s.A}、B ${s.B}、C ${s.C}；把 C 排在 A 前面的有 ${prefer(g, "C", "A")} 人，把 A 排在 C 前面的有 ${prefer(g, "A", "C")} 人。`;
+    t += c.cycle ? "两两多数转圈了：A 胜 B，B 胜 C，C 又胜 A。" : c.cw ? `两两多数还是选 ${c.cw}。` : "A 和 C 打平，两两多数没有赢家。";
+    narr2.textContent = t;
+    stats2.replaceChildren(box(win(top(s)), "这时排名计分选出"), box(c.v, "这时两两多数"));
+  }
+  draw();
+  drawK();
+})();
+</script>
+</body>
+</html>

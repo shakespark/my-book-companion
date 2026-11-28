@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章（下） · 大众经济学导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/ec.js"></script>
+<style>
+#sim-02b .cap { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+</style>
+</head>
+<body data-page="02b">
+<main>
+<h2>这一页在做什么</h2>
+<div class="gist"><p>第 2 章后半把信任这套眼光往外用。先分出两种制度：社区认人、排外，靠规范；市场不认人、包容，靠合同法。再看东西归谁：私有的、村里共有的、谁都能拿的，以及公共品和外部性。然后是钱：它让陌生人不必互信，币值却正靠大家相信。最后是文化和从众。好玩在于一个工具用到底：前半讲的「多个均衡」，在这里解释了钱为什么会突然不值钱，也解释了一样的村子为什么一个生 2 个、一个生 7 个。</p></div>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 290" role="img" aria-label="对照表：左边一列是五个问题，中间一列是社区，即德丝塔的村子，右边一列是市场，即贝基的小镇。认不认识：大多生来就认识，对多半互不认识。靠什么守约：社会规范、彼此盯着，对合同法和法院。来往多久：长期、一来一往，对往往一次了结。外人进不进得来：排外、外人的话不太算数，对包容、谁的钱都一样好使。用不用钱：很少用到钱，对处处靠钱">
+<rect x="150" y="12" width="230" height="36" rx="6" class="f-soft"/><text x="265" y="35" text-anchor="middle" class="t-b">社区：德丝塔的村子</text>
+<rect x="395" y="12" width="230" height="36" rx="6" class="box"/><text x="510" y="35" text-anchor="middle" class="t-b">市场：贝基的小镇</text>
+<text x="20" y="82" class="t-m">认不认识</text><text x="265" y="82" text-anchor="middle">大多生来就认识</text><text x="510" y="82" text-anchor="middle">多半互不认识</text>
+<line x1="20" x2="625" y1="101" y2="101" class="ln-d"/>
+<text x="20" y="128" class="t-m">靠什么守约</text><text x="265" y="128" text-anchor="middle">社会规范，彼此盯着</text><text x="510" y="128" text-anchor="middle">合同法和法院</text>
+<line x1="20" x2="625" y1="147" y2="147" class="ln-d"/>
+<text x="20" y="174" class="t-m">来往多久</text><text x="265" y="174" text-anchor="middle">长期，一来一往</text><text x="510" y="174" text-anchor="middle">往往一次了结</text>
+<line x1="20" x2="625" y1="193" y2="193" class="ln-d"/>
+<text x="20" y="220" class="t-m">外人进不进得来</text><text x="265" y="220" text-anchor="middle">排外：外人的话不太算数</text><text x="510" y="220" text-anchor="middle">包容：谁的钱都一样好使</text>
+<line x1="20" x2="625" y1="239" y2="239" class="ln-d"/>
+<text x="20" y="266" class="t-m">用不用钱</text><text x="265" y="266" text-anchor="middle">很少用到钱</text><text x="510" y="266" text-anchor="middle">处处靠钱</text>
+</svg>
+<figcaption>本站示意图，照 §6 和 §10 的对比整理。两边都是典型，现实里两种制度常混在一起：德丝塔的父母也要去集市卖酒、卖苔麸。</figcaption></figure>
+<h2>读之前：这一页在全书的哪里</h2>
+<div class="linehere"></div>
+<p>第 2 章前半讲守约靠什么：法院，或者彼此盯着。这一页把两条路扩成两种制度。德丝塔的父亲认识 iddir（埃塞俄比亚的丧葬互助会）里的大多数人，家里多达两成收入来自村里的公产，几乎自给自足，卖酒、卖苔麸时才用到钱。贝基不认识商场的售货员，父母的贷款来自不认识的储户，全家靠钱过日子。最后回到生育：德丝塔那边的生育率是贝基那边的两倍多。第 3 章接着讲社区。</p>
+<div class="heads-up"><p>§12 拿从众解释穷国为什么生得多，是作者自己一派强调的方向，他也只说是「可能的因素」「一个理论的开头」。人口学更常讲儿童死亡率、妇女教育和避孕，孩子的成本收益第 6 章才讲。别把它读成主因。</p></div>
+<div class="crux"><p>同样的人、同样的规矩，为什么一个地方钱好使、人们互信、一家生两个，另一个地方却不是？</p></div>
+<p class="lede">读的时候带着这几个问题，读完回来对照「检查一下理解」。</p>
+<ol class="qs">
+  <li>社区和市场，哪个「认人」，哪个「不认人」？各有什么代价？<span class="sec">§6</span></li>
+  <li>村里共有的林地和公海里的鱼，差在哪？为什么一个管得住，一个总被用过头？<span class="sec">§7</span> <span class="sec">§9</span></li>
+  <li>一张纸币本身不值钱，为什么人人肯收？什么时候会突然不肯收？<span class="sec">§10</span></li>
+  <li>作者为什么说信任和增长「一起变」，却不能说信任带来了增长？<span class="sec">§11</span></li>
+</ol>
+<h2>分节地图</h2>
+<p class="lede">这一页是原书和译本第 2 章的后七节（§6–§12），§0–§5 在第 2 章（上）那一页。粗体是本站给的节名，后面是档和译本字数；下面一行是译本的小标题和这一节在译本电子书里开头的几个字（搜它就能跳过去），再下面是英文原书的小标题和开头几个词，翻纸书用。读完打个勾。</p>
+<ol class="secmap">
+  <li data-sec="6"><span class="what">只有两段，却是全书的总纲之一：社区靠规范、认人、排外；市场靠合同法、不认人、包容。后面几章都用这对说法。</span></li>
+  <li data-sec="7"><span class="what">先定义产权，再分私产、公产、开放获取三样。留意那条坏消息：社区管公产，也会偏富户、排斥低种姓和妇女。</span></li>
+  <li data-sec="8"><span class="what">可以跳过：按日期、按情形区分商品，给第 4 章的缺市场、第 6 章的借贷保险铺路。阿罗在这里第一次出场。</span></li>
+  <li data-sec="9"><span class="what">私人品和公共品的两条标准；公共品和开放获取是一对镜像。再讲外部性，和庇古的税与补贴。</span></li>
+  <li data-sec="10"><span class="what">先讲为什么需要钱，从<span class="zhv">译本：「政府发行的纸币和硬币，并不是贝基」</span>起讲币值靠大家相信，最后一段回到分工和市场的范围。</span></li>
+  <li data-sec="11"><span class="what">世界价值观调查里信任和增长一起变；作者反复提醒相关不是因果，最后给文化下定义：<span class="zhv">译本：「文化是一种用来协调的工具」</span>。</span></li>
+  <li data-sec="12"><span class="what">图 6 的三个交点，然后从<span class="zhv">译本：「如果各个家庭对自己的行为做出决策」</span>起讲参照群体变宽、人口转变；最后是时尚和幸福。</span></li>
+</ol>
+<figure class="fig"><img src="../assets/img/02b-teff.jpg" alt="近景是一大片快成熟的苔麸，细长的穗子随风倒伏，后面一排玉米，远处是孤树和散着小屋的丘陵" loading="lazy">
+<figcaption>埃塞俄比亚，去青尼罗河瀑布路上的一片苔麸（teff，译本作埃塞俄比亚画眉草）田，2007 年 10 月。苔麸是当地的主粮，做英吉拉（injera）的原料。§10 说德丝塔的父亲种苔麸，拿去卖时才用得上钱。照片和本书无关。<span class="src">A. Davey，CC BY 2.0，维基共享资源</span></figcaption></figure>
+<h2>先用中文过一遍：这一页的概念</h2>
+<p class="lede">先把这一页用到的几个概念用书外的例子讲一遍。作者拿它们推出什么，读原书时自己看。后面各页用到时会链回这里。</p>
+<div class="concept" id="c-commons">
+<h3><span class="sec">§7</span>公产和开放获取 <span class="en">common property resources, open access，译本：共有财产资源、本地公产；开放获得</span></h3>
+<p>小区的绿地归全体业主：外人不能来种菜，业主之间靠公约和邻里的眼光管着。这是公产（common property resource）：有主，对外排他，对内共用。公海里的鱼、头顶的大气归所有人，也就不归任何人，谁都能拿，谁都不用付钱。这是开放获取（open access），结果就是被用过头。</p>
+<p>常说的「公地悲剧」，说的多半是后一种。把两样分开，是奥斯特罗姆（Elinor Ostrom）以来的主流讲法：她研究各地的牧场、渔场、林地，发现很多社区自己定规矩，把公产用得很长久。</p>
+<figure class="fig"><img src="../assets/img/02b-firewood.jpg" alt="两个孩子各背一大捆带叶的枝条，沿红土路朝镜头走来，路边是玉米和树，背后是种满树的梯田山坡" loading="lazy">
+<figcaption>埃塞俄比亚南部孔索（Konso）文化景观区，孩子背柴走在路上，2011 年 8 月。§7 说德丝塔的世界里，林地、牧场、水塘常是村里的公产，原书图 5 就是孩子从公产拾柴。这张照片的说明没讲柴从哪里来，照片和本书无关。<span class="src">JosepMGracia，CC BY-SA 4.0，维基共享资源</span></figcaption></figure>
+<figure class="fig"><img src="../assets/img/02b-tank.jpg" alt="一片干了的浅洼地上，上百个穿彩色纱丽的妇女和村民在挖土，四周是灌木丛，前景草丛里停着一辆自行车" loading="lazy">
+<figcaption>印度农村，村民在清挖淤塞的村塘，2010 年 7 月。§7 说这类蓄水池很多是村民合力修建、维护的公产。这张照片里的工程却是政府出钱雇工：印度的全国农村就业保障法（NREGA）给每户每年 100 天有报酬的活。照片和本书无关。<span class="src">McKay Savage，CC BY 2.0，维基共享资源</span></figcaption></figure>
+<p class="use"><b>在这一页：</b>§7 先分私产、公产、开放获取，再说公产能不能管好，看社区有多看重将来。第 7 章讲自然时还会用到这对概念。</p>
+</div>
+<div class="concept" id="c-public-goods">
+<h3><span class="sec">§9</span>公共品和搭便车 <span class="en">private good, public good, free-ride，译本：私人品、公共品、搭便车</span></h3>
+<p>判断一样东西是不是私人品（private good），问两件事：我用了，别人是不是就少了（竞争性，rivalrous）；能不能不让别人用（排他性，excludable）。一份外卖两样都占。国防两样都不占：多一个人住进来，不多花一分钱，也没法把他挡在保护之外，这是公共品（public good）。</p>
+<p>开源库也有点像：人人能用，于是人人等别人去修 bug，这叫搭便车（free-ride），没人组织时就供给不足。作者说公共品和开放获取是一对镜像：一个用过头，一个供不够。这是教科书的标准说法。</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 330" role="img" aria-label="两行两列的表。列：不排他，没法不让别人用；排他，能不让别人用。行：竞争，我用了你就少；不竞争，多一人用不多花钱。竞争且不排他：开放获取的资源，公海的鱼、大气，没人付钱、用过头。竞争且排他：私人品，一份外卖、一件衣服，大多数东西是这一类。不竞争且不排他：公共品，国防、全球气候，没人组织、供不够。不竞争但排他：俱乐部品，本站补的，视频会员、付费软件，书里没讲">
+<text x="245" y="32" text-anchor="middle" class="t-b">不排他：没法不让别人用</text>
+<text x="505" y="32" text-anchor="middle" class="t-b">排他：能不让别人用</text>
+<text x="12" y="104" class="t-b">竞争</text><text x="12" y="124" class="t-m">我用了，你就少</text>
+<text x="12" y="242" class="t-b">不竞争</text><text x="12" y="262" class="t-m">多一人用</text><text x="12" y="280" class="t-m">不多花钱</text>
+<rect x="120" y="46" width="250" height="128" rx="6" class="f-soft"/>
+<text x="245" y="88" text-anchor="middle" class="t-b">开放获取的资源</text><text x="245" y="114" text-anchor="middle" class="t-m">公海的鱼、大气</text><text x="245" y="140" text-anchor="middle" class="t-m">没人付钱，用过头</text>
+<rect x="380" y="46" width="250" height="128" rx="6" class="box"/>
+<text x="505" y="88" text-anchor="middle" class="t-b">私人品</text><text x="505" y="114" text-anchor="middle" class="t-m">一份外卖、一件衣服</text><text x="505" y="140" text-anchor="middle" class="t-m">大多数东西是这一类</text>
+<rect x="120" y="184" width="250" height="128" rx="6" class="f-soft"/>
+<text x="245" y="226" text-anchor="middle" class="t-b">公共品</text><text x="245" y="252" text-anchor="middle" class="t-m">国防、全球气候</text><text x="245" y="278" text-anchor="middle" class="t-m">没人组织，供不够</text>
+<rect x="380" y="184" width="250" height="128" rx="6" class="box"/><rect x="386" y="190" width="238" height="116" rx="4" class="ln-d"/>
+<text x="505" y="226" text-anchor="middle" class="t-b">俱乐部品（本站补的）</text><text x="505" y="252" text-anchor="middle" class="t-m">视频会员、付费软件</text><text x="505" y="278" text-anchor="middle" class="t-m">书里没讲</text>
+</svg>
+<figcaption>本站示意图。左边两格和右上那格是书里讲的；右下的「俱乐部品」是本站补的，书里没讲。公产夹在两列之间：对村外的人排他，对村里有历史权利的人不排他。</figcaption></figure>
+<p class="use"><b>在这一页：</b>§9 用国防和造纸厂的污水举例，再说集体行动要看公共品覆盖多大，交给社区、国家或国际社会。</p>
+</div>
+<div class="concept" id="c-externality">
+<h3><span class="sec">§9</span>外部性 <span class="en">externality, positive / negative，译本：外部性（正的 / 负的）</span></h3>
+<p>你的决定落到了没参与决定的人身上，就是外部性（externality）。打疫苗，自己少生病，周围的人也少了一个传染源，这是正的；早高峰开车上高架，自己省了时间，也给后面每辆车添了一点堵，这是负的。</p>
+<p>各家只算自己的账，所以正的做得太少，负的做得太多。庇古（A. C. Pigou）的办法是对负的征税、对正的补贴，让个人的账和大家的账对上，今天的碳税、拥堵费都是这个思路。教科书标准。</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 250" role="img" aria-label="两行。上一行：你去打疫苗，实线指向你自己少生病，虚线指向旁人少一个传染源；虚线那格指向做得太少，再指向庇古的办法补贴。下一行：你早高峰开车，实线指向你自己省时间，虚线指向后面的车更堵；虚线那格指向做得太多，再指向庇古的办法征税">
+<defs><marker id="arr02ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-fg"/></marker></defs>
+<rect x="10" y="38" width="140" height="56" rx="6" class="box"/><text x="80" y="60" text-anchor="middle" class="t-m">正的</text><text x="80" y="82" text-anchor="middle" class="t-b">你去打疫苗</text>
+<rect x="190" y="12" width="160" height="40" rx="6" class="box"/><text x="270" y="37" text-anchor="middle">你：少生病</text>
+<rect x="190" y="72" width="160" height="40" rx="6" class="f-soft"/><text x="270" y="97" text-anchor="middle">旁人：少一个传染源</text>
+<path d="M150 58 L188 34" class="ln" marker-end="url(#arr02ba)"/><path d="M150 76 L188 90" class="ln-d" marker-end="url(#arr02ba)"/>
+<rect x="390" y="38" width="110" height="56" rx="6" class="box"/><text x="445" y="71" text-anchor="middle" class="t-b">做得太少</text>
+<path d="M350 92 L388 72" class="ln-d" marker-end="url(#arr02ba)"/>
+<rect x="530" y="38" width="100" height="56" rx="6" class="f-soft"/><text x="580" y="71" text-anchor="middle" class="t-b">庇古：补贴</text>
+<path d="M500 66 L528 66" class="ln" marker-end="url(#arr02ba)"/>
+<rect x="10" y="158" width="140" height="56" rx="6" class="box"/><text x="80" y="180" text-anchor="middle" class="t-m">负的</text><text x="80" y="202" text-anchor="middle" class="t-b">你早高峰开车</text>
+<rect x="190" y="132" width="160" height="40" rx="6" class="box"/><text x="270" y="157" text-anchor="middle">你：省时间</text>
+<rect x="190" y="192" width="160" height="40" rx="6" class="f-soft"/><text x="270" y="217" text-anchor="middle">后面的车：更堵</text>
+<path d="M150 178 L188 154" class="ln" marker-end="url(#arr02ba)"/><path d="M150 196 L188 210" class="ln-d" marker-end="url(#arr02ba)"/>
+<rect x="390" y="158" width="110" height="56" rx="6" class="box"/><text x="445" y="191" text-anchor="middle" class="t-b">做得太多</text>
+<path d="M350 212 L388 192" class="ln-d" marker-end="url(#arr02ba)"/>
+<rect x="530" y="158" width="100" height="56" rx="6" class="f-soft"/><text x="580" y="191" text-anchor="middle" class="t-b">庇古：征税</text>
+<path d="M500 186 L528 186" class="ln" marker-end="url(#arr02ba)"/>
+</svg>
+<figcaption>本站示意图。虚线是落到别人身上、没算进你自己账里的那部分。各家只看实线那一格做决定，所以正的做少了、负的做多了；庇古的税和补贴，是把虚线那一格加回每个人的账里。</figcaption></figure>
+<p class="use"><b>在这一页：</b>§9 用识字、接种讲正的，用堵车和尾气里的硫氧化物讲负的。第 7 章讲大自然，外部性是主角。</p>
+</div>
+<div class="concept" id="c-rational-beliefs">
+<h3><span class="sec">§11</span>理性信念；文化是协调工具 <span class="en">rational beliefs, culture as a coordinating device，译本：理性信任</span></h3>
+<p>这里的「理性」没有哲学深意：一种信念，大家都这么想时它会自己成真，就叫理性信念（rational belief）。大家都相信楼下奶茶店的储值卡下个月还能用，店照常进货，卡就一直能用；大家都怀疑，挤着去退，店就真撑不住。</p>
+<p>第 2 章前半讲过，合作和不合作都可以是均衡，落在哪一个，看大家对彼此怎么想。作者把这种「对彼此的看法」的差别叫文化：同一部宪法，有的地方人人照办，有的地方人人绕开。用语是经济学的标准用法；把文化界定成对彼此的信念，是作者的取法，比社会学家说的文化窄得多。</p>
+<p class="use"><b>在这一页：</b>§10 的币值、§11 的文化、§12 的生育，用的都是它，和第 4 章的<a class="term" href="04.html#c-self-fulfilling">自我实现的预期</a>相通。译本把 belief 译成信任，见「译本勘误」。</p>
+</div>
+<div class="concept" id="c-conformity">
+<h3><span class="sec">§12</span>从众和多个均衡 <span class="en">conformity, multiple equilibria, critical mass，译本：遵从性、多重生育均衡、临界规模</span></h3>
+<p>别人都怎么做，你也更想怎么做，就是从众（conformity）。公司里大家都不准点下班，你也不好意思先走。用到生育上：周围人家平均生得越多，一户最想生的就越多。于是社区可以稳稳停在高处，也可以停在低处，这叫多个均衡（multiple equilibria）。</p>
+<p>稳的点，稍偏一点会被拉回来；不稳的点，稍偏一点就越走越远，它是两个稳点之间的分水岭，作者在时尚的例子里叫临界规模（critical mass）。社会互动影响生育是人口学里公认的一支；拿它解释穷国富国的生育差距，是作者一派重点强调的。</p>
+<p class="use"><b>在这一页：</b>§12 画了一条假想的曲线，交点在 2、4、7。「动手：模拟器」照这三个交点设计了本站自己的曲线。</p>
+</div>
+<h2>动手：模拟器</h2>
+<p>先猜：两个村子，人、地、收入都一样，只是一个村子现在平均每个妇女生 3.9 个，另一个生 4.1 个。过几十年，两个村子会差多少？如果外面的生活方式慢慢传进来，生得多的那个村子会一点点降下来，还是先磨蹭很久、再忽然掉下来？</p>
+<div class="sim" id="sim-02b">
+  <div class="sim-head"><span class="tag">模拟器</span><h3>大家生几个</h3><p class="desc">一个假想的社区，各家只看一样东西：周围人家平均生几个。每一轮，大家看一眼现在的平均数，照「最想生几个」调整一次。改起点和下面两项，看社区最后停在哪。打开页面时是默认那一组数。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>两张图各画什么：第一张的实线是「看着周围，一户最想生几个」，横轴是社区现在的平均数；虚线是 45 度线，线上每一点都是「想生的等于现在的」。实线在虚线上方，大家想生的比现在多，社区往上走；在下方就往下走；两线相交处就停住。第二张是社区的平均数一轮一轮怎么变，一轮可以想成大家重新看一眼周围、调整一次。</p>
+<p>曲线是本站设计的 S 形，只保证交点在书里说的 2、4、7，不照原书图 6 描；原书图上的交点画得不太准，以正文的数为准。「拉力弱了多少」对应 §12 说的参照群体变宽：外面的生活方式看得多了，随本村大流多生的压力变小，本站把它画成曲线的上半截往下压，最多压低这么多个孩子。§12 后面那个时尚的例子（65% 临界规模）结构相同。这个模拟器只演从众；养孩子的成本和收益第 6 章才讲。</p>
+<ol class="qs">
+  <li>试试看：先看默认那一组：起点 3.9，第 21 轮起停在 2。把起点换成 4.1：第 19 轮起停在 7。再试 1 和 9，分别回到 2 和 7。哪个交点会把附近的起点拉回来，哪个会把它推开？</li>
+  <li>试试看：起点选 7，拉力弱了 0.25：停在 6.47，还在高处。改成 0.5：第 10 轮 5.69，第 40 轮还有 4.55，第 55 轮起停在 1.83。改成 1：第 14 轮起停在 1.7。高处的交点到哪去了？</li>
+  <li>试试看：拉力改回 0，起点选 1.5：第 5 轮起停在 2，拉力恢复了，社区也不会自己回到 7。再把「每一轮挪多少」改成 0.5，起点 3.9 和 4.1 各要多少轮才停住？</li>
+</ol>
+<p>拉力弱到 0.5 时，高处那个稳的交点和中间那个不稳的交点碰在一起，没了。社区不会马上掉下来：曲线在那一带离 45 度线很近，每轮只降一点点，看着像没事；过了那一带，就一泻而下。掉下来的那一段很快，和 §12 给人口转变下的定义对得上：生育率在相对短的一段时间里从高处落下来。</p>
+<h2>书里的人和研究</h2>
+<p class="lede">书里点名的人和研究，挑读懂这一页用得上的讲。按在书里出现的顺序排，节号是你在书里哪一节遇到他们。</p>
+<h3><span class="sec">§6</span>iddir：德丝塔父亲入的会</h3>
+<p>iddir 是埃塞俄比亚的丧葬互助会：会员按月交钱，谁家办丧事，大家出钱出力，有的也管意外和财产损失。§6 说德丝塔的父亲认识会里的大多数人，这正是社区「认人」的样子。书里前后说法不一：引言说它是为葬礼办的社区保险，第 2 章 §0 却把它说成轮转储蓄信贷会。埃塞俄比亚的轮转储蓄会另有名字，叫 equb（大家轮流拿走每期凑的钱）；读 iddir，按引言的说法就对了。译本两处都写作社区保险计划，没留 iddir 这个词。</p>
+<h3><span class="sec">§7</span>社区也会排人</h3>
+<p>§7 那条坏消息举了几件事：公产的好处常按私有土地多少来分，富户拿得多；印度公产里较好的那部分，常只给种姓印度教徒；有的地方妇女被挡在公有林地之外。书里没给出处，书后的延伸阅读也没列。德丝塔家收入多达两成来自公产这个数，书里同样没给出处。作者拿这些说明：社区和市场一样可以很无情。</p>
+<h3><span class="sec">§8</span>林达尔和阿罗：一样东西，分得更细</h3>
+<div class="who"><div><b>肯尼斯·阿罗 Kenneth Arrow</b><span class="en">1921–2017</span>美国经济学家，1972 年获诺贝尔经济学奖。§8 里他教人按「情形」区分商品；第 4 章的阿罗-德布鲁经济、第 8 章的投票都有他。</div></div>
+<p>瑞典经济学家埃里克·林达尔（Erik Lindahl）先走一步：今天的水和明天的水算两样东西，借贷、储蓄才说得清。阿罗再分细一层：明天天冷时的水和天热时的水也算两样，保险和股市才说得清。后来人们把只在某一种情形出现时才付一块钱的合约叫阿罗证券（Arrow security）。这一节可以跳过，第 4 章讲<a class="term" href="04.html#c-complete-markets">什么都有市场的世界</a>时用的就是它。译本这里把阿罗写成了林达尔，见「译本勘误」。</p>
+<h3><span class="sec">§9</span>威克塞尔、萨缪尔森和庇古</h3>
+<div class="who"><div><b>保罗·萨缪尔森 Paul Samuelson</b><span class="en">1915–2009</span>美国经济学家，1970 年获诺贝尔经济学奖，他的教科书《经济学》影响了几代人。这一页他出场两次：§9 的公共品，§10 的货币模型。</div><div><b>A. C. 庇古 Arthur Cecil Pigou</b><span class="en">1877–1959</span>英国经济学家，接替马歇尔在剑桥的教席，1920 年出版《福利经济学》。对负的外部性征税、对正的补贴，就是他的主张。</div></div>
+<p>公共品为什么没人肯出钱：瑞典经济学家肯特·威克塞尔（Knut Wicksell，通行译名克努特·维克塞尔）和萨缪尔森把原因归到搭便车，主张只能靠集体行动。外部性为什么要征税和补贴：庇古 1920 年代就提出了。今天的碳税、城市拥堵费常被叫作庇古税（Pigouvian tax）。书里特意说，搭便车和外部性相通，这个想法由来已久。</p>
+<h3><span class="sec">§10</span>本身不值钱的钱，和魏玛的纸币</h3>
+<p>书里提到的萨缪尔森货币模型没给名字，通常指他 1958 年在《政治经济学杂志》（Journal of Political Economy）上的论文：一代代人交叠着活，年轻人肯收一张本身不值钱的纸，是因为相信下一代年轻人也会收。这类模型后来叫世代交叠模型（overlapping generations model）。作者说它和第 2 章前半 A、B 合伙的模型相似。魏玛德国 1922–1923 年的货币崩溃是反面：大家不再相信马克能保值，它就真的不值钱了。亚当·斯密那句分工受市场范围的限制，出自 1776 年的《国富论》。</p>
+<figure class="fig"><img src="../assets/img/02b-inflation.jpg" alt="黑白老照片：打领结、穿西装的男人站在墙前，把一张张小面额纸币贴到墙上，已经贴满一大片，桌上一罐浆糊插着刷子" loading="lazy">
+<figcaption>1923 年德国恶性通胀时，有人拿一马克的纸币糊墙（德国联邦档案馆的原说明）。档案馆提醒，这批老照片的原说明可能有误或带偏见，别把它当成人人都这样做。<span class="src">Georg Pahl，CC BY-SA 3.0 de，德国联邦档案馆，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§11</span>韦伯和世界价值观调查</h3>
+<div class="who"><div><b>马克斯·韦伯 Max Weber</b><span class="en">1864–1920</span>德国社会学家，社会学的奠基人之一。《新教伦理与资本主义精神》1904–1905 年发表，讲宗教观念怎样影响经济生活。</div></div>
+<p>作者说韦伯讲的文化是一个社区共有的价值观和性情，不只是信念；韦伯「似乎」偏好的因果链是宗教，经过个人的做法和政治文化，到制度，再到经济结果。作者自己的界定窄得多，只算人们对彼此的看法。§11 引的世界价值观调查（World Values Survey）是一个跨国的问卷项目；书里拿它算信任和增长的那几项研究没点名，书后的延伸阅读也没列。后来的一项研究见「今天怎么看」。</p>
+<figure class="fig"><img src="../assets/img/02b-weber.jpg" alt="黑白肖像：头发后梳、留浓密深色胡子的中年男子，深色西装、白色立领，侧身看向镜头" loading="lazy">
+<figcaption>马克斯·韦伯，1918 年。<span class="src">Ernst Gottmann 摄，公有领域，维基共享资源</span></figcaption></figure>
+<h3><span class="sec">§12</span>沃特金斯：西欧各地的生育率怎样变得一样</h3>
+<p>苏珊·科茨·沃特金斯（Susan Cotts Watkins）研究 1870–1960 年的西欧。1870 年，生育率在一国之内各省差得很远，省内却差不多，像一块块各随各的本地社区。到 1960 年，各国国内的差别小了。她把这种趋同归因于这 90 年里国家政府的影响范围扩大，全国通用语言的普及可能是生育观念传开的媒介。这正对着 §12 的说法：参照群体从本村扩到全国。译本把这一段的两个方向都弄反了，见「译本勘误」。</p>
+<figure class="fig"><img src="../assets/img/02b-fp-poster.jpg" alt="路边一块手绘铁皮广告牌，上方是阿姆哈拉文标语，画着荒山下瘦弱的一家人：父亲拄杖，母亲躺在地上抱着婴儿，孩子们有的顶水罐、有的背柴，前面是铁丝网" loading="lazy">
+<figcaption>埃塞俄比亚拉利贝拉附近的计划生育宣传牌，2009 年 4 月。拍摄者的说明写它画的是孩子太多的坏处：贫穷、营养不良、疾病、上不了学、砍光树林、土地沙化。照片和本书无关。<span class="src">Maurice Chédel，CC BY-SA 3.0，维基共享资源</span></figcaption></figure>
+<h2>原文里的词和句</h2>
+<p class="lede">读英文原书时值得停一下的词和句：熟词生义、Dasgupta 的英式说法和反话。灰色斜体是原句里连续的几个词，在英文电子书里搜它就能找到；标「每个字都认识」的，是每个词都眼熟、合起来意思却变了的，最容易读错。点「记下」收进词本。</p>
+<div class="entry trap"><div class="en">as good as</div><div class="loc" data-p="44">… money is as good as yours …</div><div class="zh">（和……）一样好使</div><div class="note">俗话「My money is as good as yours」：我的钱不比你的差，卖家不问你是谁。as good as 另一个常见意思是「几乎等于」（as good as dead），别混。</div></div>
+<div class="entry trap"><div class="en">spell bad news</div><div class="loc" data-p="45">… commodity usually spell bad news, because …</div><div class="zh">预示着麻烦</div><div class="note">spell 在这里是「意味着、招致」，不是拼写。</div></div>
+<div class="entry trap"><div class="en">sink</div><div class="loc" data-p="49">… atmosphere as a sink for carbon emissions …</div><div class="zh">（吸收排放物的）汇、容纳处</div><div class="note">不是水槽。环境科学里 carbon sink 是碳汇：森林、海洋这些吸收二氧化碳的地方。</div></div>
+<div class="entry trap"><div class="en">bring coals to Newcastle</div><div class="loc" data-p="52">… bringing coals to Newcastle …</div><div class="zh">往产煤的地方运煤，多此一举</div><div class="note">纽卡斯尔是英格兰的老产煤城。作者拿这句俗话说明：同一样东西在不同地方，算不同的商品。</div></div>
+<div class="entry trap"><div class="en">buy forward</div><div class="loc" data-p="54">… trader in Becky’s world buys wheat forward …</div><div class="zh">以远期方式买（现在付钱，将来交货）</div><div class="note">forward 作副词，不是「向前」。作者紧跟着自己解释了：现在付钱，六周后交货。</div></div>
+<div class="entry trap"><div class="en">left to one’s own devices</div><div class="loc" data-p="56">… people are left to their own devices …</div><div class="zh">没人管，各管各的</div><div class="note">devices 在这里是「自己的主意、办法」，不是设备。没有贬义，不是「胡作非为」。</div></div>
+<div class="entry"><div class="en">not dissimilar to</div><div class="loc" data-p="61">… a model not dissimilar to the one …</div><div class="zh">和……差不多</div><div class="note">双重否定，英式的谨慎说法，意思是「相似」。</div></div>
+<div class="entry trap"><div class="en">just about</div><div class="loc" data-p="61">… self-sufficient, could just about survive.</div><div class="zh">勉强（能）</div><div class="note">just about 是「差不多、勉强」。作者的意思：没有钱，德丝塔家也勉强活得下去，贝基家就活不下去。</div></div>
+<div class="entry trap"><div class="en">in one go</div><div class="loc" data-p="63">… transactions are concluded in one go …</div><div class="zh">一次了结</div><div class="note">不是「一下子很快」，是做一次就两清，不必再打交道。和社区里一来一往的长期关系相对。</div></div>
+<div class="entry"><div class="en">a world of a difference</div><div class="loc" data-p="64">… There is a world of a difference …</div><div class="zh">天壤之别</div><div class="note">更常见的写法是 a world of difference。作者用它收住市场和社区的对比。</div></div>
+<div class="entry trap"><div class="en">of necessity</div><div class="loc" data-p="64">… are of necessity personalized, thus limited.</div><div class="zh">必然、不得不</div><div class="note">不是「出于需要」。personalized 是「认人的」：靠规范撑着的交易，只能在熟人之间做。</div></div>
+<div class="entry trap"><div class="en">bring oneself to</div><div class="loc" data-p="65">… citizens can bring themselves to work within …</div><div class="zh">说服自己去（做不情愿的事）</div><div class="note">宪法写得再开明，公民肯不肯在它的框子里办事，是另一回事。</div></div>
+<div class="entry trap"><div class="en">cannot be too careful</div><div class="loc" data-p="67">… they could not be too careful in …</div><div class="zh">再小心也不为过</div><div class="note">字面像「不能太小心」，意思正相反。书里转述调查的问法：多数人可信，还是跟人打交道再小心也不为过。</div></div>
+<div class="entry"><div class="en">cry out for</div><div class="loc" data-p="68">… its presence cries out for explanation.</div><div class="zh">迫切需要</div><div class="note">作者的论点就在这里：信任本身要解释，所以不能拿它去解释别的。</div></div>
+<div class="entry trap"><div class="en">back to the drawing board</div><div class="loc" data-p="69">… gone back to the drawing board …</div><div class="zh">推倒重来</div><div class="note">drawing board 是绘图板，回到绘图板就是从头设计。</div></div>
+<div class="entry trap"><div class="en">rise beyond one’s station</div><div class="loc" data-p="72">… Women wouldn’t rise beyond their station …</div><div class="zh">越出（社会给定的）身份</div><div class="note">station 是旧式说法里的社会地位、身份，不是车站。带着「安分守己」的旧观念，作者在转述那种社会秩序。</div></div>
+<div class="entry"><div class="en">sanguine</div><div class="loc" data-p="72">… only if they were sanguine that …</div><div class="zh">乐观、有把握</div><div class="note">词源是「血」（古人以为多血质的人乐观），书面语。</div></div>
+<div class="entry trap"><div class="en">look over one’s shoulder</div><div class="loc" data-p="77">… people look over their shoulders at what …</div><div class="zh">（做决定前）先看看别人在干什么</div><div class="note">平常多指提心吊胆、怕被人追上；这里是回头张望、照着别人做，正是从众。</div></div>
+<div class="entry"><div class="en">cascade down</div><div class="loc" data-p="78">… the TFR cascades down from a high …</div><div class="zh">（像瀑布一样）急落</div><div class="note">cascade 是层层叠叠的小瀑布。作者用它写人口转变：不是慢慢降，是一段时间里成片地落下来。</div></div>
+<h2>译本勘误</h2>
+<p class="lede">对着译本读这几节时，下面这些地方会把人读歪。方框里是译本的原句，在译本电子书里搜它就能找到；灰色斜体是英文原书那一处。只收意思错了、反了、漏了的，措辞上的出入不收。全书的勘误汇总在<a href="../zh.html">译本勘误</a>。</p>
+<div class="zherr" data-p="44"><h4><span class="sec">§6</span>陌生人之间「往往」只交易一次<span class="mark">漏译</span></h4>
+<p class="loc">… Often, the exchanges take place only once …</p>
+<p class="zhq"><span class="zhv">译本：「这种交易仅仅发生一次」</span></p>
+<p>原文有 Often：陌生人之间的交易往往只做一次，不是都只做一次。作者对比的是两种典型，不是说市场里没有回头客。</p></div>
+<div class="zherr" data-p="47"><h4><span class="sec">§7</span>较好的公产只给「种姓印度教徒」<span class="mark">误译</span></h4>
+<p class="loc">… not infrequently restricted to caste Hindus.</p>
+<p class="zhq"><span class="zhv">译本：「常常仅由某些家庭世袭」</span></p>
+<p>caste Hindus 指种姓制度之内的印度教徒，通常和低种姓、部落民相对。作者举它说明社区管公产也会按出身把一大群人排在外面；说成某些家庭世袭，这层意思没了。</p></div>
+<div class="zherr" data-p="53"><h4><span class="sec">§8</span>推出天冷天热两样水的是阿罗<span class="mark">误译</span></h4>
+<p class="loc">… It follows from Arrow’s account that …</p>
+<p class="zhq"><span class="zhv">译本：「明天天冷情况下的饮用水」</span></p>
+<p>原文这句是从阿罗的说法推出来的。译本把人名写成了按日期区分商品的林达尔。林达尔按日期分，阿罗按情形分，这一节讲的就是这两步。</p></div>
+<div class="zherr" data-p="54"><h4><span class="sec">§8</span>forward 是「远期」<span class="mark">术语</span></h4>
+<p class="loc">… trader in Becky’s world buys wheat forward …</p>
+<p class="zhq"><span class="zhv">译本：「买入小麦期货」</span></p>
+<p>原文括号里自己解释了：现在付钱、六周后交货。这是远期买卖，可以是两家私下约的；期货是交易所里标准化的远期合约，只是其中一种。第 4 章还要用到这个词。</p></div>
+<div class="zherr" data-p="54"><h4><span class="sec">§8</span>contingent commodity 是「或有商品」<span class="mark">术语</span></h4>
+<p class="loc">… In Arrow’s terminology, they are purchasing …</p>
+<p class="zhq"><span class="zhv">译本：「用阿罗的术语来说，他们正在购买一种」</span></p>
+<p>通行译「或有商品」：某种情形出现才交付的东西，不是紧急情况下用的。同段括号里那句原文是保费不退，不是得不到赔偿：保费就是这件或有商品的价钱。</p></div>
+<div class="zherr" data-p="55"><h4><span class="sec">§9</span>「大多数」东西才是私人品<span class="mark">漏译</span></h4>
+<p class="loc">… Most of the goods we consume …</p>
+<p class="zhq"><span class="zhv">译本：「从这个意义上来讲，是私人品」</span></p>
+<p>原文是我们用的大多数东西是私人品。漏了 Most，就成了所有东西都是私人品，同一节接着讲的公共品就没地方放了。</p></div>
+<div class="zherr" data-p="55"><h4><span class="sec">§9</span>public bads 是「公害」<span class="mark">术语</span></h4>
+<p class="loc">… Effluence from paper mills is a …</p>
+<p class="zhq"><span class="zhv">译本：「从造纸厂中排放的污水就是一个很好的例子」</span></p>
+<p>public bads 和公共品一样谁都躲不开，只不过是坏东西，比如造纸厂排进河里的污水。译本说成质量差的公共品，读者会以为是没修好的路那一类。</p></div>
+<div class="zherr" data-p="56"><h4><span class="sec">§9</span>是「没人组织、各管各的」<span class="mark">误译</span></h4>
+<p class="loc">… people are left to their own devices …</p>
+<p class="zhq"><span class="zhv">译本：「如果人们为所欲为的话」</span></p>
+<p>原文说的是没人出面组织、每人只顾自己的时候，公共品会供给不足。为所欲为像在说人们胡来；作者的意思恰恰是，人人规规矩矩只顾自己，结果也不够。</p></div>
+<div class="zherr" data-p="63"><h4><span class="sec">§10</span>是「一次了结」，不是「瞬间完成」<span class="mark">误译</span></h4>
+<p class="loc">… transactions are concluded in one go …</p>
+<p class="zhq"><span class="zhv">译本：「这些匿名的交易在瞬间就能完成」</span></p>
+<p>in one go 是做一次就两清，和社区里一来一往的长期关系相对。作者说的是钱让陌生人不必再打交道，不是说付钱快。</p></div>
+<div class="zherr" data-p="64"><h4><span class="sec">§10</span>几乎所有日用品都从原料做起<span class="mark">误译</span></h4>
+<p class="loc">… all daily requirements from a raw state …</p>
+<p class="zhq"><span class="zhv">译本：「但在原始状态下生产出了大量的日常必需品」</span></p>
+<p>raw state 是原料，不是原始社会；pretty much all 是几乎全部，不是数量多。要点是德丝塔家不分工、样样自己做，所以做不多。</p></div>
+<div class="zherr" data-p="64"><h4><span class="sec">§10</span>只能在熟人之间做，所以有限<span class="mark">误译</span></h4>
+<p class="loc">… are of necessity personalized, thus limited.</p>
+<p class="zhq"><span class="zhv">译本：「都是出于个人的需要，因此是十分有限的」</span></p>
+<p>of necessity 是不得不，personalized 是认人的：靠规范撑着的交易，只能在认识的人之间做，所以做不大。这正是 §6 说社区认人的意思，和自家需要无关。</p></div>
+<div class="zherr" data-p="64"><h4><span class="sec">§10</span>斯密说的是「市场范围」<span class="mark">术语</span></h4>
+<p class="loc">… limited by the extent of the market.</p>
+<p class="zhq"><span class="zhv">译本：「劳动分工要受到市场程度的限制」</span></p>
+<p>这句通行译作分工受市场范围的限制：买的人越多、市场伸得越远，才越值得专做一样。德丝塔的村子没有路，市场进不去，正是范围小。按通行说法去搜才搜得到。</p></div>
+<div class="zherr" data-p="65"><h4><span class="sec">§11</span>是「理性信念」，不是「理性信任」<span class="mark">误译</span></h4>
+<p class="loc">… Economists call them rational beliefs.</p>
+<p class="zhq"><span class="zhv">译本：「经济学家们将这些自我强化的信任称为」</span></p>
+<p>belief 是信念：对别人会怎么做的看法。译本全书把它译成信任。信任只是其中一种，大家都觉得别人会赖账，也是会自我证实的信念。同一节给文化下定义那句，原文也是人们对彼此的看法不同。</p></div>
+<div class="zherr" data-p="66"><h4><span class="sec">§11</span>韦伯的书叫《新教伦理与资本主义精神》<span class="mark">术语</span></h4>
+<p class="loc">… the Protestant ethic and the spirit …</p>
+<p class="zhq"><span class="zhv">译本：「清教徒道德规范及资本主义精神」</span></p>
+<p>通行的中文书名是《新教伦理与资本主义精神》，找这本书用这个名字。清教徒只是新教里的一支，韦伯讲的不只是他们。</p></div>
+<div class="zherr" data-p="68"><h4><span class="sec">§11</span>emergent 是「涌现的」<span class="mark">误译</span></h4>
+<p class="loc">… such emergent features of an economy …</p>
+<p class="zhq"><span class="zhv">译本：「一个经济体的显在特征」</span></p>
+<p>emergent 是许多人各自行事以后冒出来的结果，和第 4 章勘误里的涌现是同一个词。作者的论证靠它：信任是结果，所以不该拿它当原因。显在只是看得见，这层意思没了。</p></div>
+<div class="zherr" data-p="75"><h4><span class="sec">§12</span>conformity 是「从众」<span class="mark">术语</span></h4>
+<p class="loc">… Conformity is one example.</p>
+<p class="zhq"><span class="zhv">译本：「遵从性是其中的一个例子」</span></p>
+<p>作者自己解释了：模仿、随大流。社会学和心理学里通行译从众。遵从在中文里多指服从规则和指令，按它去搜会搜到另一件事。</p></div>
+<div class="zherr" data-p="78"><h4><span class="sec">§12</span>是「一个理论的开头」<span class="mark">误译</span></h4>
+<p class="loc">… We now have the beginnings of …</p>
+<p class="zhq"><span class="zhv">译本：「我们现在开始接触到一个叫作」</span></p>
+<p>原文：从众模型给了人口转变一个理论的开头，是作者对自己模型的谨慎说法。译本读起来像在介绍一个现成的理论。人口转变本身是人口学的老词，指生育率由高到低的那一段。</p></div>
+<div class="zherr" data-p="79"><h4><span class="sec">§12</span>1870 年差得远的是各国「国内」<span class="mark turn">译反</span></h4>
+<p class="loc">… demographic behaviour differed greatly within countries.</p>
+<p class="zhq"><span class="zhv">译本：「各个国家之间的人口行为是大不相同的」</span></p>
+<p>原文是 within：同一个国家里各省的生育率差得很远，省内倒差不多，说明本地社区在起作用。说成国与国不同，后面到 1960 年国内差别变小就接不上了。</p></div>
+<div class="zherr" data-p="79"><h4><span class="sec">§12</span>沃特金斯解释的是「趋同」<span class="mark turn">译反</span></h4>
+<p class="loc">… Watkins explained this convergence in behaviour …</p>
+<p class="zhq"><span class="zhv">译本：「沃特金斯将这种行为上的分歧归结于」</span></p>
+<p>原文是 convergence：1960 年各国国内的差别小了，她拿国家政府影响范围扩大来解释这种趋同。说成分歧，方向反了。同段末句原文说全国通用语言的普及可能是传播的媒介，译本漏了语言二字。</p></div>
+<div class="zherr" data-p="80"><h4><span class="sec">§12</span>大家都选了人人都不想要的那个<span class="mark">误译</span></h4>
+<p class="loc">… even though they would all have preferred …</p>
+<p class="zhq"><span class="zhv">译本：「简单的群体行为将会使得所有人都采用」</span></p>
+<p>原文：从众可能让所有人都选 Q，尽管人人本来更愿意大家都选 P。这是坏均衡：人人吃亏，却没人单独改。译本那半句读成了另一种可能的结果，坏均衡的意思丢了。</p></div>
+<h2>读完：作者到底说了什么</h2>
+<p class="lede">下面是作者在这一页这几节里的主张，本站按主张之间的逻辑重排，不按原书顺序；每条后面是节号，拿不准就回书里那一节再读一遍。</p>
+<div class="claims">
+  <div class="claim"><h4>社区认人、靠规范，市场不认人、靠合同法</h4><p>社区里的人大多生来就认识，外人的话不太算数，所以私人、排外；市场里的交易发生在陌生人之间，往往只做一次，所以匿名、包容。两者天差地别，是因为法律和社会规范天差地别。德丝塔那边没有路和电，市场进不去，交易只能在熟人之间做，做不大。</p><span class="sec" data-p="43 44 64">§6 §10</span></div>
+  <div class="claim"><h4>东西归谁，决定了它被怎样用</h4><p>公产有主，只要社区不太看轻将来，规范就管得住；可它也会偏向富户、排斥一些人，并且随增长变得不重要。开放获取牵涉的人太多，谈不拢，用的人不付费，所以被用过头。公共品正相反，没人组织时供给不足，要靠集体行动；外部性可以靠税和补贴纠正。</p><span class="sec" data-p="47 49 51 56 58">§7 §9</span></div>
+  <div class="claim"><h4>钱替陌生人解决了信任，币值本身却靠大家相信</h4><p>没有「双方正好想要对方的东西」时，物物交换做不成，钱让交易一次了结。但纸币本身不值钱，它的价值能保住，只因大家相信它会保住；害怕保不住，它也真会保不住。魏玛的货币崩溃、银行挤兑都是这样，社会均衡不止一个。</p><span class="sec" data-p="61 62 63">§10</span></div>
+<blockquote class="quote">money’s value is maintained only because people believe it will be maintained.<cite>— §10。本站译：钱的价值能保住，只是因为人们相信它会保住。</cite></blockquote>
+  <div class="claim"><h4>信任和增长一起变，但不能拿信任当原因</h4><p>跨国调查里，信任高的国家，司法、纳税、教育和增长也好。作者提醒：信任本身要解释，相关不是因果；不过他的理论预言的正是正相关，所以这个发现有信息量。他把文化界定为人们对彼此的信念，是一种协调工具。</p><span class="sec" data-p="67 68 69 72">§11</span></div>
+<blockquote class="quote">Statisticians remind the rest of us repeatedly that correlation isn’t the same as causation.<cite>— §11。本站译：统计学家一再提醒我们其余的人：相关不等于因果。</cite></blockquote>
+  <div class="claim"><h4>从众能让一样的社区停在很不一样的生育率</h4><p>作者画了一条假想的曲线，交点 2 和 7 稳、4 不稳：彼此隔开、其余都一样的社区，可以一个生 2 个，一个生 7 个。参照群体从本村扩到更远的人群，生育率会成片落下来。他说这是人口转变理论的一个开头，从众只是可能的因素之一。</p><span class="sec" data-p="75 76 78">§12</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>这一页把前半的「多个均衡」用了五次。社区和市场是两种守约的办法；公产、钱、文化、生育，每一处都可能停在好的或坏的那个均衡上，停在哪，看历史和人们对彼此的看法。</p>
+<p class="chapsum"><b>这一章合起来：</b>合作要靠人们相信别人会守约；这种信念能自我证实，所以合作和不合作都可以是均衡。守约有两条路：法院（贝基的世界）和彼此罚（德丝塔的世界），后者要人人够看重将来。前半用纳什均衡、贴现和冷酷策略把这套道理讲清，后半拿它解释社区和市场、公产、钱、文化和生育：每一处都可能有好坏两个均衡，落在哪个，看历史和信念。</p>
+<h2>今天怎么看</h2>
+<p class="lede">书写于 2007 年，在 2008 年金融危机之前。下面挑出这一页里能被后来的研究或事情检验的说法，分「书里 / 当时 / 今天」几栏，并给一个结论。结论判的是标题里「书里的说法：」后面那一句。全书的这一节汇总在<a href="../today.html">今天怎么看</a>。</p>
+<ul class="verdicts"><li><span class="v ok">成立</span>后来的研究或事情支持这句话。</li><li><span class="v mid">部分成立</span>大方向对，细节或适用范围要改。</li><li><span class="v bad">被改写</span>后来的研究推翻了它、换了一种说法，或者情况变了。</li><li><span class="v dis">有争议</span>至今没有定论，两边各有代表性的研究或证据。</li></ul>
+<div class="today" data-verdict="成立"><h4>书里的说法：银行挤兑也是信心一失、自己成真</h4><dl>
+  <dt>书里</dt><dd>作者说币值能保住，只因为人们相信它会保住；一旦害怕保不住，它就真保不住。银行挤兑、股市泡沫和崩盘也是这样自我证实的。<span class="at" data-p="62">§10</span></dd>
+  <dt>当时</dt><dd>讲挤兑最常用的模型来自戴蒙德（Douglas Diamond）和迪布维格（Philip Dybvig）1983 年的论文：人人担心别人先去取，自己就先去取，一家本来健康的银行也会被挤垮。书里举的是魏玛德国 1922–1923 年的例子。</dd>
+  <dt>今天</dt><dd>2023 年 3 月 9 日，硅谷银行的储户和投资人一天之内想取走约 420 亿美元，当天收盘时它的现金是负 9.58 亿美元，第二天就被监管机构关闭。NPR 拿它和 2008 年华盛顿互惠银行比：那一次是 10 天被取走 167 亿美元。手机银行和社交媒体让挤兑快了许多，可机制还是书里那一条：信心一失，自己成真。<span class="asof">核对于 2026-11。依据：Bloomberg 2023 年 3 月 11 日报道（bloomberg.com）；NPR 2023 年 3 月 14 日 The Collapse Of Silicon Valley Bank（npr.org）。</span></dd>
+</dl></div>
+<div class="today" data-verdict="有争议"><h4>书里的说法：不能拿信任当增长的原因</h4><dl>
+  <dt>书里</dt><dd>跨国调查里信任和人均 GDP 的增长正相关。作者提醒：信任本身要解释，不能拿来解释别的，相关不等于因果。<span class="at" data-p="68">§11</span></dd>
+  <dt>当时</dt><dd>作者引的是跨国的横截面比较：同一时期各国的信任和增长摆在一起。信任高，也可能是因为先富了、制度先好了，这种数据分不开。</dd>
+  <dt>今天</dt><dd>Algan 和 Cahuc 2010 年在《美国经济评论》上换了一把尺子：用美国移民后代从祖籍国「继承」来的信任，比较不同年代来的移民后代。他们发现，控制了国家固定效应、早先的发展水平和制度以后，祖籍国信任的变化仍能解释 1935–2000 年间各国人均收入变化的很大一部分。这是朝因果走了一步，但不是随机实验；信任到底能不能带来增长，至今没有定论。<span class="asof">核对于 2026-11。依据：Algan, Cahuc, Inherited Trust and Growth, American Economic Review 100(5), 2010（econpapers.repec.org）；Eder 在 Economics Bulletin 上的重做（econpapers.repec.org，eb-17-00431）。</span></dd>
+  <dt>另一边</dt><dd>Eder 后来在《经济学通讯》（Economics Bulletin）上重做，认为继承的信任和初始收入在时间上没对齐，原文的估计可能有偏。</dd>
+</dl></div>
+<div class="today" data-verdict="有争议"><h4>书里的说法：经济增长没让富国的人更快乐</h4><dl>
+  <dt>书里</dt><dd>调查显示，收入对很穷的人要紧；对远超基本需要的人，收入不再添幸福。贝基那边穷一些的人确实没那么快乐，可经济增长了，自报幸福的分布却几乎没变。作者猜是因为人比的是相对收入，于是陷进「老鼠赛跑」。<span class="at" data-p="81 82">§12</span></dd>
+  <dt>当时</dt><dd>这类发现常被叫作伊斯特林悖论（Easterlin paradox）：一国变富了，平均自报的幸福感却不怎么涨。</dd>
+  <dt>今天</dt><dd>史蒂文森（Betsey Stevenson）和沃尔弗斯（Justin Wolfers）2008 年用更多国家的数据发现，人均 GDP 越高的国家平均越快乐，看不到「够了」的那一点；一国之内，经济增长也伴着幸福上升。伊斯特林等 2010 年回应：拉长到十年以上，幸福并不随国民收入上升，正相关是把短期起伏当成了长期。两边至今各执一词。<span class="asof">核对于 2026-11。依据：Stevenson, Wolfers, Economic Growth and Subjective Well-Being: Reassessing the Easterlin Paradox, Brookings Papers on Economic Activity 2008 春季号（brookings.edu）；Easterlin 等, The happiness–income paradox revisited, PNAS 107(52), 2010；Killingsworth, Kahneman, Mellers, PNAS 2023（doi 10.1073/pnas.2208661120）。</span></dd>
+  <dt>另一边</dt><dd>比同一时期收入不同的人，结论清楚些：2023 年 Killingsworth、卡尼曼（Daniel Kahneman）和 Mellers 的对抗合作论文发现，多数美国人的幸福感随收入的对数一路上升，超过 10 万美元也不停。这和书里「穷一些的人没那么快乐」并不矛盾，回答的不是一国变富前后的问题。</dd>
+</dl></div>
+<h2>本站怎么看</h2>
+<p class="lede">读完作者的主张，再看它站不站得住。每一块摆出三样：主流怎么看，作者怎么看，本站的评论。最后一句是本站对这一页的总体判断。</p>
+<div class="views"><h4>公地一定是悲剧吗</h4>
+<p><b>主流看法：</b>哈丁（Garrett Hardin）1968 年的《公地悲剧》流传很广：大家共用的牧场注定被放牧过度，出路只有私有化或交给政府。奥斯特罗姆的田野研究反驳了这一点：牧场、渔场、林地的使用者常常自己定出规矩，用得长久；她因此在 2009 年和威廉森（Oliver Williamson）分享诺贝尔经济学奖。今天的教科书把有主的公产和谁都能拿的开放获取分开讲，悲剧主要算在后者头上。</p>
+<p><b>作者的看法：</b>公产有主、对外排他，只要社区不太看轻将来，规范就管得住；开放获取牵涉的人太多，谈不拢，所以被用过头。但社区管公产也可能偏富户，排斥低种姓和妇女。<span class="at" data-p="47 49">§7</span></p>
+<p class="ours"><b>本站的评论：</b>作者和奥斯特罗姆站在一边，比「公地悲剧」细。程序员熟悉这种差别：一个有维护者、有贡献规则的开源项目像公产；谁都能往里扔东西的公共包仓库、公共 Wi-Fi 像开放获取，滥用和垃圾总是多。作者也没有美化社区：认人的制度，最容易把「不是我们的人」排在外面，第 3 章会细讲社区的阴暗面。</p></div>
+<div class="views"><h4>穷国生得多，是因为从众吗</h4>
+<p><b>主流看法：</b>人口学讲生育率下降，常列的原因是儿童死亡率下降、妇女受教育和外出工作、避孕更容易得到、养孩子的成本和收益变了。社会互动和观念扩散是公认的另一支，沃特金斯那项西欧研究就属于这一支。后来有更直接的证据：La Ferrara、Chong、Duryea 2012 年发现，巴西环球电视台（Globo）的信号进入一个地区以后，那里妇女的生育率明显降低，而它的电视剧里的家庭普遍比现实中的小；信号覆盖地区的人还更常拿剧中人物给孩子起名。</p>
+<p><b>作者的看法：</b>从众是可能的因素之一；它能让一样的社区停在很不一样的生育率，参照群体变宽时生育率会成片落下来，这是一个理论的开头。<span class="at" data-p="75 76 78">§12</span></p>
+<p class="ours"><b>本站的评论：</b>作者的口气很谨慎，读的时候也别说过头。从众模型最有用的不是回答德丝塔那里为什么生得多，而是两件事：一样的人家可以停在两个很不一样的地方；变化一旦开始，可能来得很快。本站的看法：它和成本收益的解释不打架，成本收益决定那条曲线大致的位置，从众决定曲线有多陡、会不会有好几个交点。</p></div>
+<p class="verdict"><b>本站的总体看法：</b>这一页把前半的「多个均衡」用到了五处。社区和市场、公产、钱这三处和今天的主流一致，钱靠信心这一条后来被一次次挤兑印证；文化和生育两处是作者自己一派强调的方向，模型漂亮，证据多是相关和个案，读成「一种可能」最稳。</p>
+<h2>检查一下理解</h2>
+<p class="lede">先在心里答，再点开。答错的那题，回书里把对应那一节再读一遍。</p>
+<details class="check"><summary>1.（§6）社区和市场，各靠什么让人守约？哪个「认人」，哪个「不认人」？</summary><p>社区靠社会规范，长期来往，成员彼此认识，排外；市场靠合同法和法院，陌生人之间也能做，往往一次了结，谁的钱都一样，所以包容。</p></details>
+<details class="check"><summary>2.（§7）公产和开放获取的资源差在哪？为什么开放获取更难管？</summary><p>公产属于一个社区，只对有历史权利的人开放，可以靠社会规范订下可信的协议；开放获取的属于所有人，牵涉的人太多、需要各不相同，谈不拢，用的人又不用付钱，所以被用过头。</p></details>
+<details class="check"><summary>3.（§9）国防为什么是公共品？公共品没人管时为什么会供给不足？</summary><p>多保护一个人不多花钱（不竞争），也没法把住进来的人挡在保护之外（不排他）。人人想搭别人的便车，私人出钱时只算自己那份好处，所以供给不足，要靠集体行动。</p></details>
+<details class="check"><summary>4.（§9）为什么说接种疫苗会做得太少？庇古怎么办？</summary><p>接种的好处有一部分落在别人身上（他们不会再被我传染），各家只算自己那份，所以接种的人比该有的少。庇古主张对正的外部性补贴、对负的征税。</p></details>
+<details class="check"><summary>5.（§10）纸币本身不值钱，人们为什么肯收？什么时候会不肯收？</summary><p>因为大家相信它将来还能买到东西，这个信念会自我证实。一旦大家怕它保不住值，都急着花掉或换成别的，它就真保不住了，魏玛德国 1922–1923 年就是这样。</p></details>
+<details class="check"><summary>6.（§11）作者为什么说世界价值观调查不能证明信任促进增长？他又为什么说这个相关有信息量？</summary><p>信任不会凭空产生，调查说不出各国的信任为什么高低，所以不能拿它当原因，只能说两者一起变。但他的理论预言的正是正相关；要是测出负相关，就得回头重查。</p></details>
+<details class="check"><summary>7.（§12）一条交点在 2、4、7 的从众曲线上，为什么 2 和 7 稳、4 不稳？</summary><p>在 2、7 附近，社区偏高一点，各家想生的就比现在少，被拉回来；偏低一点也一样。在 4 附近正相反：稍高一点，想生的更多，越走越高；稍低一点就越走越低。</p></details>
+<p>用一句话说这一页：</p>
+<textarea class="note" data-key="02b-oneline" rows="2" placeholder="比如：……"></textarea>
+<div class="ponder"><p>想一想：你身边有没有「大家都这样，我也只好这样」的事（加班、彩礼、孩子报几个补习班）？它停在的是好的均衡还是坏的均衡？要换到另一个，一个人单独改有没有用？要多少人一起改才翻得过去？</p>
+<textarea class="note" data-key="02b-ponder" rows="3"></textarea></div>
+<h2>精彩回顾</h2>
+<p class="lede">读过又忘了，从这里想起来。挑的是这一页最值得记住的例子和说法，不按原书顺序；每条后面是节号，想细看就回书里那一节。全书各页的这一节都收在<a href="../recap.html">全书回顾</a>。</p>
+<p class="recall-line"><b>一句话：</b>社区认人，市场认钱；公产、钱、文化和生育，都可能停在好的或坏的那个均衡上，停在哪，看人们对彼此怎么想。</p>
+<div class="recall">
+  <div class="item"><b>我的钱和你的一样好使</b><p>社区里的人生来就认识，外人的话不太算数；市场里贝基不认识售货员，父母的贷款来自不认识的储户，卖家只认钱。</p><span class="sec">§6</span></div>
+  <div class="item"><b>公产不等于公地悲剧</b><p>村里的林地、渔场有主，社区靠规范能管好，但也会排斥穷人和妇女；被用过头的多是大气、公海这种谁都能拿的。</p><span class="sec">§7</span></div>
+  <div class="item"><b>天冷时的水和天热时的水</b><p>阿罗说它们算两样东西。贝基家的房屋保险买的就是一件或有商品：房子毁了，才给一栋新的。</p><span class="sec">§8</span></div>
+  <div class="item"><b>钱靠大家相信</b><p>纸币本身不值钱，大家相信它保值，它就保值；魏玛的马克和银行挤兑是反面，信心一失，自己成真。</p><span class="sec">§10</span></div>
+  <div class="item"><b>相关不是因果</b><p>信任高的国家增长也好，可信任本身要解释，不能拿它当原因；作者把文化界定成人们对彼此的看法。</p><span class="sec">§11</span></div>
+  <div class="item"><b>停在 2，或者停在 7</b><p>周围生得多，自己也想多生：一样的村子可以停在 2，也可以停在 7，4 是一推就倒的分水岭。</p><span class="sec">§12</span></div>
+</div>
+</main>
+<script>
+(() => {
+  // 大家生几个：一户最想生几个 Y = f(X) = 1 + (B − d)/(1 + e^(−K(X − M)))，X 是社区现在的平均数（总和生育率）。
+  // B、K、M 用牛顿法解出，使 d = 0 时曲线和 45 度线正好交在 2、4、7（书里 §12 的三个数）；曲线是本站设计的，不照原书图 6。
+  // 每一轮 X ← X + s·(f(X) − X)。d：从众的拉力弱了多少（只压低曲线上半截）；s：每轮挪多少。跑 60 轮。确定性，没有随机数。
+  const root = document.getElementById("sim-02b");
+  if (!root || !window.EC) return;
+  const { h, chart } = window.EC;
+  const A = 1, B = 6.764745581830999, K = 0.7623465127405961, M = 4.297854049252888, T = 60;
+  const f = (x, d) => A + (B - d) / (1 + Math.exp(-K * (x - M)));
+  const BOOK = { x0: 3.9, d: 0, s: 1 };
+  const st = Object.assign({}, BOOK);
+  const OPTS = {
+    x0: { label: "起点：社区现在平均每个妇女生几个", list: [1, 1.5, 2.5, 3.5, 3.9, 4.1, 4.5, 6, 7, 8, 9].map((v) => [v, String(v)]) },
+    d: { label: "从众的拉力弱了多少", list: [[0, "0（和原来一样）"], [0.25, "0.25（弱了一点）"], [0.5, "0.5（再弱一点）"], [1, "1（弱了很多）"]] },
+    s: { label: "每一轮挪多少", list: [[1, "1（一下子照想要的生）"], [0.5, "0.5（每轮只挪一半）"]] },
+  };
+  const sels = {};
+  const ctrl = (k) => {
+    const s = h("select", { "aria-label": OPTS[k].label, onchange: () => { st[k] = Number(s.value); draw(); } }, ...OPTS[k].list.map(([v, t]) => h("option", { value: String(v) }, t)));
+    sels[k] = s;
+    return h("label", {}, OPTS[k].label, s);
+  };
+  const reset = h("button", { onclick: () => { Object.assign(st, BOOK); draw(); } }, "回到默认那一组");
+  const pic1 = h("div"), pic2 = h("div");
+  const stage = h("div", { class: "stage" },
+    h("p", { class: "cap" }, "第一张：实线是看着周围、一户最想生几个，虚线是 45 度线（想生的等于现在的），两线相交处社区停得住；竖线标出交点"), pic1,
+    h("p", { class: "cap" }, "第二张：社区的平均数一轮一轮怎么变，横线是交点"), pic2);
+  const narrate = h("div", { class: "narrate" });
+  const stats = h("div", { class: "stats" });
+  const body = root.querySelector(".sim-body");
+  body.innerHTML = "";
+  body.append(h("div", { class: "controls" }, ...Object.keys(OPTS).map(ctrl), reset), stage, narrate, stats);
+
+  const n2 = (x) => String(Math.round(x * 100) / 100);
+  function fps(d) {   // 和 45 度线的交点：在 0–10 上找 f(x) − x 变号的地方，再二分
+    const g = (x) => f(x, d) - x, out = [], N = 9973;
+    let p = g(0);
+    for (let i = 1; i <= N; i++) {
+      const x = (10 * i) / N, c = g(x);
+      if (p * c < 0) { let u = (10 * (i - 1)) / N, v = x; for (let j = 0; j < 60; j++) { const w = (u + v) / 2; if (g(u) * g(w) <= 0) v = w; else u = w; } out.push((u + v) / 2); }
+      p = c;
+    }
+    return out;
+  }
+  const stable = (x, d) => (f(x + 1e-5, d) - f(x - 1e-5, d)) / 2e-5 < 1;
+  function run() {
+    const xs = [st.x0];
+    for (let t = 0; t < T; t++) { const x = xs[t]; xs.push(x + st.s * (f(x, st.d) - x)); }
+    const end = xs[T];
+    let settle = 0;
+    for (let t = T; t >= 0; t--) { if (Math.abs(xs[t] - end) >= 0.05) { settle = t + 1; break; } }
+    return { xs, end, settle, pts: fps(st.d) };
+  }
+  function tell(r) {
+    const st1 = r.pts.filter((p) => stable(p, st.d)).map(n2), un = r.pts.filter((p) => !stable(p, st.d)).map(n2);
+    let s = `起点 ${st.x0}。这条曲线和 45 度线交在 ${r.pts.map(n2).join("、")}，其中 ${st1.join("、")} 是稳的${un.length ? `，${un.join("、")} 不稳` : ""}。`;
+    const near = r.pts.find((p) => !stable(p, st.d) && Math.abs(p - st.x0) < 0.3);
+    if (near != null) s += `起点离不稳的交点 ${n2(near)} 只差一点，在它${st.x0 < near ? "下面，每一轮想生的比现在少一点" : "上面，每一轮想生的比现在多一点"}，越往外挪越快。`;
+    if (st.d > 0 && !r.pts.some((p) => p > 4.5) && st.x0 > 4.5) s += "高处那两个交点已经碰在一起没了：社区先在原来的高处附近磨蹭，再一路往下掉。";
+    s += r.settle === 0 ? `一开始就停在交点上，一直不动。` : `第 10 轮是 ${n2(r.xs[10])}，第 40 轮是 ${n2(r.xs[40])}，从第 ${r.settle} 轮起停在 ${n2(r.end)} 附近（相差不到 0.05）。`;
+    return s;
+  }
+  function draw() {
+    for (const k in sels) sels[k].value = String(st[k]);
+    const r = run(), Y = [], D45 = [];
+    for (let i = 0; i <= 100; i++) { Y.push(f(i / 10, st.d)); D45.push(i / 10); }
+    chart(pic1, { series: [{ name: "一户最想生几个", data: Y, c: 1 }, { name: "45 度线：想生的等于现在的", data: D45, c: 2, dash: true }], xlabel: "社区现在平均生几个", ylabel: "一户最想生几个", dt: 0.1, ymin: 0, ymax: 10, marks: r.pts.map((p) => ({ x: p, label: n2(p) })), title: "从众曲线和 45 度线" });
+    chart(pic2, { series: [{ name: "社区平均生几个", data: r.xs, c: 1 }], xlabel: "轮", ylabel: "社区平均生几个", ymin: 0, ymax: 10, hlines: r.pts.map((p) => ({ y: p, label: `${stable(p, st.d) ? "稳" : "不稳"} ${n2(p)}` })), title: "社区的平均生育数一轮一轮怎么变" });
+    narrate.textContent = tell(r);
+    stats.innerHTML = "";
+    const box = (v, l) => h("div", { class: "stat" }, h("div", { class: "v" }, v), h("div", { class: "l" }, l));
+    stats.append(box(r.pts.map(n2).join(" / "), "交点"), box(n2(r.xs[10]), "第 10 轮"), box(n2(r.xs[40]), "第 40 轮"), box(n2(r.end), "第 60 轮"), box(r.settle === 0 ? "一开始" : String(r.settle), "从第几轮起停住"));
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
