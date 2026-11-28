@@ -40,4 +40,9 @@
 - 底稿 `source/line/00–09.md`（`source/LINE-TASK.md` 派的，按页分一级标题，模拟器的算数脚本 `source/line/sim<页>.py`）；`source/LINE.md` 是全站分工（概念归哪页、术语、模拟器的裁定）。
   作者说明 `source/BRIEF.md`，审读说明 `source/REVIEW.md`，取图说明 `source/IMG-TASK.md`，照片清单 `source/img/<页>.md`。
 
+## 上线
+
+- 2026-11-28 上线，14 页（13 页＋00）。首页卡片 `data-progress="ec-done-:14"`；同步白名单（`sync.js` 的 `PREFIXES`、`sync_server.py` 的 `KEY_RE`）已加 `ec-`；词本 `words.html` 的 `BOOKS` 加了 `ec`，两处正则加了 `ec`，词本的页 id 正则加了 `ep`。
+- 改页面以后：三项检查 → `git add econ/` 提交推送 → `~/tutorials-deploy/scripts/check-site.sh econ index.html chapters/<页>.html`。改了词条、概念、今天怎么看，汇总页自动跟着变，不用另改。
+
 进度和待办在 `NEXT_STEPS.md`。
