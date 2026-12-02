@@ -2,12 +2,9 @@
 
 ## 现在
 
-- **00–14、fu 全部写完、验收**（2026-12-02），`XT_READY` 里 16 页。`xiangtu/` 还没提交过，也没上线。
-- **下一个会话：I 步上线，然后 J 步**（部署已授权，做完告诉用户）：
-  1. 首页卡片：`~/tutorials-home/index.html` 复制一个 `.tut` 块，`data-progress="xt-done-:16"`（15 页＋00，econ 也把 00 算进去）。
-  2. 同步白名单：`xt-` 加进 `~/tutorials-deploy/sync/sync_server.py` 的 `KEY_RE`，`scripts/sync-apply.sh` 先推服务器；再加进 `~/tutorials-home/sync.js` 的 `PREFIXES` 推首页。两个仓库别同时推。没有英文词条，不接词本。
-  3. `git add xiangtu/ && git commit && git push`，`gh run watch`，`~/tutorials-deploy/scripts/check-site.sh xiangtu index.html chapters/04.html`。
-  4. J：本仓库 README 书单、`~/tutorials-deploy/README.md` 踩坑和 PLAYBOOK 表各加一行，`CLAUDE.md` 补上线信息，这一节改成「全书完成」；BRIEF、REVIEW 里值得每本书带上的教训改进 `_tools/templates/`。
+- **全书完成**（2026-12-02 上线）：00–14、fu 共 16 页，https://t.miaowuao.cn/xiangtu/ 。没有待办。
+- 以后改页面：三项检查都过再提交（00 不跑 lint）；`chapters.js` 只用 `gen_chapters.py`、`accept.py` 改；引用块只引费孝通的正文，不引编者的名句和注。
+- 00 页没查实、所以没写的：转到中央民族学院和改正的年份、民盟主席任期、重建社会学的年份、各种奖。查实了可以补进人物卡。
 - 留意：`overlap.py` 删掉拉丁字母和数字后两边的汉字会接上（还没碰到）。
 
 ## 记录
@@ -76,3 +73,8 @@
 
 - 主编写 `chapters/00.html`：作者人物卡、编者加的东西、从讲台到书（1947/1948 出入放进「别被带歪」框，以 1948 为准）、序言和后记、好在哪和打折扣（链到各页的「别被带歪」）、1948 年以后（结论卡 31 张：成立 7、部分成立 15、被改写 8、有争议 1）、五段地图、最短读法、每一页怎么用。检索 3 次＋web-fetch（官方讣告页乱码、全文页 404），没查实的生平不写。
 - 05 的标题 t 是「系维着私人的道德」，电子版是「维系」，用 `accept.py` 改了。
+
+### 2026-12-02 I、J 上线
+
+- 服务器 `KEY_RE` 加 `xt-`（`sync-apply.sh`）→ 提交推送 `xiangtu/`，部署过，`check-site.sh` 全部正常 → 首页卡片 `xt-done-:16`、`sync.js` 加 `xt-`，推送，线上核过。
+- J：本仓库 README 书单、`~/tutorials-deploy/README.md` 踩坑三条和前缀列表、PLAYBOOK 表各加一行。模板没改：这本书的新规则（汉字 overlap、编者注）是中文原著才用得上的，写在踩坑里。

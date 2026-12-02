@@ -40,4 +40,9 @@
 - 底稿 `source/line/NN.md`（`source/LINE-TASK.md` 派的；附录是 `16.md`，`00.md` 是开读之前的）；`source/LINE.md` 是全站分工（五段、概念归哪页、人物卡、旧译名、原书的错、经文）。
   作者说明 `source/BRIEF.md`，审读说明 `source/REVIEW.md`，取图说明 `source/IMG-TASK.md`，照片清单 `source/img/<页>.md`；经文 `source/pd/`。
 
+## 上线
+
+- 2026-12-02 上线，16 页（14 篇＋附录＋00）。首页卡片 `data-progress="xt-done-:16"`；同步白名单（`sync.js` 的 `PREFIXES`、`sync_server.py` 的 `KEY_RE`）已加 `xt-`。没有词条，不接词本。
+- 改页面以后：三项检查 → `git add xiangtu/` 提交推送 → `~/tutorials-deploy/scripts/check-site.sh xiangtu index.html chapters/<页>.html`。改了概念、今天怎么看、精彩回顾，汇总页自动跟着变；改页标题用 `tools/accept.py`，对着原书篇名。
+
 进度和待办在 `NEXT_STEPS.md`。
