@@ -39,4 +39,9 @@
 - `tools/extract.py` → `source/text/`：`00.txt`（引论）、`01–11.txt`（十一章）、`index.tsv`（一章一行：节数、段数、正文字数、引文、图）。
   段号每章从 1 连续编号（引论跨三个 epub 文件，也是连续的）。格式写在脚本开头：`## 一 节名` 原书小节，`[k]` 余秋雨的正文段（**粗体**是原书加粗），`{引}` 成段引文（含余秋雨给陆机、刘勰写的白话译文；逐条看过，没混进正文），`{出处}`，`{图 文件}` `{图注}` 插图，`{注k}` 两条注（挪回 01 末尾）。
 
+## 上线
+
+- 2026-12-03 上线，13 页全部 READY。首页卡片在 `~/tutorials-home/index.html`（`data-progress="ac-done-:13"`），同步白名单 `ac-` 已加（`sync.js`、`sync_server.py`）。
+- 改了页面：三项检查 → `git add artcreate/` 提交推送 → `gh run watch` → `~/tutorials-deploy/scripts/check-site.sh artcreate index.html chapters/<页>.html`。改了节或档要重跑 `gen_chapters.py`；首页卡片上的数字（概念、照片、卡数）手写的，页面增删后跟着改。
+
 进度和待办在 `NEXT_STEPS.md`。
