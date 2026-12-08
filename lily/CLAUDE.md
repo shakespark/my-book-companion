@@ -36,4 +36,10 @@
 - 译注：译本把一束的注放在这一束最后一封信后面、一束之内连续编号，`extract.py` 挪回引用它的那封信（注号照译本）。勘误多一类「译注」。
 - `source/epub/`、`source/epub-zh/` 是解开的两份 epub。`source/.venv`（Pillow）给 `fetch_img.py` 用。
 
+## 上线（2026-12-08）
+
+- 31 页（00＋01–30）全部上线，`LL_READY` 齐。首页卡片 `ll-done-:31`；同步白名单 `ll-`（`sync.js`、`sync_server.py`）；词本 `words.html` 的 `BOOKS.ll`（页名「第 N 封」）和两处前缀正则。
+- 改页面以后：三项检查（00 只跑 overlap、check），汇总页 `check.mjs`，提交 `git add lily/` 后推送，`~/tutorials-deploy/scripts/check-site.sh lily index.html chapters/21.html`。
+- 00 是主编页，`pack.sh` 不认 00；审读员读的清单在 `source/reports/00.md` 开头。
+
 进度和待办在 `NEXT_STEPS.md`。
