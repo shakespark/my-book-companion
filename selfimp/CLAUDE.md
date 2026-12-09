@@ -35,4 +35,10 @@
 - 阅读包：`sh tools/pack.sh <页>`（作者）、`sh tools/pack.sh --review <页>`（审读员），整章原文加书后注那一组，输出在 `source/pack/`。进度：`sh tools/status.sh`；验收看节：`python3 -I tools/peek.py chapters/<页>.html`。
 - 汇总页：`recap.html`、`terms.html`（概念）、`evidence.html`（证据体检卡）、`practice.html`（练习卡），都由 `si.js` 从已收的页里抓。
 - 原文：`python3 -I tools/extract.py` 生成 `source/text/`（格式见脚本开头）。`00.txt` [29] 的 `socie-ties` 是原书 epub 里就有的断字，不是提取错。
+- 00 页的节：`SI_EXTRA` 的 00 带 `sch: 0, secs`（`gen_chapters.py` 第 102 行附近），引论的节进最短读法、00 的分节地图能打勾。00 不进 evidence / practice 汇总（只抓 `SI_PAGES`）。
+
+## 上线（2026-12-09）
+
+- 首页卡片在 `~/tutorials-home/index.html`（`data-progress="si-done-:12"`，标签里的条数是上线时数的）；同步白名单 `si-` 在 `sync.js` 和服务器 `KEY_RE`；词本 `words.html` 的 `BOOKS.si` 和两处前缀正则。
+- 改页面：改完跑三项检查，`git add selfimp/` 提交推送，`~/tutorials-deploy/scripts/check-site.sh selfimp index.html chapters/<页>.html`。增删卡片、练习、概念时，00 的证据统计（30 张：4/13/10/3）和首页卡片标签跟着改。
 - 进度和待办在 `NEXT_STEPS.md`。
