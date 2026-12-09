@@ -1,0 +1,109 @@
+- `10-maglite.jpg` — File:Maglite Flashlight.jpg — redjar — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AMaglite_Flashlight.jpg
+- `10-relay.jpg` — File:Swimming relay exchange.jpg — Rob — CC BY-SA 1.0 — https://commons.wikimedia.org/wiki/File%3ASwimming_relay_exchange.jpg
+- `10-treo.jpg` — File:PALM Treo 650.jpg — Giaccai — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3APALM_Treo_650.jpg
+- `10-audi-a8.jpg` — File:Audi A8 D3.jpg — IFCAR — Public domain — https://commons.wikimedia.org/wiki/File%3AAudi_A8_D3.jpg
+- `10-lexus-rx.jpg` — File:Lexus RX 330.jpg — IFCAR — Public domain — https://commons.wikimedia.org/wiki/File%3ALexus_RX_330.jpg
+- `12-colt-saa.jpg` — File:Colt Factory engraved.JPG — Hmaag — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AColt_Factory_engraved.JPG
+- `12-murad-v.jpg` — File:Photograph of Sultan Murad V by Abdullah Frères.png — Abdullah frères — Public domain — https://commons.wikimedia.org/wiki/File%3APhotograph_of_Sultan_Murad_V_by_Abdullah_Fr%C3%A8res.png
+- `12-interview-room.jpg` — File:Interview Room West Valley.jpg — 888bailbond — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AInterview_Room_West_Valley.jpg
+- `12-nightstick.jpg` — File:Nightstick used by St. Louis Policeman.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3ANightstick_used_by_St._Louis_Policeman.jpg
+- `12-recorder.jpg` — File:Sony Voice Recorder with Micro Cassettes.jpg — Stilfehler — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ASony_Voice_Recorder_with_Micro_Cassettes.jpg
+- `12-glock.jpg` — File:Glock17.jpg — Ken Lunde, http://lundestudio.com — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AGlock17.jpg
+- `11-hpn.jpg` — File:Westchester County Airport.jpg — omoo Uploaded by Omoo at en.wikipedia — CC BY 3.0 — https://commons.wikimedia.org/wiki/File%3AWestchester_County_Airport.jpg
+- `11-gerome-lion.jpg` — File:Jean-Léon Gérôme - Lion on the Watch - 1945.25 - Cleveland Museum of Art.tiff — Jean-Léon Gérôme — Public domain — https://commons.wikimedia.org/wiki/File%3AJean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Lion_on_the_Watch_-_1945.25_-_Cleveland_Museum_of_Art.tiff
+- `11-pocket-watch.jpg` — File:Vintage Elgin National Watch Co. Pocket Watch with Hunter Case and Gold Chain, Circa 1901 (9901604614).jpg — Joe Haupt from USA — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AVintage_Elgin_National_Watch_Co._Pocket_Watch_with_Hunter_Case_and_Gold_Chain%2C_Circa_1901_%289901604614%29.jpg
+- `11-taurus.jpg` — File:2004-2006 Ford Taurus Sedan.jpg — IFCAR — Public domain — https://commons.wikimedia.org/wiki/File%3A2004-2006_Ford_Taurus_Sedan.jpg
+- `11-mustang.jpg` — File:Ford Mustang GT coupe -- 07-30-2009.jpg — IFCAR — Public domain — https://commons.wikimedia.org/wiki/File%3AFord_Mustang_GT_coupe_--_07-30-2009.jpg
+- `11-chesterfield.jpg` — File:Chesterfield Buckingham sofa.jpg — Booby05 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AChesterfield_Buckingham_sofa.jpg
+- `11-crime-tape.jpg` — File:Crime-scene-do-not-cross.jpg — Kat Wilcox — CC0 — https://commons.wikimedia.org/wiki/File%3ACrime-scene-do-not-cross.jpg
+- `09-peacemaker.jpg` — File:"Peacemaker" Colt Single-Action Army Revolver, serial no. 4519 MET 59.143.4 169744 jan2015.jpg — Samuel Colt — CC0 — https://commons.wikimedia.org/wiki/File%3A%22Peacemaker%22_Colt_Single-Action_Army_Revolver%2C_serial_no._4519_MET_59.143.4_169744_jan2015.jpg
+- `09-sig-p226.jpg` — File:Sig sauer p226 9mm.jpg — Getfast — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ASig_sauer_p226_9mm.jpg
+- `09-pick-gun.jpg` — File:Lock pick gun.jpg — Photograph: wdwd — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ALock_pick_gun.jpg
+- `09-st-christopher.jpg` — File:Modern St Christopher Medallion (FindID 972504).jpg — North Lincolnshire Museum, Martin Foreman, 2019-09-25 14:01:59 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AModern_St_Christopher_Medallion_%28FindID_972504%29.jpg
+- `09-impala.jpg` — File:2006-2007 Chevrolet Impala LT.jpg — IFCAR — Public domain — https://commons.wikimedia.org/wiki/File%3A2006-2007_Chevrolet_Impala_LT.jpg
+- `09-stone-wall.jpg` — File:Typical New England stone wall.jpg — Fothergilla — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ATypical_New_England_stone_wall.jpg
+- `08-palm-tx.jpg` — File:PalmTX.jpg — Stefano Palazzo — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3APalmTX.jpg
+- `08-colonial.jpg` — File:40 Bedford Road.jpg — Walter Dietrich — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3A40_Bedford_Road.jpg
+- `08-armonk.jpg` — File:Downtownarmonk.jpg — Coolcaesar at English Wikipedia — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ADowntownarmonk.jpg
+- `08-audi-a8.jpg` — File:2004 Audi A8 L 4.2 Quattro in Midnight Blue Pearl Effect, Front Right, 2020-05-13.jpg — SsmIntrigue — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3A2004_Audi_A8_L_4.2_Quattro_in_Midnight_Blue_Pearl_Effect%2C_Front_Right%2C_2020-05-13.jpg
+- `08-ups.jpg` — File:Apc ups rs500 01.jpg — Hundehalter — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AApc_ups_rs500_01.jpg
+- `08-route22.jpg` — File:NY 120 at NY 22 in North Castle.jpg — Doug Kerr — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3ANY_120_at_NY_22_in_North_Castle.jpg
+- `07-monet.jpg` — File:Claude Monet - Seerosen.jpg — Claude Monet — Public domain — https://commons.wikimedia.org/wiki/File%3AClaude_Monet_-_Seerosen.jpg
+- `07-safe.jpg` — File:Antique safe (43503751674).jpg — Thomas Quine — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AAntique_safe_%2843503751674%29.jpg
+- `07-vineyard.jpg` — File:Lovely Edgartown - Martha's Vineyard (13973616941).jpg — m01229 from USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ALovely_Edgartown_-_Martha%27s_Vineyard_%2813973616941%29.jpg
+- `07-hpn-aerial.jpg` — File:Westchester County Airport (35145746711).jpg — formulanone from Huntsville, United States — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AWestchester_County_Airport_%2835145746711%29.jpg
+- `07-haverford.jpg` — File:Allgates.jpg — User:Smallbones on English Wikipedia. — Public domain — https://commons.wikimedia.org/wiki/File%3AAllgates.jpg
+- `07-seal.jpg` — File:Industrial Bio-Test embossed corporate seal.jpg — Varsho — CC0 — https://commons.wikimedia.org/wiki/File%3AIndustrial_Bio-Test_embossed_corporate_seal.jpg
+- `06-kensico.jpg` — File:Kensicoreservoir.jpg — ..Lauren.. — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AKensicoreservoir.jpg
+- `06-kensico-bridge.jpg` — File:Bridges. Kensico reservoir with Cranberry Brook bridge in foreground. ... Contract 9. October 26, 1916 (NYPL b13814376-435540).jpg — Scan by NYPL — Public domain — https://commons.wikimedia.org/wiki/File%3ABridges._Kensico_reservoir_with_Cranberry_Brook_bridge_in_foreground._..._Contract_9._October_26%2C_1916_%28NYPL_b13814376-435540%29.jpg
+- `06-hpn.jpg` — File:Westchester County Airport - Jun2013 (38668231390).jpg — formulanone from Huntsville, United States — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AWestchester_County_Airport_-_Jun2013_%2838668231390%29.jpg
+- `06-guard.jpg` — File:New Jersey National Guard (23141661833).jpg — The National Guard Master Sgt. Mark Olsen/New Jersey National Guard — Public domain — https://commons.wikimedia.org/wiki/File%3ANew_Jersey_National_Guard_%2823141661833%29.jpg
+- `06-taurus-green.jpg` — File:1999 Ford Taurus LX in Tropic Green Clearcoat Metallic, front left, 06-15-2026.jpg — Cutlass — CC0 — https://commons.wikimedia.org/wiki/File%3A1999_Ford_Taurus_LX_in_Tropic_Green_Clearcoat_Metallic%2C_front_left%2C_06-15-2026.jpg
+- `06-black-box.jpg` — File:Boeing 747 interior (42310015010).jpg — Thom C — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ABoeing_747_interior_%2842310015010%29.jpg
+- `05a-pound-ridge.jpg` — File:Pound Ridge Historic District 2026.jpg — Irina S.B. — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3APound_Ridge_Historic_District_2026.jpg
+- `05a-split-level.jpg` — File:Split-Level Houses in Gang Mills 07.jpg — Stilfehler — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ASplit-Level_Houses_in_Gang_Mills_07.jpg
+- `05a-nwh.jpg` — File:Northern Westchester Hospital Main Entrance.jpg — Northern Westchester Hospital — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ANorthern_Westchester_Hospital_Main_Entrance.jpg
+- `05a-cessna-400.jpg` — File:Cessna 400 Corvalis TT (VH-CSV) at Wagga Wagga Airport (1).jpg — Bidgee — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ACessna_400_Corvalis_TT_%28VH-CSV%29_at_Wagga_Wagga_Airport_%281%29.jpg
+- `05a-seals.jpg` — File:SEALs abseiling from UH-1 Huey in Vietnam 1967.jpg — U.S. Navy — Public domain — https://commons.wikimedia.org/wiki/File%3ASEALs_abseiling_from_UH-1_Huey_in_Vietnam_1967.jpg
+- `04a-bentley.jpg` — File:Bentley Continental GTC.JPG — Bull-Doser — Public domain — https://commons.wikimedia.org/wiki/File%3ABentley_Continental_GTC.JPG
+- `02a-hpn.jpg` — File:U.S. and Westchester County flags at Westchester County Airport with terminal in the background.jpg — RabinoWIN — CC0 — https://commons.wikimedia.org/wiki/File%3AU.S._and_Westchester_County_flags_at_Westchester_County_Airport_with_terminal_in_the_background.jpg
+- `03-st-christopher.jpg` — File:Saint Christopher Medal Carried by Charles A. Lindbergh on New York to Paris Flight - DPLA - 90df9f61cc8b6150bab8ddcc179ddd80 (page 1).jpg — 作者不详 — No restrictions — https://commons.wikimedia.org/wiki/File%3ASaint_Christopher_Medal_Carried_by_Charles_A._Lindbergh_on_New_York_to_Paris_Flight_-_DPLA_-_90df9f61cc8b6150bab8ddcc179ddd80_%28page_1%29.jpg
+- `02a-armonk.jpg` — File:Armonk Main St.JPG — AllAboutArmonk — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AArmonk_Main_St.JPG
+- `03-sig-p229.jpg` — File:P229 blk.jpg — JE at English Wikipedia — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AP229_blk.jpg
+- `04a-embosser.jpg` — File:Some old embosser stamps (6393471543).jpg — cogdogblog — CC0 — https://commons.wikimedia.org/wiki/File%3ASome_old_embosser_stamps_%286393471543%29.jpg
+- `04b-humvee.jpg` — File:New York National Guard executes Operation Polar Vortex 140108-F-ZP861-196.jpg — Senior Master Sgt. Raymond Lloyd — Public domain — https://commons.wikimedia.org/wiki/File%3ANew_York_National_Guard_executes_Operation_Polar_Vortex_140108-F-ZP861-196.jpg
+- `05b-guard.jpg` — File:Oklahoma Army National Guard (OKARNG) SPECIALIST Fourth Class (SPC) Amanda Clepper, of Enid, checks the credentials of a contractor entering one of the heavily damaged areas of New - DPLA - 024fbdfcbe50d25751fc0aa4c3231e8a.jpeg — Department of Defense. American Forces Information Service. Defense Visual Infor — Public domain — https://commons.wikimedia.org/wiki/File%3AOklahoma_Army_National_Guard_%28OKARNG%29_SPECIALIST_Fourth_Class_%28SPC%29_Amanda_Clepper%2C_of_Enid%2C_checks_the_credentials_of_a_contractor_entering_one_of_the_heavily_damaged_areas_of_New_-_DPLA_-_024fbdfcbe50d25751fc0aa4c3231e8a.jpeg
+- `04a-palm.jpg` — File:Palm Tungsten E2 powered on, front.jpg — Dllu — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3APalm_Tungsten_E2_powered_on%2C_front.jpg
+- `02a-taurus.jpg` — File:Ford Taurus 2000-2003 (Washington DC).jpg — Ben Schumin — CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File%3AFord_Taurus_2000-2003_%28Washington_DC%29.jpg
+- `04a-station.jpg` — File:Chappaqua MNRR Station; 2018-10-16; 31.jpg — DanTD — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AChappaqua_MNRR_Station%3B_2018-10-16%3B_31.jpg
+- `02a-cobra.jpg` — File:1999–2001 Ford Mustang SVT Cobra, New Edge Modular Cobra, black, Golden Super Cruise 2026-07-04.jpg — Xnatedawgx — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3A1999%E2%80%932001_Ford_Mustang_SVT_Cobra%2C_New_Edge_Modular_Cobra%2C_black%2C_Golden_Super_Cruise_2026-07-04.jpg
+- `04b-taurus-police.jpg` — File:MPDC cruiser 364.jpg — Ben Schumin — CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File%3AMPDC_cruiser_364.jpg
+- `04a-grandcentral.jpg` — File:Grand Central Station Main Concourse Jan 2006.jpg — Original photography & stitching by Diliff , horizontal correction by Janke — CC BY 2.5 — https://commons.wikimedia.org/wiki/File%3AGrand_Central_Station_Main_Concourse_Jan_2006.jpg
+- `05b-taurus-police.jpg` — File:Inverness Police FL USA (2001) - Ford Taurus.jpg — dave conner from Inverness, Scotland — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AInverness_Police_FL_USA_%282001%29_-_Ford_Taurus.jpg
+- `02a-chilmark.jpg` — File:Chilmark Menemsha Pond Overlook State Road Vineyard Haven Marthas Vineyard.jpg — EgorovaSvetlana — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AChilmark_Menemsha_Pond_Overlook_State_Road_Vineyard_Haven_Marthas_Vineyard.jpg
+- `04b-aed.jpg` — File:AED Lifepak 500.jpg — Matthias Wolf — CC BY-SA 2.0 de — https://commons.wikimedia.org/wiki/File%3AAED_Lifepak_500.jpg
+- `03-watch-crown.jpg` — File:Watch (Quarter Repeating Lever Pocket Watch) (48709431602).jpg — Auckland Museum Collections from Auckland, Aotearoa New Zealand — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AWatch_%28Quarter_Repeating_Lever_Pocket_Watch%29_%2848709431602%29.jpg
+- `02a-maglock.jpg` — File:Magnetic Lock.jpg — Mooinglemur — Public domain — https://commons.wikimedia.org/wiki/File%3AMagnetic_Lock.jpg
+- `05b-east-river.jpg` — File:Midtown Manhattan from the East River NY1.jpg — Acroterion — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AMidtown_Manhattan_from_the_East_River_NY1.jpg
+- `04a-hunter.jpg` — File:Hunter Mountain 1.jpg — Xmerc226 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AHunter_Mountain_1.jpg
+- `04b-kensico-dam.jpg` — File:Kensico Dam, New Year's Day 2024.jpg — GaoKyle — CC0 — https://commons.wikimedia.org/wiki/File%3AKensico_Dam%2C_New_Year%27s_Day_2024.jpg
+- `04b-m7.jpg` — File:M7A Interior.jpg — Trxr4kds at English Wikipedia — Public domain — https://commons.wikimedia.org/wiki/File%3AM7A_Interior.jpg
+- `05b-flatbush.jpg` — File:Parkside Bedford houses jeh.JPG — Jim.henderson — CC0 — https://commons.wikimedia.org/wiki/File%3AParkside_Bedford_houses_jeh.JPG
+- `03-police-cap.jpg` — File:NYPD officers.JPG — Cocoaguy — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ANYPD_officers.JPG
+- `05b-i684-bedford.jpg` — File:SB I-684 Bedford Rest Area; Looking Down at the Main Road.jpg — DanTD — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ASB_I-684_Bedford_Rest_Area%3B_Looking_Down_at_the_Main_Road.jpg
+- `03-armonk.jpg` — File:Armonk Main St.JPG — AllAboutArmonk — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AArmonk_Main_St.JPG
+- `05b-kensico-dam.jpg` — File:Kensico dam.jpg — Vincent de Lagabbe — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AKensico_dam.jpg
+- `13-cane.jpg` — File:Stick, walking (AM 6774-3).jpg — 作者不详 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3AStick%2C_walking_%28AM_6774-3%29.jpg
+- `01b-sebring.jpg` — File:2007-Chrysler-Sebring-sedan.jpg — IFCAR — Public domain — https://commons.wikimedia.org/wiki/File%3A2007-Chrysler-Sebring-sedan.jpg
+- `02c-cessna-400.jpg` — File:Cessna Corvalis TT (N136TT).jpg — Armchair Aviator's — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ACessna_Corvalis_TT_%28N136TT%29.jpg
+- `02b-monet.jpg` — File:Claude Monet, Water-Lily Pond and Weeping Willow.JPG — Claude Monet — Public domain — https://commons.wikimedia.org/wiki/File%3AClaude_Monet%2C_Water-Lily_Pond_and_Weeping_Willow.JPG
+- `01a-shelby.jpg` — File:2008 Ford Mustang Shelby GT500 Coupe, front right, 07-02-2023.jpg — MercurySable99 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3A2008_Ford_Mustang_Shelby_GT500_Coupe%2C_front_right%2C_07-02-2023.jpg
+- `13-cane.jpg` — File:Stick, walking (AM 6774-1).jpg — 作者不详 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3AStick%2C_walking_%28AM_6774-1%29.jpg
+- `01b-glock.jpg` — File:Glock17.jpg — Ken Lunde, http://lundestudio.com — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AGlock17.jpg
+- `02c-caravan.jpg` — File:G-EELS Cessna Caravan 208 (26853252541).jpg — James from Cheltenham, Gloucestershire — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AG-EELS_Cessna_Caravan_208_%2826853252541%29.jpg
+- `02b-tiffany.jpg` — File:Tiffany lamp 1905 de Young.jpg — Cullen328 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ATiffany_lamp_1905_de_Young.jpg
+- `01a-cessna.jpg` — File:Cessna Corvalis TT (N136TT).jpg — Armchair Aviator's — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ACessna_Corvalis_TT_%28N136TT%29.jpg
+- `01b-aed.jpg` — File:AED Lifepak 500.jpg — Matthias Wolf — CC BY-SA 2.0 de — https://commons.wikimedia.org/wiki/File%3AAED_Lifepak_500.jpg
+- `13-mariana.jpg` — File:Marianatrenchmap.png — wallace — CC BY 2.5 — https://commons.wikimedia.org/wiki/File%3AMarianatrenchmap.png
+- `02c-glock.jpg` — File:Glock 17 (transparent background).jpg — U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives — Public domain — https://commons.wikimedia.org/wiki/File%3AGlock_17_%28transparent_background%29.jpg
+- `13-einstein-letter.jpg` — File:Einstein Szilard p1.jpg — Written by Leó Szilárd and signed by Albert Einstein. — Public domain — https://commons.wikimedia.org/wiki/File%3AEinstein_Szilard_p1.jpg
+- `01a-hpn.jpg` — File:Westchester County Airport 2.jpg — J. Passepartout — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AWestchester_County_Airport_2.jpg
+- `01b-labrador.jpg` — File:Labrador Retriever - Yellow.JPG — Skansken — CC BY 3.0 — https://commons.wikimedia.org/wiki/File%3ALabrador_Retriever_-_Yellow.JPG
+- `02c-glock.jpg` — File:Generation 3 Glock 17 9mm semi automatic pistol Gold Coast Australia Ank Kumar, Infosys Limited 02.jpg — Ank Kumar — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AGeneration_3_Glock_17_9mm_semi_automatic_pistol_Gold_Coast_Australia_Ank_Kumar%2C_Infosys_Limited_02.jpg
+- `01a-hpn.jpg` — File:Westchester County Airport.jpg — omoo Uploaded by Omoo at en.wikipedia — CC BY 3.0 — https://commons.wikimedia.org/wiki/File%3AWestchester_County_Airport.jpg
+- `02c-glock.jpg` — File:Glock 17 (6825676904).jpg — Askild Antonsen — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AGlock_17_%286825676904%29.jpg
+- `01b-limo.jpg` — File:Mercedes-Benz, EMS 2024, Essen (P1032204).jpg — Matti Blume — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AMercedes-Benz%2C_EMS_2024%2C_Essen_%28P1032204%29.jpg
+- `13-oreo.jpg` — File:Oreo-Two-Cookies.jpg — Evan-Amos — Public domain — https://commons.wikimedia.org/wiki/File%3AOreo-Two-Cookies.jpg
+- `02c-glock.jpg` — File:Glock17.jpg — Ken Lunde, http://lundestudio.com — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AGlock17.jpg
+- `01a-colt-saa.jpg` — File:Colt Factory engraved.JPG — Hmaag — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AColt_Factory_engraved.JPG
+- `13-vineyard-map.jpg` — File:Martha's Vineyard map.png — 作者不详 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AMartha%27s_Vineyard_map.png
+- `02c-g1000.jpg` — File:Cessna T182T Cockpit - Garmin G1000.jpg — 作者不详 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ACessna_T182T_Cockpit_-_Garmin_G1000.jpg
+- `01b-flexcuffs.jpg` — File:Plastične zatege proizvajalca MFH .jpg — Dominikgruden — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3APlasti%C4%8Dne_zatege_proizvajalca_MFH_.jpg
+- `01a-taurus-police.jpg` — File:Inverness Police FL USA (2001) - Ford Taurus.jpg — dave conner from Inverness, Scotland — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AInverness_Police_FL_USA_%282001%29_-_Ford_Taurus.jpg
+- `02c-g1000.jpg` — File:Garmin G1000 Diamond DA-42.jpg — Matthew Piatt — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AGarmin_G1000_Diamond_DA-42.jpg
+- `01a-st-christopher.jpg` — File:Modern St Christopher Medallion (FindID 972504).jpg — North Lincolnshire Museum, Martin Foreman, 2019-09-25 14:01:59 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AModern_St_Christopher_Medallion_%28FindID_972504%29.jpg
+- `02b-i684.jpg` — File:Interstate 684 - New York - 4290748040.jpg — Dougtone — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AInterstate_684_-_New_York_-_4290748040.jpg
+- `02c-hpn-aerial.jpg` — File:Westchester Airport Aerial 1.jpg — J. Passepartout — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AWestchester_Airport_Aerial_1.jpg
+- `02b-halon.jpg` — File:Halon fire suppression warning sign.jpg — Cohesion — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AHalon_fire_suppression_warning_sign.jpg
+- `02c-runway.jpg` — File:HPN (July 2016).jpg — Ynsalh — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AHPN_%28July_2016%29.jpg
+- `02c-runway.jpg` — File:N747AS - KHPN - 2-11-23.jpg — Coldstreamer20 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3AN747AS_-_KHPN_-_2-11-23.jpg
