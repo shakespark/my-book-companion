@@ -30,7 +30,12 @@
 ## 原文
 
 - `python3 -I tools/extract.py` → `source/text/NN.txt`（NN 是原书章号，`an` 作者的话；尾声接在 `13.txt` 末尾当 §4）和 `source/text/zh/`（同样编号，`{注}` 开头的是译注）。
-  `## §k` 是原书的场景分隔（epub 里不印符号，靠下一段的首字下沉认出来），节名是原书的时间戳（第 3 章是 NOON）或 `• • •`；段号整章连续。斜体写 `*…*`。
+  `## §k` 是原书的场景分隔（epub 里不印符号，靠下一段开头空一段、前几个词小型大写认出来），节名是原书的时间戳（第 3 章是 NOON）或 `• • •`；段号整章连续。斜体写 `*…*`。
+
+## 上线（2026-12-10）
+
+- 首页卡片在 `~/tutorials-home/index.html`（`data-progress="th-done-:19"`，18 页＋00；标签里的条数是上线时数的）；同步白名单 `th-` 在 `sync.js` 和服务器 `KEY_RE`；词本 `words.html` 的 `BOOKS.th` 和两处前缀正则。
+- 改页面：改完跑三项检查，`git add hour13/` 提交推送，`~/tutorials-deploy/scripts/check-site.sh hour13 index.html chapters/<页>.html`。改了某轮的结局，回头看 00 的「全书时间线」表和 `source/LINE.md` 第二节。
 
 ## 进度和待办
 
