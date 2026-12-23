@@ -53,7 +53,7 @@
 python3 -I tools/lint.py chapters/<ID>.html; python3 -I tools/overlap.py chapters/<ID>.html; node tools/check.mjs chapters/<ID>.html --shots source/shots/<ID>
 ```
 
-不做 git 操作，不派子代理，不碰别的文件。
+不做 git 操作，不派子代理（web-fetch 抓取代理也不派，结果会送到主编那里，你收不到；读网页用 WebSearch 或 `curl` 打开公开页面，403 就换来源，不换标识去绕），不碰别的文件。
 
 在 `source/reports/<ID>.md` 末尾加一节「## 审读（日期）」，不超过 25 行。**这一节在全部改完、三项检查都过之后一次写完**（主编的进度脚本看到「## 审读」就当你审完了，不要先写个标题再慢慢填）。**主编只读这一节来验收，所以每处改动要让他不打开页面也看得懂**：
 

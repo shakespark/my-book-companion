@@ -35,12 +35,13 @@
 
 ## 页表、怎么改、怎么验
 
-- 29 页＋`00` 开读之前（主编最后写）。**完整页 13 张**：02 03 06 08 10 11 13a[§0–7] 13b[§8–11] 17 18 21 23a[§0–5] 23b[§6–14]；**轻量页 16 张**：01 04 05 07 09 12 14 15 16 19 20 22 24 25 26 27。
+- 29 页＋`00` 开读之前。**完整页 13 张**：02 03 06 08 10 11 13a[§0–7] 13b[§8–11] 17 18 21 23a[§0–5] 23b[§6–14]；**轻量页 16 张**：01 04 05 07 09 12 14 15 16 19 20 22 24 25 26 27。
   页表在 `tools/gen_chapters.py`（`CHAPTERS` `SPLIT` `FULL` `SIM`）。「全书七个部分」就是原书的七部分，第 1 章单算。
 - 模拟器 5 个：03 管住房租的十年、10 收入换位、11 最低工资（样板）、17 银行变钱和挤兑、21 比较优势。
 - 样板页：完整页 `11`，轻量页 `07`。规范 `AUTHORING.md`（两种页的小节和数量在表里）。
 - 节名、档、line、可选的 zs 在 `source/SECS.tsv`，改了跑 `python3 -I tools/gen_chapters.py`。`assets/chapters.js` 是生成的，不手改（标题、一句话、`BE_READY` 由 `tools/accept.py` 填）。
+- `00` 是主编页，lint 不查它；页间链接 `python3 -I tools/link_chapters.py`（默认试跑，`--write` 写入）。
 - 每页三项检查：`python3 -I tools/lint.py chapters/<页>.html`、`python3 -I tools/overlap.py chapters/<页>.html`、`node tools/check.mjs chapters/<页>.html`；模拟器页加 `node tools/sim<页>.mjs`。
 - 阅读包 `sh tools/pack.sh [--review] <页>`；进度 `sh tools/status.sh`；验收看节 `python3 -I tools/peek.py chapters/<页>.html`；验收记录 `source/ACCEPTANCE.md`。
 
-进度和待办在 `NEXT_STEPS.md`。
+2026-12-24 上线。改完推 `basecon/` 就自动部署。进度和待办（补照片）在 `NEXT_STEPS.md`。
