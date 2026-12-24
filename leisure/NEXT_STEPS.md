@@ -2,8 +2,7 @@
 
 ## 现在
 
-- **全书完成**（A–J）：21 页＋00，2026-12-24 上线 https://t.miaowuao.cn/leisure/ 。首页卡片 `lc-done-:22`、词本都接好了。
-- **待办：同步白名单**。`~/tutorials-deploy/sync/sync_server.py` 的 `KEY_RE` 已加 `lc`，还没推到服务器（自动模式拦了 `sync-apply.sh`）：用户跑过 `sh ~/tutorials-deploy/scripts/sync-apply.sh` 以后，再提交推送 `~/tutorials-home/sync.js`（`PREFIXES` 已加 `lc-`，没提交）。顺序不能反，反了服务器会整次拒收同步。做完删掉这一条。
+- **全书完成**（A–J）：21 页＋00，2026-12-24 上线 https://t.miaowuao.cn/leisure/ 。首页卡片 `lc-done-:22`、词本、同步白名单都接好了。没有待办。
 - 以后改页面：三项检查都过再 `git add leisure/` 提交推送。改了勘误、卡片的条数，跟着改 `chapters/00.html`（卡片和勘误的总数）和首页卡片的标签；改了各页「别被带歪」「本站怎么看」的结论，回头看 00 的「好在哪，哪里要打折扣」。
 - `SECS.tsv` 以它自己为准，改了跑 `gen_chapters.py`（会保留 `LC_READY`）。`00` 不走 `lint.py`，只跑 `overlap.py` 和 `check.mjs`。
 - 没取到的照片：各页清单 `source/img/<页>.md` 末尾，想补再补。
