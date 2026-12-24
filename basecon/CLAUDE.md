@@ -44,4 +44,4 @@
 - 每页三项检查：`python3 -I tools/lint.py chapters/<页>.html`、`python3 -I tools/overlap.py chapters/<页>.html`、`node tools/check.mjs chapters/<页>.html`；模拟器页加 `node tools/sim<页>.mjs`。
 - 阅读包 `sh tools/pack.sh [--review] <页>`；进度 `sh tools/status.sh`；验收看节 `python3 -I tools/peek.py chapters/<页>.html`；验收记录 `source/ACCEPTANCE.md`。
 
-2026-12-24 上线。改完推 `basecon/` 就自动部署。进度和待办（补照片）在 `NEXT_STEPS.md`。
+2026-12-24 上线。改完推 `basecon/` 就自动部署。进度和待办在 `NEXT_STEPS.md`。
