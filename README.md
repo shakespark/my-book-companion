@@ -46,6 +46,7 @@ my_book_companion/
 | The Theory of the Leisure Class（Thorstein Veblen，1899；牛津世界经典版），对照凌复华、彭婧珞《有闲阶级论》译本（上海译文 2019） | `leisure/` · https://t.miaowuao.cn/leisure/ | `lc-` | 6869（译本 6870） | 2026-12-24 上线：14 章 21 页＋开读之前，以译本为主；章内没有小标题，162 节按段号分，节分先读 / 有空 / 可跳过和全书最短读法；2 个模拟器（攀比的跑步机、浪费给谁看）；概念 56 个、公版原典块 58 段、词条 403 条接词本、译本勘误 282 条、今天怎么看 52 张、看法 53 块；每页一位审读员，00 也审读 |
 | 苏格拉底之死（Plato, Apology · Crito · Phaedo 首尾），站上放英中对照全文 | `socrates/` · https://t.miaowuao.cn/socrates/ | `sc-` | 无（底本是 Perseus 的 Fowler 英译和 Burnet 希腊文，古腾堡的 Jowett 英译只作翻译对照） | 2026-12-24 上线：8 页＋开读之前，照理想国做；《申辩》四页、《克里同》两页全文，《斐多》57a–64a 和 114d–118a 两页，中间跳过的论证用一节概述；不设分界线，不接词本；注 168 条、论证路线 164 步、概念 19 个、照片 19 张、今天怎么看 26 张、看法 24 块；译者、译文审读、导读作者、导读审读每页各一位，00 也审读；全部并行派，一个会话做完 |
 | 会饮（Plato, Symposium），站上放英中对照全文 | `symposium/` · https://t.miaowuao.cn/symposium/ | `sy-` | 无（底本是 Perseus 的 Lamb 英译和 Burnet 希腊文，古腾堡的 Jowett 英译只作翻译对照） | 2026-12-24 上线：全文 9 页＋开读之前，骨架和流程照苏格拉底之死；少年爱照实译，背景卡讲清风俗和今天为什么不能接受；不设分界线，不接词本 |
+| 蜡烛的故事（Michael Faraday, The Chemical History of a Candle），站上放英中对照全文 | `candle/` · https://t.miaowuao.cn/candle/ | `cd-` | 无（底本是古腾堡 #14474，插图取自 Wikisource） | 2026-12-25 上线：六讲＋附录《铂》，14 页＋开读之前；每个实验拆成「做了 / 看到 / 说明」，8 个能点的小演示，20 个在家小实验汇总在 `home.html`；不设分界线，不接词本 |
 
 ## 新增一本书
 

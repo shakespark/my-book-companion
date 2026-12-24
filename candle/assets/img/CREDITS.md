@@ -1,0 +1,30 @@
+- `2a-flame.jpg` — File:Kerze -- 2021 -- 5335.jpg — Dietmar Rabich — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AKerze_--_2021_--_5335.jpg
+- `2a-argand.jpg` — File:Georg Friedrich Kersting - Der elegante Leser.jpg — Georg Friedrich Kersting — Public domain — https://commons.wikimedia.org/wiki/File%3AGeorg_Friedrich_Kersting_-_Der_elegante_Leser.jpg
+- `1a-ri-lecture.jpg` — File:Professor Faraday lecturing at the Royal Institution, 27th December, 1855 RIIC 0006 20110213 BAL EP.jpg — After Alexander Blaikley — Public domain — https://commons.wikimedia.org/wiki/File%3AProfessor_Faraday_lecturing_at_the_Royal_Institution%2C_27th_December%2C_1855_RIIC_0006_20110213_BAL_EP.jpg
+- `1a-dipping.jpg` — File:Little Jack of all trades, with suitable representations (1814) (14598475519).jpg — Internet Archive Book Images — No restrictions — https://commons.wikimedia.org/wiki/File%3ALittle_Jack_of_all_trades%2C_with_suitable_representations_%281814%29_%2814598475519%29.jpg
+- `1b-snapdragon.jpg` — File:Snip! Snap! Dragon! -14596553977.jpg — Internet Archive Book Images — Public domain — https://commons.wikimedia.org/wiki/File%3ASnip%21_Snap%21_Dragon%21_-14596553977.jpg
+- `1b-space-flame.jpg` — File:Candlespace.jpg — NASA Marshall Space Flight Center (NASA-MSFC) — Public domain — https://commons.wikimedia.org/wiki/File%3ACandlespace.jpg
+- `2b-bunsen.jpg` — File:Bunsen burner flame types.jpg — Arthur Jan Fijałkowski — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ABunsen_burner_flame_types.jpg
+- `3a-potassium.jpg` — File:Kaaliumi reaktsioon veega.jpg — Tavoromann — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AKaaliumi_reaktsioon_veega.jpg
+- `2b-mantle.jpg` — File:Gas mantle 05.jpg — Arnoldius — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AGas_mantle_05.jpg
+- `3b-charles.jpg` — File:WasserstoffballonProfCharles.jpg — Anonymous Unknown author , estampe vendu par Le Noir à Paris — Public domain — https://commons.wikimedia.org/wiki/File%3AWasserstoffballonProfCharles.jpg
+- `3b-zinc.jpg` — File:Zn reaction with HCl.JPG — Chemicalinterest — Public domain — https://commons.wikimedia.org/wiki/File%3AZn_reaction_with_HCl.JPG
+- `4b-steel-wool.jpg` — File:Burning steel wool.jpg — AgrisR — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ABurning_steel_wool.jpg
+- `4b-priestley.jpg` — File:Priestley Joseph pneumatic trough.jpg — Joseph Priestley (1733-1804) — Public domain — https://commons.wikimedia.org/wiki/File%3APriestley_Joseph_pneumatic_trough.jpg
+- `5a-magdeburg.jpg` — File:Magdeburg.jpg — Gaspar Schott — Public domain — https://commons.wikimedia.org/wiki/File%3AMagdeburg.jpg
+- `5a-boyle-pump.jpg` — File:Boyle air pump.jpg — Robert Boyle — Public domain — https://commons.wikimedia.org/wiki/File%3ABoyle_air_pump.jpg
+- `4a-hofmann.jpg` — File:Hofmann'scher Wasserzersetzungsapparat - Deutsches Museum Verkehrszentrum.jpg — Mattes — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AHofmann%27scher_Wasserzersetzungsapparat_-_Deutsches_Museum_Verkehrszentrum.jpg
+- `4a-copper-sulfate.jpg` — File:Copper(II)-sulfate-pentahydrate-sample.jpg — Benjah-bmm27 — Public domain — https://commons.wikimedia.org/wiki/File%3ACopper%28II%29-sulfate-pentahydrate-sample.jpg
+- `5b-dover.jpg` — File:White Cliffs of Dover 02.JPG — Immanuel Giel — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AWhite_Cliffs_of_Dover_02.JPG
+- `5b-lime-kiln.jpg` — File:LimeKilnFroghall.JPG — The original uploader was Akke at English Wikipedia . — CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File%3ALimeKilnFroghall.JPG
+- `6a-graphite-diamond.jpg` — File:Diamond and graphite2.jpg — Diamond_and_graphite.jpg : User:Itub derivative work: Materialscientist ( talk ) — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ADiamond_and_graphite2.jpg
+- `7b-limelight.jpg` — File:Limelight (19e eeuw).jpg — Beireke1 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3ALimelight_%2819e_eeuw%29.jpg
+- `00-ri-building.jpg` — File:Royal Institution Shepherd TH.jpg — Thomas Hosmer Shepherd (1793-1864) — Public domain — https://commons.wikimedia.org/wiki/File%3ARoyal_Institution_Shepherd_TH.jpg
+- `00-faraday.jpg` — File:M Faraday Th Phillips oil 1842.jpg — Thomas Phillips — Public domain — https://commons.wikimedia.org/wiki/File%3AM_Faraday_Th_Phillips_oil_1842.jpg
+- `6b-faraday-1860.jpg` — File:Michael Faraday Millikan-Gale-1906.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AMichael_Faraday_Millikan-Gale-1906.jpg
+- `7a-rouble.jpg` — File:RUSSIA, Tsars of Russia. Nikolai I Pavlovich. 1825-1855. Platinum 12 Roubles (41.50 g, 12h). Sankt-Peterburg (St. Petersburg) mint. Dated 1832.jpg — CNG — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ARUSSIA%2C_Tsars_of_Russia._Nikolai_I_Pavlovich._1825-1855._Platinum_12_Roubles_%2841.50_g%2C_12h%29._Sankt-Peterburg_%28St._Petersburg%29_mint._Dated_1832.jpg
+- `7b-deville.jpg` — File:Henri Sainte-Claire Deville demonstrating an experiment in t Wellcome V0006859.jpg — 作者不详 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3AHenri_Sainte-Claire_Deville_demonstrating_an_experiment_in_t_Wellcome_V0006859.jpg
+- `6a-japan.jpg` — File:和蝋燭 japanese candle (2995869762).jpg — puffyjet — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3A%E5%92%8C%E8%9D%8B%E7%87%AD_japanese_candle_%282995869762%29.jpg
+- `6b-goldfish.jpg` — File:Kazuend 2015-07-14 (Unsplash AFp6M-Cj0Kk).jpg — kazuend kazuend — CC0 — https://commons.wikimedia.org/wiki/File%3AKazuend_2015-07-14_%28Unsplash_AFp6M-Cj0Kk%29.jpg
+- `7a-nugget.jpg` — File:Platinum nuggets.jpg — Aram Dulyan ( User:Aramgutang ) — Public domain — https://commons.wikimedia.org/wiki/File%3APlatinum_nuggets.jpg
+- `source/img/cover.jpg`（封面）裁自 1a-ri-lecture 的同一幅画，公有领域
