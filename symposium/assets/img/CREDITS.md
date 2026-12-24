@@ -1,0 +1,15 @@
+- `02-tyrannicides.jpg` — File:Harmodio Aristogeiton Nápoles 02.jpg — Miguel Hermoso Cuesta — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AHarmodio_Aristogeiton_N%C3%A1poles_02.jpg
+- `02-achilles.jpg` — File:Akhilleus Patroklos Antikensammlung Berlin F2278.jpg — Sosias (potter, signed). Painting attributed to the Sosias Painter (name piece f — Public domain — https://commons.wikimedia.org/wiki/File%3AAkhilleus_Patroklos_Antikensammlung_Berlin_F2278.jpg
+- `03-physician.jpg` — File:Medicine aryballos Louvre CA1989-2183.jpg — Clinic Painter (eponymous vase) — Public domain — https://commons.wikimedia.org/wiki/File%3AMedicine_aryballos_Louvre_CA1989-2183.jpg
+- `06-diotima.jpg` — File:Simmler-Deotyma.jpg — Józef Simmler — Public domain — https://commons.wikimedia.org/wiki/File%3ASimmler-Deotyma.jpg
+- `06-mantineia.jpg` — File:Mantinia Ancient Theater.jpg — Apostolos Papageorgiou — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AMantinia_Ancient_Theater.jpg
+- `01-diver.jpg` — File:Fresco from the Tomb of the Diver, near Paestum, ca. 470 BCE, Paestum museum (15).jpg — Richard Mortel — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AFresco_from_the_Tomb_of_the_Diver%2C_near_Paestum%2C_ca._470_BCE%2C_Paestum_museum_%2815%29.jpg
+- `04-actor.jpg` — File:Actor slave Louvre CA265.jpg — 作者不详（Jastrow 摄影） — Public domain — https://commons.wikimedia.org/wiki/File%3AActor_slave_Louvre_CA265.jpg — 本站裁成上半身
+- `07-homer.jpg` — File:Homer British Museum.jpg — JW1805（摄影） — Public domain — https://commons.wikimedia.org/wiki/File%3AHomer_British_Museum.jpg
+- `08-feuerbach.jpg` — File:Plato's Symposium - Anselm Feuerbach - Google Cultural Institute.jpg — Anselm Feuerbach — Public domain — https://commons.wikimedia.org/wiki/File%3APlato%27s_Symposium_-_Anselm_Feuerbach_-_Google_Cultural_Institute.jpg
+- `08-silenus.jpg` — File:Statuette de Silène, Br 133 (7463543422).jpg — Carole Raddato from FRANKFURT, Germany — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AStatuette_de_Sil%C3%A8ne%2C_Br_133_%287463543422%29.jpg
+- `09-alcibiades.jpg` — File:Bust of a statesman and general (Known as Alcibiades).jpg — Livioandronico2013 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ABust_of_a_statesman_and_general_%28Known_as_Alcibiades%29.jpg
+- `09-potidaea.jpg` — File:Canova - Socrate difende Alcibiade alla battaglia di Potidea.jpg — Antonio Canova — Public domain — https://commons.wikimedia.org/wiki/File%3ACanova_-_Socrate_difende_Alcibiade_alla_battaglia_di_Potidea.jpg
+- `05-theatre.jpg` — File:Athen, Dionysostheater 2015-09.jpg — HerrAdams — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AAthen%2C_Dionysostheater_2015-09.jpg
+- `07-telesterion.jpg` — File:Archaeological Site of Eleusis - Telesterion 04.jpg — TimeTravelRome — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AArchaeological_Site_of_Eleusis_-_Telesterion_04.jpg
+- `04-aristophanes.jpg` — File:Bust of Aristophanes.jpg — Alexander Mayatsky — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ABust_of_Aristophanes.jpg
