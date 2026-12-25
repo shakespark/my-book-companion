@@ -1,0 +1,33 @@
+- `10-collar.jpg` — File:ServusCollare.jpg — Rabax63 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AServusCollare.jpg
+- `01-augustus.jpg` — File:Augustus from Prima Porta.jpg — Pablordas — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AAugustus_from_Prima_Porta.jpg
+- `01-sundial.jpg` — File:201005151447 NE CSM, Sonnenuhr, Kalkstein, 1. Jh.jpg — Hartmann Linge — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3A201005151447_NE_CSM%2C_Sonnenuhr%2C_Kalkstein%2C_1._Jh.jpg
+- `10-dougga.jpg` — File:Bardo(js)028(js) - mosaïque des échansons de Dougga.jpg — Jerzystrzelecki — CC BY 3.0 — https://commons.wikimedia.org/wiki/File%3ABardo%28js%29028%28js%29_-_mosa%C3%AFque_des_%C3%A9chansons_de_Dougga.jpg
+- `02-elephant.jpg` — File:Chargement éléphant.jpg — Codex — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AChargement_%C3%A9l%C3%A9phant.jpg
+- `02-pompey.jpg` — File:Pompey the Great, c. A.D. 30—50, Ny Carlsberg Glyptotek, Copenhagen (13647207644).jpg — Carole Raddato from FRANKFURT, Germany — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3APompey_the_Great%2C_c._A.D._30%E2%80%9450%2C_Ny_Carlsberg_Glyptotek%2C_Copenhagen_%2813647207644%29.jpg
+- `03-mensores.jpg` — File:Ostia-Mosaico Aula dei Mensores.jpg — Hyspaosines — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AOstia-Mosaico_Aula_dei_Mensores.jpg
+- `03-academy.jpg` — File:MANNapoli 124545 plato's academy mosaic.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AMANNapoli_124545_plato%27s_academy_mosaic.jpg
+- `04-papyrus.jpg` — File:Tesoro letterario di Ercolano p27.jpg — Giacomo Castrucci — Public domain — https://commons.wikimedia.org/wiki/File%3ATesoro_letterario_di_Ercolano_p27.jpg
+- `04-couple.jpg` — File:Pompeii-couple.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3APompeii-couple.jpg
+- `05-colosseum.jpg` — File:0 Colosseum - Rome 111001 (4).JPG — Jean-Pol GRANDMONT — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3A0_Colosseum_-_Rome_111001_%284%29.JPG
+- `05-gladiators.jpg` — File:Detail of Gladiator mosaic, a Secutor (left) fighting a Retiarus (right), Römerhalle, Bad Kreuznach, Germany (8197178992).jpg — Carole Raddato from FRANKFURT, Germany — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3ADetail_of_Gladiator_mosaic%2C_a_Secutor_%28left%29_fighting_a_Retiarus_%28right%29%2C_R%C3%B6merhalle%2C_Bad_Kreuznach%2C_Germany_%288197178992%29.jpg
+- `06-dice.jpg` — File:Pompeii - Osteria della Via di Mercurio - Dice Players.jpg — WolfgangRieger — Public domain — https://commons.wikimedia.org/wiki/File%3APompeii_-_Osteria_della_Via_di_Mercurio_-_Dice_Players.jpg
+- `07-ship.jpg` — File:Fresco fragment depicting a Roman freight ship, from Pompeii, Antiquarium of Boscoreale, Italy.jpg — Following Hadrian — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AFresco_fragment_depicting_a_Roman_freight_ship%2C_from_Pompeii%2C_Antiquarium_of_Boscoreale%2C_Italy.jpg
+- `08-strigil.jpg` — File:Ampolla de aceite y estrígil con mango de plata. Museo Arqueológico Nacional de Nápoles.jpg — Dorieo — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AAmpolla_de_aceite_y_estr%C3%ADgil_con_mango_de_plata._Museo_Arqueol%C3%B3gico_Nacional_de_N%C3%A1poles.jpg
+- `09-olive-mill.jpg` — File:Capernaum roman olive press by David Shankbone.jpg — David Shankbone — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ACapernaum_roman_olive_press_by_David_Shankbone.jpg
+- `07-baiae.jpg` — File:Baia Sight from Castello Aragonese.jpg — AlMare — CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File%3ABaia_Sight_from_Castello_Aragonese.jpg
+- `11-couple.jpg` — File:Freed slaves marry.jpg — Unknown Roman sculptor — Public domain — https://commons.wikimedia.org/wiki/File%3AFreed_slaves_marry.jpg
+- `11-unguentarium.jpg` — File:Roman glass unguentarium.jpg — Cyborian — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ARoman_glass_unguentarium.jpg
+- `12-plane-trees.jpg` — File:Platani (Platanus orientalis L.) nella Valle del Graziano a Villa Borghese, Roma.jpg — Albarubescens — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3APlatani_%28Platanus_orientalis_L.%29_nella_Valle_del_Graziano_a_Villa_Borghese%2C_Roma.jpg
+- `13-crypta.jpg` — File:Crypta Neapolitana – Parco Vergiliano a Napoli.jpg — Gianfranco Vitolo — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ACrypta_Neapolitana_%E2%80%93_Parco_Vergiliano_a_Napoli.jpg
+- `13-lamp.jpg` — File:Lampe à huile romaine à ailerons latéraux.jpg — 作者不详 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ALampe_%C3%A0_huile_romaine_%C3%A0_ailerons_lat%C3%A9raux.jpg
+- `12-oldman.jpg` — File:Patrizio Torlonia.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3APatrizio_Torlonia.jpg
+- `15-isis.jpg` — File:Fresco Isis Giminiana Musei Vaticani (inv, 79638).jpg — Joel Bellviure — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AFresco_Isis_Giminiana_Musei_Vaticani_%28inv%2C_79638%29.jpg
+- `14-instruments.jpg` — File:Ärztliche Instrumenten (RGM) 2.JPG — 作者不详 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3A%C3%84rztliche_Instrumenten_%28RGM%29_2.JPG
+- `14-iapyx.jpg` — File:Iapyx removing arrowhead from Aeneas.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AIapyx_removing_arrowhead_from_Aeneas.jpg （裁切：只留下半幅）
+- `15-port.jpg` — File:Stabiae - Port Scene - MAN.jpg — WolfgangRieger — Public domain — https://commons.wikimedia.org/wiki/File%3AStabiae_-_Port_Scene_-_MAN.jpg
+- `00-herm.jpg` — File:Duble herma of Socrates and Seneca Antikensammlung Berlin 07.jpg — Calidius — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ADuble_herma_of_Socrates_and_Seneca_Antikensammlung_Berlin_07.jpg
+- `00-nero.jpg` — File:Nero 1.JPG — cjh1452000 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ANero_1.JPG
+- `封面（source/img/cover.jpg，裁自这张）` — File:Seneca-berlinantikensammlung-2 copy.jpg — Calidius — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ASeneca-berlinantikensammlung-2_copy.jpg
+- `06-bread.jpg` — File:Ancient roman bread Pompeii Museum Boscoreale.jpg — Jebulon — CC0 — https://commons.wikimedia.org/wiki/File%3AAncient_roman_bread_Pompeii_Museum_Boscoreale.jpg
+- `09-scipio.jpg` — File:Escipión africano.JPG — Miguel Hermoso Cuesta — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AEscipi%C3%B3n_africano.JPG
+- `08-baths.jpg` — File:Terme del Foro (Forum Bath House), Pompeii (52786427884).jpg — Tracey Hind from Aups, France — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3ATerme_del_Foro_%28Forum_Bath_House%29%2C_Pompeii_%2852786427884%29.jpg

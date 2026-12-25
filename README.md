@@ -48,6 +48,7 @@ my_book_companion/
 | 会饮（Plato, Symposium），站上放英中对照全文 | `symposium/` · https://t.miaowuao.cn/symposium/ | `sy-` | 无（底本是 Perseus 的 Lamb 英译和 Burnet 希腊文，古腾堡的 Jowett 英译只作翻译对照） | 2026-12-24 上线：全文 9 页＋开读之前，骨架和流程照苏格拉底之死；少年爱照实译，背景卡讲清风俗和今天为什么不能接受；不设分界线，不接词本 |
 | 蜡烛的故事（Michael Faraday, The Chemical History of a Candle），站上放英中对照全文 | `candle/` · https://t.miaowuao.cn/candle/ | `cd-` | 无（底本是古腾堡 #14474，插图取自 Wikisource） | 2026-12-25 上线：六讲＋附录《铂》，14 页＋开读之前；每个实验拆成「做了 / 看到 / 说明」，8 个能点的小演示，20 个在家小实验汇总在 `home.html`；不设分界线，不接词本 |
 | 蒙田随笔（Michel de Montaigne, Essais）选本，站上放英中对照全文 | `montaigne/` · https://t.miaowuao.cn/montaigne/ | `mt-` | 无（英文底本是古腾堡 #3600 Cotton 译本，法文核对用法文维基文库的「波尔多本」） | 2026-12-25 上线：选十二篇，一篇一页＋开读之前；换话题处插路标，读完有「他是怎么绕过来的」和「他搬来的故事」；不设分界线，不接词本 |
+| 塞涅卡（Seneca）选本：《论生命之短暂》全文＋十五封《致路奇利乌斯书信》，站上放英中对照全文 | `seneca/` · https://t.miaowuao.cn/seneca/ | `sn-` | 无（英文底本：短论 Stewart 1889，古腾堡 #64576；书信 Gummere 1917/1920，英文维基文库；拉丁文核对用 The Latin Library） | 2026-12-25 上线：15 篇＋开读之前，一篇一页，带英文词条，接词本 |
 
 ## 新增一本书
 
