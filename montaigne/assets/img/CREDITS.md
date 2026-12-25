@@ -1,0 +1,25 @@
+- `05-dreux.jpg` — File:2eme chargeDreux.jpg — Jean Perrissin — Public domain — https://commons.wikimedia.org/wiki/File%3A2eme_chargeDreux.jpg
+- `01-bordeaux-copy.jpg` — File:Montaigne Essais Manuscript.jpg — Michel de Montaigne — Public domain — https://commons.wikimedia.org/wiki/File%3AMontaigne_Essais_Manuscript.jpg
+- `01-au-lecteur.jpg` — File:Essais-Au lecteur.jpg — Montaigne . — Public domain — https://commons.wikimedia.org/wiki/File%3AEssais-Au_lecteur.jpg
+- `02-francis.jpg` — File:Francis1-1.jpg — Jean Clouet — Public domain — https://commons.wikimedia.org/wiki/File%3AFrancis1-1.jpg
+- `02-sforza.jpg` — File:Portrait of Francesco II Sforza - copy from Titian.jpg — Anonymous Unknown author - copy after Titian — Public domain — https://commons.wikimedia.org/wiki/File%3APortrait_of_Francesco_II_Sforza_-_copy_from_Titian.jpg
+- `06-because.jpg`（裁自书页上部） — File:Montaigne Essais Manuscript.jpg — Michel de Montaigne — Public domain — https://commons.wikimedia.org/wiki/File%3AMontaigne_Essais_Manuscript.jpg
+- `03-royal-touch.jpg` — File:Henri IV touche les escrouelles.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AHenri_IV_touche_les_escrouelles.jpg
+- `03-apothecary.jpg` — File:Apotheker-1568.png — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AApotheker-1568.png
+- `04-ploughman.jpg` — File:Holbein Danse Macabre 38.jpg — Hans Holbein the Younger — Public domain — https://commons.wikimedia.org/wiki/File%3AHolbein_Danse_Macabre_38.jpg
+- `04-skeleton-mosaic.jpg` — File:Skeleton mosaic MAN Naples Inv 9978.jpg — User:MatthiasKabel — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ASkeleton_mosaic_MAN_Naples_Inv_9978.jpg
+- `06-house.jpg` — File:Maison La Boëtie Sarlat.jpg — Jebulon — CC0 — https://commons.wikimedia.org/wiki/File%3AMaison_La_Bo%C3%ABtie_Sarlat.jpg
+- `07-tower.jpg` — File:Château de Montaigne - tower - view from garden (26893799546).jpg — Jacques Bodin — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ACh%C3%A2teau_de_Montaigne_-_tower_-_view_from_garden_%2826893799546%29.jpg
+- `07-inscription.jpg` — File:Château de Montaigne - tower - interior - inscription of 1571 (26893836296).jpg — Jacques Bodin — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ACh%C3%A2teau_de_Montaigne_-_tower_-_interior_-_inscription_of_1571_%2826893836296%29.jpg
+- `08-awakening.jpg` — File:L'enfance de Montaigne.jpg — Pierre-Nolasque Bergeret (1782-1863) — Public domain — https://commons.wikimedia.org/wiki/File%3AL%27enfance_de_Montaigne.jpg
+- `08-ass-at-school.jpg` — File:Bruegel - Ezel op school.png — Pieter van der Heyden / After Pieter Bruegel the Elder — Public domain — https://commons.wikimedia.org/wiki/File%3ABruegel_-_Ezel_op_school.png
+- `09-rouen.jpg` — File:Brazilian ball for Henry II in Rouen October 1 1550.jpg — Anonymous French painter — Public domain — https://commons.wikimedia.org/wiki/File%3ABrazilian_ball_for_Henry_II_in_Rouen_October_1_1550.jpg
+- `09-village.jpg` — File:Hans Staden - aldeia indígena.jpg — Hans Staden — Public domain — https://commons.wikimedia.org/wiki/File%3AHans_Staden_-_aldeia_ind%C3%ADgena.jpg
+- `10-catte.jpg` — File:'Of the Catte' Wellcome L0074604.jpg — 作者不详 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3A%27Of_the_Catte%27_Wellcome_L0074604.jpg
+- `10-motto.jpg` — File:Montaignes Motto.png — Michel de Montaigne — Public domain — https://commons.wikimedia.org/wiki/File%3AMontaignes_Motto.png
+- `11-coras.jpg` — File:Thumbnail (5).jpg — 作者不详 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AThumbnail_%285%29.jpg
+- `12-quesnel.jpg` — File:Montaigne - François Quesnel.jpg — François Quesnel — Public domain — https://commons.wikimedia.org/wiki/File%3AMontaigne_-_Fran%C3%A7ois_Quesnel.jpg
+- `00-portrait.jpg` — File:Montaigne 1590 - portrait anonyme.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AMontaigne_1590_-_portrait_anonyme.jpg
+- `00-portrait-1570s.jpg` — File:Michel de Montaigne.png — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AMichel_de_Montaigne.png
+- `11-witches.jpg` — File:Ulrich Molitor Von den Unholden Wettermachen.jpg — J. Otmar — Public domain — https://commons.wikimedia.org/wiki/File%3AUlrich_Molitor_Von_den_Unholden_Wettermachen.jpg
+- `12-stone-tool.jpg` — File:Lithotomy dilator with fenestrated blades, 16th century type. Wellcome L0011385.jpg — 作者不详 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3ALithotomy_dilator_with_fenestrated_blades%2C_16th_century_type._Wellcome_L0011385.jpg
