@@ -68,6 +68,7 @@
 
 - 写 `AUTHORING.md`：开头一句「公共部分见 `~/tutorials-deploy/AUTHORING-COMMON.md`」，然后填它的参数表，再写这本书的差异。
 - 从最像的老站复制骨架：`index.html`、`assets/style.css`、共享脚本、`chapters.js`、`recap.html`、`tools/lint.py`。
+- 页面里的图都要写宽高，不然懒加载时跳转会偏几屏：加了图就在书目录里跑 `python3 -I ../_tools/imgsize.py chapters/*.html`（首页有图也带上），图的样式要有 `height: auto`。
 - 共享脚本改名成 `<前缀>.js`，里面的 localStorage 前缀全部换掉。
 - 页脚要有备案号；共享脚本末尾要有加载 `/_home/sync.js` 的那一行。
 - **阅读包**：写 `tools/pack.sh <页>`，里面调 `python3 -I ../_tools/pack.py --out <目录> <条目>…`（用法见脚本开头），把这一页的作者要读的东西切成小份：
