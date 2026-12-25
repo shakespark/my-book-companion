@@ -127,7 +127,7 @@
 
 **I. 接入和上线**（B 里没拿到授权的话，每一步先问）：
 
-- 首页卡片：在 `~/tutorials-home/index.html` 复制一个 `.tut` 块，`data-progress="<前缀>-done-:<页数>"`，`data-shelf="<分类>"`、`data-pitch="<新书台推荐卡上的一句话>"`；封面从 `source/calibre/cover.jpg` 缩到宽 300px，存成 `~/tutorials-home/covers/<目录名>.jpg`（见 `tutorials-home/README.md`）。
+- 首页卡片：在 `~/tutorials-home/index.html` 复制一个 `.tut` 块，`data-progress="<前缀>-done-:<页数>"`，`data-shelf="<分类>"`、`data-pitch="<新书台推荐卡上的一句话>"`；封面从 `source/calibre/cover.jpg` 缩到宽 300px，存成 `~/tutorials-home/covers/<目录名>.jpg`（见 `tutorials-home/README.md`），再跑 `python3 -I _tools/cover_size.py` 把封面宽高填进卡片。
 - 同步白名单：把前缀加进 `~/tutorials-home/sync.js` 的 `PREFIXES` 和 `~/tutorials-deploy/sync/sync_server.py` 的 `KEY_RE`，后者用 `scripts/sync-apply.sh` 推到服务器。
   **服务器先推**（一个不认识的键整次拒收），再推 `tutorials-home`；`sync-apply.sh` 被自动模式拦就请用户 `! sh ~/tutorials-deploy/scripts/sync-apply.sh`。两个仓库别同时推（rrsync 撞锁），等前一个部署跑完。
 - 英文伴读还要接词本：改 `~/tutorials-home/words.html` 的 `BOOKS`，以及 `words.html`、`index.html` 里匹配前缀的两个正则。
