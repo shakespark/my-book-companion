@@ -22,5 +22,6 @@
 - **全文块**由 `python3 -I tools/gen_text.py <页>` 从 `text/zh/<页>.txt`、`text/marks/<页>.txt` 和 `source/text/` 生成，不手改；改了译文或路标就重跑（会改 `assets/chapters.js`，只由主编跑）。
 - 译文流程：`tools/TRANSLATE.md` → `tools/TR-REVIEW.md`，译名表 `GLOSSARY.md`，英译委婉处和底本不同处 `source/tables/<页>.txt`。
 - 每页三项检查：`python3 -I tools/lint.py chapters/<页>.html`、`python3 -I tools/overlap.py chapters/<页>.html`、`node tools/check.mjs chapters/<页>.html`。进度 `sh tools/status.sh`，看节 `python3 -I tools/peek.py`。
+- 页面里的图片都要写宽高（懒加载时先占住地方，点段号才跳得准）：加了图就跑 `python3 -I tools/imgsize.py chapters/*.html`。
 
 进度和待办在 `NEXT_STEPS.md`。
