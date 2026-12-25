@@ -28,3 +28,5 @@
 - `6b-goldfish.jpg` — File:Kazuend 2015-07-14 (Unsplash AFp6M-Cj0Kk).jpg — kazuend kazuend — CC0 — https://commons.wikimedia.org/wiki/File%3AKazuend_2015-07-14_%28Unsplash_AFp6M-Cj0Kk%29.jpg
 - `7a-nugget.jpg` — File:Platinum nuggets.jpg — Aram Dulyan ( User:Aramgutang ) — Public domain — https://commons.wikimedia.org/wiki/File%3APlatinum_nuggets.jpg
 - `source/img/cover.jpg`（封面）裁自 1a-ri-lecture 的同一幅画，公有领域
+- `3a-ice-valve.jpg` — File:AbsperrVentilBruch.JPG — StromBer at German Wikipedia — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AAbsperrVentilBruch.JPG
+- `7b-metre-alloy.jpg` — File:Metre alloy.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AMetre_alloy.jpg
