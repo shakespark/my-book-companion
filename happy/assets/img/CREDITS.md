@@ -1,0 +1,37 @@
+- `06-peacock.jpg` — File:Carl Moser Radschlagender Pfau 1922.jpg — Carl Moser — Public domain — https://commons.wikimedia.org/wiki/File%3ACarl_Moser_Radschlagender_Pfau_1922.jpg
+- `06-window.jpg` — File:Emil Mayer 029.jpg — Emil Mayer — Public domain — https://commons.wikimedia.org/wiki/File%3AEmil_Mayer_029.jpg
+- `00-russell1929.jpg` — File:Bertrand Russell at Cal Tech.jpg — Los Angeles Times — CC BY 4.0 — https://commons.wikimedia.org/wiki/File%3ABertrand_Russell_at_Cal_Tech.jpg
+- `00-beacon.jpg` — File:Beacon School.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3ABeacon_School.jpg
+- `01-russell1876.jpg` — File:Bertrand Russell in 1876.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3ABertrand_Russell_in_1876.jpg
+- `01-whitman.jpg` — File:Walt Whitman - George Collins Cox.jpg — George Collins Cox / Adam Cuerden — Public domain — https://commons.wikimedia.org/wiki/File%3AWalt_Whitman_-_George_Collins_Cox.jpg
+- `02-byron.jpg` — File:Byron 1813 by Phillips.jpg — Thomas Phillips — Public domain — https://commons.wikimedia.org/wiki/File%3AByron_1813_by_Phillips.jpg
+- `02-solomon.jpg` — File:087.King Solomon in Old Age.jpg — Gustave Doré — Public domain — https://commons.wikimedia.org/wiki/File%3A087.King_Solomon_in_Old_Age.jpg
+- `01-pembroke.jpg` — File:Pembroke Lodge in Richmond Park - geograph.org.uk - 5289012.jpg — Steve Daniels — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3APembroke_Lodge_in_Richmond_Park_-_geograph.org.uk_-_5289012.jpg
+- `02-krutch.jpg` — File:Joseph Wood Krutch (1893–1970).png — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AJoseph_Wood_Krutch_%281893%E2%80%931970%29.png
+- `03-crash.jpg` — File:Crowds gathering outside New York Stock Exchange (2).jpg — Associated Press — Public domain — https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%282%29.jpg
+- `03-office.jpg` — File:AHW Rudolf Lauche AG Direktorenzimmer Leipzig 1920.jpg — Atelier Hermann Walter Bernhard Müller (* 1860; † 1930) Karl Walter (* 1877; † 1 — Public domain — https://commons.wikimedia.org/wiki/File%3AAHW_Rudolf_Lauche_AG_Direktorenzimmer_Leipzig_1920.jpg
+- `04-cinema.jpg` — File:Audience in Kino-Palatsi cinema in Helsinki in 1930.jpg — Daniel Atelier — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AAudience_in_Kino-Palatsi_cinema_in_Helsinki_in_1930.jpg
+- `04-evening.jpg` — File:An Evening at Home from McGuffey’s Second Reader.png — Unknown engraver — Public domain — https://commons.wikimedia.org/wiki/File%3AAn_Evening_at_Home_from_McGuffey%E2%80%99s_Second_Reader.png
+- `06-store.jpg` — File:Bourne & Hollingsworth photo.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3ABourne_%26_Hollingsworth_photo.jpg
+- `05-typists.jpg` — File:AHW Schreibbuero Leipzig um 1930.jpg — Atelier Hermann Walter Bernhard Müller (* 1860; † 1930) Karl Walter (* 1877; † 1 — Public domain — https://commons.wikimedia.org/wiki/File%3AAHW_Schreibbuero_Leipzig_um_1930.jpg
+- `07-prayer.jpg` — File:Barber suspense.jpg — Charles Burton Barber — Public domain — https://commons.wikimedia.org/wiki/File%3ABarber_suspense.jpg
+- `09-fuseli.jpg` — File:George Henry Harlow - Henry Fuseli - Google Art Project.jpg — George Henry Harlow — Public domain — https://commons.wikimedia.org/wiki/File%3AGeorge_Henry_Harlow_-_Henry_Fuseli_-_Google_Art_Project.jpg
+- `08-pudding.jpg` — File:Caricature gillray plumpudding.jpg — James Gillray — Public domain — https://commons.wikimedia.org/wiki/File%3ACaricature_gillray_plumpudding.jpg
+- `09-brontes.jpg` — File:Painting of Brontë sisters.png — Branwell Brontë — Public domain — https://commons.wikimedia.org/wiki/File%3APainting_of_Bront%C3%AB_sisters.png
+- `09-blake.jpg` — File:William Blake by Thomas Phillips.jpg — Thomas Phillips — Public domain — https://commons.wikimedia.org/wiki/File%3AWilliam_Blake_by_Thomas_Phillips.jpg
+- `10-stamps.jpg` — File:François Barraud Le Philatéliste 1929.jpg — François Barraud — Public domain — https://commons.wikimedia.org/wiki/File%3AFran%C3%A7ois_Barraud_Le_Philat%C3%A9liste_1929.jpg
+- `10-lab.jpg` — File:Sir Ernest Rutherfords laboratory, early 20th century. (9660575343).jpg — Science Museum London / Science and Society Picture Library — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3ASir_Ernest_Rutherfords_laboratory%2C_early_20th_century._%289660575343%29.jpg
+- `11-holmes.jpg` — File:SH BLUE-01.png — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3ASH_BLUE-01.png
+- `11-strawberries.jpg` — File:Phillips(1804) p669 - Covent Garden - Strawberries.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3APhillips%281804%29_p669_-_Covent_Garden_-_Strawberries.jpg
+- `11-borrow.jpg` — File:George Borrow by Henry Wyndham Phillips.jpg — Henry Wyndham Phillips — Public domain — https://commons.wikimedia.org/wiki/File%3AGeorge_Borrow_by_Henry_Wyndham_Phillips.jpg
+- `13-children.jpg` — File:Bertrand Russell with his children.jpg — Lady Ottoline Morrell — Public domain — https://commons.wikimedia.org/wiki/File%3ABertrand_Russell_with_his_children.jpg
+- `12-john.jpg` — File:Bertrand Russell with his son John Conrad.jpg — Lady Ottoline Morrell — Public domain — https://commons.wikimedia.org/wiki/File%3ABertrand_Russell_with_his_son_John_Conrad.jpg
+- `12-cassatt.jpg` — File:1996.48.511 Mary Cassatt "Gardner Held by His Mother".jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3A1996.48.511_Mary_Cassatt_%22Gardner_Held_by_His_Mother%22.jpg
+- `14-ford.jpg` — File:Ford Motor Company assembly line.jpg — Literary Digest 1928-01-07 Henry Ford Interview / Photographer unknown — Public domain — https://commons.wikimedia.org/wiki/File%3AFord_Motor_Company_assembly_line.jpg
+- `14-wren.jpg` — File:Christopher Wren by Godfrey Kneller 1711.jpg — Godfrey Kneller — Public domain — https://commons.wikimedia.org/wiki/File%3AChristopher_Wren_by_Godfrey_Kneller_1711.jpg
+- `15-moon.jpg` — File:Astronomie, Verenigde Staten van Amerika, SFA002028066.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AAstronomie%2C_Verenigde_Staten_van_Amerika%2C_SFA002028066.jpg
+- `15-chess.jpg` — File:'Nearing the end'. Oil on canvas. Signed and dated 'FM Bennett 1922' (lower right).jpg — Frank Moss Bennett — Public domain — https://commons.wikimedia.org/wiki/File%3A%27Nearing_the_end%27._Oil_on_canvas._Signed_and_dated_%27FM_Bennett_1922%27_%28lower_right%29.jpg
+- `17-russell1954.jpg` — File:Bertrand Russell 1954.jpg — Unknown (Mondadori Publishers) — Public domain — https://commons.wikimedia.org/wiki/File%3ABertrand_Russell_1954.jpg
+- `cover.jpg`（封面，裁切） — File:Bertrand Russell in 1936.jpg — Bassano Ltd — Public domain — https://commons.wikimedia.org/wiki/File%3ABertrand_Russell_in_1936.jpg
+- `16-umbrella.jpg` — File:Filling an umbrella with mud - The Tricks of Naughty Boys (1900), page 6b - BL.jpg — Lothar Meggendorfer — CC0 — https://commons.wikimedia.org/wiki/File%3AFilling_an_umbrella_with_mud_-_The_Tricks_of_Naughty_Boys_%281900%29%2C_page_6b_-_BL.jpg
+- `16-station.jpg` — File:Bundesarchiv Bild 183-H25730, München, Schalterhalle des Hauptbahnhofs.jpg — 作者不详 — CC BY-SA 3.0 de — https://commons.wikimedia.org/wiki/File%3ABundesarchiv_Bild_183-H25730%2C_M%C3%BCnchen%2C_Schalterhalle_des_Hauptbahnhofs.jpg
