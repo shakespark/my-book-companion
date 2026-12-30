@@ -1,0 +1,66 @@
+- `00-louis16.jpg` — illus-003-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `00-thomson.jpg` — illus-005-red.jpg — J. Thomson 刻，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `01-milkstreet.jpg` — illus-006-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `02-courant.jpg` — 062-red.jpg — 原件翻拍，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `02-carrier.jpg` — illus-007-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `02-sailboat.jpg` — illus-008-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `03-rain.jpg` — illus-009-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `03-door.jpg` — illus-010-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `04-journeymen.jpg` — illus-011-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `05-walks.jpg` — illus-012-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `06-letter.jpg` — illus-013-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `06-press.jpg` — illus-014-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `07-store.jpg` — illus-015-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `07-atwork.jpg` — illus-016-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `07-gazette.jpg` — 028-red.jpg — 原件翻拍，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `08-wheelbarrow.jpg` — illus-018-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `09-grindstone.jpg` — illus-020-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `10-june1736.jpg` — 209-june.jpg — 原件翻拍，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `10-july1736.jpg` — 210-july.jpg — 原件翻拍，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `10-brothers.jpg` — illus-021-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `11-fire.jpg` — illus-022-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `12-flag.jpg` — illus-023-red.jpg — 线描（不是照片），1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `12-sentry.jpg` — illus-024-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `13-indians.jpg` — illus-025-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `13-sweeper.jpg` — illus-026-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `15-street.jpg` — illus-028-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `16-braddock.jpg` — illus-029-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `17-march.jpg` — illus-030-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `17-axes.jpg` — illus-031-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `18-copley.jpg` — illus-032-red.jpg — 线描（不是照片），1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `18-kite.jpg` — illus-037-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `19-ship.jpg` — illus-034-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `19-meeting.jpg` — illus-035-red.jpg — E. Boyd Smith 绘，1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `19-medal.jpg` — illus-036-red.jpg — 线描（不是照片），1916 年版《自传》插图，公有领域，Project Gutenberg #20203 — https://www.gutenberg.org/ebooks/20203
+- `02-spectator.jpg` — File:Page 1 of The Spectator, (London, 1712-17), no. 81; Sat., June 2, 1711 LCCN2003654665.jpg — Miscellaneous Items in High Demand, PPOC, Library of Congress — Public domain — https://commons.wikimedia.org/wiki/File%3APage_1_of_The_Spectator%2C_%28London%2C_1712-17%29%2C_no._81%3B_Sat.%2C_June_2%2C_1711_LCCN2003654665.jpg
+- `00-duplessis.jpg` — File:Benjamin Franklin (1706–1790) MET DP312881.jpg — Joseph-Siffred Duplessis — CC0 — https://commons.wikimedia.org/wiki/File%3ABenjamin_Franklin_%281706%E2%80%931790%29_MET_DP312881.jpg
+- `07-feke.jpg` — File:Benjamin Franklin Robert Feke.jpg — Robert Feke — Public domain — https://commons.wikimedia.org/wiki/File%3ABenjamin_Franklin_Robert_Feke.jpg
+- `07-money.jpg` — File:US-Colonial (PA-115)-Pennsylvania-18 Jun 1764.jpg — Benjamin Franklin and David Hall (printers) — Public domain — https://commons.wikimedia.org/wiki/File%3AUS-Colonial_%28PA-115%29-Pennsylvania-18_Jun_1764.jpg
+- `12-stove.jpg` — File:Account of the new invented Pennsylvania fire-places by Benjamin Franklin.jpg — Benjamin Franklin — Public domain — https://commons.wikimedia.org/wiki/File%3AAccount_of_the_new_invented_Pennsylvania_fire-places_by_Benjamin_Franklin.jpg
+- `14-joinordie.jpg` — File:Benjamin Franklin - Join or Die.jpg — Benjamin Franklin — Public domain — https://commons.wikimedia.org/wiki/File%3ABenjamin_Franklin_-_Join_or_Die.jpg
+- `18-west.jpg` — File:Benjamin West, English (born America) - Benjamin Franklin Drawing Electricity from the Sky - Google Art Project.jpg — Benjamin West — Public domain — https://commons.wikimedia.org/wiki/File%3ABenjamin_West%2C_English_%28born_America%29_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_-_Google_Art_Project.jpg
+- `18-tube.jpg` — File:Benjamin Franklin's static electricity tube (Collinson tube), maker unknown, London, c. 1747 - DSC06567.JPG — Daderot — Public domain — https://commons.wikimedia.org/wiki/File%3ABenjamin_Franklin%27s_static_electricity_tube_%28Collinson_tube%29%2C_maker_unknown%2C_London%2C_c._1747_-_DSC06567.JPG
+- `19-wilson.jpg` — File:Benjamin Franklin 1759.jpg — Benjamin Wilson — Public domain — https://commons.wikimedia.org/wiki/File%3ABenjamin_Franklin_1759.jpg
+- `10-almanack1733.jpg` — File:Poor Richard's Almanac, 1733, cover.jpg — Benjamin Franklin — Public domain — https://commons.wikimedia.org/wiki/File%3APoor_Richard%27s_Almanac%2C_1733%2C_cover.jpg
+- `01-obelisk.jpg` — File:Boston Granary Burying Ground 13 Franklin Obelisk.jpg — Miguel Hermoso Cuesta — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ABoston_Granary_Burying_Ground_13_Franklin_Obelisk.jpg
+- `02-dogood.jpg` — File:Silence Dogwood Essay in the New England Courant, April 16, 1722.jpg — New England Courant, April 16, 1722 — Public domain — https://commons.wikimedia.org/wiki/File%3ASilence_Dogwood_Essay_in_the_New_England_Courant%2C_April_16%2C_1722.jpg
+- `03-deborah.jpg` — File:Deborah Read Franklin.jpg — Attributed to Benjamin Wilson — Public domain — https://commons.wikimedia.org/wiki/File%3ADeborah_Read_Franklin.jpg
+- `04-mather.jpg` — File:Peter Pelham, Cotton Mather, 1727, NGA 146700.jpg — Peter Pelham — CC0 — https://commons.wikimedia.org/wiki/File%3APeter_Pelham%2C_Cotton_Mather%2C_1727%2C_NGA_146700.jpg
+- `01-bonnermap.jpg` — File:The town of Boston in New England (2674664191).jpg — http://maps.bpl.org — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AThe_town_of_Boston_in_New_England_%282674664191%29.jpg
+- `05-pope.jpg` — File:Alexander Pope portrait painting.jpg — Godfrey Kneller — Public domain — https://commons.wikimedia.org/wiki/File%3AAlexander_Pope_portrait_painting.jpg
+- `06-sloane.jpg` — File:Stephen Slaughter (1697-1765) - Sir Hans Sloane, Bt - NPG 569 - National Portrait Gallery.jpg — Stephen Slaughter — Public domain — https://commons.wikimedia.org/wiki/File%3AStephen_Slaughter_%281697-1765%29_-_Sir_Hans_Sloane%2C_Bt_-_NPG_569_-_National_Portrait_Gallery.jpg
+- `11-whitefield.jpg` — File:George Whitefield by John Russell.jpg — John Russell — Public domain — https://commons.wikimedia.org/wiki/File%3AGeorge_Whitefield_by_John_Russell.jpg
+- `05-map.jpg` — File:1752 ( 1850 ) Scull ^ Heap Map of Philadelphia ^ Environs (first view of Phillidelphia State House) - Geographicus - Philadelphia-sculllobach-1850.jpg — http://www.geographicus.com/mm5/cartographers/scull.txt — Public domain — https://commons.wikimedia.org/wiki/File%3A1752_%28_1850_%29_Scull_%5E_Heap_Map_of_Philadelphia_%5E_Environs_%28first_view_of_Phillidelphia_State_House%29_-_Geographicus_-_Philadelphia-sculllobach-1850.jpg
+- `03-prospect.jpg` — File:An east prospect of the city of Philadelphia (NYPL Hades-118216-53921).tif — Scan by NYPL — Public domain — https://commons.wikimedia.org/wiki/File%3AAn_east_prospect_of_the_city_of_Philadelphia_%28NYPL_Hades-118216-53921%29.tif
+- `08-libraryhall.jpg` — File:Library and Surgeons Hall, in Fifth Street, Philadelphia LCCN2002718882.jpg — Miscellaneous Items in High Demand, PPOC, Library of Congress — Public domain — https://commons.wikimedia.org/wiki/File%3ALibrary_and_Surgeons_Hall%2C_in_Fifth_Street%2C_Philadelphia_LCCN2002718882.jpg
+- `13-hospital.jpg` — File:1755 the Pennsylvania Hospital) - R. Scot del. & sc LCCN2016652467.jpg — Scot, Robert, 1744?-1823, engraver — Public domain — https://commons.wikimedia.org/wiki/File%3A1755_the_Pennsylvania_Hospital%29_-_R._Scot_del._%26_sc_LCCN2016652467.jpg
+- `15-morris.jpg` — File:Robert Hunter Morris, Governor of Pennsylvania.jpg — Unknown artist Unknown artist — Public domain — https://commons.wikimedia.org/wiki/File%3ARobert_Hunter_Morris%2C_Governor_of_Pennsylvania.jpg
+- `16-defeat.jpg` — File:Defeat of General Braddock, in the French and Indian War, in Virginia in 1755 - John Andrew, sc. LCCN2006691550.jpg — Andrew, John, 1815-1870, engraver — Public domain — https://commons.wikimedia.org/wiki/File%3ADefeat_of_General_Braddock%2C_in_the_French_and_Indian_War%2C_in_Virginia_in_1755_-_John_Andrew%2C_sc._LCCN2006691550.jpg
+- `16-conestoga.jpg` — File:Conestoga Wagon 1883.jpg — Photo Ad Meskens of painting by Newbold Hough Trotter (1827-1898) — Public domain — https://commons.wikimedia.org/wiki/File%3AConestoga_Wagon_1883.jpg
+- `19-loudoun.jpg` — File:John Campbell, 4th Earl of Loudoun, 1747.jpg — Allan Ramsay (1713–1784) — Public domain — https://commons.wikimedia.org/wiki/File%3AJohn_Campbell%2C_4th_Earl_of_Loudoun%2C_1747.jpg
+- `16-routemap.jpg` — File:A history of Pennsylvania (1913) (14597315100).jpg — Internet Archive Book Images — No restrictions — https://commons.wikimedia.org/wiki/File%3AA_history_of_Pennsylvania_%281913%29_%2814597315100%29.jpg
+- `11-statehouse.jpg` — File:1752 ( 1850 ) Scull ^ Heap Map of Philadelphia ^ Environs (first view of Phillidelphia State House) - Geographicus - Philadelphia-sculllobach-1850.jpg — http://www.geographicus.com/mm5/cartographers/scull.txt — Public domain — https://commons.wikimedia.org/wiki/File%3A1752_%28_1850_%29_Scull_%5E_Heap_Map_of_Philadelphia_%5E_Environs_%28first_view_of_Phillidelphia_State_House%29_-_Geographicus_-_Philadelphia-sculllobach-1850.jpg
+- `18-title1751.jpg` — File:Experiments 1751 color.jpg — E. Cave - printer — Public domain — https://commons.wikimedia.org/wiki/File%3AExperiments_1751_color.jpg
+- `19-william.jpg` — File:William Franklin painting attributed to Mather Brown.jpg — Attributed to Mather Brown — Public domain — https://commons.wikimedia.org/wiki/File%3AWilliam_Franklin_painting_attributed_to_Mather_Brown.jpg
+- `14-albany.jpg` — File:Flickr - USCapitol - The Albany Congress, 1754.jpg — USCapitol — Public domain — https://commons.wikimedia.org/wiki/File%3AFlickr_-_USCapitol_-_The_Albany_Congress%2C_1754.jpg
+- `15-penn.jpg` — File:Thomas Penn Esqr.tif — Martin, from a painting by Davis of 1751 — Public domain — https://commons.wikimedia.org/wiki/File%3AThomas_Penn_Esqr.tif
