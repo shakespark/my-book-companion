@@ -1,0 +1,46 @@
+# 法文自然段	法文里的几个词	提醒的话（印在 source/fr/NN.txt 那一段末尾，给译者和审读看）
+V48	Donnant donnant, partant quittes	英译漏了这一句（一手交钱一手交货，两清）。
+V83	Je pourrais lutter sur ce terrain	英译漏了这一句（在这一点上我本可以争一争）。
+V130	qui depuis... mais alors...	英译漏了括号后半：迪潘后来自己也变了（嘲讽的半句话，引的是名句腔）。
+V173	J'ai dit ailleurs: l'inconséquence	英译漏了这一句起的两句（不一贯是荒谬的界限，也是荒谬的证据）。
+V213	pour ne voir que les produits eux-mêmes	英译漏了这半句：只看产品本身，它们才是借贷真正借出去的东西。
+V287	des rentes sur l'État, des actions industrielles	英译漏了这两样：国债、工业股票。
+P24	vous avez un _motif complet_	英译漏了这半句：别的垄断者只给了你们「半个理由」，我们给的是「整个理由」。没有它，后面的等式看不懂。
+L53	selon la proposition de M. Mimerel	英译漏了「照米默雷尔先生的提议」。
+L121	Leurs mercures	英译改写了主语：法文是「他们的墨丘利们（掌管发明的神官）」，前面这一小句英译没有译出。
+L169	(Suit l'idylle.)	英译漏了巴斯夏自己加的这句插话（下面接着是田园诗）。
+M6	l'amour de votre mie	英译改了意思：法文问的是「蒙多抢走了你心上人的爱？」，不是「骗了你」；「mie」是心上人。
+M7	quant à ma mie, jamais	英译改了意思：法文是「至于我的心上人，从来没有半点污点……」，不是「至于蒙多」。
+M13	tout ce que le développement de nos facultés	英译漏了这一项：人的才能发展起来，能给身体和头脑的一切。
+M29	La responsabilité est déplacée	英译没漏这一句，但把它并进了哨兵的喊话。法文哨兵只喊一声「哎哟！」，「责任挪了位」是 F 自己的话。
+C4	C'est l'oeuf de Colomb	英译把这一段缩成了一句：答案说出来以后人人觉得早就知道，这是「哥伦布的鸡蛋」。前面从「Distinguons」起都没有译。
+C43	c'est proclamer que le prêt doit être gratuit	英译漏了这半句：等于宣布借东西必须白借。
+C88	De manière ou d'autre, il faut	英译漏了这一句（不管怎样，刨子得好好地回到我手里）。
+M13	des ailes aux amis	英译漏了这一项：给聚到一起的朋友添上翅膀。
+M22	je ne me suis jamais morfondu	英译漏了这半句：B 说自己从没为政治经济学费过神。
+M144	de l'altération des monnaies	英译漏了这一项：降低钱币成色。
+M152	la remise de plusieurs impôts	英译意思反了：法文是减免好几种税，不是重新征收（re-imposition）。
+C19	Ici je ne discute ni ne réfute	英译漏了这半句：我在这里不争论也不反驳，只是引用。
+C20	Il ne peut pas exister un homme	英译意思反了：法文是世上不会有人看不出这个问题多要紧，不是没有人看得出。
+C59	je défie qu'on ose soutenir	英译意思反了，漏了「不」：法文是谁敢说这里头不是服务换服务。后面的 without injustice，法文是「否则就是不公」。
+C90	Je ne puis te céder tout cela	英译漏了这一句：我不能把这些都白白让给你。
+C105	soit l'employer à son usage	英译漏了这半句：或者留着自己用。后面的「后一个办法」指的是再借出去。
+C129	quatre-vingt-dix travailleurs	英译数错了：eighty 应为九十（十个有粮的加九十个干活的，正好一百）。
+L65	C'est trop inique, c'est trop absurde	英译漏了开头这一句：这太不公道，也太荒唐。
+L221	s'il se charge de fournir à tous les ouvriers	英译漏了这一项：答应给所有工人提供生产工具，而又办不到。
+E37	Les prestations	英译漏了这一项：修路的劳役（prestations，乡镇居民每年要出的几天工，可以折钱）。
+L254	leur phalanstère	英译漏了这一项：法伦斯泰尔（傅立叶设想的理想村）。
+V6	De tels accidents font aller l'industrie	英译漏了这一句：这种事故能让工商业转起来。1.6 要驳的正是它。
+V23	et dépenser cent millions	英译漏了这半句：还要花一亿法郎。
+V39	c'est une rosée fécondante	英译漏了这个比方：税是一场滋润的露水。2.11 的雨接的就是它。后面的 inexhaustible stream，法文是「没完没了」。
+V40	comme Basile	英译漏了「像巴西勒那样」（博马舍喜剧里爱改谚语的教士）。
+V117	mais les négociants du monde entier	英译漏了后半句：不只法国商人，全世界的商人都在张罗。
+V26	Ces cent mille hommes et ces cent millions	英译数错了：hundred millions of men 应为十万人。
+V29	abstraction faite des nécessités du service	英译意思反了：法文是撇开军务的需要不谈，只凭经济上的理由。
+V32	au lieu de parler de cent mille hommes et de cent millions	英译数错了：a million of money 应为一亿法郎。
+V36	ce n'est pas anéantir cent millions	英译数错了：a million of money 应为一亿法郎。
+V63	les industries de luxe sans froisser	英译说反了：法文是用税去扶持奢侈的行业，就难免伤到必需的行业。
+V84	d'un milliard de francs	英译数错了：a hundred millions 应为十亿法郎。
+V153	livrant ses 15 fr. jusqu'au dernier centime	英译数错了：his five francs 应为十五法郎，一分不剩，换一担铁。英译还漏了「只剩那一担铁可用」。
+V191	et _forcément_, en disponibilité	英译意思反了：法文是机器空出多少人手，也必然空出付给他们的工钱；不是「工钱被强行抽走」。
+V241	mais je ne dis pas qu'elle doit artificiellement les entraver	英译意思反了：法文是我没有说法律该人为地拦着借钱。

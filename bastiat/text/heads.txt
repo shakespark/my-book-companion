@@ -1,0 +1,19 @@
+# 正文某一段前面的小标题。段号 | 标题。位置照 source/text/heads.tsv；标题是巴斯夏自己的，中文照法文译，括号里是英译本的
+1.1 | 引言
+1.4 | 一、破窗（The Broken Window）
+2.1 | 二、裁军（The Disbanding of Troops）
+2.9 | 三、税（Taxes）
+3.1 | 四、剧院和美术（Theatres, Fine Arts）
+4.1 | 五、公共工程（Public Works）
+4.8 | 六、中间商（The Intermediates）
+5.1 | 七、限制进口（Restrictions）
+6.1 | 八、机器（Machinery）
+7.1 | 九、信贷（Credit）
+7.11 | 十、阿尔及利亚（Algeria）
+8.1 | 十一、节俭和奢侈（Frugality and Luxury）
+8.17 | 十二、工作权和利润权（He Who Has a Right to Work Has a Right to Profit）
+18.1 | 引言
+18.11 | 资本与利息（Capital and Interest）
+19.3 | 一袋麦子（The Sack of Corn）
+19.11 | 房子（The House）
+19.14 | 刨子（The Plane）

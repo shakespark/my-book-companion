@@ -1,0 +1,490 @@
+# 页	英文自然段	从哪几个词起（空＝段首）	法文自然段	从哪几个词起（空＝段首）
+01	V1		V1	
+01	V2		V4	
+01	V3		V5	
+01	V4		V6	
+01	V5		V7	
+01	V7		V9	
+01	V9		V11	
+01	V12		V15	
+01	V15		V19	
+01	V17		V21	
+01	V18	It is this	V22	C'est ce troisième
+02	V19		V23	
+02	V20		V26	
+02	V21		V27	
+02	V22		V29	
+02	V26		V33	
+02	V27		V34	
+02	V29		V36	
+02	V29	You do not see,	V36	Vous ne voyez pas,
+02	V31		V38	
+02	V34		V42	
+02	V36		V44	
+02	V39		V47	
+02	V40		V48	
+02	V42		V49	
+02	V44		V51	
+02	V46		V54	
+02	V49		V57	
+02	V50		V58	
+02	V50	Dear me! how	V59	
+03	V51		V60	
+03	V52		V61	
+03	V53		V63	
+03	V53	This question is	V63	C'est une question
+03	V54		V64	
+03	V55		V65	
+03	V56		V66	
+03	V58		V68	
+03	V59		V70	
+03	V60	Your sympathies! say	V74	
+03	V62		V78	
+03	V63		V78	_C'est ce qu'on
+03	V64		V81	
+03	V65		V83	
+03	V67		V84	
+03	V68		V85	
+04	V69		V86	
+04	V72		V89	
+04	V73		V90	
+04	V74		V91	
+04	V76		V93	
+04	V77		V93	Mais qu'après les
+04	V79		V95	
+04	V82		V99	
+04	V84		V101	
+04	V87		V104	
+04	V90		V107	
+04	V92		V109	
+04	V93	Which of these	V111	
+04	V95		V115	
+04	V97		V117	
+04	V98		V117	Dirigé par la
+04	V99		V118	
+04	V100		V119	
+04	V101		V120	
+04	V102		V122	
+04	V102	If society were	V124	
+04	V102	Observe, that as	V126	
+04	V102	What do we	V126	Qu'avons-nous donc besoin
+04	V104		V129	
+05	V105		V130	
+05	V106		V131	
+05	V107		V133	
+05	V107	If, then, I	V135	
+05	V108		V136	
+05	V110		V138	
+05	V112		V140	
+05	V113		V141	
+05	V113	Thus, we can	V141	Au premier coup
+05	V115		V143	
+05	V117		V145	
+05	V123		V154	
+05	V127		V158	
+06	V128		V160	
+06	V132		V164	
+06	V133		V165	
+06	V134		V166	
+06	V137		V169	
+06	V140		V172	
+06	V144		V178	
+06	V147		V182	
+06	V150		V186	
+06	V154		V191	
+06	V156		V193	
+06	V158		V196	
+06	V160		V200	
+06	V162		V202	
+06	V165		V206	
+06	V165	And thus it	V207	
+07	V166		V209	
+07	V170		V213	
+07	V172		V218	
+07	V174		V222	
+07	V177		V226	
+07	V180		V229	
+07	V181		V231	
+07	V185		V235	
+07	V189		V240	
+07	V190		V241	
+07	V191		V242	
+07	V192		V244	
+07	V193		V245	
+07	V193	He would have added	V245	Il aurait ajouté
+07	V194		V246	
+07	V195		V247	
+07	V197		V249	
+07	V198		V252	
+07	V198	But if the	V252	Je te prends ces
+07	V198	The State foresees	V252	Et comme l'État
+07	V199		V253	
+07	V199	If the State,	V253	Que si l'État,
+08	V200		V254	
+08	V205		V259	
+08	V208		V263	
+08	V210		V265	
+08	V212		V268	
+08	V214		V271	
+08	V216		V273	
+08	V217		V275	
+08	V218		V276	
+08	V223		V284	
+08	V224		V285	
+08	V226		V287	
+08	V227		V288	
+08	V229		V291	
+08	V230		V293	
+08	V232		V295	
+08	V234		V297	
+08	V237		V300	
+08	V240		V305	
+08	V243		V308	
+08	V245		V312	
+08	V247		V315	
+09	P1		P1	
+09	P5		P6	
+09	P6		P7	
+09	P8		P9	
+09	P11		P12	
+09	P14		P15	
+09	P17		P18	
+09	P21		P22	
+09	P22		P23	
+09	P23		P25	
+09	P26		P28	
+09	P27		P29	
+09	P27	It is as	P29	Il est aussi
+10	E1		E1	
+10	E4		E5	
+10	E8		E9	
+10	E27		E28	
+10	E29		E31	
+10	E36		E39	
+10	E37	Indeed, the more	E41	
+10	E39		E44	
+10	E40		E45	
+10	E42		E46	
+10	E42	But this would	E46	Mais c'est dangereux.
+10	E43		E47	
+10	E45	A medium is	E49	On imagine un
+10	E46		E50	
+10	E47		E51	
+10	E49		E53	
+10	E51		E55	
+10	E54		E58	
+10	E58		E61	
+10	E59		E62	
+10	E62		E65	
+10	E65		E68	
+10	E66		E69	
+10	E67		E71	
+10	E68		E72	
+10	E70		E75	
+10	E72		E77	
+10	E76		E84	
+10	E81		E94	
+10	E82		E95	
+10	E85		E100	
+10	E89		E106	
+10	E92		E109	
+11	L1		L1	
+11	L3		L3	
+11	L5		L7	
+11	L8		L10	
+11	L10		L13	
+11	L12		L15	
+11	L13		L16	
+11	L14		L17	
+11	L15		L18	
+11	L16		L19	
+11	L20		L23	
+11	L22		L26	
+11	L25		L30	
+11	L27		L32	
+11	L29		L34	
+11	L30		L35	
+11	L34		L39	
+11	L35		L39	Faites-vous un cours
+11	L38		L42	
+11	L40		L44	
+11	L43		L47	
+11	L44		L48	
+11	L46		L50	
+11	L47		L51	
+11	L48		L52	
+11	L49		L53	
+11	L49	Others make use	L53	D'autres font servir
+11	L49	How is this	L54	
+11	L50		L55	
+11	L50	Protection is a	L55	La Protection est
+11	L52		L57	
+11	L54		L59	
+11	L55		L60	
+11	L55	Abolish this law	L60	Hâtez-vous d'abroger cette
+11	L56		L61	
+11	L57		L62	
+11	L59		L64	
+11	L60		L65	C'est trop inique,
+11	L67		L73	
+12	L69		L75	
+12	L71		L77	
+12	L73		L80	
+12	L74		L81	
+12	L74	Any person must	L81	Il faut écrire
+12	L75		L82	
+12	L80		L87	
+12	L81		L89	
+12	L82		L90	
+12	L84		L92	
+12	L87		L95	«Voilà des hommes
+12	L88		L96	«Voilà des hommes
+12	L89		L97	
+12	L92		L100	
+12	L96		L104	
+12	L98		L107	
+12	L100		L109	
+12	L101		L111	
+12	L103		L113	
+12	L105		L116	
+12	L107		L118	
+13	L109		L120	
+13	L111		L121	«Une des choses
+13	L112		L122	
+13	L115		L125	
+13	L117		L127	Nourri dans l'étude
+13	L118		L128	
+13	L120	Mentor afterwards desired	L131	
+13	L121		L132	
+13	L123		L134	
+13	L126		L137	
+13	L130		L141	
+13	L131		L142	
+13	L133		L144	
+13	L135		L148	
+13	L137		L150	
+13	L139		L153	
+13	L140		L153	C'est ainsi qu'autrefois
+13	L141		L154	
+13	L143		L156	
+13	L145		L158	
+13	L147		L160	
+13	L147	In a new	L160	Dans une colonie
+13	L148		L161	
+13	L149		L162	
+13	L150		L163	
+13	L153		L166	
+13	L155		L168	
+13	L157		L170	
+13	L158	That because men	L171	Que, parce que
+13	L159		L172	
+13	L160		L173	
+13	L162		L175	
+13	L165		L178	
+13	L167		L180	
+13	L168		L182	
+13	L169		L183	
+13	L170		L184	
+13	L170	It is not	L184	Ce n'est qu'après
+13	L171		L186	
+14	L172		L187	
+14	L174		L189	
+14	L178		L194	
+14	L181		L197	
+14	L183		L199	
+14	L187		L202	
+14	L191		L206	
+14	L192		L207	
+14	L192	Are we not	L207	Ne savez-vous pas que
+14	L193		L208	
+14	L194		L209	
+14	L196		L211	
+14	L197		L212	
+14	L199		L214	
+14	L202		L218	
+14	L202	Is not the	L218	La Loi n'est-elle
+14	L204		L220	
+14	L205		L222	
+14	L209		L226	
+14	L213		L231	
+14	L218		L236	
+14	L218	Another, like M.	L236	L'autre, comme M.
+14	L219		L237	
+14	L221		L239	
+14	L223		L241	
+14	L226		L244	
+14	L228		L246	
+14	L230	Those where the	L248	Ceux où la
+14	L231		L249	
+14	L233		L252	
+14	L234		L254	
+15	M1		M1	
+15	M7		M7	
+15	M9		M9	
+15	M13		M13	
+15	M15		M15	
+15	M16		M16	
+15	M21		M21	
+15	M25		M25	
+15	M29		M29	
+15	M33		M33	
+15	M41		M41	
+15	M47		M47	
+15	M51		M51	
+15	M57		M57	
+15	M61		M61	
+15	M64		M64	
+15	M71		M71	
+15	M77		M77	
+15	M83		M83	
+15	M87		M87	
+15	M95		M95	
+15	M97		M97	
+15	M99		M99	
+16	M104		M104	
+16	M109		M109	
+16	M110		M111	
+16	M111		M112	
+16	M112		M113	
+16	M113		M114	
+16	M114		M115	
+16	M117		M118	
+16	M119		M120	
+16	M121		M122	
+16	M125		M126	
+16	M125	We should, therefore,	M127	Donc nous serions
+16	M129		M131	
+16	M130		M132	
+16	M131	As to the	M135	
+16	M132		M136	
+16	M133		M137	
+16	M135		M139	
+16	M135	To place you	M140	Pour vous mettre
+16	M135	You had rendered	M141	Vous lui aviez
+16	M135	For if you	M142	
+16	M137		M144	
+16	M139		M146	
+16	M139	If you multiply	M146	Si vous multipliez
+17	M141		M148	
+17	M143		M150	
+17	M144		M151	
+17	M145		M152	
+17	M147		M154	
+17	M147	Certainly, looking at	M154	Certes, en se
+17	M148		M155	
+17	M149	Exchange decomposes itself	M156	L'_échange_ se décompose
+17	M149	And here there	M157	
+17	M153		M161	
+17	M155		M163	
+17	M157		M166	
+17	M157	Thus, let us	M166	Ainsi, je suppose
+17	M159		M168	
+17	M159	In short, since	M168	Enfin, Monsieur, puisque
+17	M160		M169	
+17	M163		M172	
+17	M163	Therefore, money produces	M172	Donc l'argent ne
+17	M164		M173	
+17	M167		M176	
+17	M169		M178	
+17	M171		M180	
+17	M171	It necessarily admired	M180	Elle devait admirer
+17	M173		M182	
+18	C1		C1	
+18	C2		C3	
+18	C4		C6	
+18	C5		C8	
+18	C6		C9	
+18	C7		C11	
+18	C11		C17	
+18	C16		C22	
+18	C17		C24	
+18	C18		C25	
+18	C19		C27	
+18	C24		C35	
+18	C25		C36	
+18	C26		C39	
+18	C26	You will say,	C41	
+18	C26	It is the	C41	C'est nous, travailleurs,
+18	C26	So that, at	C41	En sorte qu'au
+18	C27		C42	
+18	C27	Capital would be	C43	Le capital ne
+18	C27	It will deprive	C43	Elle détruira en
+18	C28		C45	
+18	C28	If it were	C46	S'il était proclamé
+18	C29		C47	
+18	C30		C48	
+18	C31		C49	
+18	C32		C50	
+18	C33		C51	
+18	C33	After much research	C52	
+18	C33	I have enlarged	C53	
+18	C34		C56	
+18	C34	Does it not	C56	Ne saute-t-il pas
+18	C34	Here I have	C57	
+18	C35		C58	
+18	C35	I ask of every	C58	Je le demande
+18	C35	If the parties	C59	
+19	C36		C60	
+19	C40		C64	
+19	C44		C68	
+19	C44	He acted so	C68	Il fit si
+19	C45		C69	
+19	C47		C71	
+19	C48		C72	
+19	C48	But this is	C72	Mais ceci s'explique:
+19	C49		C73	
+19	C49	But how is	C73	Mais quoi! en
+19	C50		C74	
+19	C51		C74	Y pensez-vous? dit
+19	C51	The first is	C74	La première, de
+19	C52		C75	
+19	C53		C76	
+19	C54		C78	
+19	C57		C82	
+19	C60		C86	
+19	C62		C88	
+19	C64		C90	
+19	C65		C91	
+19	C67		C93	
+19	C69		C95	
+19	C71		C98	
+19	C71	Now, these advantages,	C98	Or, ces avantages
+19	C72		C99	
+19	C72	Observe, in fact,	C100	
+19	C72	The two services	C101	
+19	C73		C103	Quant aux erreurs
+19	C74		C104	
+19	C74	Each carries his	C104	Chacune d'elles porte
+19	C75		C105	
+19	C75	It will be	C105	On dira que
+19	C76		C106	
+19	C76	It may happen,	C107	Il pourra donc
+20	C77		C108	
+20	C77	On the other	C108	D'un autre côté,
+20	C77	We should be	C108	Nous serions réduits
+20	C78		C109	
+20	C79	It is enough that	C110	Il suffit que
+20	C80		C111	
+20	C81		C112	
+20	C81	But, for all	C112	Mais elle n'a
+20	C83		C114	
+20	C84		C115	
+20	C84	This is mere	C117	
+20	C86		C119	Plus une chose
+20	C87		C120	
+20	C89		C122	
+20	C91		C124	
+20	C93		C126	
+20	C95		C128	
+20	C96		C129	
+20	C96	But if, duped	C129	Mais si, dupes
+20	C97		C130	
+20	C98		C131	
+20	C98	They would repel	C131	Ils repousseraient avec
+20	C98	Well, and in	C132	
+20	C99		C133	
+20	C100		C134	
+20	C100	It is only	C134	Ce n'est qu'un
+20	C100	And to what	C134	Et à quoi
+20	C101		C135	
+20	C103		C137	
