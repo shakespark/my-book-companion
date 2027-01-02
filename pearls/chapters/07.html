@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="07">
+<main>
+
+<h2>这一章在做什么</h2>
+<div class="gist"><p>一份通信系统的提案，数字齐全，看着没毛病。有人拿几个数乘了一遍，发现它要能跑起来，每分钟得有 120 秒。</p>
+<p>这一章教的就是这种本事：动手之前，用几分钟、几个大概的数，判断一个方案差不多能行，还是差了一百倍。附带三样工具：拿单位查错、72 法则、Little 定律。再加一个习惯：算完要留余地。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 262" role="img" aria-label="一次估算：三个数相乘得到每天的日志量，单位逐个约掉，再用另一种办法算一遍，最后下结论">
+<text class="t-b" x="8" y="20">先乘出来</text>
+<rect class="box" x="8" y="32" width="140" height="46" rx="6"/><text x="78" y="52" text-anchor="middle">3 000 个请求</text><text class="t-m" x="78" y="69" text-anchor="middle">每秒</text>
+<text class="t-b" x="161" y="60" text-anchor="middle">×</text>
+<rect class="box" x="174" y="32" width="120" height="46" rx="6"/><text x="234" y="52" text-anchor="middle">1 KB 日志</text><text class="t-m" x="234" y="69" text-anchor="middle">每个请求</text>
+<text class="t-b" x="307" y="60" text-anchor="middle">×</text>
+<rect class="box" x="320" y="32" width="120" height="46" rx="6"/><text x="380" y="52" text-anchor="middle">约 10 万秒</text><text class="t-m" x="380" y="69" text-anchor="middle">每天</text>
+<text class="t-b" x="455" y="60" text-anchor="middle">≈</text>
+<rect class="f-a" x="472" y="32" width="160" height="46" rx="6"/><text class="t-on" x="552" y="60" text-anchor="middle">每天约 300 GB</text>
+<text class="t-b" x="8" y="112">再看单位</text>
+<text x="96" y="112">「请求」约掉，「秒」约掉，剩下 KB / 天。形式是对的。</text>
+<text class="t-b" x="8" y="150">换条路算</text>
+<rect class="box" x="96" y="130" width="226" height="32" rx="6"/><text x="209" y="151" text-anchor="middle">昨天一小时写了 11 GB，× 24</text>
+<text class="t-b" x="339" y="151" text-anchor="middle">≈</text>
+<rect class="f-soft" x="356" y="130" width="150" height="32" rx="6"/><text x="431" y="151" text-anchor="middle">每天约 260 GB</text>
+<text class="t-m" x="518" y="151">差不多，放心</text>
+<text class="t-b" x="8" y="200">下结论</text>
+<rect class="box" x="96" y="180" width="226" height="32" rx="6"/><text x="209" y="201" text-anchor="middle">磁盘只有 500 GB</text>
+<text class="t-b" x="339" y="201" text-anchor="middle">→</text>
+<text x="356" y="201">不到两天就满，方案要改</text>
+<text class="t-m" x="8" y="246">300 还是 260 不要紧，结论一样。要紧的是没有算成 3 GB 或者 30 TB。</text>
+</svg><figcaption>本站示意图，数是编的。估算图的不是准，是先看出行不行。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="06.html">第 6 章</a>说性能可以从好几个层面去改，这一章教你改之前先算一算值不值。后面讲算法、省空间的几章，都会用到这里的算法：<a href="08.html">第 8 章</a>拿它看出立方算法要跑多久，<a href="10.html">第 10 章</a>、<a href="13.html">第 13 章</a>会再用到 7.2 节的空间模型。想多练，做<a href="qz.html">附录 B 的估算测验</a>。</p>
+<div class="heads-up"><p>书里的 48 字节、200 纳秒、20 毫秒，是作者 1999 年前后那几台机器的数，别背。7.2 节量开方的小程序今天也别照抄，量出来的是空循环，原因在「今天怎么看」。</p></div>
+<div class="crux"><p>手上只有几个不太准的数，凭什么敢下结论？</p></div>
+<ol class="qs">
+<li>先别往下读，自己估一遍作者被问的那个问题：一条大河一天流出多少水？写下你用了哪几个数。<span class="sec">章首</span></li>
+<li>算完以后，有哪些不花力气的办法能发现自己算错了？<span class="sec">7.1</span></li>
+<li>8 字节的结点，为什么用起来像 48 字节？他是怎么发现的？<span class="sec">7.2</span></li>
+<li>一条关于排队的定律，为什么能拿来算酒窖？<span class="sec">7.4</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">从一个没头没脑的问题开始。停在那份提案上想：他手里的数有精有粗，为什么结论照样立得住？</span></li>
+<li data-sec="1"><span class="what">工具箱：两条路各算一遍、查单位、查加法、72 法则、「π 秒约等于一个纳世纪」。每样都拿手边的事试一次。</span></li>
+<li data-sec="2"><span class="what">两道计算机里的估算，一道空间，一道时间。两道都先猜后量，停下来看猜错的那道错在哪。</span></li>
+<li data-sec="3"><span class="what">造桥的人怎么对付自己不懂的东西。大段是别人的演讲，想想你上次报工期时留了几倍。</span></li>
+<li data-sec="4"><span class="what">全章最值得慢读的一节。读完先走一遍下面的演示，再回头看多用户系统那个公式是怎么来的。</span></li>
+<li data-sec="5"><span class="what">只有几句话：要简单，但别简单过头。安全系数就是用来补「简单」的。</span></li>
+<li data-sec="6"><span class="what">先做 1、5、11、12，本页有思路。9 里的磁盘可以换成你自己的硬盘，重算一遍。</span></li>
+<li data-sec="7"><span class="what">两本讲数字常识的书，还有费米撒纸片的故事。有空再看。</span></li>
+<li data-sec="8"><span class="what">读者来信，轻松。看那位父亲怎么用三步算术听出牛皮，这就是本章的全部手艺。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-units">
+<h3><span class="sec">7.1</span>量纲检查 <span class="en">test by dimension</span></h3>
+<p>开车 300 公里，每百公里烧 7 升油，一升 8 元，要花多少钱？把单位也写进去乘：公里 × 升/公里 × 元/升。公里约掉，升约掉，剩下元，正是要的东西。如果剩下的是「元/升²」，不用看数就知道有一项该乘的除了。</p>
+<p>规矩两条：单位相同才能加；相乘时单位也跟着相乘、相约。</p>
+<p>它查的是式子的形式，查不出数本身错没错。「每百公里」忘了除以 100，量纲照样对，钱多出一百倍。毫秒当成秒，也是这一类。所以单位要写全：不写「时间」，写「毫秒」。</p>
+<p class="use"><b>在这一章：</b>两种算法算同一条河，单位最后都落在「立方英里/天」。7.1 节用一张小表把约分的过程摆出来。</p>
+</div>
+<div class="concept" id="c-rule72">
+<h3><span class="sec">7.1</span>72 法则 <span class="en">rule of 72</span></h3>
+<p>物价每年涨 4%，多少年翻一倍？拿 72 除以 4，18 年。这就是 72 法则：每期增长百分之 r，大约过 72/r 期翻倍。</p>
+<p>为什么是 72？增长很慢时，准确的数接近 69.3（2 的自然对数乘 100）；增长在 8% 上下时，72 最准。72 又能被 2、3、4、6、8、9、12 整除，好心算。</p>
+<p>再接一条：翻倍 10 次约一千倍，20 次约一百万倍。两条连着用，「每月长几个百分点」就能变成「几年后多少倍」。</p>
+<p>它有个前提：增长率一直不变。现实里很少有东西能这样长很久。</p>
+<p class="use"><b>在这一章：</b>某个程序的输入每加 1，时间多 12%，于是每加 6 就翻倍，加 60 就是一千倍上下。</p>
+</div>
+<div class="concept" id="c-little">
+<h3><span class="sec">7.4</span>Little 定律 <span class="en">Little’s Law</span></h3>
+<p>一家医院每天收 30 个病人，平均住 6 天，要准备多少张床？180 张，才够平均的情形。里面平均有多少，等于进来得多快，乘以每个平均待多久。三个数知道两个，就能算出第三个。</p>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 268" role="img" aria-label="五个人十分钟，每人一条横杠。横着按人加是十八，竖着按分钟加也是十八">
+<text class="t-m" x="8" y="22">谁</text><text class="t-m" x="120" y="22">第 1 分钟</text><text class="t-m" x="540" y="22" text-anchor="end">第 10 分钟</text><text class="t-b" x="556" y="22">待了几分钟</text>
+<path class="ln-d" d="M120 30V190M162 30V190M204 30V190M246 30V190M288 30V190M330 30V190M372 30V190M414 30V190M456 30V190M498 30V190M540 30V190"/>
+<text x="8" y="53">1 号</text><rect class="f-a" x="121" y="38" width="124" height="22" rx="4"/><text x="590" y="54" text-anchor="middle">3</text>
+<text x="8" y="84">2 号</text><rect class="f-a" x="163" y="69" width="208" height="22" rx="4"/><text x="590" y="85" text-anchor="middle">5</text>
+<text x="8" y="115">3 号</text><rect class="f-a" x="247" y="100" width="82" height="22" rx="4"/><text x="590" y="116" text-anchor="middle">2</text>
+<text x="8" y="146">4 号</text><rect class="f-a" x="289" y="131" width="208" height="22" rx="4"/><text x="590" y="147" text-anchor="middle">5</text>
+<text x="8" y="177">5 号</text><rect class="f-a" x="415" y="162" width="124" height="22" rx="4"/><text x="590" y="178" text-anchor="middle">3</text>
+<text class="t-b" x="8" y="212">里面几个人</text>
+<g text-anchor="middle"><text x="141" y="212">1</text><text x="183" y="212">2</text><text x="225" y="212">2</text><text x="267" y="212">2</text><text x="309" y="212">3</text><text x="351" y="212">2</text><text x="393" y="212">1</text><text x="435" y="212">2</text><text x="477" y="212">2</text><text x="519" y="212">1</text><text class="t-b" x="590" y="212">都是 18</text></g>
+<text class="t-m" x="8" y="242">平均人数 18 ÷ 10 = 1.8。每分钟来 5 ÷ 10 = 0.5 个，每人平均待 18 ÷ 5 = 3.6 分钟，</text>
+<text class="t-m" x="8" y="260">0.5 × 3.6 = 1.8。同一片面积，竖着加和横着加，当然一样。</text>
+</svg><figcaption>本站示意图。每条横杠是一个人从来到走。</figcaption></figure>
+<p>它不问里面怎么排队、谁先谁后。要当心的是「平均」：看的时间要够长，里面的东西不能一直越积越多。</p>
+<p class="use"><b>在这一章：</b>用它算夜总会门口要等多久、一箱酒放几年，还推出多用户系统的响应时间。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>只有一个窗口的小店，一分钟一分钟地走，走 16 分钟。把窗口想成一个单线程的服务也行。每一分钟先看有没有人来，再数一遍里面有几个人（排队的和正在办的都算），最后窗口办掉一分钟的活。先猜两件事：窗口还有两成时间闲着，会不会有人排队？走完以后，按分钟数的人头和按人数的时间，对不对得上？</p>
+<div class="sim" id="sim-07">
+  <div class="sim-head"><span class="tag">演示</span><h3>同一件事数两遍</h3><p class="desc">先看 16 分钟里怎么数，再看一直开下去会怎样。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>「来得多快」和「办一个要几分钟」两个数乘起来，就是窗口有百分之几的时间在忙。「怎么来」选「有疏有密」，每分钟有没有人来是随机的；选「隔得很匀」，就按差不多的间隔来。「换一批人」只对前一种有用。</p>
+<p>柱子是每分钟里面有几个人，标出来的是正在数的这一分钟，灰的是还没到的。表里标出来的是正在办的那位，变绿的是已经走了的。「待了几分钟」头尾都算，还没走的先算到眼下。「人头加起来」是把到现在为止每分钟的人数加在一起，单位是「人·分钟」。</p>
+<p>演示下面还有一块折起来的「一直开下去」，先做完下面的第三问再打开。</p>
+<ol class="qs">
+<li>试试看：默认设置走到底。窗口只有八成时间该忙，为什么第 4 分钟和第 8 分钟来的人还是要等？</li>
+<li>试试看：把「怎么来」换成「隔得很匀」，别的不动。还有人等吗？窗口忙的比例变了没有？</li>
+<li>试试看：回到「有疏有密」，默认那一档长期平均下来，里面有 1.6 个人。把来得多快从 40 加到 45，只多了八分之一，你猜会变成几个？50 呢？猜好再打开「一直开下去」。</li>
+<li>试试看：换成第三批人，走到底时还有人没走。两种加法还相等吗？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这几问</summary>
+<p>第一问：他们来的时候，前一分钟来的人还没办完。闲着的时间在别的时候，存不下来给他们用。</p>
+<p>第二问：没有人等了，窗口忙的比例还是 80%。排队是来得不匀造成的，不是因为忙不过来。</p>
+<p>第三问：45 那一档约 2.9 个，差不多翻了一倍。50 那一档窗口要百分之百地忙，没有一个稳得住的平均数，开得越久，平均越长。</p>
+<p>第四问：相等。还没走的人按待到现在算，格子一个没多，一个没少。看的时间长了，头尾这几个人就不要紧了。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>几个粗糙的数，就能在动手前否掉一个方案</h4><p>那份提案在宽松的假设下也要每分钟 120 秒，不用再细算。反过来，几处各差两成、五成，结果仍然离要求差一百倍，那么再精确也改不了结论。</p><span class="sec">章首 7.3</span></div>
+<div class="claim"><h4>算完要用别的办法再查一遍</h4><p>换一条路再算，查单位，查首位和指数，最后问一句合不合常识。那条河他和同事走了两条不同的路，都得到半立方英里上下。他也承认，接近到那个程度是运气。</p><span class="sec">7.1</span></div>
+<div class="claim"><h4>关键的数要做个小实验量出来</h4><p>他以为每个结点连开销占 16 字节，实际占了 48，内存就不够用了。量一次只要几行程序，今天花的这点时间，以后做决定时会省回来。</p><span class="sec">7.2</span></div>
+<div class="claim"><h4>不懂的地方，用安全系数补</h4><p>他引 Vyssotsky 的演讲：造布鲁克林大桥的人知道自己算不清风的作用，就把桥面桁架的刚度加到常规计算的 6 倍。Vyssotsky 建议软件也照办，性能打个 2、4、6 倍的折扣，工期和花费留 2 到 4 倍。</p><span class="sec">7.3 7.5</span></div>
+<div class="claim"><h4>Little 定律对任何有进有出的系统都管用</h4><p>这是他引 Weide 的话。证明用不到队列，也用不到计算机，所以夜总会、酒窖、多用户系统都能套。</p><span class="sec">7.4</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>算得简单，但别简单过头：数据尽量量准，算完多查一遍，剩下估不准和不懂的，用安全系数补上。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 1</span>报纸上说河水每小时流 200 英里，信不信</h3>
+<p>练的是「合不合常识」这一关。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先换成熟悉的东西：每小时 200 英里是 320 公里，高铁的速度。河水不会这样流。</p>
+<p>再别急着说「工程师错了」。原话里还有一个数：是平时的 5 倍，那平时就是每小时 64 公里，也不可能。两个数一起离谱，而且离谱得一样多，多半是单位写错了。把「每小时」换成别的时间单位，看哪一个让两个数同时变得合理。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 5</span>舍九法为什么灵，72 法则有多准</h3>
+<p>两个每天能用的小工具，弄清它们什么时候会骗你。书后有提示，答案只讲了 72 法则准到什么程度。</p>
+<details class="reveal"><summary>思路</summary>
+<p>舍九法：10 除以 9 余 1，100、1000 也都余 1。所以一个数除以 9 的余数，等于各位数字加起来除以 9 的余数。加法两边本来相等，余数也得相等。</p>
+<p>反过来不成立：余数相等，不说明算对了。把 27 抄成 72，差正好是 9 的倍数，它看不出来。</p>
+<p>72 法则：把增长率 r% 代进去，算 72/r 期以后是几倍。r 很小时，这个数趋近 e 的 0.72 次方，约 2.05，不是 2。容易卡在这里：以为 r 越小越准。其实最准的地方在 8% 附近，往两边都会偏，往大里偏得厉害。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 11</span>说明 Little 定律为什么成立</h3>
+<p>听着像大题，其实是一张图的事。书后有答案，比下面说得严。</p>
+<details class="reveal"><summary>思路</summary>
+<p>上面那张横杠图就是证明的样子。横杠的总面积，竖着切是「每一刻里面几个人」，横着切是「每个人待了多久」。一片面积，两种加法。</p>
+<p>再各自除一下：除以总时间，得到平均人数；面积除以人数，得到平均停留；人数除以总时间，得到快慢。后两个相乘，人数约掉。</p>
+<p>容易卡的地方是两头：开始时已经在里面的、结束时还没走的，怎么算？书后答案用的是走了多少人，不是来了多少人，这样不需要假定进出相等；要换成「来得多快」，才添上这个假定。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 12</span>有人说硬币平均能用 30 年，怎么查</h3>
+<p>最像实际工作：没有现成数据，口袋里却有样本。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>能看到的是硬币现在几岁，不是它总共能活几年。先把两者连起来：假设每年发行的差不多一样多，每枚都用 30 年就退出，那么手上硬币的年龄应该从 0 到 30 均匀铺开，平均 15 岁上下。掏一把出来，算平均年龄，乘 2。</p>
+<p>再用另一条路：每年发行多少枚，乘 30 年，就是外面该有多少枚。这又是 Little 定律。除以人口，看每人摊到的数像不像话。</p>
+<p>假设也要查：如果近几年发行得特别多，口袋里的硬币会偏年轻，乘 2 就低估了。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-conn-pool" data-kind="估算">
+<h3><span class="sec">7.4</span>数据库连接要开几条</h3>
+<div class="scene"><p>订单服务每秒收 600 个请求，每个请求要占着一条数据库连接 25 毫秒，用完就还。有人问连接池开多大，同事说「先开 200 条吧」。</p></div>
+<p class="ask">先算平均：同一时刻有几条连接正被占着？</p>
+<div class="guess" data-a="15" data-unit="条" data-tol="1.3"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>Little 定律：每秒 600 个 × 0.025 秒 = 15 条。写上单位，就不会把 25 毫秒当 25 秒乘进去。</p>
+<p>换条路：一条连接 25 毫秒用一次，每秒能伺候 40 个请求；600 ÷ 40，也是 15。</p>
+<p>但池子不能只开 15 条，15 是平均数。假设请求互不相干地来，同时要用的条数会晃：超过 20 条的时候约占 8%，超过 25 条约 0.6%，超过 30 条只有万分之二。开 30 条就很宽裕。</p>
+<p>还要问一句：25 毫秒会不会变？数据库慢一倍，平均就要 30 条，刚才的宽裕没了。200 条也不是白送的，数据库那头每条都要花资源。</p>
+<p class="where">书里对应：7.4 Little 定律，7.3 安全系数</p></details>
+</div>
+<div class="drill" id="d-disk-doubling" data-kind="估算">
+<h3><span class="sec">7.1</span>磁盘才用了八分之一</h3>
+<div class="scene"><p>一个库的数据每个月比上个月多 6%，已经这样长了两年。现在占了磁盘的八分之一。换磁盘要走半年的采购流程。</p></div>
+<p class="ask">照这样长，几个月以后磁盘会满？先别按计算器。</p>
+<div class="guess" data-a="35.7" data-unit="个月" data-tol="1.2"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>72 ÷ 6 = 12，每 12 个月翻一倍。从八分之一到满，要翻三次：四分之一、二分之一、满。共 36 个月。按公式算是 35.7 个月，差不到 1%。</p>
+<p>常见的错法是按直线想：还要再长 7 倍，每月长现在的 6%，7 ÷ 0.06 约 117 个月，快十年。差了三倍多。</p>
+<p>更该记住的是最后一段：用到一半时，看着还早，其实只剩 12 个月；扣掉半年采购，只有半年可以犹豫。</p>
+<p>前提是增长率不变，所以每季度要拿新数据重算一次。</p>
+<p class="where">书里对应：7.1 基本技巧</p></details>
+</div>
+<div class="drill" id="d-renew-timer" data-kind="找错">
+<h3><span class="sec">7.1</span>证书续期提醒半夜全响了</h3>
+<div class="scene"><p>Node.js 写的服务，启动时给每张证书定一个闹钟，到期前几天提醒。测试时用的是 10 天后到期的证书，提前 7 天提醒，一切正常。上线那晚，刚换好的一批新证书全都立刻发了提醒。</p></div>
+<pre class="src">const DAY = 24 * 60 * 60 * 1000;
+
+function remindBefore(expiresAt, daysAhead, notify) {
+  const wait = expiresAt - daysAhead * DAY - Date.now();
+  if (wait &lt;= 0) return notify("马上续期");
+  setTimeout(() =&gt; notify("该续期了"), wait);
+}</pre>
+<p class="ask">要等多久的闹钟会出错？提示：<code>setTimeout</code> 的毫秒数只能放进 32 位有符号整数。用心算估一个天数。</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>32 位有符号整数最大是 2 的 31 次方减 1。2 的 30 次方约十亿，再乘 2，约 20 亿毫秒，也就是 200 万秒。一天约 8.6 万秒，当 10 万算，得 20 天；算细一点，约 24.9 天。</p>
+<p>所以等的时间超过 24 天多就出错。本站用 Node 22 试过：等 24 天的没有响，等 25 天、30 天、90 天的都在几毫秒之内就响了，只在终端里留一行警告。测试用的证书只要等 3 天，碰不到。</p>
+<p>改法：别定这么长的闹钟。每天醒一次，看看谁快到期了。</p>
+<p>看到「毫秒」和「天」碰在一起，先乘一下看装不装得下，花不了半分钟。</p>
+<p class="where">书里对应：7.1 基本技巧</p></details>
+</div>
+<div class="drill" id="d-leaky-gauge" data-kind="找错">
+<h3><span class="sec">7.4</span>机器很闲，却说自己忙</h3>
+<div class="scene"><p>服务限制同时处理 64 个请求，多了就回 503。平时每秒 200 个请求，每个平均 30 毫秒。上线三四天后，它开始对所有请求回 503，CPU 却几乎不动。重启就好，过几天又来。</p></div>
+<pre class="src">LIMIT = 64
+active = 0      # 正在处理的请求数
+
+def handle(req, work):
+    global active
+    if active &gt;= LIMIT:
+        return 503, "busy"
+    active += 1
+    body = work(req)
+    active -= 1
+    return 200, body</pre>
+<p class="ask">什么样的请求会把它慢慢弄坏？另外，只看 <code>active</code> 这个数，能不能在出事之前就发现不对？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>让 <code>work</code> 抛出异常的请求。外层框架接住异常，回个 500，可是 <code>active -= 1</code> 没有执行，计数永远多了一个。攒够 64 个，就再也没有请求进得来。假如一百万个请求里有一个抛异常，64 个要 6400 万个请求，按每秒 200 个算，是 32 万秒，三天多，和现象对得上。</p>
+<p>还有一种：<code>work</code> 一直不返回的请求，比如等下游时没设超时。它占着名额不还，攒够 64 个也一样。</p>
+<p>能提前发现。Little 定律说，同时在处理的平均该有 200 × 0.03 = 6 个。仪表上写着 40，一定有一边是错的。</p>
+<p>改法是把减一放进 <code>finally</code>；卡住不回的，<code>finally</code> 救不了，要给 <code>work</code> 加超时。再加一条告警：计数长时间比「快慢 × 耗时」大好几倍，就去查。</p>
+<p class="where">书里对应：7.4 Little 定律，7.1 里的「两个答案比一个答案好」</p></details>
+</div>
+<div class="drill" id="d-sale-cores" data-kind="选方案">
+<h3><span class="sec">7.3</span>大促那两个小时</h3>
+<div class="scene"><p>平时每秒 800 个请求，每个吃掉 20 毫秒 CPU。下周有一场两小时的活动，准点开始，市场部估计流量是平时的 5 倍，以前没办过。新机器从启动到能接客要 4 分钟。</p></div>
+<p class="ask">先算平时和活动时各要几个核，再选一个。</p>
+<ol class="opts">
+<li>备 80 个核。</li>
+<li>备 100 个核。</li>
+<li>那天备 200 个核，活动完就退掉。</li>
+<li>平时 20 个核，靠自动扩容跟上。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>平时 800 × 0.02 = 16 个核一直在忙，活动时 5 倍，是 80 个。</p>
+<p>选 A 等于让每个核百分之百地忙，演示里看过，这时队伍稳不住。选 B 忙八成，前提是「5 倍」估得准。可这个数是头一回估的，真来 7 倍就要 112 个核。选 D 赶不上：20 个核每秒最多接 1000 个，准点涌来 4000 个，4 分钟里有 72 万个请求没人接。</p>
+<p>本站选 C。多花的只是两小时的机器钱，换来的是估错一倍也扛得住。再配上限流，超出的直接拒绝，别让它们排队。</p>
+<p>条件一换答案就变：办过几次、有实际数据，选 B；流量慢慢涨上来而不是准点涌来，选 D；高峰天天有，机器钱就成了大头，要先去减那 20 毫秒。</p>
+<p class="where">书里对应：7.3 安全系数</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：反复开同一个数的方就能估出一次要多久</h4>
+<dl><dt>书里</dt><dd>循环一百万次、一千万次、一亿次，时间跟着涨十倍，推出一次约 200 纳秒。他提醒过，换成真实的程序，可能更快也可能更慢。<span class="sec">7.2</span></dd>
+<dt>当时</dt><dd>在他的编译器上，关掉优化，循环就不会被删，量得出东西。</dd>
+<dt>今天</dt><dd>本站照这个量法试了：关掉优化，机器码里还是一条开方指令都没有，编译器早把常数的平方根算好了。时间和不开方的空循环一样长。改成结果真用得上的写法，又分两种：下一次要等上一次的结果，每次约 5 纳秒；互不相干，约 2 纳秒。小实验照样该做，但要拿一个空循环对照，再想清楚量的是哪一种。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 在一台 x86 笔记本的 WSL2 上量了三次，数只对这台机器有效</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：一个 8 字节的结点，实际占 48 字节</h4>
+<dl><dt>书里</dt><dd>用 <code>malloc</code> 分配，每个结点多占 40 字节，两百万个共 96 MB。<span class="sec">7.2</span></dd>
+<dt>当时</dt><dd>这是他那个分配器的脾气，他说别的系统只多占 8 字节。</dd>
+<dt>今天</dt><dd>数变了，教训没变。本站在 64 位 Linux 上量：指针变宽，又要对齐，结点本身就是 16 字节；相邻两个隔 32 字节，两百万个实际占 64 MB。开销没那么夸张，仍然是 <code>sizeof</code> 的两倍。细账见<a href="ct.html">时空开销那一页</a>。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 和系统自带的 malloc 实测</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：增长率乘期数等于 72，大约翻倍</h4>
+<dl><dt>书里</dt><dd>6% 要 12 年，8% 要 9 年。<span class="sec">7.1</span></dd>
+<dt>当时</dt><dd>书后答案给了适用范围：5% 到 10% 之间，误差在 1% 以内。</dd>
+<dt>今天</dt><dd>数学不会旧。本站重算了翻倍要的期数：3% 到 12%，差不到 2.5%；20% 时差 5%；50% 时差 16%，别用了。靠不住的是「增长率不变」。习题 6 照 1.33% 推，2052 年人口翻倍，到 118 亿；书后答案已经说联合国预计增长率会降。联合国 2024 年的预测是，2050 年约 97 亿。<span class="asof">核对于 2027-01。依据：本站计算；联合国《世界人口展望 2024》</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：响应时间等于 n/x 减去思考时间</h4>
+<dl><dt>书里</dt><dd>n 个用户，每人想一会儿、发一个请求、等结果，再想。x 是每秒办完几个。<span class="sec">7.4</span></dd>
+<dt>当时</dt><dd>书里说的是 n 个人同时登录着的多用户系统，人数是定死的。</dd>
+<dt>今天</dt><dd>公开的网站多半不是这样：新来的人不知道你正慢着，照来不误。2006 年一篇论文比过两种情形，同样的负载，平均响应时间能差十倍以上。压测时要小心：只开几十个虚拟用户、等上一个回来才发下一个，系统一慢，它们也跟着少发，看不出真实的排队。用户数真的固定时，公式照用。<span class="asof">核对于 2027-01。依据：Schroeder、Wierman、Harchol-Balter，Open Versus Closed: A Cautionary Tale，NSDI 2006</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>余量到底留几倍</h4>
+<p><b>主流看法：</b>Google 的运维书讲的不是固定倍数，是要扛住什么：高峰时坏掉最大的两台，剩下的还撑得住；能撑多少靠压测，不靠老经验。</p>
+<p><b>作者的看法：</b>他借 Vyssotsky 的话说，性能留 2、4、6 倍，可靠性留 10 倍，工期和花费留 2 到 4 倍，补的是我们的无知。</p>
+<p class="ours"><b>本站的评论：</b>余量补的是两样东西。一样是数估不准，只能凭经验留，知道得越少留得越多。另一样是来得不匀，这个算得出来：演示里那个窗口，从忙八成到忙九成，里面的人就多了将近一倍。窗口多了会好很多，同样忙九成，九十个核合着用，几乎不用等。所以先问缺的是哪一样，再定几倍。6 是一座桥的数，不是常数。</p>
+</div>
+<div class="views">
+<h4>什么都能量了，还用得着手算吗</h4>
+<p><b>主流看法：</b>线上服务有监控，上线前有压测。同一本运维书主张，机器能扛多少用压测来定。</p>
+<p><b>作者的看法：</b>他两样都要：关键的数做小实验量出来，再用乘法推到没量过的地方。</p>
+<p class="ours"><b>本站的评论：</b>监控告诉你现在是多少，估算告诉你该是多少。只有前一个，64 个请求「正在处理」看着就是个普通的数；有了后一个，才知道它该是 6。书里那 48 字节也是这样冒出来的：他先算过该用 32 MB，机器却撑不住，这才去查。所以估算要写在量之前，量完再猜，什么都像是对的。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>估算的办法一点没旧，旧的是里面的数，还有量开方的那段小程序。赶时间就读 7.1 和 7.4，把演示走一遍，再拿手头的系统算一次「快慢 × 耗时」，和监控对一对。7.3 当故事读，记住「给不懂的地方留余地」就够了。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>动手之前先拿几个数乘一乘，换条路再算一遍，然后留足余地。</p>
+<div class="recall">
+<div class="item"><b>每分钟要有 120 秒</b><p>一份像模像样的提案，几个数一乘，发现它要的时间是实际的两倍。谈话的前一天，设计已经退回去重做了。</p><span class="sec">章首</span></div>
+<div class="item"><b>两条路算一条河</b><p>一条从河口算：宽、深、流速。一条从天上算：流域面积乘雨水。都是每天半立方英里上下。</p><span class="sec">7.1</span></div>
+<div class="item"><b>72 除以增长率</b><p>每月长 6%，一年翻倍。翻 10 次就是一千倍。用到一半的磁盘，只剩最后一次翻倍。</p><span class="sec">7.1</span></div>
+<div class="item"><b>8 字节变成 48</b><p>两百万个小结点，算着只要 16 MB，实际吃掉 96 MB。多出来的是分配器的开销，不量不知道。</p><span class="sec">7.2</span></div>
+<div class="item"><b>桥面桁架加到 6 倍</b><p>造桥的人亲眼见过风怎样掀动吊桥，也知道自己算不清，就把桁架的刚度加到常规计算的 6 倍，再拉上斜索。</p><span class="sec">7.3</span></div>
+<div class="item"><b>同一片面积加两遍</b><p>里面平均几个人，等于来得多快乘以待多久。酒窖 150 箱，每年进出 25 箱，一箱放 6 年。</p><span class="sec">7.4</span></div>
+</div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const T = 16, SEEDS = [17, 7, 25, 16];
+  const r2 = (v) => String(+v.toFixed(2));
+  // 每 100 分钟来 a 个：隔得很匀，或者每分钟掷一次
+  const comer = (c, seed) => { const r = PP.rng(seed); return (t) => (c.how === "even" ? Math.ceil((t * c.a) / 100) > Math.ceil(((t - 1) * c.a) / 100) : r() * 100 < c.a); };
+  // 一直开下去会怎样：0 有长有短但稳得住，1 越来越长，2 从来不用排
+  const fate = (c) => { const busy = c.a * c.s; return c.how === "even" && busy <= 100 ? 2 : busy < 100 ? 0 : 1; };
+  // 长跑：人头一分钟一分钟地数，停留一个人一个人地记，两边分开算
+  function longRun(c, N, at = []) {
+    const comes = comer(c, 99); let todo = 0, heads = 0, stay = 0, came = 0; const seen = [];
+    for (let t = 1; t <= N; t++) {
+      if (comes(t)) { came++; todo += c.s; stay += todo; }
+      const n = Math.ceil(todo / c.s); heads += n; if (at.includes(t)) seen.push(n);
+      if (todo) todo--;
+    }
+    return { L: heads / N, rate: came / N, W: stay / came, prod: (came / N) * (stay / came), seen };
+  }
+  // 排队论给的长期平均（有疏有密、办事时间固定），p 是每分钟来人的机会
+  const theory = (busy, s) => { const p = busy / s; return busy + (p * p * s * (s - 1)) / (2 * (1 - busy)); };
+  PP.stepper("#sim-07", {
+    controls: [
+      { key: "a", label: "来得多快", type: "select", options: [20, 25, 30, 40, 45, 50, 55].map((v) => [v, `每 100 分钟 ${v} 个`]), value: 40 },
+      { key: "s", label: "办一个要几分钟", type: "select", options: [[2, "2 分钟"], [3, "3 分钟"], [4, "4 分钟"]], value: 2 },
+      { key: "how", label: "怎么来", type: "select", options: [["rand", "有疏有密"], ["even", "隔得很匀"]], value: "rand" },
+      { key: "b", label: "换一批人", type: "select", options: [[0, "第一批"], [1, "第二批"], [2, "第三批"], [3, "第四批"]], value: 0 },
+    ],
+    code: [
+      "const all = [], inside = [];",
+      "let heads = 0;",
+      "for (let t = 1; t <= 16; t++) {",
+      "  if (someoneComes(t)) {",
+      "    const p = { in: t, left: s };",
+      "    all.push(p); inside.push(p);",
+      "  }",
+      "  heads += inside.length; // 数人头",
+      "  const p = inside[0];    // 窗口前的",
+      "  if (p && --p.left === 0) {",
+      "    p.out = t; inside.shift();",
+      "  }",
+      "}",
+      "const L = heads / 16;  // 平均几个人",
+      "const rate = all.length / 16;",
+      "const mins = all.map(stayed); // 待几分钟",
+      "const stay = sum(mins) / all.length;",
+      "// L 和 rate * stay 相等",
+    ],
+    run(c, rec) {
+      c = { ...c, a: +c.a, s: +c.s, b: +c.b };
+      const s = c.s, busy = c.a * s, comes = comer(c, SEEDS[c.b]), all = [], inside = [], H = [];
+      let heads = 0, asked = false;
+      const views = (t, fin) => [
+        { k: "bars", name: "每分钟里面几个人", data: Array.from({ length: T }, (_, k) => H[k] || 0), base: 1, range: [1, Math.max(1, t)], cls: fin || !t ? {} : { [t]: "on" } },
+        { k: "table", name: "来过的人", head: ["谁", "第几分钟来", "第几分钟走", "待了几分钟"],
+          rows: all.length ? all.map((p) => [`${p.id} 号`, p.in, p.out || "还在", (p.out || t) - p.in + 1]) : [["还没有人来", "", "", ""]],
+          cls: Object.fromEntries(all.flatMap((p, i) => (p.out ? [[`${i},2`, "ok"]] : p === inside[0] && !fin ? [[`${i},0`, "on"]] : []))) },
+      ];
+      const f = fate(c);
+      rec({ line: [1, 2], st: { came: 0, heads: 0 }, vars: { t: 0, heads: 0 }, views: views(0),
+        note: `每 100 分钟来 ${c.a} 个，每个要办 ${s} 分钟，就是每 100 分钟送来 ${busy} 分钟的活。开门之前先猜。`,
+        ask: { q: "照这样一直开下去，里面的人会怎样？", opts: ["有长有短，平均稳得住", "开得越久，平均越长", "从来不用排，最多一个人"], a: f,
+          why: [`窗口有 ${100 - busy}% 的时间闲着，排起来的队总有机会消化掉。可是来得有疏有密，碰巧挤在一起时还是要排。`,
+            busy > 100 ? `每 100 分钟只能办掉 100 分钟的活，多出来的 ${busy - 100} 分钟没处去，只会越积越多。` : "刚好百分之百。碰巧挤在一起，队就排起来；碰巧没人来，窗口白闲着，那段时间补不回来。所以平均会越拖越长。",
+            busy === 100 ? "间隔和办事的时间刚刚好，前一个走，后一个到。只要有一点不匀，就不是这样了。" : "下一个来的时候，前一个已经办完了。"][f] } });
+      for (let t = 1; t <= T; t++) {
+        let note = `第 ${t} 分钟：`, ask;
+        const line = [8];
+        if (comes(t)) {
+          const p = { id: all.length + 1, in: t, out: null, left: s };
+          const wait = inside.reduce((m, q) => m + q.left, 0);
+          all.push(p); inside.push(p); line.unshift(5, 6);
+          note += `${p.id} 号来了。`;
+          if (wait && !asked) {
+            asked = true; const stay = wait + s;
+            ask = { q: `${p.id} 号前面的人还要 ${wait} 分钟才办完，${p.id} 号自己要办 ${s} 分钟。${p.id} 号一共待几分钟？`, opts: [s, stay, stay + s].map((v) => `${v} 分钟`), a: 1, why: `先等 ${wait} 分钟，再办 ${s} 分钟。待多久，等的时间也算。` };
+          }
+        } else note += "没人来。";
+        H.push(inside.length); heads += inside.length;
+        const who = inside.slice(1).map((p) => `${p.id} 号`).join("、");
+        note += !inside.length ? "里面没人，窗口闲着。" : inside.length === 1 ? `里面 1 个人，${inside[0].id} 号在办。` : `里面 ${inside.length} 个人，${inside[0].id} 号在办，${who}在等。`;
+        const shown = views(t), p = inside[0];
+        if (p && --p.left === 0) { p.out = t; inside.shift(); line.push(10, 11); note += `这一分钟过完，${p.id} 号办完走了。`; }
+        rec({ line, note, ask, st: { came: all.length, heads }, vars: { t, heads }, views: shown });
+      }
+      const n = all.length, sum = all.reduce((m, p) => m + (p.out || T) - p.in + 1, 0);
+      rec({ line: 14, st: { came: n, heads, L: heads / T }, vars: { heads }, views: views(T, true),
+        note: `走完了。按分钟加：${H.join(" + ")} = ${heads} 人·分钟。除以 ${T} 分钟，里面平均 ${r2(heads / T)} 个人。`,
+        ask: { q: "换一种加法：把表里每个人待的分钟数加起来，会是多少？", opts: [`比 ${heads} 少`, `也是 ${heads}`, `比 ${heads} 多`], a: 1, why: "每个人每待一分钟，那一分钟数人头时就被数到一次。同一件事，按分钟数和按人数，数的是同样多的格子。" } });
+      rec({ line: [15, 16, 17], st: { came: n, heads, L: heads / T, prod: (n / T) * (sum / n) }, vars: { heads, sum }, views: views(T, true),
+        note: `按人加也是 ${sum} 人·分钟。每分钟来 ${n} ÷ ${T} = ${r2(n / T)} 个，平均待 ${sum} ÷ ${n} = ${r2(sum / n)} 分钟。两个乘起来，人数 ${n} 约掉，剩下 ${sum} ÷ ${T} = ${r2(sum / T)}，就是平均人数。${inside.length ? `还有 ${inside.length} 个人没走，按待到现在算。` : ""}` });
+    },
+    stats: (c, f) => {
+      const z = f[f.length - 1].st;
+      return [["窗口该忙", `${c.a * c.s}%`], ["来了几个", z.came], ["人头加起来", z.heads], ["平均几个人", z.L === undefined ? "走完再算" : r2(z.L)], ["快慢 × 停留", z.prod === undefined ? "走完再算" : r2(z.prod)]];
+    },
+    after(c0, el) {
+      const c = { ...c0, a: +c0.a, s: +c0.s }, busy = c.a * c.s, f = fate(c);
+      const txt = PP.h("p", { class: "longrun" }), box = PP.h("div", {}), cap = PP.h("p", {});
+      const d = PP.h("details", { class: "reveal" }, PP.h("summary", {}, "一直开下去会怎样（猜好了再打开）"), txt, box, cap);
+      let done = false;
+      d.addEventListener("toggle", () => {
+        if (!d.open || done) return; done = true;
+        if (f === 1) {
+          const z = longRun(c, 100000, [1000, 10000, 100000]).seen;
+          txt.textContent = `你选的这一档，窗口要忙 ${busy}%。开到第 1000 分钟，里面有 ${z[0]} 个人；第 1 万分钟，${z[1]} 个；第 10 万分钟，${z[2]} 个。` + (busy > 100 ? "只会越来越多，没有「平均」可言。" : "忽长忽短，开得越久，平均越长，没有一个稳得住的数。");
+        } else {
+          const z = longRun(c, 1000000);
+          txt.textContent = `你选的这一档，开 100 万分钟，一分钟一分钟数下来，里面平均 ${z.L.toFixed(1)} 个人。每分钟来 ${z.rate.toFixed(2)} 个，平均待 ${z.W.toFixed(1)} 分钟，乘起来也是 ${z.prod.toFixed(1)}。`;
+        }
+        const xs = Array.from({ length: 20 }, (_, i) => i / 20);
+        PP.chart(box, { title: "窗口越忙，里面的人越多", dt: 5, xlabel: "窗口忙百分之几的时间", ylabel: "里面平均几个人",
+          series: [{ name: "有疏有密", data: xs.map((b) => theory(b, c.s)), c: 1 }, { name: "隔得很匀", data: xs, c: 2, dash: true }],
+          marks: busy <= 95 ? [{ x: busy }] : [] });
+        cap.textContent = `办一个要 ${c.s} 分钟时的长期平均${busy <= 95 ? "，竖虚线是你选的这一档" : ""}。只画到 95%，再往右，实线直往上冲。`;
+      });
+      el.replaceChildren(d);
+    },
+  });
+});
+</script>
+</body>
+</html>

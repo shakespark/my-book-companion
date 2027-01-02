@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="09">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>算法和数据结构都定了，程序还是慢，能不能只改几行就快起来？这一章讲的就是这种小改动：先量出时间花在哪，再动那一小块。</p>
+<p>值得读的不只是技巧。同一招，在一个函数里快一倍，换个函数慢一万倍；有的改了等于没改。Bentley 把这些失手也写了出来。最后他拿二分搜索做了一次彻底的手术，每一步都说得清为什么没改坏。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 226" role="img" aria-label="二分搜索四个版本每一圈要做的几件事，越往下越少"><text class="t-m" x="212" y="22" text-anchor="middle">判断循环</text><text class="t-m" x="304" y="22" text-anchor="middle">算正中间</text><text class="t-m" x="396" y="22" text-anchor="middle">比「小于」</text><text class="t-m" x="488" y="22" text-anchor="middle">比「等于」</text><text class="t-m" x="580" y="22" text-anchor="middle">挪下标</text><text class="t-b" x="8" y="57">原来的</text><rect class="f-soft" x="170" y="34" width="84" height="36" rx="5"/><rect class="f-soft" x="262" y="34" width="84" height="36" rx="5"/><rect class="f-soft" x="354" y="34" width="84" height="36" rx="5"/><rect class="f-soft" x="446" y="34" width="84" height="36" rx="5"/><rect class="f-soft" x="538" y="34" width="84" height="36" rx="5"/><text class="t-b" x="8" y="105">每圈只比一次</text><rect class="f-soft" x="170" y="82" width="84" height="36" rx="5"/><rect class="f-soft" x="262" y="82" width="84" height="36" rx="5"/><rect class="f-soft" x="354" y="82" width="84" height="36" rx="5"/><rect class="ln-d" x="446" y="82" width="84" height="36" rx="5"/><rect class="f-soft" x="538" y="82" width="84" height="36" rx="5"/><text class="t-b" x="8" y="153">步长减半</text><rect class="f-soft" x="170" y="130" width="84" height="36" rx="5"/><rect class="f-soft" x="262" y="130" width="84" height="36" rx="5"/><text class="t-m" x="304" y="153" text-anchor="middle">除以 2</text><rect class="f-soft" x="354" y="130" width="84" height="36" rx="5"/><rect class="ln-d" x="446" y="130" width="84" height="36" rx="5"/><rect class="f-soft" x="538" y="130" width="84" height="36" rx="5"/><text class="t-b" x="8" y="201">全部展开</text><rect class="ln-d" x="170" y="178" width="84" height="36" rx="5"/><rect class="ln-d" x="262" y="178" width="84" height="36" rx="5"/><rect class="f-soft" x="354" y="178" width="84" height="36" rx="5"/><rect class="ln-d" x="446" y="178" width="84" height="36" rx="5"/><rect class="f-soft" x="538" y="178" width="84" height="36" rx="5"/></svg><figcaption>本站示意图：9.3 节的二分搜索每转一圈要做的事，第一行是原来的，下面是改版（书里的「步长减半」有前后两段程序，这里合成一行）。虚线框是省掉的。「等于」那一格，原来的版本只在「小于」不成立时才走到。下面的演示会数出两种比较各做了几次。</figcaption></figure>
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="06.html">第 6 章</a>说，提速可以在好几个层面上做，代码调优是靠下的一层；<a href="08.html">第 8 章</a>换的是算法。这一章只动代码，省的是时间；<a href="10.html">第 10 章</a>接着省空间。9.3 节从<a href="04.html">第 4 章</a>的二分搜索接着改，忘了的话先去走一遍那里的演示。</p>
+<div class="heads-up"><p>书里的纳秒数，是作者 2000 年前后那台机器上的。今天的编译器已经会做其中几样，有一招照抄反而更慢。技巧先看懂，别急着用，见「今天怎么看」。</p></div>
+<div class="crux"><p>改了一处代码，你怎么知道它真的变快了，而且没有变错？</p></div>
+<ol class="qs">
+<li>动手之前，Van Wyk 先查清了哪两件事？<span class="sec">9.1</span></li>
+<li>同样是把 <code>%</code> 换成比较，为什么一次快了一倍，另一次一点没快？<span class="sec">9.2</span></li>
+<li>每圈少比一次，代价是什么？<span class="sec">9.3</span></li>
+<li>什么时候不该调？<span class="sec">9.4</span></li>
+</ol>
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">两种程序员，各错在一头。想想自己更像哪一种。</span></li>
+<li data-sec="1"><span class="what">一个完整的例子：量、找到热点、改二十来行。读到他问「你会怎么改」时停一下，先自己答。</span></li>
+<li data-sec="2"><span class="what">四个小问题，各有一招。每看到一招，先猜能快多少，再看他量出来的数。宏那一段最值得停。</span></li>
+<li data-sec="3"><span class="what">二分搜索接连改出四版，第三版只是第二版的简写。每一版都问两句：省掉了什么，不变式还成立吗？读完别漏了他发现计时程序骗了自己的那段。</span></li>
+<li data-sec="4"><span class="what">什么时候调、什么时候别碰。赶时间就先读这一节，再回头看例子。</span></li>
+<li data-sec="5"><span class="what">先做 4、5、9，本页有思路。1 最有用：拿自己的程序量一次，看热点是不是你以为的那个。</span></li>
+<li data-sec="6"><span class="what">指向《代码大全》的两章和本书附录 D。法则的清单在<a href="rl.html">附录 D 那一页</a>。</span></li>
+</ol>
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-hotspot">
+<h3><span class="sec">9.1</span>热点 <span class="en">hot spot</span></h3>
+<p>早上出门要 40 分钟，你怀疑是早饭做得慢。拿表记一周，才发现有 25 分钟在找钥匙、找袜子。早饭再快一倍，也省不了几分钟。</p>
+<p>程序也常这样：大部分时间花在少数几处，而人猜的地方多半不对。性能监视工具（profiler）就是那块表，它报出每个函数用了多少时间、被调用了几次。</p>
+<p>看表时分清两列：一列是函数自己花的，一列连它调用的函数也算在内。<code>main</code> 的第二列总是接近 100%，这不说明它慢。</p>
+<p class="use"><b>在这一章：</b>Van Wyk 的程序，近七成时间花在分配内存上。反过来算，剩下三成没动，所以就算分配内存不花时间，总时间也最多降到三成。几处一起改时怎么算，见<a href="06.html#c-speedup">第 6 章</a>。</p>
+</div>
+<div class="concept" id="c-sentinel">
+<h3><span class="sec">9.2</span>哨兵 <span class="en">sentinel</span></h3>
+<p>你沿着一条长队找一个朋友。每走一步要问两句：「是他吗？」「队伍到头了吗？」要是先请一个人扮成你的朋友，站到队尾，第二句就不用问了：你一定会碰到一个「他」。碰到以后再看一眼，站的是不是队尾，就知道是真是假。</p>
+<p>哨兵就是这个假朋友：在数据的尽头放一个一定会让循环停下的值，把两个判断合成一个。</p>
+<p>它的代价是：尽头要有一个空位，而且这个位置要归你写。别人正在读这块数据，或者后面紧挨着别的东西，就会出事。</p>
+<p class="use"><b>在这一章：</b>把要找的数抄一份放进 <code>x[n]</code>，顺序搜索就不用再判断有没有到头。</p>
+</div>
+<div class="concept" id="c-unroll">
+<h3><span class="sec">9.2</span>循环展开 <span class="en">loop unrolling</span></h3>
+<p>搬一车箱子，每搬一箱就回头看一眼单子：搬完了没有？要是知道箱子总是八个一组，就可以搬完八个再看一次。箱子一个没少搬，看单子的次数少了。</p>
+<p>循环展开也一样：把循环体抄几遍，抄几遍就少转几圈，「还要不要转」「下标加一」也跟着少做。圈数事先定死的，还能整个摊平，一圈都不转。</p>
+<p>它不减少真正的活。活本身很重的时候，省下的这点看不出来；而且代码变长，抄的时候容易错一行。</p>
+<p class="use"><b>在这一章：</b>顺序搜索展开八次；1000 个数的二分搜索圈数固定，干脆全部摊平。</p>
+</div>
+<h2>动手：单步演示</h2>
+<p>同一个数组，同一个要找的数，换着版本走，看每一版省掉了哪种比较。先用原来的版本走一遍，猜猜每圈要比几次。</p>
+<div class="sim" id="sim-09">
+  <div class="sim-head"><span class="tag">演示</span><h3>二分搜索的四个版本，再加两种顺序搜索</h3><p class="desc">看两种比较各做了几次：和数组里的数比，和判断下标。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>「要找的数」里，35 在数组里有三个。「数组大小」调小了，排在后面的数就不在数组里。步长减半的写法，书里只给了 1000 个数的；这里照同样的办法推到任意大小：第一步先挑一段长度是 2 的幂的范围，靠左放或者靠右放。自己写这几版时，结尾那句越界判断要写成 <code>p &gt;= 1000</code>，等号不能少，不然找比谁都大的数，会多读数组后面的一格。</p>
+<p>格子上方是下标现在指着的地方，变灰的格子已经排除。正在看的数会标出来，找到的变绿；顺序搜索里，数组后面多出来的那格放着哨兵。「和数组里的数比」是读了 <code>x</code> 去比的次数；「判断下标」是循环还转不转、有没有出界这类比较；「合计」是两样加起来。走到最后一步，有一张六个版本的对照表。</p>
+<ol class="qs">
+<li>试试看：原来的版本找 57，和数组里的数比了 6 次。换成「每圈只比一次」，是 5 次，可是合计从 10 次变成了 11 次。那改它图什么？</li>
+<li>试试看：找 35，原来的版本一圈就找到了。「每圈只比一次」第一眼看的也是 35，为什么不停？两版返回的下标一样吗？</li>
+<li>试试看：换成「步长减半」，把要找的数换个遍，再把数组大小从 8 拖到 15。圈数变了吗？这有什么用？</li>
+<li>试试看：找数组里没有的 40，比一比「顺序搜索」和「顺序搜索加哨兵」的合计。</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这四问</summary>
+<p>第一问：看最后那张表。13 个数太少，平均起来还是原来的版本比得少，因为它能提前停；到 1000 个数，就是 13.9 次对 11 次，改版赢了。判断下标的次数要等到「全部展开」才省掉：那一版合计只有 6 次。</p>
+<p>第二问：要想提前停，每次碰到不比它小的数，都得再问一句「等于吗」，这一句多半是白问。原来的版本返回 6，改版返回 5，是第一个 35。</p>
+<p>第三问：一直是 3 圈。圈数和数据无关，才敢把循环整个摊平，写死成几行。</p>
+<p>第四问：27 次对 15 次。每格少判断一次下标，只在末尾多看了哨兵那一格。</p>
+</details>
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>代码调优最要紧的一条，是少做</h4><p>正确、好改、功能齐全，往往和快一样重要，甚至更重要。就算真的慢，也要先看问题定义、算法、数据结构这几层有没有更好的办法，最后才轮到抠代码。</p><span class="sec">9.4</span></div>
+<div class="claim"><h4>要做就先量，只动热点</h4><p>Van Wyk 花几个小时，在三千行里加了二十来行，总时间降到原来的 45%。靠的是先查出时间花在分配内存上，再查出绝大多数请求是同一种记录。其余的代码一行没碰。</p><span class="sec">9.1 9.4</span></div>
+<div class="claim"><h4>「改进」可能没用，也可能帮倒忙</h4><p>换掉 <code>%</code>，一种输入快一倍，另一种输入纹丝不动。把函数换成宏，一个程序快近一倍，另一个慢一万倍。所以改完一定要拿有代表性的输入再量。</p><span class="sec">9.2 9.4</span></div>
+<div class="claim"><h4>调几十行，有时顶得上几百行的新算法</h4><p>在球面上找最近的点，他周末想出的几种精巧结构都要写几百行。Appel 提议不换结构，只换点的表示法，把三角函数挪到循环外面。大图从几小时降到半分钟。</p><span class="sec">9.2</span></div>
+<div class="claim"><h4>改得再狠，也要说得清它为什么对</h4><p>二分搜索最后那一版，光看代码像变魔术。他敢信它，是因为每一步都守着同一类不变式推过来。</p><span class="sec">9.3</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>先确定值得调，再量出热点，只改那里，改完再量一次。改得越不像原来的样子，越要有不变式撑着。</p>
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 4</span>找 28 个数里的最大值，为什么要十二秒</h3>
+<p>正文里宏慢一万倍那件事的极端版本。做过这道，以后看到宏的参数里有函数调用就会警觉。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先别算时间，把宏手工展开，数一数递归调用那一段文字出现了几次：比较时一次，选中它时又一次。</p>
+<p>所以关键是「什么时候会选中它」。最后一个数比前面的都大，就只算一次；前面有更大的，就算两次。想让每一层都算两次，只要最大的那个数排在第一个；从大到小排是最顺手的例子，书后答案给的也是它。</p>
+<p>再列式子：n 个数的调用次数，等于 n-1 个数的两倍加一，解出来是 2 的 n 次方减一。书里说 27 个数 6 秒、28 个数 12 秒，正好差一倍，对得上。本站真跑过：28 个数，调用了 268 435 455 次。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 5</span>数组没排好，几个版本会怎样</h3>
+<p>违反了约定，程序还剩下哪些保证？想清楚这个，比背下四个版本有用。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>把三种坏结果分开问：会不会停不下来？会不会说「找到了」却是假的？会不会说「没有」却是假的？</p>
+<p>前两个不会。圈数只看下标怎么缩，和数组里装了什么没关系；每一版说「找到」之前，都亲眼比过那一格等于 t。</p>
+<p>只剩第三个。「没有」不是看出来的，是推出来的：靠的是「左边的都更小」，没排好序，这个推理就断了。本站拿 50 个打乱的数试了六万次，谎报找到 0 次，漏掉的有四万多次。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 9</span>多小的表，顺序搜索更快</h3>
+<p>没有标准答案，要自己量。它会让你看到「平衡点」跟着写法走。书后有提示。</p>
+<details class="reveal"><summary>思路</summary>
+<p>两边都能调，所以平衡点能往两头推。想让它变小，就把二分搜索调好，或者让每次比较变得很贵（这是书后的提示）；想让它变大，就把顺序搜索调好。</p>
+<p>本站在一台 x86 笔记本的 WSL2 上量过（gcc 14.2，<code>-O2</code>，打乱顺序找数组里的整数）：直白的顺序搜索，对原来的二分搜索，128 到 192 个数之间才被追上；对步长减半的版本，十几个数就被追上了。差了十倍。</p>
+<p>所以别人说「少于多少个就用顺序搜索」，要先问那是哪两段代码比出来的。</p>
+</details>
+</div>
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-borrowed-slot" data-kind="找错">
+<h3><span class="sec">9.2</span>查了一下座位，别的房间少了个人</h3>
+<div class="scene"><p>聊天服务把所有房间的成员编号存在一个大数组里，房间 <code>k</code> 占 <code>ids[start[k]]</code> 到 <code>ids[start[k+1]-1]</code>，一间挨一间，整个数组的末尾多留了一格。有人为了快，给「这个人坐第几位」加了哨兵。单元测试只建一个房间，全过。</p></div>
+<pre class="src">int seat(int k, int who)
+{
+    int i = start[k], end = start[k + 1];
+    ids[end] = who;
+    while (ids[i] != who)
+        i++;
+    return i &lt; end ? i - start[k] : -1;
+}</pre>
+<p class="ask">什么样的调用会出错？这次调用自己的返回值对不对？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>只要后面的房间里还有人，就会出错，找得到找不到都一样。<code>ids[end]</code> 是后面那间的第一个人，被哨兵盖掉了（除非碰巧就是同一个人）。本站跑过：在 0 号房查 12，返回值是对的；再看 1 号房，21 不见了，12 却坐在那里。</p>
+<p>难查就难在这里：出错的调用答案正确，坏的是别人的数据，过一会儿才露出来。</p>
+<p>用完把原来的值放回去，单线程下就对了，可是两个线程同时查仍会互相看到对方的哨兵。书里说保存和恢复在大多数场合不必要，前提是那一格本来就是空着留给你的。</p>
+<p class="where">书里对应：9.2 急救方案集锦，问题 3</p></details>
+</div>
+<div class="drill" id="d-timer-wheel" data-kind="找错">
+<h3><span class="sec">9.2</span>换掉取模以后，有些超时再也不来</h3>
+<div class="scene"><p>定时器用一个 64 格的轮子：指针每秒走一格，走到哪格就执行哪格里的任务，要多转几圈的记在 <code>laps</code> 里。有人看到取模开销大，把 <code>(now + delay) % 64</code> 换成了一次减法。上线后，30 秒的超时都正常，90 秒的时有时无，没有任何报错。</p></div>
+<pre class="src">const SLOTS = 64, wheel = [];
+let now = 0;                       // 0 到 63
+function after(delay, job) {       // delay 至少是 1 秒
+  let s = now + delay;
+  if (s &gt;= SLOTS) s -= SLOTS;
+  const laps = Math.ceil(delay / SLOTS) - 1;
+  (wheel[s] ??= []).push({ laps, job });
+}</pre>
+<p class="ask"><code>now</code> 和 <code>delay</code> 满足什么条件时，任务会丢？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p><code>now + delay</code> 到了 128 就丢。减一次 64 不够，<code>s</code> 还在 64 以上，任务放进了一个指针永远走不到的格子；JavaScript 的数组会自己长出这一格，所以不报错。</p>
+<p>90 秒的超时，只有 <code>now</code> 走到 38 以后才丢，64 个时刻里有 26 个，看上去就像偶发。60 秒以内的怎么都不会丢，测试很容易全过。</p>
+<p>取模换成一次减法，要先保证加出来的数小于 64 的两倍。书里的旋转能换，是因为两个加数都小于 <code>n</code>。这里 <code>delay</code> 没有上限，就留着 <code>%</code>：每个任务只算一次，它多半不是热点。</p>
+<p class="where">书里对应：9.2 急救方案集锦，问题 1；习题 3</p></details>
+</div>
+<div class="drill" id="d-pixel-budget" data-kind="估算">
+<h3><span class="sec">9.4</span>每个像素能花几个周期</h3>
+<div class="scene"><p>你在写视频会议的美颜滤镜。画面是 4K，3840 × 2160，每秒 60 帧，每个像素都要过一遍。先假设只用一个核，主频 3 GHz，这个核别的什么也不干。</p></div>
+<p class="ask">平均每个像素最多能花多少个时钟周期？</p>
+<div class="guess" data-a="6" data-unit="周期" data-tol="2"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>一帧大约 830 万个像素。每秒 30 亿个周期，分给 60 帧，一帧 5000 万个。5000 万除以 830 万，约 6 个周期。</p>
+<p>换个算法对一下：每秒要处理 830 万乘 60，约 5 亿个像素；30 亿除以 5 亿，还是 6。</p>
+<p>6 个周期，只够做几次加减和比较。循环里有一次函数调用、一次取模，就可能超支；去内存里现取一次数，要上百个周期。这种循环才是代码调优的地盘：一次处理一批像素、多用几个核，或者先缩小画面再算。</p>
+<p>同一个程序里，每帧只做一次的准备工作花掉 1 毫秒，也只占 6%（一帧约 16.7 毫秒），写得直白些就行。</p>
+<p class="where">书里对应：9.4 原理，度量工具</p></details>
+</div>
+<div class="drill" id="d-slow-report" data-kind="选方案">
+<h3><span class="sec">9.4</span>报表接口要 2.3 秒</h3>
+<div class="scene"><p>Python 写的报表接口，一次输出 4 万行，每行要按编号找到用户的名字。用户有 3000 个，放在一个没排序的列表里。性能监视的结果：72% 的时间在 <code>find_user</code>，它从头扫列表；15% 在生成 JSON；其余零散。目标是一秒以内，代码由整个组维护。</p></div>
+<p class="ask">你选哪个？</p>
+<ol class="opts">
+<li>给 <code>find_user</code> 加哨兵，再把循环展开八次。</li>
+<li>把用户按编号排好序，用标准库的二分搜索。</li>
+<li>进接口时先建一张「编号到用户」的散列表，每行查一次表。</li>
+<li>把生成 JSON 的库换成更快的。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 C。找人那部分约 1.7 秒，本站用同样的规模试过：扫列表要一两秒，建表加查表只要几毫秒。总时间能降到 0.7 秒上下。</p>
+<p>A 找对了热点，用错了层面：就算快一倍，还要 1.5 秒左右，代码还难看。B 也达标，试下来十毫秒上下，只是多了「必须排好序」这个约定要守。D 动的不是热点，JSON 一点时间不花，也只省 15%。</p>
+<p>条件换了，答案就变：一次请求只查一两个用户，建表就不划算，扫一遍最省事；用户有几千万、放不进内存，就该让数据库去做连接；找人已经只占 3%，再轮到看 JSON。</p>
+<p class="where">书里对应：9.4 原理，设计层面</p></details>
+</div>
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：时间花在读内存上时，省计算没有用</h4>
+<dl><dt>书里</dt><dd>杂技旋转里把 <code>%</code> 换成比较，旋转距离是 1 时快了一倍，是 10 时一点没快。<span class="sec">9.2</span></dd>
+<dt>当时</dt><dd>在他的机器上，每隔 10 个字读一个，时间就主要花在把内存读进高速缓存上了。</dd>
+<dt>今天</dt><dd>道理没变，分界挪远了。本站量过：一百万个整数，旋转距离取 1、10、1000，换掉 <code>%</code> 以后用时都只剩三分之一多一点。到两千万个整数、距离 1000，两种写法一样慢，又回到了书里的情形。缓存怎样影响快慢，见<a href="ct.html">附录 C 那一页</a>。<span class="asof">核对于 2027-01。依据：本站在一台 x86 笔记本的 WSL2 上用 gcc 14.2 -O2 实测，4 字节整数，每种跑 5 到 40 遍取最快</span></dd></dl>
+</div>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：把 max 从函数换成宏，快了将近一倍</h4>
+<dl><dt>书里</dt><dd>第 8 章的扫描算法，在他的系统上从 89n 纳秒降到 47n。他同时说，许多优化编译器会自己内联，换不换没区别。<span class="sec">9.2</span></dd>
+<dt>当时</dt><dd>会不会内联要看编译器，他用的那个没有替他做。</dd>
+<dt>今天</dt><dd>照着换，没有好处。本站量过：只要打开优化（从 <code>-O1</code> 起），函数和宏用时一样；完全不优化时宏才快四成。坏处倒一点没少：第 8 章的分治算法换成宏，一万个数，递归调用从两万次涨到九亿多次，从 0.1 毫秒变成 2 秒。写成小函数，交给编译器。<span class="asof">核对于 2027-01。依据：同一台机器，gcc 14.2，-O0 到 -O3 各量一遍</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：哨兵加上展开八次，顺序搜索快一倍多</h4>
+<dl><dt>书里</dt><dd>从 4.06n 纳秒到 3.87n，再到 1.70n。<span class="sec">9.2</span></dd>
+<dt>当时</dt><dd>哨兵省了 5%，大头来自展开。他解释说，在新机器上，展开不只省掉开销，还能少停流水线、少跳转、让指令并行。</dd>
+<dt>今天</dt><dd>看编译选项。用 <code>-O2</code>，哨兵一点没快，加上展开快八成左右。换成 <code>-O3</code>，再允许用这台机器的全部指令，编译器会把最直白的循环改成一次比好几个数，手工展开的那版反而要花将近两倍的时间，只加哨兵的要三倍多。</dd>
+<dt>另一边</dt><dd>编译器能这么改，是因为数组大小写死在同一个文件里。本站改成用指针传进来，它就不改了，手工展开又快八成。<span class="asof">核对于 2027-01。依据：GCC 14 发布说明（能向量化中途跳出的循环）；同一台机器实测，1000 个整数</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：二分搜索的最后一版，通常快两三倍</h4>
+<dl><dt>书里</dt><dd>挨个搜每个数，用时少 64%；打乱顺序再量，只少 36%。<span class="sec">9.3</span></dd>
+<dt>当时</dt><dd>他自己看出，挨个搜让处理器很容易猜中分支。</dd>
+<dt>今天</dt><dd>打乱顺序，本站量到少 36% 上下，和他一样。名次却变了：最快的是没展开的「步长减半」，少四成半；「每圈只比一次」比原来还慢一成多。看编译结果，步长减半那版的 <code>if</code> 成了条件传送，没有分支可猜错；「每圈只比一次」仍是跳转。后来有人专门比过各种排法，结论是数组不大时，排好序加一个不带分支的二分搜索最好。<span class="asof">核对于 2027-01。依据：同一台机器，gcc 14.2 -O2，1000 个整数；Khuong 和 Morin 的论文 Array Layouts for Comparison-Based Searching 摘要</span></dd></dl>
+</div>
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>「不成熟的优化」那句话，只记住了半句</h4>
+<p><b>主流看法：</b>这句话流传很广，常被拿来当「先别管性能」的理由。</p>
+<p><b>作者的看法：</b>他引 Knuth，说不成熟的优化是许多编程灾害的根源，所以效率不要紧时就别操心。可是章首他也批评了另一头：结构漂亮、慢得没法用的程序，同样没有用。</p>
+<p class="ours"><b>本站的评论：</b>Knuth 1974 年的原文还有下半截：大约 97% 的时候，该忘掉那些小的效率；但关键的那 3%，机会不要放过。这一章讲的正是那 3%。「不成熟」说的是还没量就动手，量过了、确实是热点，再动手就不算。反过来也别拿这句话给选错数据结构开脱：上面那道报表题，扫列表不是「没优化」，是选错了。</p>
+</div>
+<div class="views">
+<h4>手工调过的代码会过期</h4>
+<p><b>主流看法：</b>代码写直白，细处交给编译器。</p>
+<p><b>作者的看法：</b>他没有反对这个。他提醒过编译器会自己内联，也说二分搜索通常不必调。他坚持的是：改完一定要量。</p>
+<p class="ours"><b>本站的评论：</b>9.4 节说的是改完要量。9.3 节他其实还多做了一步：第一版在四台机器上量过，出第二版时又在新机器上重量。本站把这一步也当成规矩：换了编译器、换了机器，都要重量。这页的四张卡就是证据，二十多年后，有的招数白费力气，有的帮了倒忙，光看代码看不出是哪一种。所以调过的地方，旁边留三样东西：原来那个直白的版本（还能拿来对答案）、计时的程序、当时量出的数。哪天直白的版本追上来了，就把调过的删掉。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>9.1 和 9.4 节讲的做法，今天照用。9.2 节的招数当侦探故事看，重点是他怎么发现自己猜错了，不是那几个倍数。9.3 节值得慢慢读，当成第 4 章的续集：看一段代码怎样改得面目全非，却一直说得清它为什么对。</p>
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>先量出热点，只改那里，改完拿真实的输入再量一次。</p>
+<div class="recall">
+<div class="item"><b>二十行换来快一倍</b><p>三千行的图形程序，近七成时间在分配内存，而且多半是同一种记录。把用过的记录留在一条链表里，总时间降到 45%。</p><span class="sec">9.1</span></div>
+<div class="item"><b>宏让程序慢了一万倍</b><p>宏把参数抄了两遍，参数里是递归调用，于是每层都多算一遍。同一个宏，在另一个算法里却快了近一倍。</p><span class="sec">9.2</span></div>
+<div class="item"><b>队尾的假朋友</b><p>把要找的数放到数组末尾，循环就不用问「到头了吗」。停下来以后，再看一眼是不是停在末尾。</p><span class="sec">9.2</span></div>
+<div class="item"><b>几小时变成半分钟</b><p>球面上的点从经纬度换成三个坐标，三角函数挪出了内循环。几百行的新算法，一行也没写。</p><span class="sec">9.2</span></div>
+<div class="item"><b>圈数定死，才能摊平</b><p>每圈把步长减半，1000 个数永远是固定的几步，和数据无关。循环就能整个去掉，只剩十来个 <code>if</code>。</p><span class="sec">9.3</span></div>
+<div class="item"><b>计时程序也会骗人</b><p>挨个搜，快得不像真的；打乱顺序再量，少 64% 变成少 36%。量的时候，输入要像真实的输入。</p><span class="sec">9.3</span></div>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const D = [4, 9, 15, 22, 28, 35, 35, 35, 42, 50, 57, 63, 70, 78, 86];
+  const NAMES = { plain: "原来的二分搜索", one: "每圈只比一次", half: "步长减半", flat: "全部展开", scan: "顺序搜索", guard: "顺序搜索加哨兵" };
+  const pow2 = (n) => { let p = 1; while (p * 2 <= n) p *= 2; return p; };   // 不超过 n 的最大的 2 的幂
+  // 悄悄跑一遍：e 和数组里的数比了几次，c 判断下标几次，r 循环几圈，p 返回什么。提问的答案和最后的对照表都从这里来
+  function count(v, x, t) {
+    const n = x.length; let e = 0, c = 0, r = 0, p = -1;
+    if (v === "plain") { let l = 0, u = n - 1; while (c++, l <= u) { r++; const m = (l + u) >> 1; e++; if (x[m] < t) { l = m + 1; continue; } e++; if (x[m] === t) { p = m; break; } u = m - 1; } }
+    else if (v === "one") { let l = -1, u = n; while (c++, l + 1 < u) { r++; const m = (l + u) >> 1; e++; if (x[m] < t) l = m; else u = m; } c++; if (u < n) { e++; if (x[u] === t) p = u; } }
+    else if (v === "scan") { for (let i = 0; c++, i < n; i++) { r++; e++; if (x[i] === t) { p = i; break; } } }
+    else if (v === "guard") { let i = 0; while (e++, i < n && x[i] !== t) { r++; i++; } c = 1; if (i < n) p = i; }
+    else { let i = pow2(n); e++; let l = x[i - 1] < t ? n - i : -1; while (i > 1) { i /= 2; e++; if (v === "half") { r++; c++; } if (x[l + i] < t) l += i; } if (v === "half") c++; c++; if (l + 1 < n) { e++; if (x[l + 1] === t) p = l + 1; } }
+    return { e, c, r, p };
+  }
+  const avg = (v, x) => { const a = x.map((t) => count(v, x, t).e); return [(a.reduce((s, z) => s + z, 0) / x.length).toFixed(1), Math.max(...a)]; };
+  const K = Array.from({ length: 1000 }, (_, i) => i), AVG1000 = Object.fromEntries(Object.keys(NAMES).map((v) => [v, avg(v, K)[0]]));
+  PP.stepper("#sim-09", {
+    controls: [
+      { key: "ver", label: "版本", type: "select", options: Object.entries(NAMES), value: "plain" },
+      { key: "t", label: "要找的数", type: "select", options: [[57, "57"], [35, "35（有三个）"], [4, "4（第一个）"], [70, "70"], [40, "40（数组里没有）"], [99, "99（比谁都大）"]], value: 57 },
+      { key: "n", label: "数组大小", type: "range", min: 4, max: 15, step: 1, value: 13 },
+    ],
+    code: (c) => {
+      const P = pow2(c.n), tail = ["const p = l + 1;", "return p < n && x[p] === t ? p : -1;"], first = `let l = x[${P - 1}] < t ? n - ${P} : -1;`;
+      if (c.ver === "plain") return ["let l = 0, u = n - 1;", "while (l <= u) {", "  const m = (l + u) >> 1;", "  if (x[m] < t) l = m + 1;", "  else if (x[m] === t) return m;", "  else u = m - 1;", "}", "return -1;"];
+      if (c.ver === "one") return ["let l = -1, u = n;", "while (l + 1 < u) {", "  const m = (l + u) >> 1;", "  if (x[m] < t) l = m;", "  else u = m;", "}", "return u < n && x[u] === t ? u : -1;"];
+      if (c.ver === "half") return [`let i = ${P};`, first, "while (i > 1) {", "  i = i / 2;", "  if (x[l + i] < t) l = l + i;", "}", ...tail];
+      if (c.ver === "flat") { const L = [first]; for (let i = P / 2; i >= 1; i /= 2) L.push(`if (x[l + ${i}] < t) l += ${i};`); return [...L, ...tail]; }
+      if (c.ver === "scan") return ["for (let i = 0; i < n; i++)", "  if (x[i] === t) return i;", "return -1;"];
+      return ["x[n] = t;              // 哨兵", "let i = 0;", "while (x[i] !== t) i++;", "return i < n ? i : -1;"];
+    },
+    run(c, rec) {
+      const n = c.n, t = c.t, v = c.ver, x = D.slice(0, n), all = count(v, x, t), P = pow2(n);
+      let e = 0, k = 0, r = 0;   // 和 count 里的 e、c、r 一样，走一步加一步
+      const seg = (a, b) => (a > b ? "空的" : a === b ? `x[${a}]` : `x[${a}..${b}]`);
+      const fr = (line, note, o = {}) => rec({ line, note, ask: o.ask, e, k, r, vars: o.vars || o.ptr || {}, views: o.views || [{ k: "arr", name: o.name || "x", data: o.data || x, ptr: o.ptr || {}, range: o.range, cls: o.cls || {} }] });
+      const uniq = (a) => [...new Set(a)].sort((p, q) => p - q);
+      const last = (line, p, o = {}) => {
+        const res = p >= 0 ? `返回 ${p}。` : `返回 -1，${t} 不在数组里。`;
+        const A = count("plain", x, t).e, B = count("one", x, t).e;
+        fr(line, (o.say || "") + res, { ...o, cls: p >= 0 ? { [p]: "ok" } : {},
+          ask: v === "plain" ? { q: `换成「每圈只比一次」的版本找 ${t}，和数组里的数比的次数会怎样？`, opts: ["更少", "一样", "更多"], a: B < A ? 0 : B === A ? 1 : 2, why: `这一版比了 ${A} 次，那一版要比 ${B} 次。` + (B > A ? "那一版不会提前停，总要把范围缩到底。" : B < A ? "那一版每圈少问一句「等于吗」。" : A === count("plain", x, t).r ? `一路碰到的数都比 ${t} 小，这一版每圈也只问了一句，没有可省的。` : "少问的几句，正好抵掉了多走的。") } : undefined });
+        fr(line, `把数组里的 ${n} 个数各找一次，六个版本和数组里的数平均比几次、最多比几次；最右一列换成 1000 个数再算一遍。`, { vars: {}, views: [{ k: "table", name: "和数组里的数比几次", head: ["版本", `${n} 个数，平均`, "最多", "1000 个数，平均"], rows: Object.keys(NAMES).map((w) => [NAMES[w], ...avg(w, x), AVG1000[w]]), cls: { [`${Object.keys(NAMES).indexOf(v)},0`]: "on" } }] });
+      };
+      if (v === "plain") {
+        let l = 0, u = n - 1, kinds = new Set();
+        fr(1, `范围是 ${seg(l, u)}，一共 ${n} 个数。`, { ptr: { l, u }, range: [l, u] });
+        for (;;) {
+          k++;
+          if (l > u) return last(8, -1, { say: "范围空了，循环结束。", ptr: { l, u }, range: [l, u] });
+          r++;
+          const m = (l + u) >> 1, less = x[m] < t;
+          fr(3, `第 ${r} 圈：正中间是 x[${m}]，等于 ${x[m]}。`, { ptr: { l, u, m }, range: [l, u], cls: { [m]: "on" },
+            ask: kinds.has(less) ? undefined : { q: `${x[m]} 和 ${t} 放在一起，这一圈要和数组里的数比几次，才知道下一步怎么走？`, opts: ["1 次", "2 次"], a: less ? 0 : 1, why: less ? "先问「小于吗」，答案是「是」，后面就不用问了。" : "先问「小于吗」，答案是「不」；还得再问「等于吗」，才分得清是找到了还是太大。" } });
+          kinds.add(less); e += less ? 1 : 2;
+          if (less) { l = m + 1; fr(4, `${x[m]} 比 ${t} 小，比一次就够。l 改成 ${l}。`, { ptr: { l, u }, range: [l, u] }); }
+          else if (x[m] === t) return last(5, m, { say: `不小于，等于，比了两次。x[${m}] 就是 ${t}，马上停。`, ptr: { l, u, m }, range: [l, u] });
+          else { u = m - 1; fr(6, `不小于，也不等于，比了两次才知道 ${x[m]} 太大。u 改成 ${u}。`, { ptr: { l, u }, range: [l, u] }); }
+        }
+      }
+      if (v === "one") {
+        let l = -1, u = n, met = false; const most = Math.ceil(Math.log2(n + 1)), op = uniq([most, Math.ceil(n / 2), n]), rg = () => [l + 1, Math.min(u, n - 1)];
+        fr(1, `l 站在数组左边外面，u 站在右边外面。守住的话是：l 那边都比 ${t} 小，u 那边都不比 ${t} 小。`, { ptr: { l, u },
+          ask: { q: `${n} 个数，循环最多转几圈？`, opts: op.map((z) => `${z} 圈`), a: op.indexOf(most), why: `l 和 u 开头相距 ${n + 1}，每圈大约减半，挨到一起就停，最多 ${most} 圈。` } });
+        while (k++, l + 1 < u) {
+          r++; const m = (l + u) >> 1, hit = x[m] === t && !met && l + 1 < m;   // l 就在 m 左边时，挪完 u 循环正好停，不拿来问
+          fr(3, `第 ${r} 圈：正中间是 x[${m}]，等于 ${x[m]}。`, { ptr: { l, u, m }, range: rg(), cls: { [m]: "on" }, ask: hit ? { q: `它就是 ${t}。循环会马上停吗？`, opts: ["会", "不会"], a: 1, why: "这一版每圈只问「小于吗」，不问「等于吗」，它不知道自己已经碰到了。" } : undefined });
+          if (x[m] === t) met = true;
+          e++;
+          if (x[m] < t) { l = m; fr(4, `${x[m]} 比 ${t} 小，l 挪到 ${m}。`, { ptr: { l, u }, range: rg() }); }
+          else { u = m; fr(5, `${x[m]} 不比 ${t} 小，u 挪到 ${m}。${x[m] === t ? "就算相等也照挪，前面说不定还有一个。" : ""}`, { ptr: { l, u }, range: rg() }); }
+        }
+        k++; if (u < n) e++;
+        return last(7, all.p, { say: u < n ? `l 和 u 挨着了。只剩 x[${u}] 要核对，它是 ${x[u]}。` : "l 和 u 挨着了，u 已经在数组外面，不用再看。", ptr: { l, u }, range: u < n ? [u, u] : [n, n] });
+      }
+      if (v === "half" || v === "flat") {
+        const h = v === "half", lg = Math.log2(P); let i = P, l = -1, ln = 1;
+        const at = (w) => (h ? { l, "l+i": l + w } : { l }), rg = (w) => [l + 1, Math.min(l + w, n - 1)];
+        fr(h ? 2 : 1, `先看 x[${P - 1}]，等于 ${x[P - 1]}。${P} 是不超过 ${n} 的最大的 2 的幂。`, { ptr: { l }, cls: { [P - 1]: "on" }, vars: h ? { l: "还没定", i } : { l: "还没定" } });
+        e++; const right = x[P - 1] < t; l = right ? n - P : -1;
+        fr(h ? 2 : 1, `${x[P - 1]} ${right ? `比 ${t} 小，范围靠右放` : `不比 ${t} 小，范围靠左放`}：l 是 ${l}，答案在 l 右边 ${P} 格以内。`, { ptr: at(P), range: rg(P), vars: h ? { l, i } : { l },
+          ask: h ? { q: "接下来循环要转几圈？", opts: [`${lg} 圈`, `${P} 圈`, "要看找的是哪个数"], a: 0, why: `i 从 ${P} 减半减到 1，正好 ${lg} 次，和找哪个数没关系。` }
+            : { q: "没有循环了。和「步长减半」比，和数组里的数比的次数会怎样？", opts: ["少一半", "一样", "更多"], a: 1, why: "省掉的是「还转不转」的判断和 i 除以 2。和数组里的数，该比的一次也没少。" } });
+        while (i > 1) {
+          if (h) { k++; r++; } i /= 2; ln++; const q = l + i, less = x[q] < t;
+          fr(h ? [4, 5] : ln, (h ? `第 ${r} 圈：i 减半成 ${i}，` : "") + `看 x[l + ${i}]，就是 x[${q}]，等于 ${x[q]}。`, { ptr: at(i), range: rg(2 * i), cls: { [q]: "on" }, vars: h ? { l, i } : { l } });
+          e++; if (less) l = q;
+          fr(h ? 5 : ln, `${x[q]} ${less ? `比 ${t} 小，l 挪到 ${l}` : `不比 ${t} 小，l 不动`}。答案在 l 右边 ${i} 格以内。`, { ptr: at(i), range: rg(i), vars: h ? { l, i } : { l } });
+        }
+        if (h) k++; k++; const p = l + 1; if (p < n) e++;
+        return last(h ? 8 : ln + 2, all.p, { say: p < n ? `只剩 x[${p}] 要核对，它是 ${x[p]}。` : "l 右边已经出了数组，不用再看。", ptr: { l }, range: p < n ? [p, p] : [n, n] });
+      }
+      const g = v === "guard", y = g ? [...x, t] : x, opt = uniq([all.e, Math.floor(Math.log2(n)) + 1, n]);
+      const vw = (i, hot) => ({ ptr: { i }, data: y, name: g ? "x，末尾多一格" : "x", range: [i, n], cls: { ...(g ? { [n]: "k2" } : {}), ...(hot ? { [i]: "on" } : {}) } });
+      if (g) fr(1, `把 ${t} 抄一份，放进数组后面多留的那一格 x[${n}]。`, { ...vw(0), ptr: {}, range: undefined,
+        ask: all.p < 0 ? { q: `${t} 不在数组里。i 会停在哪？`, opts: [`x[${n - 1}]，数组最后一格`, `x[${n}]，哨兵那里`, "停不下来"], a: 1, why: "哨兵和要找的数相等，走到它那里一定停。" } : { q: "往后每走一格，要做几次比较？两种比较都算。", opts: ["1 次", "2 次"], a: 0, why: "只问「是不是要找的数」，不用再问「到头了吗」。" } });
+      else fr(1, "从 x[0] 开始，一格一格往后看。", { ...vw(0), ask: { q: `找 ${t}，要和数组里的数比几次才有结果？`, opts: opt.map((z) => `${z} 次`), a: opt.indexOf(all.e), why: all.p < 0 ? "不在数组里，就要全部看完才知道。" : `它在 x[${all.p}]，前面的每一格都要先看过。` } });
+      for (let i = 0; ; i++) {
+        if (!g) { k++; if (i >= n) return last(3, -1, { say: `i 到了 ${n}，出了数组，循环结束。`, ...vw(n) }); }
+        e++;
+        if (y[i] === t) { if (g) { k++; if (i < n) r = i; else r = n; } else r++;
+          return last(g ? 4 : 2, all.p, { say: g ? (i < n ? `x[${i}] 就是 ${t}，停。i 比 ${n} 小，是真的找到了。` : `停在 x[${n}]，这是哨兵，不是真的。`) : `x[${i}] 就是 ${t}。`, ...vw(i) }); }
+        r++;
+        fr(g ? 3 : [1, 2], g ? `x[${i}] 是 ${y[i]}，不是 ${t}。只比了这一次。` : `i 是 ${i}，没到头；x[${i}] 是 ${y[i]}，不是 ${t}。比了两次。`, vw(i, true));
+      }
+    },
+    stats: (c, f) => { const z = f[f.length - 1]; return [["和数组里的数比", z.e], ["判断下标", z.k], ["合计", z.e + z.k], ["循环转了几圈", z.r]]; },
+  });
+});
+</script>
+</body>
+</html>

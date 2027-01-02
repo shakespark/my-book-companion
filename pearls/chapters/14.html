@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="14">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>有些活不需要把东西全排好，只要随时说得出「现在最小的是哪个」。堆就是为这种活准备的：一个普通数组，加一条不严的规矩，放一个、取一个都只动一小串数。</p>
+<p>这一章先写两个小函数，一个把数往上挪，一个往下挪。然后用它们拼出两样东西：优先级队列，和一种不怕坏输入、也不多占内存的排序。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 296" role="img" aria-label="七个数的堆，上面画成树，下面画成数组，下标 2 的两个子结点在下标 4 和 5"><line class="ln" x1="320" y1="32" x2="190" y2="88"/><line class="ln" x1="320" y1="32" x2="450" y2="88"/><line class="ln-a" x1="190" y1="88" x2="125" y2="146"/><line class="ln-a" x1="190" y1="88" x2="255" y2="146"/><line class="ln" x1="450" y1="88" x2="385" y2="146"/><line class="ln" x1="450" y1="88" x2="515" y2="146"/><circle class="box" cx="320" cy="32" r="19"/><circle class="f-a" cx="190" cy="88" r="19"/><circle class="box" cx="450" cy="88" r="19"/><circle class="box" cx="125" cy="146" r="19"/><circle class="f-soft" cx="125" cy="146" r="19"/><circle class="box" cx="255" cy="146" r="19"/><circle class="f-soft" cx="255" cy="146" r="19"/><circle class="box" cx="385" cy="146" r="19"/><circle class="box" cx="515" cy="146" r="19"/><text class="t-b" x="320" y="37" text-anchor="middle">3</text><text class="t-b t-on" x="190" y="93" text-anchor="middle">8</text><text class="t-b" x="450" y="93" text-anchor="middle">5</text><text class="t-b" x="125" y="151" text-anchor="middle">21</text><text class="t-b" x="255" y="151" text-anchor="middle">10</text><text class="t-b" x="385" y="151" text-anchor="middle">6</text><text class="t-b" x="515" y="151" text-anchor="middle">17</text><text class="t-m" x="110" y="199" text-anchor="end">下标</text><text class="t-m" x="110" y="227" text-anchor="end">数组 x</text><text class="t-m" x="152" y="199" text-anchor="middle">1</text><text class="t-m" x="208" y="199" text-anchor="middle">2</text><text class="t-m" x="264" y="199" text-anchor="middle">3</text><text class="t-m" x="320" y="199" text-anchor="middle">4</text><text class="t-m" x="376" y="199" text-anchor="middle">5</text><text class="t-m" x="432" y="199" text-anchor="middle">6</text><text class="t-m" x="488" y="199" text-anchor="middle">7</text><rect class="box" x="126" y="206" width="52" height="32" rx="4"/><rect class="f-a" x="182" y="206" width="52" height="32" rx="4"/><rect class="box" x="238" y="206" width="52" height="32" rx="4"/><rect class="f-soft" x="294" y="206" width="52" height="32" rx="4"/><rect class="f-soft" x="350" y="206" width="52" height="32" rx="4"/><rect class="box" x="406" y="206" width="52" height="32" rx="4"/><rect class="box" x="462" y="206" width="52" height="32" rx="4"/><text class="t-b" x="152" y="227" text-anchor="middle">3</text><text class="t-b t-on" x="208" y="227" text-anchor="middle">8</text><text class="t-b" x="264" y="227" text-anchor="middle">5</text><text class="t-b" x="320" y="227" text-anchor="middle">21</text><text class="t-b" x="376" y="227" text-anchor="middle">10</text><text class="t-b" x="432" y="227" text-anchor="middle">6</text><text class="t-b" x="488" y="227" text-anchor="middle">17</text><path class="ln-a" d="M208 240 Q264 268 320 241"/><path class="ln-a" d="M208 240 Q292 296 376 241"/><text class="t-m" x="400" y="276">子结点在 2i 和 2i+1，父结点在 i/2（取整）</text></svg><figcaption>本站示意图。上面的树和下面的数组是同一份数据。蓝底白字那格是下标 2，它的两个子结点在下标 4 和 5，不用指针，乘以 2 就找到了。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="11.html">第 11 章</a>的快速排序平时很快，碰上不巧的输入会慢得离谱；这一章给出一种没有这个弱点的排序。<a href="13.html">第 13 章</a>要回答「在不在」，这一章只回答「最小的是谁」，要求低了，结构也就简单了。两个函数都按<a href="04.html">第 4 章</a>的办法写：先定不变式，再写循环。</p>
+<div class="heads-up"><p>两处容易带错：书里的下标从 1 开始，今天多数语言从 0 开始，子结点要改成 2i+1 和 2i+2；14.3 节最小的在顶上，14.4 节换成了最大的在顶上。C++ 的 <code>priority_queue</code> 默认是最大的在顶上，Python 的 <code>heapq</code> 是最小的。</p></div>
+<div class="crux"><p>既要随时取走最小的，又要随时放进新的。全排好太费事，完全不排又找得慢，中间有没有一种「刚好够用」的顺序？</p></div>
+<ol class="qs">
+<li>堆的两条性质，哪一条靠代码维持，哪一条白送？<span class="sec">14.1</span></li>
+<li>往上挪只和一个数比，往下挪为什么要先比两个子结点？<span class="sec">14.2</span></li>
+<li>同一个数组里怎么同时放下一个堆和一段排好的数？<span class="sec">14.4</span></li>
+<li>两个小函数，凭什么能拼出两样不同的工具？<span class="sec">14.5</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">先报出两个要解决的问题。这一章从零件讲到整机，读零件时记着它们最后要装成什么。</span></li>
+<li data-sec="1"><span class="what">两条性质，和不用指针的树。停下来拿纸写 1 到 12，自己标出每个下标的父结点和子结点。</span></li>
+<li data-sec="2"><span class="what">全章的核心，两个函数都从不变式长出来。看到「只有一处可能不对」时，想想换完以后那一处挪到了哪。</span></li>
+<li data-sec="3"><span class="what">用两个函数搭出优先级队列。看表时想：只放不取、只取不放，你会选哪一行？</span></li>
+<li data-sec="4"><span class="what">从用两个数组改到只用一个。注意这里最大的在顶上，想想为什么非换方向不可。</span></li>
+<li data-sec="5"><span class="what">三条原理。「做什么」和「怎么做」分开那一段，值得拿你手边的一个类对照一下。</span></li>
+<li data-sec="6"><span class="what">先做 2、7、10，本页有思路。4 的 c 小题在「练一练」里有两道变形。</span></li>
+<li data-sec="7"><span class="what">指到两本大部头里讲堆的章节。想看严格的分析再去找。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-heap">
+<h3><span class="sec">14.1</span>堆的两条性质 <span class="en">heap: order and shape</span></h3>
+<p>设想一家公司有条规矩：每个人的上级都比自己入职早。老板一定是最早来的，可是两个部门之间谁早谁晚，规矩没说，也不用管。这是<b>顺序性质</b>：父结点不比子结点大。它只管上下，不管左右。</p>
+<p>再加一条排座位的规矩：从上到下、从左到右一个挨一个坐，中间不留空位。这是<b>形状性质</b>。有了它，只看座位号就知道谁是谁的上级，组织图不用另画，放进一个数组就行。没有空位还保证了层数少：一百万个数，从最底下到顶上也只隔 19 层。</p>
+<p>顺序性质会被弄坏，要靠代码修；形状性质只要一直往数组末尾加、从末尾减，就不会坏。</p>
+<p class="use"><b>在这一章：</b>14.2 节的两个函数都只修顺序。14.3 节最小的在顶上，14.4 节反过来，最大的在顶上。</p>
+</div>
+<div class="concept" id="c-pq">
+<h3><span class="sec">14.3</span>优先级队列 <span class="en">priority queue</span></h3>
+<p>急诊室不按先来后到看病，谁最急先看谁。人不断地来，护士要回答的始终只有一个问题：下一个是谁？用不着一张从最急到最不急的完整名单，排出来也没用，下一个病人一到又得改。</p>
+<p>优先级队列就只答应这两件事：放进一个，取走最急的那个。它说的是「做什么」，没说「怎么做」。用排好的数组、不排的数组、堆都做得出来，快慢不同。</p>
+<p class="use"><b>在这一章：</b>堆是它的一种做法。两个词常被混着用：优先级队列是约定，堆是实现。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>树和数组画的是同一份数据，一起变。先看最常用的一套动作：放进一个数，再取走最小的。每次只有一小处顺序是坏的，猜猜这一处会往哪儿走、走几步。然后换成堆排序，比一比两种建堆的办法。</p>
+<div class="sim" id="sim-14">
+  <div class="sim-head"><span class="tag">演示</span><h3>坏了一处，沿着一条路修好</h3><p class="desc">上面是数组，下面是树，树上小字是下标。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>「要放进去的数」只对第一种动作有用，「排序前的样子」只对两种堆排序有用。颜色：蓝的是正在挪的数，红的是和它比下来顺序不对的那个，绿的是已经就位的（堆排序里，绿的是已经排好、退出了堆的那几格）；虚线的结点还没收进堆，或者已经退出了堆。</p>
+<p>「比较了几次」只数两个数之间的比较，「换了几次」是两格对调的次数，拿最后一格去补顶上不算对调。「顺序坏了几处」数的是堆里有几对上下级顺序不对，往下挪时可能同时有两处。</p>
+<ol class="qs">
+<li>试试看：10 个数的堆，分别放进 30、10、2，各往上挪了几层？什么样的数挪得最远？</li>
+<li>试试看：默认设置里，取走 4 以后补到顶上的是 12。它原来就在底下，这回又落到了哪一层？</li>
+<li>试试看：几个数调到 12，排序前「从小到大」，两种建堆各换了几次？再换成「从大到小」，为什么都变成 0？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这几问</summary>
+<p>第一问：0 层、1 层、3 层。越小的数挪得越远，最远到顶为止，所以最多走「层数减一」步。</p>
+<p>第二问：挪了 2 层，停在 <code>x[7]</code>，下面已经没有子结点。补上来的数本来就是从底下拿的，多半偏大，所以常常一路又沉下去。</p>
+<p>第三问：一个个往上挪，换了 25 次；从下往上建，换了 9 次。从大到小的数组本来就满足「最大的在顶上」，已经是堆，一次也不用换。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>堆的规矩松紧正好</h4><p>紧到能一眼找出最小的，又松到放进、拿走一个数以后很快就能修好。排好序的数组太紧，改一次要挪一大片；乱放的数组太松，找一次要看个遍。</p><span class="sec">14.1 14.3</span></div>
+<div class="claim"><h4>只坏一处，就沿一条路修</h4><p>新数放在末尾，或者换掉了顶上的数，别处都还是对的。每换一次，坏的那一处就往上或往下移一层，树有多少层，最多就修多少步，大约是 log n。</p><span class="sec">14.2</span></div>
+<div class="claim"><h4>用堆做优先级队列，是两头的折中</h4><p>排好的序列取得快、放得慢，没排的正好相反，各做 n 次都要 n 的平方那么久。堆两样都不是最快，但两样都不慢，合起来是 n log n。</p><span class="sec">14.3</span></div>
+<div class="claim"><h4>一个数组可以同时装下两样东西</h4><p>左边是堆，右边是排好的数，界线一格格往左移。所以堆排序不用另开数组，最坏的输入也保证 n log n。代价他也说了：碰到常见的输入，它通常比简单的快速排序慢。</p><span class="sec">14.4</span></div>
+<div class="claim"><h4>零件只写一次，能装成两种工具</h4><p>搭优先级队列和堆排序时，只需要知道那两个函数做什么，不用再想它们怎么做。这就是把「做什么」和「怎么做」分开的好处。</p><span class="sec">14.5</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>定下两条性质，写两个只修一处的小函数，证明它们对；往后不管是队列还是排序，都拿这两个函数去拼。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 2</span>让往下挪的函数从任意一格开始，再用它更快地建堆</h3>
+<p>改动只有两处，换来的是建堆从 n log n 变成 n。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>函数本身好改：起点从 1 换成 <code>l</code>，边界从 <code>n</code> 换成 <code>u</code>。难的是想到怎么用：从后往前，一格一格地让它往下挪。走到第 i 格时，它下面的两棵小树都已经是堆，正好满足这个函数的前置条件。后一半的格子没有子结点，直接跳过。</p>
+<p>容易卡在为什么是 O(n)。每次最多挪 log n 层，挪 n 次，看着像 n log n。可是大多数格子离底很近：一半挪 0 层，四分之一最多挪 1 层，八分之一最多挪 2 层，加起来不超过 n。</p>
+<p>一个个往上挪正好反过来：一半的数在最底下，每个都可能一路挪到顶。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 7</span>把排好的数按堆的下标重新摆，二分搜索就不用除法了</h3>
+<p>当年是为了省一次除法，今天它有了别的用处，见「今天怎么看」。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>二分搜索第一眼看正中间，第二眼看左半或右半的正中间。把这些「眼」画成树，第一眼是根。再把这棵树照堆的办法放进数组，走左边就是 2i，走右边就是 2i+1：</p>
+<pre class="src">下标    1   2   3   4   5   6   7
+放着   40  20  60  10  30  50  70</pre>
+<p>注意它不是堆：左边比父结点小，右边比父结点大。借来的只是下标的算法。</p>
+<p>怎么摆？按「左子树、自己、右子树」的次序走一遍这棵树，走到哪格，就把排好的数里的下一个放进去，个数不必凑成 2 的幂减 1。</p>
+<p>容易卡在收尾：<code>i</code> 超过 n 时搜索结束，没碰到相等的，那「第一个不比 t 小的」在哪？是最后一次往左拐时站着的那一格，搜的时候顺手记住它。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 10</span>第二强的选手，有多大机会打进决赛</h3>
+<p>不用写代码，却能看清堆的顺序性质保证了什么、没保证什么。书后没有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>假设强的总是赢，那冠军一定是最强的。第二强的人只会输给最强的，所以只要两人不在同一个半区，就能在决赛碰面。</p>
+<p>随机抽签，四个人时：最强的先坐下，剩三个位子，两个在另外半区，机会是三分之二。n 个人时是 n/2 除以 n-1，人越多越接近一半。</p>
+<p>要让好手晚点碰面，就把 1 号和 2 号分到两个半区，再在每个半区里把 3 号、4 号放到他们的对面，一层层照做。</p>
+<p>和堆比一比：堆里一个数只占一格，第二名一定是顶上那格的两个子结点之一，只是不知道是哪一个，第三名就更不一定了。比赛的树里，冠军一路占着好几格，第二强的人早早碰上冠军，就埋在下面。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-cancel-reminder" data-kind="找错">
+<h3><span class="sec">14.2</span>取消一个提醒，另一个晚响了</h3>
+<div class="scene"><p>程序里的提醒按到点时间放在一个堆里，最早的在 <code>h[0]</code>。放进和弹出都测过。后来加了「取消」：拿最后一个填进空位，再往下挪。上线以后，偶尔有提醒晚响，而且总是在有人取消了别的提醒之后。</p></div>
+<pre class="src">// 下标从 0 开始，子结点在 2i+1 和 2i+2
+function cancel(h, i) {
+  const last = h.pop();
+  if (i === h.length) return;   // 删的是末尾
+  h[i] = last;
+  sink(h, i);
+}
+function sink(h, i) {
+  for (;;) {
+    let c = 2 * i + 1;
+    if (c &gt;= h.length) return;
+    if (c + 1 &lt; h.length &amp;&amp; h[c + 1] &lt; h[c]) c++;
+    if (h[i] &lt;= h[c]) return;
+    [h[i], h[c]] = [h[c], h[i]];
+    i = c;
+  }
+}</pre>
+<p class="ask">堆里是什么样子、取消哪一个，会把堆弄坏？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>搬来的那个数比空位的父结点还小的时候。比如堆是 1、20、5、30、25、8、6，取消 30，6 被填到 20 下面。<code>sink</code> 只往下看，不知道上面已经坏了。接着一个个弹出，8 点的先响，6 点的才响。</p>
+<p>弹出时没有这个问题，因为空位总在顶上，上面没有人。从中间拿走，就两头都可能坏：最后一格和空位可以在两根不同的枝上，谁大谁小没有保证。</p>
+<p>改法是往下挪完再往上挪一次，两次里至多一次真的会动。本站随机试了两百万次，出错的正好就是上面说的情形，改过以后一次也没错。Go 标准库的 <code>heap.Remove</code> 也是两个方向都管。</p>
+<p class="where">书里对应：14.2 两个关键函数</p></details>
+</div>
+<div class="drill" id="d-slowest-board" data-kind="找错">
+<h3><span class="sec">14.3</span>「最慢请求」榜上全是最快的</h3>
+<div class="scene"><p>想从一天的日志里留下最慢的 <code>k</code> 个请求，又不想把全天的数据都放进内存。同事听说「留最大的几个，用堆」，写了下面这段 C++。拿三条日志、<code>k</code> 取 10 试过，没问题。</p></div>
+<pre class="src">vector&lt;int&gt; slowest(const vector&lt;int&gt;&amp; ms, size_t k)
+{
+    priority_queue&lt;int&gt; keep;
+    for (int t : ms) {
+        keep.push(t);
+        if (keep.size() &gt; k)
+            keep.pop();
+    }
+    vector&lt;int&gt; out;
+    for (; !keep.empty(); keep.pop())
+        out.push_back(keep.top());
+    return out;
+}</pre>
+<p class="ask">什么样的日志会让它答错？错成什么样？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>只要多于 <code>k</code> 条，耗时又不全相同，就错，留下的正好是最快的 <code>k</code> 个。不多于 <code>k</code> 条时没有东西被扔掉，所以试不出来。</p>
+<p><code>priority_queue</code> 默认最大的在顶上，<code>pop</code> 每次扔掉的是最慢的那个，也就是最想留的。</p>
+<p>要留最大的，堆顶该放最小的。顶上是「榜上最弱的一个」，新来的只要和它比：比它大就把它换下去。方向听着别扭，问自己一句就清楚了：我每次要扔掉谁？谁要被扔，谁就该在顶上。</p>
+<p>改法是声明成 <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>。</p>
+<p class="where">书里对应：14.3 优先级队列，习题 4</p></details>
+</div>
+<div class="drill" id="d-board-updates" data-kind="估算">
+<h3><span class="sec">14.3</span>一亿笔里留一百笔，堆要动几次</h3>
+<div class="scene"><p>从 1 亿笔交易里留下金额最大的 100 笔，用一个 100 个数的堆，最小的在顶上。每来一笔，先和顶上的比；比它大，才换进去、修一次堆。交易的先后和金额大小没有关系，金额也几乎没有相同的。</p></div>
+<p class="ask">从头到尾，有多少笔进过堆？最先进去的 100 笔也算。</p>
+<div class="guess" data-a="1480" data-unit="笔" data-tol="3"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>第 i 笔能进堆，条件是它排得进前 i 笔里最大的 100 笔。先后是随机的，所以机会是 100/i：第 200 笔有一半机会，第 1 万笔只有百分之一。</p>
+<p>前 100 笔都进，后面的把机会加起来：100 ×（1/101 + 1/102 + … + 1/1 亿），约等于 100 × ln(1 亿/100) = 100 × 13.8 = 1380。一共约 1480 笔。本站用随机数跑了 5 次，在 1454 到 1563 之间。</p>
+<p>所以绝大多数交易只做了一次比较就被打发走，堆快不快几乎不影响总时间，读数据才是大头。</p>
+<p>换一个前提就完全不同：如果金额越来越大，1 亿笔每一笔都要进堆。习题 4 问「输入有序时会怎样」，这是一个例子。</p>
+<p class="where">书里对应：习题 4</p></details>
+</div>
+<div class="drill" id="d-idle-connections" data-kind="选方案">
+<h3><span class="sec">14.3</span>60 秒没动静就断开</h3>
+<div class="scene"><p>网关上挂着 20 万条连接，哪条连续 60 秒没有来包就断开。平均每条每秒来 2 个包，每来一个包，这条连接的 60 秒就重新算起。</p></div>
+<p class="ask">用什么记住「下一个该断开的是谁」？</p>
+<ol class="opts">
+<li>按到期时间排好的数组。</li>
+<li>堆，最早到期的在顶上；每来一个包，改到期时间，往下挪。</li>
+<li>双向链表；每来一个包，把这条连接移到末尾，只盯着开头。</li>
+<li>来包只记下时间；每秒把 20 万条从头看一遍。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 C。大家都是 60 秒，谁最后来包谁就最后到期，所以末尾永远是最晚的，链表不用排就是有序的。一次只改几个指针，每秒 40 万次也不费劲。</p>
+<p>B 能用，可是每个包都要修一次堆，每次最多挪 17 层，还得记住每条连接在堆里的位置。A 每次要挪动一大片。D 别小看：断开晚一秒没关系的话，每秒看 20 万条比处理 40 万个包还少，代码最短。</p>
+<p>条件一换答案就变：每条连接的时限各不相同，来包的先后就不再是到期的先后，C 失效，轮到 B。还可以偷懒：来包只记时间，到期弹出来时再看，其实还没到期就按新时间放回去，省掉大部分调整。</p>
+<p class="where">书里对应：14.3 优先级队列</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：最快的堆排序通常也比简单的快速排序慢</h4>
+<dl><dt>书里</dt><dd>最坏情况有保证，但碰到常见的输入，还是 11.2 节那种简单写法快。<span class="sec">14.4</span></dd>
+<dt>当时</dt><dd>这一节没有给出差多少，习题 3 请读者自己去比。</dd>
+<dt>今天</dt><dd>还是慢，数据越多差得越多。本站拿随机整数比：堆排序（从下往上建堆）花的时间，一千个数时是简单快速排序的 1.1 到 1.2 倍，一百万个约 1.7 倍，一千万个 3 倍多，五千万个约 4.5 倍。本站的解释是，堆一步就跳到两倍远的地方，数据大到<a href="ct.html">高速缓存</a>装不下时很吃亏；快速排序是顺着扫的。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 -O2 在一台 x86 笔记本的 WSL2 上实测，两轮，每个大小取最快一次</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：用乘以 2 代替除以 2，二分搜索能更快</h4>
+<dl><dt>书里</dt><dd>有些计算机上，除法是二分搜索里最贵的一步；把数组按堆的下标摆好，就不用除了。<span class="sec">习题 7</span></dd>
+<dt>当时</dt><dd>前提是除法真的贵，所以题目只说「一些计算机」。</dd>
+<dt>今天</dt><dd>除以 2 早就被编译器换成了移位，省这一步没有意思。这种摆法却还是快，原因换了：头几眼要看的数都挤在数组开头，常在高速缓存里。本站实测，两边都用朴素的写法，一千个数时差不多；一百万个数，新摆法省两三成时间；六千七百万个数，快一倍多。2017 年发表的一篇论文在多种机器上比过，结论相近：数少时用普通的有序数组，数多时通常是堆的这种摆法最快。<span class="asof">核对于 2027-01。依据：Khuong 与 Morin，Array Layouts for Comparison-Based Searching；本站实测（环境同上）</span></dd>
+<dt>另一边</dt><dd>数组不再是顺着排的，要取出一段连续的数就麻烦了。</dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：堆是两种顺序结构之间的折中</h4>
+<dl><dt>书里</dt><dd>放、取都是 O(log n)，n 大了远胜排好的或没排的序列。习题 1 接着问：n 多大才划算？<span class="sec">14.3</span></dd>
+<dt>当时</dt><dd>书后答案 1 讲了怎么把堆写快，没有给出这个 n。</dd>
+<dt>今天</dt><dd>n 大时差距悬殊，n 小时反过来。本站让队里一直有 n 个 8 字节的数，反复取一个、放一个：有序数组那边用二分找位置、整块搬。32 个以内，有序数组更快；64 个打平；一千个，堆只要一半时间；一万个，只要十分之一。堆也不一定要两个子结点：Go 语言管定时器用的是四个的，层数少一半。本站的测试里两种差不多。<span class="asof">核对于 2027-01。依据：Go 运行时源码 time.go；本站实测（环境同上）</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>最坏情况的保证，值不值那几倍时间</h4>
+<p><b>主流看法：</b>两样都要。gcc 的 <code>std::sort</code> 先用快速排序，划分的层数超过 log n 的两倍还没完，就说明输入不巧，剩下的改用堆排序收尾。Linux 内核的 <code>sort()</code> 干脆只用堆排序，注释里写了理由：快速排序平均稍快，可是最坏情况能被人利用，还要额外的内存。</p>
+<p><b>作者的看法：</b>他把两面都摆出来：最坏也是 n log n，平常通常更慢。没有说该选哪个。</p>
+<p class="ours"><b>本站的评论：</b>要看输入是谁给的，慢一次的后果有多大。自己的数据、夜里跑的报表，快的那个就好。陌生人能送数据进来，或者卡住一次整台机器都停，保证就比平均值要紧。gcc 的做法最值得学：平时走快的路，旁边备一条慢但走得通的路，再定一个什么时候换的条件。这一招不只用在排序上。</p>
+</div>
+<div class="views">
+<h4>库里都有了，还要学怎么写堆吗</h4>
+<p><b>主流看法：</b>直接用库。C++、Java、Python、Go 的标准库里都有现成的。</p>
+<p><b>作者的看法：</b>他主张把做什么和怎么做分开，用的人只看约定就够了。他也请读者去看 C++ 标准库是怎么提供堆的（习题 11）。</p>
+<p class="ours"><b>本站的评论：</b>写不写无所谓，两件事要懂。一是方向，顶上放的到底是最大还是最小，各家默认不一样，用反了不报错。二是约定之外的事：想取消中间的一个、想改它的先后，C++ 的 <code>priority_queue</code> 和 Python 的 <code>heapq</code> 都没有现成的函数。这时要么自己补，要么先作个废弃的记号、弹出时再跳过。补的人得知道「坏一处，往上往下都可能」，找错题里的「取消」就是只管了往下那一半。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>这一章几乎没有旧。堆、优先级队列、堆排序今天都在用，连习题 7 都因为别的理由派上了用场。14.2 节最值得慢读，演示里把 2、10、30 各放一遍就有感觉；14.3 节那段压缩过的 C++ 可以跳过，知道它和伪代码是同一套动作、只是不查出错就行。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>父结点不比子结点大，其余不管；坏了一处，沿着一条路修好。</p>
+<div class="recall">
+<div class="item"><b>没有指针的树</b><p>树按层从左到右放进数组。第 i 格的子结点在 2i 和 2i+1，父结点在 i/2。下标算得出来，就什么都不用存。</p><span class="sec">14.1</span></div>
+<div class="item"><b>往上挪，往下挪</b><p>新数放末尾，往上挪，只和父结点比。顶上换了人，往下挪，先挑小的那个子结点，换上来的才压得住另一个。</p><span class="sec">14.2</span></div>
+<div class="item"><b>急诊室的队</b><p>只问下一个是谁，不要完整名单。排好的数组放得慢，不排的取得慢，堆两头都是 log n。</p><span class="sec">14.3</span></div>
+<div class="item"><b>左边是堆，右边排好了</b><p>最大的在顶上，和堆的最后一格对调，界线左移一格，再修一次。不用另开数组，最坏也是 n log n。</p><span class="sec">14.4</span></div>
+<div class="item"><b>要留最大的，顶上放最小的</b><p>谁要被扔掉，谁就该在顶上。一亿笔随机的交易里留一百笔，只有约 1480 笔真的进过堆。</p><span class="sec">14.3</span></div>
+<div class="item"><b>省除法的老题，今天省的是等内存</b><p>把有序数组按堆的下标摆，当年为了不做除法。今天数据一大仍然更快，几千万个数时快一倍多，因为头几眼看的数都挤在开头。</p><span class="sec">14.6</span></div>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const H = [4, 9, 7, 15, 12, 20, 11, 31, 18, 26, 14, 23];   // 前几个数总是一个堆（最小的在顶上）
+  const IN = { mix: [17, 5, 28, 11, 40, 8, 33, 21, 3, 36, 14, 25], up: [3, 5, 8, 11, 14, 17, 21, 25, 28, 33, 36, 40], down: [40, 36, 33, 28, 25, 21, 17, 14, 11, 8, 5, 3], same: Array(12).fill(16) };
+  const PUT = ["x[++n] = t;            // 放到最后", "let i = n;", "while (i > 1 && x[i] < x[i >> 1]) {", "  swap(i, i >> 1);     // 和父结点对调", "  i = i >> 1;", "}", "", "const least = x[1];    // 取走最小的", "x[1] = x[n--];         // 最后一格补上", "i = 1;", "while (2 * i <= n) {", "  let c = 2 * i;", "  if (c < n && x[c + 1] < x[c]) c++;", "  if (x[i] <= x[c]) break;", "  swap(i, c);", "  i = c;", "}", "return least;"];
+  const DOWN = ["const down = (i, m) => {", "  while (2 * i <= m) {", "    let c = 2 * i;", "    if (c < m && x[c + 1] > x[c]) c++;", "    if (x[i] >= x[c]) return;", "    swap(i, c);", "    i = c;", "  }", "};"];
+  const B1 = ["// 建堆：一个个往上挪", "for (let k = 2; k <= n; k++) {", "  let i = k;", "  while (i > 1 && x[i] > x[i >> 1]) {", "    swap(i, i >> 1);", "    i = i >> 1;", "  }", "}"], B2 = ["// 建堆：从后往前，各自往下挪", "for (let k = n >> 1; k >= 1; k--) down(k, n);"];
+  const TAKE = ["// 一个个取", "for (let k = n; k > 1; k--) {", "  swap(1, k);", "  down(1, k - 1);", "}"];
+
+  function putTake(c, rec) {
+    const t = c.t, x = [null, ...H.slice(0, c.n)]; let n = c.n, cmp = 0, sw = 0;
+    const swap = (i, j) => { [x[i], x[j]] = [x[j], x[i]]; sw++; };
+    const frame = (line, note, o = {}) => {
+      const bad = []; for (let j = 2; j <= n; j++) if (x[j] < x[j >> 1]) bad.push(`x[${j}] 比父结点 x[${j >> 1}] 小`);
+      rec({ line, note, ask: o.ask, cmp, sw, bad: bad.length, vars: { n, ...(o.ptr || {}) }, views: [{ k: "arr", name: "数组 x", data: x.slice(1, n + 1), base: 1, ptr: o.ptr || {}, cls: o.cls || {} }, { k: "tree", name: "同一份数据，画成树", root: PP.heapTree(x, n, { cls: o.cls || {}, ptr: o.ptr || {} }) },
+        { k: "text", name: "顺序性质", parts: ["父结点不比子结点大：", bad.length ? [`坏了，${bad.join("；")}`, "bad"] : ["处处成立", "ok"]] }] });
+    };
+    // 先算好它会停在哪
+    const path = [n + 1]; while (path[path.length - 1] > 1) path.push(path[path.length - 1] >> 1);
+    let a = 0; while (a < path.length - 1 && x[path[a + 1]] > t) a++;
+    frame([], `${n} 个数，已经是堆，最小的 ${x[1]} 在顶上。现在要放进 ${t}。`, { ask: { q: `${t} 先放进最后一格 x[${n + 1}]，再往上挪。它会停在哪一格？`, opts: path.map((p) => `x[${p}]`), a,
+      why: a === 0 ? `它的父结点 x[${path[1]}] 是 ${x[path[1]]}，不比 ${t} 大，不用挪。` : a === path.length - 1 ? `一路上的数 ${path.slice(1).map((p) => x[p]).join("、")} 都比 ${t} 大，一直挪到顶。` : `一路往上，碰到第一个不比 ${t} 大的数就停。那是 x[${path[a + 1]}]，等于 ${x[path[a + 1]]}。` } });
+    x[++n] = t; let i = n;
+    frame([1, 2], `${t} 放进 x[${n}]，树的最底下。别处都没动，要坏也只会坏在它和父结点之间。`, { ptr: { i }, cls: { [i]: "on" } });
+    for (;;) {
+      if (i === 1) { frame(3, `${t} 到了顶上，上面没有人了，停。`, { ptr: { i }, cls: { 1: "ok" } }); break; }
+      const p = i >> 1; cmp++;
+      if (x[i] >= x[p]) { frame(3, `父结点 x[${p}] 是 ${x[p]}，不比 ${t} 大。停在 x[${i}]。`, { ptr: { i, p }, cls: { [i]: "ok" } }); break; }
+      frame(3, `父结点 x[${p}] 是 ${x[p]}，比 ${t} 大，顺序不对。`, { ptr: { i, p }, cls: { [i]: "on", [p]: "bad" } });
+      swap(i, p); i = p;
+      frame([4, 5], `对调。${t} 到了 x[${i}]${i > 1 ? "，要坏也只会坏在它和新的父结点之间了" : ""}。`, { ptr: { i }, cls: { [i]: "on" } });
+    }
+    const least = x[1], lo = Math.min(x[2], x[3]);
+    frame(8, `接着取。最小的就在顶上，是 ${least}，拿走。`, { cls: { 1: "on" }, ask: { q: "顶上空出来了，谁来补？", opts: [`两个子结点里小的那个，${lo}`, `最后一格的 ${x[n]}`], a: 1, why: "让子结点补，空位会一路往下漏，漏到底时不一定正好是最后一格，树就可能缺一角。拿最后一格来补，树一定不缺角，数组也正好短一格。" } });
+    x[1] = x[n--]; i = 1; const v = x[1];
+    const L = x[2], R = x[3], s = Math.min(L, R);
+    frame([9, 10], `最后一格的 ${v} 搬到顶上，堆里剩 ${n} 个数。现在顶上可能不对。`, { ptr: { i }, cls: { 1: "on" }, ask: { q: `${v} 要往下挪。它和哪个子结点对调？`, opts: [`左边的 ${L}`, `右边的 ${R}`, "不用对调"], a: v <= s ? 2 : L < R ? 0 : 1, why: v <= s ? "两个子结点都不比它小，它就该在顶上。" : `换上来的要当另一个的父结点，得挑小的。换成 ${Math.max(L, R)}，它下面就会压着更小的 ${s}。` } });
+    for (;;) {
+      if (2 * i > n) { frame(11, `x[${i}] 下面没有子结点了，${v} 停在这里。`, { ptr: { i }, cls: { [i]: "ok" } }); break; }
+      let k = 2 * i; const two = k < n; if (two) { cmp++; if (x[k + 1] < x[k]) k++; } cmp++;
+      const who = two ? `两个子结点里小的是 x[${k}]，等于 ${x[k]}` : `只有一个子结点 x[${k}]，等于 ${x[k]}`;
+      if (x[i] <= x[k]) { frame([13, 14], `${who}，不比 ${v} 小。${v} 停在 x[${i}]。`, { ptr: { i, c: k }, cls: { [i]: "ok" } }); break; }
+      frame([13, 14], `${who}，比 ${v} 小，顺序不对。`, { ptr: { i, c: k }, cls: { [i]: "on", [k]: "bad" } });
+      swap(i, k); i = k;
+      frame([15, 16], `对调。${v} 到了 x[${i}]。上面已经对了，再看下面。`, { ptr: { i }, cls: { [i]: "on" } });
+    }
+    frame(18, `交出 ${least}。堆里有 ${n} 个数，处处成立，现在最小的是 ${x[1]}。`);
+  }
+
+  function heapSort(c, rec) {
+    const up = c.act === "up", n = c.n, x = [null, ...IN[c.inp].slice(0, n)], D = 0, U = DOWN.length, T = U + (up ? B1.length : B2.length);
+    let cmp = 0, sw = 0, built = 0, lo = up ? 1 : (n >> 1) + 1, hi = up ? 1 : n, done = n + 1, phase = 1;   // 现在 x[lo..hi] 这一段是堆，x[done..n] 已排好
+    const swap = (i, j) => { [x[i], x[j]] = [x[j], x[i]]; sw++; if (phase === 1) built = sw; };
+    const frame = (line, note, o = {}) => {
+      const cls = {}, bad = []; for (let j = 1; j <= n; j++) if (j >= done) cls[j] = "ok"; else if (j > hi) cls[j] = "k0";
+      for (let j = Math.max(2, 2 * lo); j <= hi; j++) if (x[j] > x[j >> 1]) bad.push(`x[${j}] 比父结点 x[${j >> 1}] 大`);
+      Object.assign(cls, o.cls || {});
+      const tree = {}; for (const j in cls) tree[j] = cls[j] === "k0" || (+j >= done && !(o.cls || {})[j]) ? "dim" : cls[j];
+      for (const j in cls) if (cls[j] === "k0") delete cls[j];
+      rec({ line, note, ask: o.ask, cmp, sw, built, bad: bad.length, views: [{ k: "arr", name: done <= n ? `数组 x（x[${done}..${n}] 已排好）` : "数组 x", data: x.slice(1), base: 1, ptr: o.ptr || {}, range: [1, Math.max(hi, done <= n ? n : 0)], cls }, { k: "tree", name: "同一份数据，画成树", root: PP.heapTree(x, n, { cls: tree, ptr: o.ptr || {} }) },
+        { k: "text", name: "顺序性质（这里最大的在顶上）", parts: [phase === 1 && !up ? `x[${lo}..${n}] 里，父结点不比子结点小：` : `x[1..${hi}] 里，父结点不比子结点小：`, bad.length ? [`坏了，${bad.join("；")}`, "bad"] : ["处处成立", "ok"]] }] });
+    };
+    const sink = (i, m, line) => {
+      const v = x[i];
+      while (2 * i <= m) {
+        let k = 2 * i; if (k < m) { cmp++; if (x[k + 1] > x[k]) k++; } cmp++;
+        if (x[i] >= x[k]) return `停在 x[${i}]，子结点都不比它大。`;
+        swap(i, k); const was = i; i = k;
+        frame([D + 6, D + 7, line], `${v} 比子结点 ${x[was]} 小，对调，${v} 到了 x[${i}]。`, { ptr: { i }, cls: { [i]: "on" } });
+      }
+      return `停在 x[${i}]，下面没有子结点了。`;
+    };
+    // 先算好建堆要换几次
+    const need = (() => { const y = x.slice(); let s = 0; const sp = (i, j) => { [y[i], y[j]] = [y[j], y[i]]; s++; };
+      if (up) for (let j = 2; j <= n; j++) for (let i = j; i > 1 && y[i] > y[i >> 1]; i >>= 1) sp(i, i >> 1);
+      else for (let j = n >> 1; j; j--) for (let i = j; 2 * i <= n;) { let k = 2 * i; if (k < n && y[k + 1] > y[k]) k++; if (y[i] >= y[k]) break; sp(i, k); i = k; }
+      return s; })();
+    const opts = [...new Set([0, need || n, need > n ? n >> 1 : 3 * n])].sort((p, q) => p - q);
+    frame(U + 1, `${n} 个数，要从小到大排。第一段先把它们建成堆，最大的在顶上。${up ? "x[1] 一个数自己就是堆。" : `x[${lo}..${n}] 都没有子结点，不用管。`}`, { ask: { q: "建堆这一段，大概要对调几次？", opts: opts.map((v) => `${v} 次`), a: opts.indexOf(need),
+      why: need === 0 ? (c.inp === "same" ? "全都相等，没有谁比谁大，不用换。" : "从大到小排着，父结点在前面，本来就不比子结点小。") : up ? "每个数只和自己的父结点比，碰到更大的就停；排在后面又偏偏很大的数，才要一路挪到顶。" : "一半的数没有子结点，一次也不用挪；离底越近的挪得越少。" } });
+    if (up) for (let k = 2; k <= n; k++) {
+      hi = k; let i = k; const v = x[k]; cmp++;
+      if (x[i] <= x[i >> 1]) { frame([U + 2, U + 4], `${v} 收进堆，在 x[${k}]。父结点 ${x[i >> 1]} 不比它小，不用挪。`, { ptr: { k }, cls: { [k]: "on" } }); continue; }
+      frame([U + 2, U + 4], `${v} 收进堆，在 x[${k}]。父结点 ${x[i >> 1]} 比它小，顺序不对。`, { ptr: { k }, cls: { [k]: "on", [i >> 1]: "bad" } });
+      for (;;) {
+        swap(i, i >> 1); i >>= 1; if (i > 1) cmp++;
+        const go = i > 1 && x[i] > x[i >> 1];
+        frame([U + 5, U + 6], `对调，${v} 到了 x[${i}]。${i === 1 ? "到顶了。" : go ? `新的父结点 ${x[i >> 1]} 还是比它小，接着挪。` : `父结点 ${x[i >> 1]} 不比它小，停。`}`, { ptr: { i }, cls: { [i]: "on", ...(go ? { [i >> 1]: "bad" } : {}) } });
+        if (!go) break;
+      }
+    } else for (let k = n >> 1; k; k--) {
+      lo = k; frame(U + 2, `轮到 x[${k}]，是 ${x[k]}。它下面的小树都已经是堆，只有它自己可能不对。`, { ptr: { k }, cls: { [k]: "on" } });
+      sink(k, n, U + 2);
+    }
+    phase = 2; lo = 1;
+    frame(T + 1, `堆建好了，用了 ${built} 次对调。最大的 ${x[1]} 在顶上。`, { cls: { 1: "on" }, ask: { q: `要从小到大排，又不另开数组。${x[1]} 该放到哪？`, opts: ["留在 x[1]", `和最后一格 x[${n}] 对调`], a: 1, why: "最大的该在最后。堆反正要少一个数，少掉的正好是最后那格，两边刚好接上。" } });
+    for (let k = n; k > 1; k--) {
+      swap(1, k); hi = k - 1; done = k; const v = x[1], L = x[2], R = x[3], g = Math.max(L, R);
+      const q = k === n && hi >= 3 && L !== R ? { q: `${v} 到了顶上，要往下挪。谁换上来？`, opts: [`左边的 ${L}`, `右边的 ${R}`, "不用换"], a: v >= g ? 2 : L > R ? 0 : 1, why: v >= g ? "两个子结点都不比它大。" : "这回最大的在顶上，所以挑大的那个换上来。" } : undefined;
+      frame([T + 2, T + 3], `顶上的 ${x[k]} 和 x[${k}] 对调，就位了，退出堆。堆里还剩 ${hi} 个数，顶上换成了 ${v}。`, { ptr: { k }, cls: { 1: "on" }, ask: q });
+      sink(1, k - 1, T + 4);
+    }
+    hi = 0; done = 1;
+    rec({ line: T + 5, note: `堆里只剩一个数，它就是最小的。全排好了，没有用到第二个数组。`, cmp, sw, built, bad: 0, views: [{ k: "arr", name: "数组 x", data: x.slice(1), base: 1, cls: Object.fromEntries(x.slice(1).map((_, j) => [j + 1, "ok"])) }] });
+  }
+
+  PP.stepper("#sim-14", {
+    controls: [
+      { key: "act", label: "动作", type: "select", options: [["put", "放进一个，再取走最小的"], ["up", "堆排序：一个个往上挪来建堆"], ["down", "堆排序：从下往上建堆"]], value: "put" },
+      { key: "n", label: "几个数", type: "range", min: 4, max: 12, step: 1, value: 10 },
+      { key: "t", label: "要放进去的数", type: "select", options: [[10, "10"], [2, "2（比谁都小）"], [30, "30（偏大）"]], value: 10 },
+      { key: "inp", label: "排序前的样子", type: "select", options: [["mix", "乱的"], ["up", "从小到大"], ["down", "从大到小"], ["same", "全都一样"]], value: "mix" },
+    ],
+    code: (c) => (c.act === "put" ? PUT : [...DOWN, ...(c.act === "up" ? B1 : B2), ...TAKE]),
+    run(c, rec) { (c.act === "put" ? putTake : heapSort)(c, rec); },
+    stats: (c, f) => {
+      const z = f[f.length - 1], out = [["比较了几次", z.cmp], ["换了几次", z.sw], ["顺序坏了几处", z.bad]];
+      if (c.act !== "put") out.splice(2, 0, ["其中建堆时换的", z.built]);
+      return out;
+    },
+  });
+});
+</script>
+</body>
+</html>

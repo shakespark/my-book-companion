@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跋 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="ep">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>两篇跋都是 Bentley 自己问、自己答，第 1 版写于 1986 年前后，第 2 版隔了 14 年。十来分钟就能读完，语气很轻松。</p>
+<p>值得读的有三处：给程序员的十条建议，这些小办法能不能用在大项目上，以及自己写还是用现成的库。全书读完再看，正好当复习。</p></div>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="1"><span class="what">为什么把专栏编成书，十条建议，和「小程序的办法能不能放大」。看到那十条时先停下，每条想一个这本书里的例子。</span></li>
+<li data-sec="2"><span class="what">第 2 版改了什么，为什么代码写得那么短，用库还是自己写。想一想：他替自己的代码风格辩护，你服不服？</span></li>
+</ol>
+
+<h2>十条建议，书里哪儿用过</h2>
+<p>跋里只列了十个名字，没有展开。下面这张表是本站配的：用自己的话说一遍意思，再指出书里哪一章的例子最像。作者没有这样对应过，你也可以换成别的例子。</p>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>建议</th><th>本站的理解</th><th>书里的例子</th></tr></thead>
+<tbody>
+<tr><td>解决正确的问题</td><td>动手前再问一句：对方到底要办成什么事。</td><td><a href="01.html">1.1</a> 的排序，<a href="12.html">12.1</a> 的抽样</td></tr>
+<tr><td>探索所有可能的解决方案</td><td>别停在第一个想到的办法上，多列几个再比。</td><td><a href="02.html">2.3</a> 的旋转，<a href="08.html">第 8 章</a>的四个算法，<a href="12.html">12.3</a></td></tr>
+<tr><td>观察数据</td><td>看看真实的输入长什么样，捷径多半藏在里面。</td><td><a href="01.html">1.2</a> 的号码各不相同，<a href="09.html">9.1</a> 里最常用的那种结点，<a href="13.html">13.8</a> 的词典</td></tr>
+<tr><td>使用粗略估算</td><td>先在纸上算，行不行常常一眼就知道。</td><td><a href="07.html">第 7 章</a></td></tr>
+<tr><td>利用对称性</td><td>两边一样的，只想一边；一样的东西，只存一份。</td><td><a href="04.html">4.2</a> 只推一个分支，<a href="10.html">10.8</a> 的棋局表省到八分之一</td></tr>
+<tr><td>利用组件做设计</td><td>用现成的块拼，不从零写。</td><td><a href="02.html">2.8</a> 三段程序接起来，<a href="11.html">11.4</a> 先用库里的排序</td></tr>
+<tr><td>建立原型</td><td>先做一个小的、能跑的，拿它试错。</td><td><a href="05.html">第 5 章</a>的脚手架</td></tr>
+<tr><td>必要时进行权衡</td><td>时间、空间、写起来多麻烦，换之前算清楚。</td><td><a href="01.html">1.5</a>，<a href="10.html">10.5</a></td></tr>
+<tr><td>保持简单</td><td>能删的就删。</td><td><a href="03.html">3.1</a>，<a href="10.html">10.1</a></td></tr>
+<tr><td>追求优美</td><td>短、清楚、看得出为什么对。</td><td><a href="08.html">8.4</a> 的扫描算法，<a href="14.html">第 14 章</a>的堆</td></tr>
+</tbody></table></div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：能用库函数解决的，就尽量用库函数</h4>
+<dl><dt>书里</dt><dd>他借 Tom Duff 的玩笑话说，代码能「偷」就偷；先翻系统自带的库，再找别的库，都不合用才自己写。<span class="sec">第2版跋</span></dd>
+<dt>当时</dt><dd>怎样挑选和使用现成的组件，正是第 2 版新加的内容之一，前言里说的。</dd>
+<dt>今天</dt><dd>语言自带的库，这句话比当年更对：排序、散列表、随机取样都有人长年维护。网上装来的包要多想一步，它的作者和它依赖的包，都进了你的程序。2016 年，只有十来行的 left-pad 从 npm 上撤掉，Babel、React 等许多项目一时装不上。2024 年，压缩工具 XZ 的一位维护者参与了好几年以后，在新版里藏了后门。所以几行就能写完的，自己写；要引进的，看有没有人管，把版本定死。<span class="asof">核对于 2027-01。依据：维基百科 npm left-pad incident、XZ Utils backdoor；The Register 2016 年的报道</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>小程序里的办法，大项目用得上吗</h4>
+<p><b>主流看法：</b>大项目难在人多、需求老变、没人看得懂全部代码。几十行的漂亮算法帮不上多少忙。</p>
+<p><b>作者的看法：</b>他给了三个答案：能，不能，可能。「能」，是因为大项目也可以简化；「不能」，是因为简化得好，它就不再是大项目了；实情多半在两者之间，所以最后落在「可能」。他举的榜样是 Unix：许多简单的小程序拼成一个强大的整体。</p>
+<p class="ours"><b>本站的评论：</b>这个回答有点耍滑头，可是有道理。能带进大项目的不是某个算法，而是几个动作：先问清问题，动手前估一遍，改之前先量，写之前想好什么事始终成立。它们每天都用得上，和代码有多少行没有关系。书里没有怎么讲的是另一半：几十个人一起改、十年还改得动。他自己也承认，书里的代码风格放进大项目会要命。那一半要去读别的书，他在前言里推荐了《人月神话》和《代码大全》。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>当散步读。十条建议抄一份贴在手边，每条后面写上你自己项目里的一个例子，比再读一遍有用。他一辈子喜欢的那个贝尔实验室，后来随朗讯并进了别的公司，今天归诺基亚，园区也计划搬离莫雷山；书里的那种工作方式，倒是谁都可以学。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>对程序设计多想一层，既有用，也有趣。</p>
+<div class="recall">
+<div class="item"><b>十条建议</b><p>从问对问题开头，以优美收尾，中间是多找办法、看数据、先估算、用现成的、先做小样、会取舍、守简单。</p><span class="sec">第1版跋</span></div>
+<div class="item"><b>能，不能，可能</b><p>小办法能不能放大？简化得好，就不会有那么大的系统；真的必须大，就学 Unix，用小块拼。</p><span class="sec">第1版跋</span></div>
+<div class="item"><b>短代码只适合书</b><p>短变量名、全局变量、不查错，是为了把算法摆在一页上。他自己说，放进大项目会要命。</p><span class="sec">第2版跋</span></div>
+<div class="item"><b>先用现成的</b><p>先翻自带的库，再找别的库，都不合用才写。自己写的时候，书里的脚手架和计时办法就派上用场。</p><span class="sec">第2版跋</span></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+// 附录 B 页测验的自测：node tools/simqz.mjs —— 全中、全不中、填反、没填全各走一遍，并核对页面写的答案
+import { createRequire } from "node:module";
+import { homedir } from "node:os";
+const { chromium } = createRequire(import.meta.url)(homedir() + "/.npm/_npx/e41f203b7505f1fb/node_modules/playwright");
+const A = [1318, 1707, 134, 78498, 159801, 30.55, 17.6, 499, 5, 5072], errs = [];
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 400, height: 900 } });
+p.on("pageerror", (e) => errs.push(String(e)));
+await p.goto(new URL("../chapters/qz.html", import.meta.url).href);
+const fill = async (f) => { for (let i = 0; i < 10; i++) { const [l, h] = f(A[i], i); await p.fill(`[aria-label="第 ${i + 1} 题下限"]`, String(l)); await p.fill(`[aria-label="第 ${i + 1} 题上限"]`, String(h)); } await p.click("#sim-qz button.go"); };
+const res = () => p.$eval("#sim-qz", (e) => [e.querySelectorAll(".v.ok").length, e.querySelectorAll(".v.bad").length, e.querySelector(".narrate").textContent]);
+const eq = async (n, ok, bad, has) => { const [a, c, t] = await res(); if (a !== ok || c !== bad || !t.includes(has)) errs.push(`${n}：中 ${a} 没中 ${c}「${t}」`); };
+if (await p.$$eval("#sim-qz li", (x) => x.length) !== 10) errs.push("不是十道题");
+await p.click("#sim-qz button.go"); await eq("空的", 0, 0, "一道都还没填");
+await fill((a) => [a, a]); await eq("正好", 10, 0, "十道全中");
+await fill((a) => [a * 1.2, a * 0.8]); await eq("上下限填反", 10, 0, "十道全中");
+await fill((a, i) => (i ? [a * 0.9, a * 1.1] : [1, 2])); await eq("错一道", 9, 1, "九道");
+await fill((a) => [a * 1.5, a * 2]); await eq("全不中", 0, 10, "中了 0 道");
+await fill((a, i) => (i < 4 ? [a * 0.9, a * 1.1] : ["", ""])); await eq("只填四道", 4, 0, "填了 4 道，中了 4 道");
+await p.click("#sim-qz .controls button:not(.go)"); await eq("重来", 0, 0, "都填好");
+await b.close(); console.log(errs.length ? "✗ " + errs.join("\n  ") : "✓ 测验：七种填法都对"); process.exit(errs.length ? 1 : 0);

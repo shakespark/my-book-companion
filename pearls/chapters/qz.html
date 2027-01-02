@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附录 B · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="qz">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>附录 B 是一个小测验：十个数，你多半说不准，所以不让你猜一个数，让你给一个范围，宽到你有九成把握。</p>
+<p>它考的不是常识，是你知不知道自己有多不知道。估算的人最容易吃的亏，不是猜偏了，而是偏了还信心十足。书里十道做完，这里还有本站另出的十道。</p></div>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="2"><span class="what">先别往下翻，答案就跟在题目后面。拿张纸，十道都写下一头一尾两个数，再对答案。书里有几道用的是英里、英尺和磅，换成你习惯的单位猜也行。</span></li>
+</ol>
+
+<h2>再来十道：本站的测验</h2>
+<p>和书里的玩法一样。每道填一个下限、一个上限，要宽到你有九成把握，又不要宽得没有意思。不查，不算太久，五到十分钟。</p>
+<div class="sim" id="sim-qz">
+  <div class="sim-head"><span class="tag">测验</span><h3>你的九成把握，有几成</h3><p class="desc">填完点「对答案」。没填的题不算。填的东西只在这一页上，不保存。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<details class="reveal"><summary>对完了再看：这些数从哪来，当时可以怎么估</summary>
+<ol>
+<li><b>京沪高铁 1318 公里。</b>直线距离一千公里出头，铁路要绕，加两三成。</li>
+<li><b>欧拉生于 1707 年。</b>记得他比高斯早，又和柯尼斯堡七桥（18 世纪 30 年代）连在一起，往前推二三十年。</li>
+<li><b>光绕赤道一圈 134 毫秒。</b>四万公里除以每秒三十万公里。这一道能算出来，范围本该很窄。</li>
+<li><b>一百万以内有 78498 个质数。</b>数学家有个近似：n 除以 n 的自然对数。一百万的对数约 13.8，得七万两千多，偏小一点。</li>
+<li><b>Unicode 17.0 收了 159801 个字符。</b>汉字占了大头。编码空间一共一百一十万个位置，这是上限。</li>
+<li><b>人的一套基因组约 30.6 亿个碱基对。</b>2022 年补齐的那一份是 30.55 亿。第 15 章有道估算题按 31 亿算过。</li>
+<li><b>Linux 1.0 约 17.6 万行。</b>1994 年 3 月发布。今天已经有几千万行，别被带跑了。</li>
+<li><b>太阳光到地球要 499 秒。</b>八分钟多一点。</li>
+<li><b>一张 A4 纸约 5 克。</b>八十克说的是一平方米的重量，A4 是一平方米对折四次，十六分之一。</li>
+<li><b>青藏铁路最高处 5072 米。</b>在唐古拉山。同一个山口，公路更高，5231 米。</li>
+</ol>
+<p>依据：新华网 2011 年的通车报道；Unicode 17.0 发布页；Nurk 等 2022 年发表于《科学》的论文；Linux 内核早期版本的发布记录；澎湃新闻的报道。质数个数是本站跑程序数的，光的两道和纸的一道是算的。</p>
+</details>
+
+<h2>中了几道，说明什么</h2>
+<p>书里的说法是：中九道左右，正好；十道全中，也可能是范围给得太宽；七八道，已经不错，以后放宽一点；六道以下，该练练了。他自己第一次做这类测验也很尴尬。</p>
+<p>十道题不多，运气也掺在里面。本站算了一下，两种人来做这个测验，各会中几道：</p>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>中了</th><th>真有九成把握的人</th><th>其实只有五成把握的人</th></tr></thead>
+<tbody>
+<tr><td>10 道</td><td>35%</td><td>0.1%</td></tr>
+<tr><td>9 道</td><td>39%</td><td>1%</td></tr>
+<tr><td>8 道</td><td>19%</td><td>4%</td></tr>
+<tr><td>7 道</td><td>6%</td><td>12%</td></tr>
+<tr><td>6 道以下</td><td>1.3%</td><td>83%</td></tr>
+</tbody></table></div>
+<p>所以中八道，别急着怪自己，估得很准的人五次里也有一次是八道。<b>中六道以下就不是运气了</b>，准的人一百次里才有一次。拿不准，就把书里的十道和这里的十道合起来看，二十道里该中十八道上下。</p>
+<p>想把范围给准，有两个土办法。一是反过来问：真实的数比我的下限还低，我会吃惊吗？不吃惊，就再往下挪。二是两头分开想，先找一个「绝不可能更大」的理由，再找一个「绝不可能更小」的，别先猜中间一个数再往两边各加一点。</p>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-typed-life" data-kind="估算">
+<h3><span class="sec">附录B</span>一辈子敲的字，装得进手机吗</h3>
+<div class="scene"><p>一位写代码也写文档的人，从二十岁敲到六十岁。把他敲进电脑和手机的每一个汉字都存下来，不压缩，一个汉字三个字节。聊天、邮件、文档、代码注释都算。</p></div>
+<p class="ask">一共多少字节？</p>
+<div class="guess" data-a="2.2e8" data-unit="字节" data-tol="10"></div>
+<details class="reveal"><summary>想好了再点开</summary><p>假设一天敲 5000 字。这已经不少，一分钟 50 字，要敲一个半小时以上。一年算 365 天，四十年约 14,600 天。</p><p>5000 × 14,600 = 7300 万字，乘 3 字节，约 2.2 亿字节，也就是 220 MB。</p><p>换成一天 2000 字，是 88 MB；一天两万字，是 880 MB。怎么改都在 1 GB 以内，手机里一段几分钟的视频就有这么大。中间那一步「一天多少字」你很可能说不准，可是结论不怕它差几倍，这就是估算够用的样子。</p><p class="where">书里对应：附录 B；办法在 7.1</p></details>
+</div>
+<div class="drill" id="d-library-text" data-kind="估算">
+<h3><span class="sec">附录B</span>一百万册书的文字</h3>
+<div class="scene"><p>一座图书馆有一百万册中文书，全部识别成文字，只存文字，不存图，不压缩，一个字三个字节。馆长问，要不要专门建一个机房。</p></div>
+<p class="ask">一共多少字节？</p>
+<div class="guess" data-a="6e11" data-unit="字节" data-tol="5"></div>
+<details class="reveal"><summary>想好了再点开</summary><p>一册书算 20 万字。拿手边的书对一下：一页六七百字，三百页，正好这个数。一册就是 60 万字节。</p><p>1,000,000 × 600,000 = 6000 亿字节，约 600 GB。一块普通的固态硬盘就装下了，不用建机房。</p><p>换一个条件：要存的是扫描的图，一页算 200 KB，一册三百页是 60 MB，是文字的一百倍，合计 60 TB，这才要认真考虑存在哪。</p><p class="where">书里对应：附录 B；办法在 7.1、7.2</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：第一次做这种测验，结果多半会让人脸红</h4>
+<dl><dt>书里</dt><dd>他说自己头一回做就很尴尬；中六道以下的人，多半和他当年一样。<span class="sec">附录B</span></dd>
+<dt>当时</dt><dd>心理学家用过同样的办法：十个问题，给出范围，数有几个落在里面。</dd>
+<dt>今天</dt><dd>后来的研究站在他这边。2008 年一篇论文总结说，人们声称有九成把握的范围，通常只有一半左右装得下真实的数。论文还比了内行和外行：拿信息技术行业的题去问业内人士，他们猜得更靠近，范围也给得更窄，一进一出，命中率没有变高。光靠懂行，治不了这个毛病。<span class="asof">核对于 2027-01。依据：McKenzie、Liersch、Yaniv，Overconfidence in interval estimates，2008，摘要</span></dd></dl>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>全书最短、最好玩的一节，一定要先写再翻答案。做完的收获不是记住十个数，是以后报工期、报容量时，肯多说一句「我有九成把握在几到几之间」。</p>
+</main>
+<script>
+(() => {
+  const Q = [
+    ["京沪高铁全长多少公里", 1318, 1318, "公里"],
+    ["数学家欧拉出生在哪一年", 1707, 1707, "年"],
+    ["光绕地球赤道跑一圈，要多少毫秒", 133.7, 134, "毫秒"],
+    ["小于一百万的质数有多少个", 78498, 78498, "个"],
+    ["Unicode 17.0（2025 年发布）一共收了多少个字符", 159801, 159801, "个"],
+    ["人的一套基因组有多少亿个碱基对", 30.55, 30.55, "亿个"],
+    ["1994 年的 Linux 1.0 内核有多少万行代码", 17.6, 17.6, "万行"],
+    ["太阳光照到地球，路上要多少秒", 499, 499, "秒"],
+    ["一张普通的 A4 打印纸（80 克的那种）重多少克", 4.99, 5, "克"],
+    ["青藏铁路的最高点海拔多少米", 5072, 5072, "米"],
+  ];
+  const root = document.querySelector("#sim-qz .sim-body");
+  const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) n.startsWith("on") ? (e[n] = v) : e.setAttribute(n, v); e.append(...k); return e; };
+  const num = (s) => { const v = parseFloat(String(s).replace(/[,，\s]/g, "")); return Number.isFinite(v) ? v : null; };
+  const rows = Q.map(([q, a, show, u], i) => {
+    const lo = el("input", { type: "number", step: "any", "aria-label": `第 ${i + 1} 题下限`, placeholder: "最少" });
+    const hi = el("input", { type: "number", step: "any", "aria-label": `第 ${i + 1} 题上限`, placeholder: "最多" });
+    const out = el("span");
+    const box = el("li", {}, `${q}？`, el("div", { class: "controls" }, lo, "到", hi, u, out));
+    return { a, show, u, lo, hi, out, box };
+  });
+  const sum = el("div", { class: "narrate", "aria-live": "polite" }, "十道都填好，再点「对答案」。");
+  const say = (k, n) => {
+    if (n < 10) return `填了 ${n} 道，中了 ${k} 道。真有九成把握的话，应该中 ${(n * 0.9).toFixed(1)} 道左右。填满十道再看更准。`;
+    if (k === 10) return "十道全中。可能估得很准，也可能范围给得太宽。回头看看，有没有哪一道宽到没有意思？";
+    if (k === 9) return "中了九道，正合九成。";
+    if (k >= 7) return `中了 ${k} 道，不错。下次把范围再放宽一点。`;
+    return `中了 ${k} 道。你说的九成把握，实际没有那么多，大多数人都这样。看看没中的几道，是偏了一点，还是差得很远？`;
+  };
+  const check = () => {
+    let n = 0, k = 0;
+    for (const r of rows) {
+      let l = num(r.lo.value), h = num(r.hi.value);
+      if (l == null || h == null) { r.out.textContent = "没填全，不算"; r.out.className = ""; continue; }
+      if (l > h) [l, h] = [h, l];
+      const ok = l <= r.show && r.a <= h; n++; if (ok) k++;
+      r.out.textContent = `${ok ? "中" : "没中"}：答案是 ${r.show} ${r.u}`; r.out.className = `v ${ok ? "ok" : "bad"}`;
+    }
+    sum.textContent = n ? say(k, n) : "一道都还没填。";
+  };
+  const clear = () => { for (const r of rows) { r.lo.value = r.hi.value = ""; r.out.textContent = ""; r.out.className = ""; } sum.textContent = "十道都填好，再点「对答案」。"; };
+  root.replaceChildren(el("ol", {}, ...rows.map((r) => r.box)), el("div", { class: "controls" }, el("button", { type: "button", class: "go", onclick: check }, "对答案"), el("button", { type: "button", onclick: clear }, "重来")), sum);
+  root.quiz = { rows, check, sum };
+})();
+</script>
+</body>
+</html>

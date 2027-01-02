@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sim-03 .tx { white-space: pre-wrap; }</style>
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="03">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>有些程序又长又乱，不是因为事情难，是因为该放进数据里的东西写成了代码：五百个计数器写成五百个变量，一封信的每个字都写在打印语句里。</p>
+<p>这一章看几个这样的程序怎么缩到原来的几分之一。办法差不多：先看清数据长什么样，把它摆成数组、表或者模板，剩下的代码就只有一小段了。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 276" role="img" aria-label="上面：文字和取字段的动作混在一个程序里。下面：模板和记录是两份数据，交给一个不变的解释程序，印出信来">
+<text class="t-b" x="8" y="20">写死在代码里</text>
+<rect class="box" x="8" y="32" width="382" height="48" rx="6"/>
+<rect class="f-soft" x="18" y="42" width="84" height="28" rx="4"/><text x="60" y="61" text-anchor="middle">印「你好，」</text>
+<rect class="box" x="110" y="42" width="84" height="28" rx="4"/><text x="152" y="61" text-anchor="middle">印称呼</text>
+<rect class="f-soft" x="202" y="42" width="84" height="28" rx="4"/><text x="244" y="61" text-anchor="middle">印「！你的」</text>
+<rect class="box" x="294" y="42" width="84" height="28" rx="4"/><text x="336" y="61" text-anchor="middle">印物品</text>
+<path class="ln" d="M396 56H452"/><path class="f-fg" d="M452 51l10 5-10 5z"/>
+<rect class="box" x="468" y="36" width="164" height="40" rx="6"/><text x="550" y="61" text-anchor="middle">你好，小满！你的台灯…</text>
+<text class="t-m" x="8" y="98">改信里一个字，就要改程序</text>
+<path class="ln-d" d="M8 114H632"/>
+<text class="t-b" x="8" y="138">内容挪进数据里</text>
+<rect class="f-soft" x="8" y="150" width="190" height="36" rx="6"/><text x="103" y="173" text-anchor="middle">模板：你好，$0！你的$1…</text>
+<text class="t-m" x="8" y="203">改信，改这里</text>
+<rect class="f-soft" x="8" y="216" width="190" height="36" rx="6"/><text x="103" y="239" text-anchor="middle">记录：0 小满　1 台灯</text>
+<text class="t-m" x="8" y="269">换收件人，换这里</text>
+<path class="ln" d="M204 168L252 190"/><path class="ln" d="M204 234L252 212"/><path class="f-fg" d="M250 184l12 10-15 1z"/><path class="f-fg" d="M250 218l12-10-15-1z"/>
+<rect class="f-a" x="266" y="176" width="124" height="50" rx="6"/><text class="t-on" x="328" y="206" text-anchor="middle">解释程序</text>
+<text class="t-m" x="328" y="244" text-anchor="middle">两边怎么换，它都不动</text>
+<path class="ln" d="M396 201H452"/><path class="f-fg" d="M452 196l10 5-10 5z"/>
+<rect class="box" x="468" y="181" width="164" height="40" rx="6"/><text x="550" y="206" text-anchor="middle">你好，小满！你的台灯…</text>
+</svg><figcaption>本站示意图。印出来的信一样，区别在信的内容住在哪：上面住在代码里，下面住在数据里。</figcaption></figure>
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="01.html">第 1 章</a>换了一种数据结构，排序程序就短了；这一章把同一个想法用在更平常的程序上：报表、信件、菜单。<a href="04.html">第 4 章</a>转去讲怎么把代码写对。这里的小解释程序到<a href="10.html">第 10 章</a>还会出现一次，那回是为了省空间。</p>
+<div class="heads-up"><p>3.2 节拿网页当例子，把用户的字段直接印进页面。学它的结构，别照搬到真的网站上：少了一步转义，会出安全问题，见「今天怎么看」。</p></div>
+<div class="crux"><p>眼前的代码又长又重复。长是因为事情本来就复杂，还是因为数据没摆好？</p></div>
+<ol class="qs">
+<li>25 列、7 行、2 页的报表，让你写，用什么来存这些数？先想一分钟再往下读。<span class="sec">3.1</span></li>
+<li>作者自己那个只有 150 行的程序里，还藏着哪一处没看出来的重复？<span class="sec">3.1</span></li>
+<li>把信挪进模板以后，程序里还剩下什么？<span class="sec">3.2</span></li>
+<li>写一个能管 n 种情况的程序，为什么有时反而比管 23 种的容易？<span class="sec">3.6</span></li>
+</ol>
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">五百行几乎一样的 if。先别笑，想想自己写过的最长的一段重复代码，当时为什么没停下来。</span></li>
+<li data-sec="1"><span class="what">本章的主例。读到他请你想一想的地方真的停一下。后半节他翻出自己程序里的重复，那个叫 <code>offset</code> 的小数组值得看懂。</span></li>
+<li data-sec="2"><span class="what">把一封信变成模板，再写个小程序去读它。停在伪代码那里，想想缺字段、写错占位时会怎样，然后来走演示。</span></li>
+<li data-sec="3"><span class="what">四个小例子，各讲一种东西放进数据的好处。读「出错信息」时，拿他提的三个要求考一考你手上的项目。</span></li>
+<li data-sec="4"><span class="what">两段话讲完「把数据整理好」的标准怎么一步步变高，到类为止。细节在第 13 章。</span></li>
+<li data-sec="5"><span class="what">一串现成工具。具体产品大多旧了，看每种工具认准了数据的哪种样子；特定领域语言那一段最耐读。</span></li>
+<li data-sec="6"><span class="what">四条原则。最后一条是全章的落点：动手写代码之前，先把输入、输出和中间的数据弄明白。</span></li>
+<li data-sec="7"><span class="what">先做 1、5、8，本页有思路。6 就是把演示里的东西自己写一遍，也很值。</span></li>
+<li data-sec="8"><span class="what">只推荐 McConnell 的几本书。《代码大全》里有讲表驱动程序的部分，想多练再去翻。</span></li>
+</ol>
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-table-driven">
+<h3><span class="sec">3.1</span>表驱动 <span class="en">table-driven</span></h3>
+<p>寄快递，柜台后面贴着一张运费表：哪个省、首重多少、续重多少。店员不用背三十几条规矩，只要会一件事：找到那一行，照着算。涨价了，换一张表，店员不用重新培训。</p>
+<p>程序也一样。一长串 <code>if</code> 摆在一起，先看各个分支差在哪。要是只差几个数、几个名字，就把这些不同的东西抽出来排成表，相同的那部分代码只留一份，由它去查表。</p>
+<ul>
+<li>加一种情况，是加一行，不是加一段代码；</li>
+<li>有没有漏、有没有重，看表比看代码容易；</li>
+<li>前提是各分支做的事一样。做的事都不同，硬塞进表里只会更乱。</li>
+</ul>
+<p class="use"><b>在这一章：</b>500 个计数变量变成一个数组；八段几乎相同的代码，靠一个记着「每一类从第几列开始」的小数组合成了一段。</p>
+</div>
+<div class="concept" id="c-template">
+<h3><span class="sec">3.2</span>模板和数据分开 <span class="en">schema</span></h3>
+<p>印请柬的人不会每请一个客人就重新排一次版。他印一批留了空的，再照着名单一张张填。</p>
+<p>这里有三样东西，各管各的：模板说信长什么样、哪里留空；记录说这一位客人的空里填什么；填空的人只懂一条规矩，看到几号空，就去名单上找几号。措辞要改，改模板；客人变了，换名单；填空的人什么都不用知道。</p>
+<p>写成程序，填空的人就是一个小小的解释程序：它一个字一个字地读模板，把模板当成命令来执行。</p>
+<p class="use"><b>在这一章：</b>占位写成 <code>$0</code> 到 <code>$9</code>，真要印一个美元符号就写两个。书里叫它格式信函发生器，主体就是一个读字符的循环。</p>
+</div>
+<h2>动手：单步演示</h2>
+<p>一个和书里同类的小解释程序，写的是取件通知。它不认识「你好」，也不知道什么叫取件码，只会抄字和查号。走的时候留意：换模板、换收件人，代码变没变。</p>
+<div class="sim" id="sim-03">
+  <div class="sim-head"><span class="tag">演示</span><h3>读模板，填一封信</h3><p class="desc">没有记号的字一口气抄过去；看到 <code>$</code>，才去记录里查。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>「模板」里灰色的字已经读过，标出来的是正在读的；「记录」里标出来的是正在取的那一栏；「信」里绿色的是这一步刚添上去的。红色表示出了问题：模板写坏、字段缺了，或者印进去的东西不对。真的程序一次读一个字，演示把连着的普通字并成一步。</p>
+<p>「缺字段时」决定记录里没有那一号该怎么办，只改代码里 <code>field</code> 这个小函数。「抄了几个字」数的是从模板原样抄到信里的字，标点和空格算，换行不算；「查了几次记录」是去记录里找过几回。选「要补运费的通知」，可以看到 <code>$$3</code> 和 <code>$3</code> 的区别。</p>
+<ol class="qs">
+<li>试试看：默认设置走到底，再把模板换成「催取通知」走一遍。两封信差很多，代码改了哪一行？</li>
+<li>试试看：收件人换成「缺最后一栏」，把「缺字段时」的三种办法各走一遍。要是这条短信真的会发出去，你选哪种？</li>
+<li>试试看：收件人换成「称呼填成了 $3」。信里的 <code>$3</code> 为什么没有变成取件码？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这三问</summary>
+<p>第一问：一行也没改。两次都查了 5 回记录，只是顺序不同。</p>
+<p>第二问：填空白和原样印记号，都会发出一封缺了时间的信，程序不吭声，你这边没有人知道。停下报错最稳，但别让整批都停：把这一条挑出来记下，其余照发。</p>
+<p>第三问：程序只从模板里找记号。取来的内容直接进了信，不会再被当成模板读一遍。换一种写法就没有这个保证，见「练一练」里的优惠券那题。</p>
+</details>
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>数据摆对了，程序的样子就定了</h4><p>调查报表最初设计了 350 个变量，写了两个月、一千行，估计才做到一半。改用数组存这些数，全部功能只用 150 行。原来有一团乱麻似的逻辑，专门决定该给哪个变量加一，用不着了。</p><span class="sec">3.1 3.6</span></div>
+<div class="claim"><h4>写出大程序，往往是因为没停下来想</h4><p>一是急着把头一个主意写成代码；更深的一层在语言：他们用惯的语言里，数组通常只当固定的表格用，就想不到拿它来计数。他自己也没躲过：报表程序里四十行重复，到写这一章时才发现六行就够。</p><span class="sec">3.1 3.3</span></div>
+<div class="claim"><h4>内容和控制分开，好处以后还会再来</h4><p>写模板加解释程序，多半比直接写打印语句还省事。以后改信只动模板，做第二封也很快。他估计，维护过的一个五千多行的程序，当初要是这样写，长度顶多是三分之一。</p><span class="sec">3.2</span></div>
+<div class="claim"><h4>认出数据的样子，就可能有现成工具</h4><p>超文本、名字和值的配对、电子表格、数据库、小语言，各自吃准一种数据。他写预算程序时习惯性地想从头写，换一个人用电子表格加几个函数就做成了。</p><span class="sec">3.5</span></div>
+<div class="claim"><h4>更一般的问题，有时更好解</h4><p>这是他从 Polya 那里借来的说法，叫发明家悖论。直接对付 23 种情况，可能比写一个管 n 种的程序、再让 n 等于 23 更难。</p><span class="sec">3.6</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>小程序能做的事，就别写大程序。动手之前先把输入、输出和中间的数据看明白，重复的代码改成数组，复杂的结构包起来，有合适的工具就用，再让程序围着数据长出来。</p>
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 1</span>二十五个 if 算所得税，有什么可说的</h3>
+<p>表驱动最好的练手题：一眼就想改成表，可是表里该放什么，要想一想。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>把相邻两个分支上下对齐，看哪些数在变：起点、到起点为止已经欠的税、超出部分的税率。一行三个数，代码只剩「找到那一行」和「算一次」。</p>
+<p>再看一眼会发现，中间那个数不是独立的：第二档从 2200 到 2700，500 乘 0.14 正好是第三档开头的 70；再加 500 乘 0.15，是 145。所以它可以由另外两列算出来，不必手填。手填会出什么事，见「练一练」里的电费题。</p>
+<p>容易卡在怎么找那一行。从头往后找，碰到第一个比收入大的起点，就退一行。最后一行后面没有更大的起点了怎么办？书后答案在表尾加了一个无穷大，这叫哨兵，<a href="09.html">第 9 章</a>细讲。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 5</span>二十几条断词规则，怎么放进程序</h3>
+<p>规则有先后，前面的优先。它让你看到：表里装的不只是内容，排列的次序也是数据。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>别写二十几个判断。把规则照原来的顺序排成数组，从头试，第一条对得上的就用。规则里的连字符先去掉再和词尾比，对上了再连着连字符一起放回去。</p>
+<p>次序为什么要紧？本站试过，把 h-nic 挪到 n-ic 后面，ethnic 就断成了 ethn-ic。长的、特殊的要排在短的、一般的前面。</p>
+<p>比较要从词尾往前比，这一步容易写绕。书后答案的办法是把单词倒过来存，它还比较了几种存放后缀的办法。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 8</span>用五个七段数码管显示一个数</h3>
+<p>短，而且能看清「拆数」和「查表」是两件事。书后没有提示，也没有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>七段里亮哪几段，十个数字各有一种样子。画一张十行的表，每行一个字节，第几位是 1 就亮第几段。这张表照着图手工填一次，以后不用再动。</p>
+<p>程序只做两步：反复除以 10 取余，得到五个数字；每个数字去表里取一个字节。没有一个判断是关于「3 长什么样」的。</p>
+<p>容易忘的是开头的零。407 要显示成 00407，还是前两位不亮？想让它不亮，就给表加第十一行，七段全灭，当成第十一个「数字」。这时还要当心 0 本身，它至少要亮一位。</p>
+</details>
+</div>
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-coupon-nick" data-kind="找错">
+<h3><span class="sec">3.2</span>还没到条件，券码先发出去了</h3>
+<div class="scene"><p>商城每天给差一单的顾客发提醒。记录里除了昵称和还差几单，还有一张已经生成、等满了单才发的券码。模板里没有用到券码。运行了很久，有位顾客却从提醒短信里拿到了自己的券码。</p></div>
+<pre class="src">def render(tpl, rec):
+    for name, value in rec.items():
+        tpl = tpl.replace("{" + name + "}", value)
+    return tpl
+
+tpl = "{nick}，再下 {left} 单，就送你一张优惠券。"
+rec = {"uid": "88213", "nick": nick,
+       "left": "1", "coupon": "SPRING-50"}
+send(render(tpl, rec))</pre>
+<p class="ask">昵称填成什么，会让它出错？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>昵称填 <code>{coupon}</code>。第二轮把它填进信里，第四轮处理券码时，在信里又看到一个 <code>{coupon}</code>，就老老实实换成了 <code>SPRING-50</code>。</p>
+<p>填 <code>{left}</code> 也会错，昵称变成了 1，只是没泄露什么。填 <code>{uid}</code> 却没事，因为那一轮已经过去了。所以随便试一个带括号的昵称，可能测不出来。</p>
+<p>毛病在于每一轮都把上一轮的结果当成新模板，用户填的内容混进去，就也成了命令。改法是只从头到尾扫一遍模板，取来的值直接放进结果，不再回头看，演示里的程序就是这样。另外，用不到的字段也别交给它。</p>
+<p class="where">书里对应：3.2 格式信函编程</p></details>
+</div>
+<div class="drill" id="d-tier-base" data-kind="找错">
+<h3><span class="sec">3.1</span>多用一度电，账单反而便宜了</h3>
+<div class="scene"><p>阶梯电费放在一张表里，每行是起点（度）、到起点为止的总价（分）、超出后每度几分。上个月第二档从 60 分涨到 65 分，同事只改了表里一个数，代码没动，测了一户用 300 度的，对的。</p></div>
+<pre class="src">TIERS = [(0,       0, 50),
+         (200, 10000, 65),   # 原来是 60
+         (400, 22000, 90)]
+
+def bill(kwh):
+    for low, base, rate in reversed(TIERS):
+        if kwh &gt; low:
+            return base + (kwh - low) * rate
+    return 0</pre>
+<p class="ask">用多少度的人会算错？错多少？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>超过 400 度的，每户少收 10 元。第二档涨了 5 分，200 度就是 1000 分，第三行的总价该从 22000 改成 23000，没人改。于是用 400 度付 230 元，用 401 度只付 220.9 元。</p>
+<p>代码没有错，是表自己前后矛盾：第三行的总价本来就能由前两行算出来，却又存了一遍。一个能算出来的数又存一份，迟早有一处忘了改。</p>
+<p>改法：表里只留起点和单价，总价在装载时算。非要存，就在装载时查一遍，上一档算到头，要正好等于下一档的起价。数据换下了代码，数据也得有人测。</p>
+<p class="where">书里对应：3.1 一个调查程序，习题 1</p></details>
+</div>
+<div class="drill" id="d-dense-cube" data-kind="估算">
+<h3><span class="sec">3.1</span>把所有组合都放进一个数组</h3>
+<div class="scene"><p>读完 3.1 节，你想给 App 做一份统计：每个格子记一种组合出现了几次。维度有五个：340 个城市、30 天里的每个小时、2000 种机型、40 个系统版本、4 种网络。每格用一个 32 位整数。这 30 天一共有 1 亿条记录。</p></div>
+<p class="ask">这个五维数组要占多少 GB？（1 GB 按 10 的 9 次方字节算）</p>
+<div class="guess" data-a="313" data-unit="GB" data-tol="3"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>30 天是 720 个小时。340 × 720 约 24.5 万，乘 2000 约 4.9 亿，乘 40 约 196 亿，再乘 4 约 783 亿格。每格 4 字节，约 313 GB。</p>
+<p>从另一头算：1 亿条记录，最多让 1 亿个格子不是零，也就是每 800 格里顶多用到 1 格。只记用到的格子，就算每格连同组合编号花 12 字节，也才 1.2 GB（散列表自己的开销另算）。</p>
+<p>书里的报表两页、七行、二十五列，才 350 格，数组正合适。维度一多，格子数是乘起来的，很快就空得厉害，这时换散列表，或者交给数据库分组计数。表稀疏时怎么存，<a href="10.html">第 10 章</a>专门讲。</p>
+<p class="where">书里对应：3.1 一个调查程序</p></details>
+</div>
+<div class="drill" id="d-promo-rules" data-kind="选方案">
+<h3><span class="sec">3.6</span>运营每周都要改满减</h3>
+<div class="scene"><p>网店有 30 条促销规则，都是「某类商品，满多少减多少，从哪天到哪天」，现在写成一串 if。运营每周改两三条，每次都要后端改代码、排队发版，等上半天。后端一共两个人。</p></div>
+<p class="ask">你选哪个？选了以后，最该补上什么？</p>
+<ol class="opts">
+<li>不动结构，把发版流程弄快。</li>
+<li>规则放进一张五列的表，代码只留一段查表的。</li>
+<li>让运营写表达式，程序负责求值。</li>
+<li>买一套规则引擎。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 B。三十条规则做的事一样，只差五个值，正是表的样子。C 和 D 给的本事现在用不上，却要两个人去教、去排错。</p>
+<p>要补的是改表的关口。以前改规则要过审查和测试，现在一保存就上线，满 100 减 10 手滑写成减 100，没人拦。至少要有：保存时检查（减的必须比满的少、日期不能倒过来）、另一个人点头、能一键退回。</p>
+<p>条件一变答案就变。半年才改一次，选 A。规则的样子各不相同，第二件半价、买这送那、会员叠加，表会长出一堆只有一行用得到的列，那就每种样子写一个函数，表里只放它的参数。有几百条规则、有专人维护，再看 D。</p>
+<p class="where">书里对应：3.6 原理</p></details>
+</div>
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：换成数组的小程序，时间和空间也更省</h4>
+<dl><dt>书里</dt><dd>计数和报表两个程序改小以后，跑得也更快、更省地方，只是在那两个应用里差别不要紧。<span class="sec">3.1</span></dd>
+<dt>当时</dt><dd>这一节没有给出测量的数字。</dd>
+<dt>今天</dt><dd>本站量了一遍：2000 万个 1 到 500 之间的随机数，数每个数出现几次。500 个互不相干的 if，比数组慢几百倍。写成 else if 连起来，编译器会改成跳转表，还是慢二十倍上下，机器码也长一百多倍。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 的 -O1 在一台 x86 笔记本的 WSL2 上量，各跑三次；else if 和数组另用 -O2 量过，差距相近</span></dd>
+<dt>另一边</dt><dd>数据偏向头几种情况时，else if 那版会追上一些：本站让 97% 的数落在 1 到 3，它还慢十倍左右。互不相干的 if 一点没快，因为每个数都要把 500 个问完。</dd></dl>
+</div>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：生成网页时碰到 $i，就印出第 i 个字段</h4>
+<dl><dt>书里</dt><dd>伪代码从记录里取出字段，直接印进页面，中间没有别的步骤。<span class="sec">3.2</span></dd>
+<dt>当时</dt><dd>危险刚刚开始受人注意。2000 年 2 月，CERT 联合几家机构发过通告：网页里混进别人填的 HTML 标签，就可能在访问者的浏览器里运行脚本。</dd>
+<dt>今天</dt><dd>照这样写网页会吃亏。昵称填成一段 <code>&lt;script&gt;</code>，它就成了页面的一部分。现在的做法是让模板工具来管：Go 自带的 <code>html/template</code> 默认模板可信、数据不可信，按字段落在正文、链接还是脚本里，自动做不同的转义。<span class="asof">核对于 2027-01。依据：CERT 通告 CA-2000-02；Go 标准库 html/template 的文档</span></dd>
+<dt>另一边</dt><dd>印成纯文本的信，没有这个问题。结构照学，网页用现成的模板工具。</dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：信要重新设计，用文本编辑器改模板就行</h4>
+<dl><dt>书里</dt><dd>数据和控制分开，以后改起来轻松得多。<span class="sec">3.2</span></dd>
+<dt>当时</dt><dd>书里举的是一封信、一张网页，还有一本给家庭看的理财小册子。</dd>
+<dt>今天</dt><dd>改着轻松是真的，所以更容易不测就上。2024 年 7 月 19 日，安全软件 CrowdStrike 推送的不是新程序，是给程序里的解释器读的一份内容。它要看第 21 个输入，程序只给了 20 个，解释器又没查下标，读越了界，装了它的 Windows 电脑大批崩溃。事后公司的改进里就有：查个数、查越界、内容也分批推送。<span class="asof">核对于 2027-01。依据：CrowdStrike 公布的 Channel File 291 根本原因分析</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：能用高级工具就用</h4>
+<dl><dt>书里</dt><dd>他说要是今天再做那份大学调查，会想试试电子表格。<span class="sec">3.5 3.6</span></dd>
+<dt>当时</dt><dd>两万份问卷，电子表格放得下。</dd>
+<dt>今天</dt><dd>方向没错，但要先问工具的边界在哪、过了界它会不会喊。2020 年秋天，英格兰公共卫生署用旧的 XLS 格式汇总新冠检测结果，一张表最多 65536 行，装不下的没进去，将近一万六千个病例晚了好几天才报上来。<span class="asof">核对于 2027-01。依据：BBC 和 The Register 2020 年 10 月的报道</span></dd></dl>
+</div>
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>先写通用的，还是先写眼前这一个</h4>
+<p><b>主流看法：</b>近年常被引用的是 Sandi Metz 2016 年的文章：重复的代价，远比抽错了要小。共用的代码里参数和条件越加越多，就说明抽错了，不如先拆回重复的样子。</p>
+<p><b>作者的看法：</b>更一般的问题可能更好解，冗长的相似代码常常该改成数组。他说的是「可能」和「常常」。</p>
+<p class="ours"><b>本站的评论：</b>两边说的不是同一种重复。书里的 500 个计数器、八个菜单项，做的事一模一样，只差一个数，合起来没有风险。Metz 说的是看着像、其实各有各的走向。分辨的办法是看各个分支差在哪：差的是值，放进表；差的是做法，先留着。表里要是长出「特殊处理」这一列，就是在提醒你，有几行不该在这张表里。</p>
+</div>
+<div class="views">
+<h4>模板会不会长成另一门语言</h4>
+<p><b>主流看法：</b>有人专门写过这个笑话。Mike Hadlow 2012 年画了一只「配置复杂度时钟」：先写死，再挪进配置，再上规则引擎，再自造语言，最后发现又回到写死，只是换了门更难用的语言。他也说，没见过谁真的走满一圈。</p>
+<p><b>作者的看法：</b>他庆幸图形界面换掉了许多笨拙的老式文本语言，但认为专门的小语言在某些场合照样好用。算式和查询条件，他就宁愿打字写出来，也不愿在窗口里点来点去。</p>
+<p class="ours"><b>本站的评论：</b>小语言没有错，错在不知道自己正在造一门语言。书里的模板好用，是因为只有「抄」和「查」两种动作，没有条件，也没有循环。哪天想往里加第一个「如果」，就停下来选：换一个现成的模板工具，或者把这段逻辑写回代码里。真要自己造，就照语言的待遇来：报错说清在哪一行，改动有记录，有测试。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>想法没有旧，例子旧了。3.1 和 3.2 慢读，3.3 挑两个看，3.5 知道有哪几类就够。今天要补上的是一句提醒：东西从代码挪进数据以后，审查、测试、分批上线也要跟着挪过去。</p>
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>代码又长又重复时，先别改代码，去看数据能不能摆成一个数组、一张表或一份模板。</p>
+<div class="recall">
+<div class="item"><b>350 个变量</b><p>报表的每一格一个变量，写了两个月、一千行才到一半。换成数组，连同别的几张表一共 150 行。</p><span class="sec">3.1</span></div>
+<div class="item"><b>四十行，六行就够</b><p>八段代码几乎只差「看第几项、从第几列开始」。把起始列放进 <code>offset</code> 数组，一个循环就够。作者当初光顾着高兴，没看出来。</p><span class="sec">3.1</span></div>
+<div class="item"><b>只会抄和查的程序</b><p>读到普通字就抄，读到 <code>$i</code> 就查第 i 栏，两个 <code>$</code> 印一个。信怎么改，它都不用动。</p><span class="sec">3.2</span></div>
+<div class="item"><b>八个菜单项</b><p>一百行，收进一个公共函数剩 25 行，再用上菜单数组剩 4 行。加第九项，不用再写一段。</p><span class="sec">3.3</span></div>
+<div class="item"><b>第 21 个输入</b><p>模板要的字段，记录里没有。演示里只是信缺了一块；2024 年 CrowdStrike 那次，是大批电脑崩溃。数据也要检查和测试。</p><span class="sec">3.2</span></div>
+<div class="item"><b>发明家悖论</b><p>管 n 种情况的程序，可能比管 23 种的好写。前提是这些情况只差值，不差做法，这半句是本站加的。</p><span class="sec">3.6</span></div>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const TPL = {
+    notice: "$0，你好！\n$1到了，放在$2。\n取件码 $3，请在$4前取走。",
+    urge: "$0，$1还在$2等你。\n$4以后就退回了，取件码 $3。",
+    money: "$0，$1到了，要补运费 $$3。\n取件码 $3。",
+    bad: "$0，$件到了，放在$2。\n取件码 $3。",
+  };
+  const REC = {
+    full: ["小满", "台灯", "东门 6 号柜", "4071", "周五"],
+    short: ["阿木", "雨伞", "西门 2 号柜", "5530"],
+    odd: ["$3", "键盘", "南门 1 号柜", "2968", "周日"],
+  };
+  const NAMES = ["称呼", "物品", "放在哪", "取件码", "最晚哪天"];
+  const isNo = (d) => d >= "0" && d <= "9";
+  // 先悄悄跑一遍，给开头那一问备好答案：0 完整，1 报错停下，2 写完了但有一处不对
+  function outcome(tpl, rec, miss) {
+    let res = 0;
+    for (let i = 0; i < tpl.length; i++) {
+      if (tpl[i] !== "$") continue;
+      const d = tpl[++i];
+      if (d === "$") continue;
+      if (!isNo(d)) return 1;
+      if (!(+d in rec)) { if (miss === "stop") return 1; res = 2; }
+    }
+    return res;
+  }
+  PP.stepper("#sim-03", {
+    controls: [
+      { key: "tpl", label: "模板", type: "select", options: [["notice", "取件通知"], ["urge", "催取通知"], ["money", "要补运费的通知"], ["bad", "有个占位写坏了"]], value: "notice" },
+      { key: "rec", label: "收件人", type: "select", options: [["full", "小满，五栏都有"], ["short", "阿木，缺最后一栏"], ["odd", "称呼填成了 $3 的人"]], value: "full" },
+      { key: "miss", label: "缺字段时", type: "select", options: [["stop", "停下报错"], ["blank", "填空白"], ["raw", "把记号原样印出来"]], value: "stop" },
+    ],
+    code: (c) => [
+      "let out = '', i = 0;",
+      "while (i < tpl.length) {",
+      "  const ch = tpl[i++];",
+      "  if (ch !== '$') { out += ch; continue; }",
+      "  const d = tpl[i++];",
+      "  if (d === '$') out += '$';",
+      "  else if (d >= '0' && d <= '9') out += field(d);",
+      "  else throw Error('模板写坏了：$' + d);",
+      "}",
+      "send(out);",
+      "function field(k) {",
+      c.miss === "stop" ? "  if (!(k in rec)) throw Error('缺字段 ' + k);" : c.miss === "blank" ? "  if (!(k in rec)) return '';" : "  if (!(k in rec)) return '$' + k;",
+      "  return rec[k];",
+      "}",
+    ],
+    run(c, rec) {
+      const tpl = TPL[c.tpl], r = REC[c.rec];
+      let out = "", i = 0, copied = 0, looks = 0, seen = 0;
+      // from..to 是模板里正在读的一段；add 是这一步添进信里的字
+      const frame = (line, note, o = {}) => {
+        const from = o.from ?? i, to = o.to ?? from, add = o.add || "";
+        const tp = [[tpl.slice(0, from), "dim"], [tpl.slice(from, to), o.bad && !o.add ? "bad" : "on"], tpl.slice(to)].filter((p) => (Array.isArray(p) ? p[0] : p) !== "");
+        const old = add ? out.slice(0, out.length - add.length) : out;
+        const lp = [old, [add, o.bad ? "bad" : "ok"]].filter((p) => (Array.isArray(p) ? p[0] : p) !== "");
+        const cls = {};
+        if ("row" in o) for (let k = 0; k < 3; k++) cls[`${o.row},${k}`] = o.bad ? "bad" : "on";
+        rec({ line, note, ask: o.ask, copied, looks, left: tpl.length - Math.max(from, to),
+          views: [{ k: "text", name: "模板", parts: tp }, { k: "table", name: "记录", head: ["号", "这一栏是什么", "内容"], rows: NAMES.map((n, k) => [k, n, k in r ? r[k] : "（没有）"]), cls },
+            { k: "text", name: "信", parts: lp.length ? lp : ["（还没有字）"] }] });
+      };
+      const res = outcome(tpl, r, c.miss), missing = !(4 in r) && tpl.includes("$4");
+      const why = c.tpl === "bad" ? "模板第二个占位后面跟的是「件」，不是号码。走到那里，程序不知道该怎么办，只好停下。"
+        : res === 1 ? "这封信要用 4 号，这条记录只有 0 到 3 号。选的是停下报错，走到那里就停。"
+        : res === 2 ? "这封信要用 4 号，这条记录里没有。程序不会停，信照样写完，只是那一处不对。" : "这封信用不到 4 号，缺的那一栏不碍事。";
+      const pre = c.tpl === "bad" || c.rec === "short";
+      frame(1, `信还是空的，准备从头读模板。${missing ? "注意这条记录没有 4 号。" : ""}`, { from: 0, to: 0,
+        ask: pre ? { q: "走到底会怎样？", opts: ["写出一封完整的信", "写到一半，报错停下", "信写完了，可是有一处不对"], a: res, why } : undefined });
+      while (i < tpl.length) {
+        const s = i;
+        if (tpl[i] !== "$") {
+          while (i < tpl.length && tpl[i] !== "$") i++;
+          const txt = tpl.slice(s, i), last = i >= tpl.length; out += txt; copied += txt.replace(/\n/g, "").length;
+          frame(4, `「${txt.replace(/\n/g, " ").trim()}」里没有 $，原样抄到信上。`, { from: s, to: i, add: txt,
+            ask: last && !pre ? { q: "想给信末尾加一句「谢谢」，要改哪里？", opts: ["模板", "程序", "记录"], a: 0, why: "程序从头到尾没提过信里的任何一个字。措辞只在模板里。" } : undefined });
+          continue;
+        }
+        const d = tpl[i + 1]; i += 2; seen++;
+        let ask;
+        if (seen === 1) ask = { q: "读到一个 $。它会照样印到信上吗？", opts: ["会，它也是一个字", "先不印，看后面跟着什么"], a: 1, why: "在模板里，$ 是一个记号，意思是「后面那个字是命令」。" };
+        else if (seen === 2 && !pre) ask = { q: "$ 后面是 1。下一步信上会多出什么？", opts: ["1", r[1], r[0]], a: 1, why: `1 是栏号，不是内容。去记录里找 1 号，是「${r[1]}」。` };
+        else if (d === "$") ask = { q: "这里连着两个 $，后面还有个 3。信上会印出什么？", opts: ["$3 这两个字", `取件码 ${r[3]}`, "$$3 这三个字"], a: 0, why: "两个 $ 合起来印一个 $。后面的 3 已经没有 $ 管着了，只是普通的字。" };
+        frame(seen === 1 ? 3 : [3, 5], seen === 1 ? "从模板里读到一个 $。" : `读到 $，再往后看一个字，是「${d}」。`, { from: s, to: i, ask });
+        if (d === "$") { out += "$"; frame(6, "两个 $ 连着，表示真的要印一个 $。没有去查记录。", { from: s, to: i, add: "$" }); continue; }
+        if (!isNo(d)) { frame(8, `「${d}」不是号码，也不是 $，程序看不懂，报错停下。信写了一半，没有发出去。`, { from: s, to: i, bad: true }); return; }
+        looks++;
+        if (+d in r) {
+          if (d === "0" && c.rec === "odd" && !pre) frame([7, 13], `去记录里找 0 号，称呼这一栏填的是「$3」，正要印到信上。`, { from: s, to: i, row: 0, ask: { q: "这个 $3 印到信上，会变成取件码吗？", opts: ["会", "不会"], a: 1, why: "程序只在模板里找记号。取来的内容直接放进信里，不会回头再读。" } });
+          out += r[+d];
+          frame([7, 13], `${d} 号是「${NAMES[+d]}」，把「${r[+d]}」添到信上。`, { from: s, to: i, row: +d, add: r[+d] });
+        } else if (c.miss === "stop") { frame(12, `记录里没有 ${d} 号，报错停下。信写了一半，没有发出去。`, { from: s, to: i, row: +d, bad: true }); return; }
+        else if (c.miss === "blank") frame(12, `记录里没有 ${d} 号，当成空白，什么也没添。程序接着走，没有人知道少了东西。`, { from: s, to: i, row: +d, bad: true });
+        else { const raw = "$" + d; out += raw; frame(12, `记录里没有 ${d} 号，就把记号「${raw}」原样印到信上。收件人看到的是一个莫名其妙的 ${raw}。`, { from: s, to: i, row: +d, add: raw, bad: true }); }
+      }
+      frame(10, res === 2 ? "模板读完了，信发出去。程序没有报错，可是信里最晚哪天取件那一处是错的。" : "模板读完了，信写好，发出去。", { from: tpl.length, to: tpl.length });
+    },
+    stats: (c, f) => { const z = f[f.length - 1]; return [["抄了几个字", z.copied], ["查了几次记录", z.looks], ["模板还剩几个字", z.left]]; },
+  });
+});
+</script>
+</body>
+</html>

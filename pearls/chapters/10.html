@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 10 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+<style>#sim-10 .vw td, #sim-10 .vw th { white-space: nowrap; }</style>
+</head>
+<body data-page="10">
+<main>
+
+<h2>这一章在做什么</h2>
+<div class="gist"><p>一张 200 乘 200 的地图，上面只有 2000 个点，其余三万八千格全是空的。内存不够了，怎么存？</p>
+<p>这一章从这张地图讲起，说怎么把数据变小、把代码变小。技巧列了七类，作者却把「把问题想简单」排在它们前面。内存早就不是当年的价钱，可是一份数据要存一亿遍、要过网络、要挤进高速缓存的时候，这些办法照样用得上。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 262" role="img" aria-label="同一张地图六种存法占的字节数，用横条比长短，从九万多降到四千多">
+<text class="t-b" x="8" y="39">整张表</text><rect class="f-soft" x="190" y="22" width="306" height="24" rx="4"/><text x="504" y="39">80 000</text>
+<text class="t-b" x="8" y="79">链表，逐个申请</text><rect class="f-soft" x="190" y="62" width="370" height="24" rx="4"/><text x="568" y="79">96 800</text>
+<text class="t-b" x="8" y="119">链表，结点放进数组</text><rect class="f-a" x="190" y="102" width="95" height="24" rx="4"/><text x="293" y="119">24 800</text>
+<text class="t-b" x="8" y="159">三个数组</text><rect class="f-a" x="190" y="142" width="32" height="24" rx="4"/><text x="230" y="159">8 402</text>
+<text class="t-b" x="8" y="199">行号改成一个字节</text><rect class="f-a" x="190" y="182" width="25" height="24" rx="4"/><text x="223" y="199">约 6 400</text>
+<text class="t-b" x="8" y="239">行号干脆不存</text><rect class="f-a" x="190" y="222" width="17" height="24" rx="4"/><text x="215" y="239">约 4 400（点自己的记录里有行号）</text>
+<text class="t-m" x="632" y="14" text-anchor="end">单位：字节</text>
+</svg><figcaption>本站示意图，数字是 10.2 节的：2000 个点，指针按 4 字节算。同样是链表，结点一个个向系统申请，反而比整张表还大。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="09.html">第 9 章</a>讲怎么把代码改快，这一章讲怎么把程序改小，合起来是「性能」这一部分的收尾。<a href="01.html">第 1 章</a>的位图是它的第一个例子：省了空间，顺带也省了时间。<a href="13.html">第 13 章</a>会拿数组和链表正面比一次快慢；各种东西占多少字节，查<a href="ct.html">附录 C 那一页</a>。</p>
+<div class="heads-up"><p>10.2 节里链表那笔账，是按 4 字节的指针算的。今天常见的 64 位机器，指针是 8 字节，链表更吃亏，别直接套那些数。演示里可以改指针宽度，看看差多少。</p></div>
+<div class="crux"><p>数据放不下的时候，先动哪里？把每个数压小，少存一些数，还是回头看看这些数是不是非有不可？</p></div>
+<ol class="qs">
+<li>Brooks 那张税表，省下的空间是从哪里来的？用到了什么编程技巧吗？<span class="sec">10.1</span></li>
+<li>从链表换成三个数组，丢掉了哪些东西？为什么丢得起？<span class="sec">10.2</span></li>
+<li>有没有一种省法，是让别的东西变差换来的？作者什么时候才肯这么换？<span class="sec">10.5</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">先承认「省空间」听着像老古董，再说为什么偶尔还要想一想。留意他列的几条理由，哪几条和内存价钱无关。</span></li>
+<li data-sec="1"><span class="what">两个小故事，讲少存数据的最好办法是把问题看简单。停下来想：换成你，会不会想到去翻立法机构的会议记录？</span></li>
+<li data-sec="2"><span class="what">全章的主例。作者问「你会给他怎样的建议」的地方，合上书先自己想一种存法，算出字节数，再往下读。</span></li>
+<li data-sec="3"><span class="what">数据这边的招数，一招一段，可以跳着读。每读一招问一句：省下的空间，是拿什么换的？</span></li>
+<li data-sec="4"><span class="what">代码这边的招数。画线那个例子值得慢看：同一件事，从几页代码变成几行数据。</span></li>
+<li data-sec="5"><span class="what">动手之前先算账。停在「空间的热点」那一段：代码和数据在这一点上正好相反。</span></li>
+<li data-sec="6"><span class="what">本页讲 2、5、8 的思路。1 先自己想，结果见「今天怎么看」的第三张卡；6 见第四张。</span></li>
+<li data-sec="7"><span class="what">《人月神话》第 9 章讲大项目里怎么管空间预算。带团队的人可以找来看。</span></li>
+<li data-sec="8"><span class="what">残局数据库怎么塞进一张磁盘。不懂棋也能看，只留意一件事：哪些棋盘其实可以算作同一个。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-sparse">
+<h3><span class="sec">10.2</span>稀疏表示 <span class="en">sparse representation</span></h3>
+<p>一家影院有一千个座位，今晚只卖了十二张票。要记下谁坐在哪，可以画一张一千格的座位图，填十二格；也可以只列一张十二行的名单：几排、几座、谁。</p>
+<p>大多数格子都一样（通常是空的），就叫稀疏。这时只记那些不一样的，没记的就默认是空的。</p>
+<p>名单还能再省。按排号排好，同一排的人就挨在一起；另记一行「每一排从名单的第几行开始」，名单上的「几排」就可以划掉了。</p>
+<p>代价有两样。座位图上伸手一指就知道有没有人，名单要找一找。每个人除了名字，还得多记一个位置。所以座位卖掉大半以后，还是座位图划算。</p>
+<p class="use"><b>在这一章：</b>座位是 200 乘 200 的格子，客人是 2000 个点。「每一排从第几行开始」就是 <code>firstincol</code>。</p>
+</div>
+<div class="concept" id="c-recompute">
+<h3><span class="sec">10.3</span>不存，要时再算 <span class="en">recompute</span></h3>
+<p>通讯录里记生日，不记年龄。年龄随时能算出来，存了反而麻烦：每过一年都要改，忘了改，两个数就对不上。</p>
+<p>凡是能从别的数据推出来的，都可以这样处理。省了空间，也少了一处会出错的地方。代价是每次用都要花时间算。算一次很贵、又要用很多次的，就该反过来：算一次，存下来。</p>
+<p>所以这一招有个前提：手里得有足够的东西，能把它原样算出来。</p>
+<p class="use"><b>在这一章：</b>三个数组里没有「这一列到哪里结束」，因为下一列的开头就是它。大块的随机测试数据也可以不存，只留生成它的程序和种子。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>把地图缩成 8 乘 8，同一批点，用四种办法存，再去查一格。先别看字节数，猜一猜：十二个点用链表存，比整张表省多少？</p>
+<div class="sim" id="sim-10">
+  <div class="sim-head"><span class="tag">演示</span><h3>一张大半是空格的地图，四种存法</h3><p class="desc">看每种存法占多少字节，查一格又要看几个点。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>地图里的数字是点号，一点「·」是空格子；横着是列，竖着是行，都从 0 数。浅色底是正在处理的那一列、那一格，绿的是找到了，红的是看过、不是要找的。除了「整张表」，地图只是画给你看的，不算进字节数。</p>
+<p>「占多少字节」是这种存法自己占的空间，按你选的整数和指针宽度算，建好了才显示。链表的每条记录有两个整数、一个指针，还要补齐到指针宽度的整数倍，这是编译器通常的做法。「查的时候看了几个」数的是比过几个点；整张表直接看一格，算 1。查 <code>firstincol</code> 那两下没有算进去。</p>
+<ol class="qs">
+<li>试试看：「三个数组」走到底，再换成「按列的链表」。12 个点，两边各占多少？链表和整张表比呢？</li>
+<li>试试看：把指针改成 4 字节、整数改成 4 字节，链表翻身了吗？</li>
+<li>试试看：换成「什么都不建」，还是查第 3 列第 5 行。省下的字节，是拿什么换的？</li>
+<li>试试看：用「三个数组」查第 2 列第 4 行。这一列没有点，程序是怎么知道的？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这几问</summary>
+<p>第一问：三个数组 66 字节，链表 256 字节，整张表 128 字节。链表是整张表的两倍：每个点的记录要 16 字节，里面一半是指针，还有 4 字节是补齐用的空位。</p>
+<p>第二问：链表 176 字节，整张表 256 字节，这回链表省了。三个数组是 132 字节，还是更小。同一种结构划不划算，要看宽度。</p>
+<p>第三问：一个字节也不多占，但要看 10 个点才找到；三个数组看 3 个，整张表看 1 格。</p>
+<p>第四问：<code>firstincol[2]</code> 和 <code>firstincol[3]</code> 都是 4，这一段是空的，一个点也不用看。</p>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 250" role="img" aria-label="点数越多，链表和三个数组越占地方；链表在 4 个点时追平整张表，三个数组要到 28 个点才超过">
+<line class="ln" x1="60" y1="200" x2="610" y2="200"/><line class="ln" x1="60" y1="16" x2="60" y2="200"/>
+<line class="ln s1" x1="60" y1="110" x2="600" y2="110" stroke-width="2.5"/><line class="ln s2" x1="60" y1="155" x2="222" y2="20" stroke-width="2.5"/><line class="ln s3" x1="60" y1="187" x2="600" y2="75" stroke-width="2.5"/>
+<line class="ln-d" x1="114" y1="110" x2="114" y2="200"/><line class="ln-d" x1="431" y1="110" x2="431" y2="200"/>
+<text class="t-m" x="52" y="204" text-anchor="end">0</text><text class="t-m" x="52" y="114" text-anchor="end">128</text><text class="t-m" x="52" y="26" text-anchor="end">256</text>
+<text x="234" y="32">链表</text><text x="300" y="102">整张表</text><text x="540" y="70">三个数组</text>
+<text class="t-m" x="114" y="218" text-anchor="middle">4</text><text class="t-m" x="431" y="218" text-anchor="middle">27 和 28 之间</text><text class="t-m" x="610" y="240" text-anchor="end">地图上有几个点（一共 64 格）</text><text class="t-m" x="68" y="14">字节</text>
+</svg><figcaption>本站示意图，按默认宽度（整数 2 字节，指针 8 字节）画。点越多，稀疏存法越不划算；三个数组要到格子填了四成多，才输给整张表。</figcaption></figure>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>最管用的一招，是把问题变简单</h4><p>Brooks 的税表要占几千个字，机器装不下，用函数去凑也凑不准。他去查这张表的来历，发现州税只跟扣掉联邦税以后的收入有关，几十个字就够了。</p><span class="sec">10.1</span></div>
+<div class="claim"><h4>大半是空的，就只存有东西的格子</h4><p>整张地图 80 KB，换成三个数组是 8 402 字节。查一格平均要看十来个点，比直接取慢一些，可是系统的运行时间没有看出变化。</p><span class="sec">10.2</span></div>
+<div class="claim"><h4>能推出来的，就不必存</h4><p>不存每列的结尾，也不存每个点的列号，因为从 <code>firstincol</code> 都推得出来。同样的想法用到底，只要点自己记着行和列，连整个结构都可以不要，每次从头找，只是慢。</p><span class="sec">10.2 10.3</span></div>
+<div class="claim"><h4>先弄清空间值多少，再去省</h4><p>多用一成内存，有的系统毫无影响，有的干脆跑不起来。数据常常有热点，几类记录占掉大头：把占 15% 的结构缩到十分之一很值，把 1 KB 的东西缩小一百倍没人会察觉。</p><span class="sec">10.5</span></div>
+<div class="claim"><h4>拿别的好处去换空间，是最后才做的事</h4><p>要牺牲速度、功能或好不好维护，得等别的办法都看过。位图那次省了空间，时间和代码也一起变少；他说这是因为原来的方案离最好还差得远，而我们手上的代码常常正是这样。</p><span class="sec">10.5</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>先问问题能不能变简单，再看空间花在了哪里。然后才轮到具体的招数：数据这边有重新计算、稀疏结构、压缩、分配策略，代码这边有函数、解释程序、翻译成机器语言。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 2</span>那三个数组，程序怎么建出来</h3>
+<p>书里只讲了怎么查。自己建一遍，才知道 <code>firstincol</code> 为什么要多一格。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>点已经按列排好，就从头走一遍，每到新的一列记下现在的位置。空的列也要记，很多人漏在这里，「练一练」第一题就是。</p>
+<p>点没排好，不用排序也行。第一遍数每列有几个；从左往右累加，得到每列从哪开始；第二遍把每个点放进自己那列的下一个空位。容易卡住的地方：放的时候起点会被往后推，得另备一份。</p>
+<p>书后答案还建议在一列里用二分搜索。本站量过：一列十来个点，二分反而慢一倍；一列一百来个，才快一点点。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 5</span>每格只有一位数字的地方，怎么存下一张准确的表</h3>
+<p>两条路都走不通：存整张表放不下，用函数算又不够准。这个思路今天到处在用。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先看两条路各差多少。函数不占地方，每一项只差一两个单位；数组每格只有一位数字，存不下完整的值，可是存「差一两个单位」绰绰有余。</p>
+<p>所以两样一起用：函数给个大概，数组里只存差多少，加起来就是准的。</p>
+<p>容易卡住的地方：差值有正有负，一位数字没有负号。统一加上一个数再存，取出来时减掉就行。</p>
+<p>想通了会发现它很常见：一串时间戳只存和前一个的差，PNG 图片先照旁边的像素猜一个值、再存差多少，都是这个路子。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 8</span>日期、社保号、姓名，42 个字节能压到多少</h3>
+<p>练的是一件事：先数这个东西一共有多少种可能，再看要几位。书后没有答案，下面是本站的算法。</p>
+<details class="reveal"><summary>思路</summary>
+<p>日期别按「年月日」想，按「从某一天起的第几天」想。两个字节能数 65 536 天，约 179 年。</p>
+<p>社保号是九位数字，不到 10 亿种，30 位二进制就够，四个字节还有富余。</p>
+<p>姓名 25 个字符，只算 26 个字母加空格，每个 5 位，共 125 位，16 个字节。改成变长的，多数人还能更短。</p>
+<p>合起来 22 个字节。再往下想一步：哪些是压掉了就回不来的？名字里有连字符、有重音符号怎么办？年份只留两位，当年就闹出了千年虫。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-empty-bucket" data-kind="找错">
+<h3><span class="sec">10.2</span>看到了别人的订单</h3>
+<div class="scene"><p>订单按用户编号排好，放在一个数组里；另记每个用户从第几条开始，查的时候切一段出来。测试时造了三个用户，每人都有单，全对。上线第一天，有人投诉看到了别人的订单，还有人说自己的订单不见了。</p></div>
+<pre class="src">def build(orders, users):
+    # orders 按用户编号排好：[(用户, 订单号), ...]
+    start = [0] * (users + 1)
+    prev = -1
+    for k, (user, _) in enumerate(orders):
+        if user != prev:
+            start[user] = k
+            prev = user
+    start[users] = len(orders)
+    return start
+
+def orders_of(u, orders, start):
+    return orders[start[u]:start[u + 1]]</pre>
+<p class="ask">什么样的数据会让它出错？谁看到别人的单，谁的单不见了？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>有人没下过单，而编号比他小的人里有人下过，就会出错。没下单的人，起点没有写过，还是初值 0。</p>
+<p>举个例子：0 号一单，1 号两单，2 号没有，3 号两单。算出来的起点是 0、1、0、3、5，第三个本该是 3。2 号切出来的是第 0 到第 2 条，正好是 0 号和 1 号的单；1 号切的是「从 1 到 0」，什么也没有。</p>
+<p>每段的结尾借用了下一个人的起点，这是省空间的好办法，但要求每个人都有起点，没单的人也要有。改法：先数每人几单，再从头累加；或者每换一个用户，把中间跳过的人也填上，走完以后再把末尾没单的人填成总数，漏了末尾照样会错。</p>
+<p class="where">书里对应：10.2 示例问题</p></details>
+</div>
+<div class="drill" id="d-shared-settings" data-kind="找错">
+<h3><span class="sec">10.3</span>一个人换了深色，一群人跟着变</h3>
+<div class="scene"><p>服务里常驻几百万个用户的设置，内存吃紧。有人发现绝大多数人的设置一模一样，就改成内容相同的只存一份，大家指向它。内存立刻降了下来。几天后有人反映：什么也没动，界面自己变成了深色。</p></div>
+<pre class="src">const pool = new Map();
+function intern(obj) {          // 内容一样的只存一份
+  const key = JSON.stringify(obj);
+  if (!pool.has(key)) pool.set(key, obj);
+  return pool.get(key);
+}
+function load(user, row) {
+  const { theme, lang } = row;
+  user.settings = intern({ theme, lang });
+}
+function setTheme(user, theme) {
+  user.settings.theme = theme;
+}</pre>
+<p class="ask">按什么顺序操作会出错？后来才登录的人会不会受影响？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>两个设置相同的人都已登录，其中一个改主题，另一个就跟着变，因为他们指着同一个对象。</p>
+<p>后来登录的人也跑不掉。池子里那个对象的键还写着「浅色」，内容已经是深色。数据库里存着浅色的人一登录，按键找到它，拿到的是深色。本站跑过，两种情况都重现了。</p>
+<p>改法是共享的东西不许改：换主题时另造一份新设置，再去池子里找或者登记，让这个人指向新的那份。再把池子里的对象冻住，谁想直接改就报错。</p>
+<p>只用一个账号换一次主题，看着都对，所以测试时容易漏掉。</p>
+<p class="where">书里对应：10.3 数据空间技术，共享大型对象那一段</p></details>
+</div>
+<div class="drill" id="d-click-matrix" data-kind="估算">
+<h3><span class="sec">10.2</span>五百万人乘二十万件商品</h3>
+<div class="scene"><p>推荐系统要记下每个用户给商品打的分：500 万用户，20 万件商品，平均每人打过 60 件。每个分数 4 字节，商品编号也用 4 字节。照 10.2 节的三个数组，按用户分组来存。</p></div>
+<p class="ask">大约占多少字节？一台普通的服务器放得下吗？</p>
+<div class="guess" data-a="2.42e9" data-unit="字节" data-tol="3"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>有分数的格子：500 万乘 60，是 3 亿个。每个存商品编号和分数，8 字节，共 24 亿字节。每个用户的起点也用 4 字节，500 万个是 2000 万字节，零头。合计约 2.42 GB，一台机器轻松放下。</p>
+<p>换一种算法对一下。整张表是一万亿格，每格 4 字节，4 TB。填了的只有万分之三，可是每个填了的格子要花双倍的字节：4 TB 乘万分之三再乘 2，也是 2.4 GB。</p>
+<p>还想省：分数只有 1 到 5，一个字节就够，降到约 1.5 GB。用户的起点再怎么压，也省不出什么。</p>
+<p class="where">书里对应：10.2 示例问题，10.5 原理</p></details>
+</div>
+<div class="drill" id="d-session-heap" data-kind="选方案">
+<h3><span class="sec">10.5</span>内存快满了，先动哪一块</h3>
+<div class="scene"><p>一个服务常驻 6 GB，机器只有 8 GB。堆的快照显示：14 万个会话占 4.2 GB，每个会话里带着一份 30 KB 的权限表；商品缓存 1.2 GB；各种索引 300 MB；程序本身 60 MB。查下来，不同的权限表一共只有 40 种，登录以后不会再改。</p></div>
+<p class="ask">先做哪一件？</p>
+<ol class="opts">
+<li>把索引里的整数从 8 字节压到 4 字节。</li>
+<li>权限表只存 40 份，会话里放个指针。</li>
+<li>把权限表压缩了存，用的时候再解开。</li>
+<li>换一台 32 GB 的机器。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 B。40 份权限表一共 1.2 MB，14 万个指针约 1.1 MB，4.2 GB 几乎全省下来，读的时候也不多花时间。它还有个前提已经满足：登录后不会改，不用担心一改全改。</p>
+<p>选 A，索引全砍掉一半也只有 150 MB，没打在热点上。选 C 能省不少，可是每个请求都要解一次。选 D 最快见效，可是重复的 4.2 GB 照样占着，用户涨到七八倍又得换。</p>
+<p>条件一换答案就变。每个人的权限表都不一样，共享就没用了，轮到 C，或者只存角色、用时再算。眼看今晚就要撑爆，先做 D，再回来做 B。</p>
+<p class="where">书里对应：10.5 原理，10.3 数据空间技术</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：换成三个数组以后，变慢的那一点用户感觉不到</h4>
+<dl><dt>书里</dt><dd>查一格平均看十来个点，系统的运行时间没有明显变化。<span class="sec">10.2</span></dd>
+<dt>当时</dt><dd>机器只有半兆内存，这张表占掉六分之一。</dd>
+<dt>今天</dt><dd>本站照样建了一遍。200 乘 200 的表，查一次从不到 1 纳秒变成 9 纳秒上下，慢了十几倍，可是一秒钟仍然能查一亿次。换成一万乘一万、一百万个点，400 MB 缩到 6 MB，查一次慢 5 倍左右，把所有点走一遍反而快了一百多倍。科学计算库 SciPy 的压缩稀疏行格式，用的也是这样三个数组。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 -O2 在一台 x86 笔记本的 WSL2 上实测，15 遍取最小；SciPy 文档 csr_array</span></dd>
+<dt>另一边</dt><dd>链表没这么幸运。同一张大表，查一次比整张表慢七百多倍：一列约一百个结点散在内存各处，要一个一个去取。原因见<a href="ct.html">附录 C 那一页</a>。</dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：要处理的数据变少，花的时间通常也会变少</h4>
+<dl><dt>书里</dt><dd>程序小了加载快，更容易放进高速缓存；数据少了，处理的时间通常也少。<span class="sec">章首</span></dd>
+<dt>当时</dt><dd>他举的例子里有：输入输出是瓶颈的程序，改用变长记录，速度变成原来的三倍。</dd>
+<dt>今天</dt><dd>Chrome 的 JavaScript 引擎 V8 把堆里的指针从 8 字节压到 4 字节，真实网页上堆最多小了 43%，处理器和垃圾回收的时间也跟着降。Java 把对象头从 96 位压到 64 位，在一种测试设置下，堆少用 22%，处理器时间少 8%，JDK 27 起成了默认。<span class="asof">核对于 2027-01。依据：V8 博客 Pointer Compression in V8；OpenJDK 的 JEP 519、JEP 534</span></dd>
+<dt>另一边</dt><dd>不是一压就快。V8 第一版在一项基准测试上慢了约 35%，改了很多轮才追回来。本站试过把一亿条记录从每条 4 字节压到 2 字节，顺着加总一遍，时间几乎没变。</dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：把字段压得太紧，程序反而更大</h4>
+<dl><dt>书里</dt><dd>Feldman 把四位的字段放宽到八位，数据多了几百字节，整个程序却小了几千字节。<span class="sec">习题 1</span></dd>
+<dt>当时</dt><dd>编译器连代码只有 64 KB 的地方，几千字节很要紧。</dd>
+<dt>今天</dt><dd>道理没变：取半个字节要多几条移位和掩码指令。本站写了五个读写字段的小函数，八位字段编出 33 字节，四位字段编出 72 字节。变的是哪头重：多几十字节代码今天很少有人在乎，而记录有一亿条时，每条省 2 字节就是 200 MB。记录少，别压；记录极多，值得压。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 -Os 在 x86 笔记本的 WSL2 上编译，看各函数的大小</span></dd></dl>
+</div>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：用 200 字节的表代替除法，能把解码的时间找回来</h4>
+<dl><dt>书里</dt><dd>两位十进制数挤进一个字节，解码要做 <code>/</code> 和 <code>%</code>，很贵；改成查表，读取时间几乎回到原来。<span class="sec">习题 6</span></dd>
+<dt>当时</dt><dd>那是早期的个人电脑，书里说这两种运算开销高。</dd>
+<dt>今天</dt><dd>除以 10 这种写死的数，编译器不会真的去除，它换成一次乘法加移位。本站量了成批解码：直接写 <code>/</code> 和 <code>%</code>，比查表快七倍左右，因为编译器能一次算好多个字节。不许它成批算，查表才领先，快四成多。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 -O2 在 x86 笔记本的 WSL2 上实测并看过汇编，15 遍取最小</span></dd>
+<dt>另一边</dt><dd>除数要到运行时才知道，编译器就帮不上忙了。这时查表仍然快近三倍。</dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>内存这么便宜，还要不要省</h4>
+<p><b>主流看法：</b>不够就加内存，别花人的时间去抠字节。章首一开头，作者自己就把这种想法摆了出来。</p>
+<p><b>作者的看法：</b>他承认这话有道理，很多人确实很少需要操心。但隔一阵认真想一想有好处：有时候会想出更简单的程序，时间也常常跟着省。真要动手，先弄清空间值多少。</p>
+<p class="ours"><b>本站的评论：</b>价钱变了，账的算法没变：省下的字节，要乘上有多少份。一条记录省 4 个字节，一百条没有意义，一亿条就是 400 MB。今天省空间，多半也不是怕放不下，是为了挤进高速缓存、少走网络、少租几台机器。所以最该养成的习惯不是抠，是量：看一眼谁占了大头，再决定这件事值不值得做。</p>
+</div>
+<div class="views">
+<h4>先去问这些数是怎么来的</h4>
+<p><b>主流看法：</b>数据放不下，先想到的是压缩、换格式、加机器，都在「这些数就是要存」的前提下想办法。</p>
+<p><b>作者的看法：</b>简单排第一。Brooks 没有发明什么压缩办法，他去查了税表背后的规定，问题自己就变小了。具体的技术，是简化不管用时才上的。</p>
+<p class="ours"><b>本站的评论：</b>这一招最不像技术，也最难学，因为答案不在代码里，要去问人、翻旧文件。碰到一张大表，可以先问一句：这些数是谁定的，还是谁算出来的？算出来的，存算法就行。但有一步不能省：规定会有例外，也会改。扔掉旧表以前，用新规则把每一格都算一遍，和旧表逐格对上，再扔。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>例子老，办法不老。软盘、光盘、80 列卡片可以一眼带过，查表代替除法别照做。10.1、10.2 和 10.5 值得细读，10.3 当清单翻，知道有这么几招就行。最值得带走的是三个数组那个例子，亲手建一遍。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>先问这些数是不是非存不可，再看谁占了大头，最后才去压每个数的大小。</p>
+<div class="recall">
+<div class="item"><b>去翻会议记录</b><p>税表几千个字，机器装不下。Brooks 查到州税只跟扣掉联邦税后的收入有关，几十个字就够了。</p><span class="sec">10.1</span></div>
+<div class="item"><b>八万降到八千</b><p>4 万格里只有 2000 个点。按列排好，记住每列从哪开始，80 KB 变成 8 402 字节，用户没有察觉。</p><span class="sec">10.2</span></div>
+<div class="item"><b>结尾不用存</b><p>这一列的结尾，就是下一列的开头，所以 200 列要记 201 个数。空的列也得有起点，漏了就会取到别人的数据。</p><span class="sec">10.2</span></div>
+<div class="item"><b>链表会帮倒忙</b><p>结点一个个向系统申请，2000 个点要 96.8 KB，比 80 KB 的整张表还大。</p><span class="sec">10.2</span></div>
+<div class="item"><b>两张三角表拼成一张</b><p>距离表来回一样，只用得着一半。Kernighan 把两张 150 乘 150 的表各取一半，拼进一张里。</p><span class="sec">10.3</span></div>
+<div class="item"><b>照镜子的棋盘</b><p>互为镜像的残局，结果一样，只存一个。磁盘省到原来的八分之一左右，计算也从好几个月缩到几周。</p><span class="sec">10.8</span></div>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 点号就是下标；[列, 行]。第 2 列始终是空的
+  const P = [[3, 3], [0, 2], [6, 1], [3, 0], [1, 6], [3, 7], [6, 4], [0, 5], [5, 3], [3, 5], [1, 1], [7, 6], [4, 2], [6, 7], [4, 5], [7, 0]], S = 8;
+  const size = (how, n, w, p) => {
+    if (how === "full") return S * S * w;
+    if (how === "list") return S * p + n * Math.ceil((2 * w + p) / p) * p;   // 记录补齐到指针宽度的整数倍
+    if (how === "arrays") return (S + 1 + 2 * n) * w;
+    return 0;
+  };
+  PP.stepper("#sim-10", {
+    controls: [
+      { key: "how", label: "存法", type: "select", options: [["full", "整张表"], ["list", "按列的链表"], ["arrays", "三个数组"], ["none", "什么都不建，顺着点找"]], value: "arrays" },
+      { key: "q", label: "查哪一格", type: "select", options: [["3,5", "第 3 列第 5 行"], ["3,6", "第 3 列第 6 行"], ["2,4", "第 2 列第 4 行"], ["6,4", "第 6 列第 4 行"], ["1,3", "第 1 列第 3 行"]], value: "3,5" },
+      { key: "n", label: "有几个点", type: "range", min: 4, max: 16, step: 1, value: 12 },
+      { key: "w", label: "整数占几字节", type: "select", options: [[1, "1"], [2, "2"], [4, "4"]], value: 2 },
+      { key: "p", label: "指针占几字节", type: "select", options: [[4, "4"], [8, "8"]], value: 8 },
+    ],
+    code: (c) => ({
+      full: ["const at = Array(64).fill(-1);", "for (const p of points) at[p.col * 8 + p.row] = p.id;", "return at[i * 8 + j];"],
+      list: ["const head = Array(8).fill(null);", "for (const p of byColumn)", "  append(head, p.col, { row: p.row, id: p.id });", "let node = head[i];", "while (node && node.row !== j) node = node.next;", "return node ? node.id : -1;"],
+      arrays: ["let k = 0;", "for (let c = 0; c < 8; c++) {", "  firstincol[c] = k;", "  for (const p of inColumn(c)) {", "    row[k] = p.row;  pointnum[k++] = p.id;", "  }", "}", "firstincol[8] = k;", "for (k = firstincol[i]; k < firstincol[i + 1]; k++)", "  if (row[k] === j) return pointnum[k];", "return -1;"],
+      none: ["for (const p of points)", "  if (p.col === i && p.row === j) return p.id;", "return -1;"],
+    })[c.how],
+    run(c, rec) {
+      const [qi, qj] = c.q.split(",").map(Number), n = c.n, pts = P.slice(0, n), where = `第 ${qi} 列第 ${qj} 行`;
+      const bytes = size(c.how, n, c.w, c.p), full = size("full", n, c.w, c.p);
+      const col = (i) => pts.map(([a, b], id) => ({ i: a, j: b, id })).filter((z) => z.i === i).sort((a, b) => a.j - b.j);
+      const map = (name, hl = -1, cell = {}, empty = false) => {
+        const rows = [], cls = {};
+        for (let j = 0; j < S; j++) { const r = [`${j} 行`]; for (let i = 0; i < S; i++) { const id = pts.findIndex(([a, b]) => a === i && b === j); r.push(id < 0 || empty ? "·" : id); if (i === hl) cls[`${j},${i + 1}`] = "on"; } rows.push(r); }
+        return { k: "table", name, head: ["", ...Array.from({ length: S }, (_, i) => `${i}`)], rows, cls: { ...cls, ...cell } };
+      };
+      const MAP = "地图（画给你看的，不算字节）";
+      let seen = 0, built = false;
+      const put = (line, note, views, o = {}) => rec({ line, note, views, ask: o.ask, vars: o.vars || {}, seen, by: built ? bytes : null });
+      const key = `${qj},${qi + 1}`, hit = pts.findIndex(([a, b]) => a === qi && b === qj);
+
+      if (c.how === "full") {
+        put(1, `先开一张 8 乘 8 的表，64 格，全填上 -1，意思是「这里没有点」。`, [map("整张表（· 就是 -1）", -1, {}, true)],
+          { ask: { q: `现在要放 ${n} 个点。要是只有 1 个点，这张表会小一些吗？`, opts: ["会，点少就小", "不会，一样大"], a: 1, why: "每一格都占着地方，空不空都一样。大小只看有几格，不看有几个点。" } });
+        built = true;
+        put(2, `把 ${n} 个点放进各自的格子。64 格，每格 ${c.w} 字节，一共 ${bytes} 字节，其中 ${64 - n} 格是空的。`, [map("整张表（· 就是 -1）")]);
+        seen = 1;
+        put(3, `查${where}：算出下标 ${qi} × 8 + ${qj} = ${qi * 8 + qj}，直接看那一格。${hit < 0 ? "是 -1，那里没有点。" : `是 ${hit} 号点。`}`, [map("整张表（· 就是 -1）", -1, { [key]: hit < 0 ? "on" : "ok" })], { vars: { i: qi, j: qj } });
+        return;
+      }
+      if (c.how === "none") {
+        const tab = (at, good) => { const cls = {}; for (let k = 0; k < at; k++) cls[`${k},0`] = "bad"; if (at >= 0 && at < n) for (let b = 0; b < 3; b++) cls[`${at},${b}`] = good ? "ok" : "on"; return { k: "table", name: "点自己的记录（本来就有）", head: ["点号", "列", "行"], rows: pts.map(([a, b], id) => [id, a, b]), cls }; };
+        const inCol = col(qi).length, opts = [...new Set([inCol, n, 64])];
+        built = true;
+        put(1, `点自己的记录里本来就有列和行，所以什么也不用另外建，多占 0 字节。现在查${where}。`, [tab(-1)],
+          { ask: { q: "运气最差的时候，要看几个点？", opts: opts.map(String), a: opts.indexOf(n), why: `没有按列分好，只能一个个看，最多 ${n} 个全看一遍。` } });
+        for (let k = 0; k < n; k++) {
+          seen++; const ok = pts[k][0] === qi && pts[k][1] === qj;
+          put(2, ok ? `${k} 号点在${where}，就是它。一共看了 ${seen} 个点。` : `${k} 号点在第 ${pts[k][0]} 列第 ${pts[k][1]} 行，不是。`, [tab(k, ok)], { vars: { i: qi, j: qj } });
+          if (ok) return;
+        }
+        put(3, `${n} 个点全看完了，没有一个在${where}。返回 -1。`, [tab(n)], { vars: { i: qi, j: qj } });
+        return;
+      }
+      if (c.how === "list") {
+        const wide = Math.max(...Array.from({ length: S }, (_, i) => col(i).length));
+        const chain = (upto, cls = {}) => ({ k: "table", name: "链表：每列一串", head: ["列", ...Array.from({ length: wide }, (_, k) => `第 ${k + 1} 个`)], rows: Array.from({ length: S }, (_, i) => { const a = i <= upto ? col(i) : []; return [i, ...Array.from({ length: wide }, (_, k) => (a[k] ? `${a[k].j}行 ${a[k].id}号` : ""))]; }), cls });
+        put(1, `先备 8 个指针，每列一个，现在都是空的。每个点要一条记录：行号、点号，再加一个指向下一条的指针。`, [map(MAP), chain(-1)],
+          { ask: { q: `整张表占 ${full} 字节。用链表存这 ${n} 个点，会占多少？`, opts: ["比整张表少", "一样多", "比整张表多"], a: bytes < full ? 0 : bytes === full ? 1 : 2, why: `8 个指针 ${S * c.p} 字节，${n} 条记录每条 ${(bytes - S * c.p) / n} 字节，合计 ${bytes}。` } });
+        for (let i = 0; i < S; i++) { const a = col(i); put([2, 3], a.length ? `第 ${i} 列有 ${a.length} 个点，按行号接成一串。` : `第 ${i} 列没有点，指针空着。`, [map(MAP, i), chain(i, { [`${i},0`]: "on" })]); }
+        built = true;
+        const a = col(qi);
+        put(4, `建好了，${bytes} 字节，整张表是 ${full} 字节。现在查${where}，从第 ${qi} 列的指针出发。`, [chain(S, { [`${qi},0`]: "on" })], { vars: { i: qi, j: qj } });
+        for (let k = 0; k < a.length; k++) {
+          seen++; const ok = a[k].j === qj, cls = { [`${qi},0`]: "on" }; for (let b = 0; b < k; b++) cls[`${qi},${b + 1}`] = "bad"; cls[`${qi},${k + 1}`] = ok ? "ok" : "on";
+          put(ok ? 6 : 5, ok ? `这一条是第 ${qj} 行，就是它：${a[k].id} 号点。看了 ${seen} 个点。` : `这一条是第 ${a[k].j} 行，不是 ${qj}，顺着指针看下一条。`, [chain(S, cls)], { vars: { i: qi, j: qj } });
+          if (ok) return;
+        }
+        put(6, a.length ? `这一串到头了，没有第 ${qj} 行。返回 -1，那里没有点。` : `第 ${qi} 列的指针是空的，一个点也不用看。返回 -1。`, [chain(S, { [`${qi},0`]: "on" })], { vars: { i: qi, j: qj } });
+        return;
+      }
+      // 三个数组
+      const first = Array(S + 1).fill(null), row = Array(n).fill(null), num = Array(n).fill(null);
+      const trio = (f = {}, r = {}, range) => [{ k: "arr", name: "firstincol（每列从哪开始）", data: first, cls: f }, { k: "arr", name: "row（行号）", data: row, cls: r, range }, { k: "arr", name: "pointnum（点号）", data: num, cls: r, range }];
+      const o1 = [S, S + 1, n].filter((x, k, a) => a.indexOf(x) === k);
+      put(1, `要存的是这 ${n} 个点。row 和 pointnum 各要 ${n} 格，一个点一格；firstincol 记每一列从第几格开始。`, [map(MAP)],
+        { ask: { q: "地图有 8 列。firstincol 要开几格？", opts: o1.map(String), a: o1.indexOf(S + 1), why: "每列一格是 8 格，最后再多一格，写上总数。有了它，最后一列也能照样算出自己到哪里结束。" } });
+      let k = 0;
+      for (let i = 0; i < S; i++) {
+        first[i] = k; const a = col(i), r = {};
+        for (const z of a) { row[k] = z.j; num[k] = z.id; r[k] = "on"; k++; }
+        put(a.length ? [3, 4, 5] : 3, a.length ? `第 ${i} 列从第 ${first[i]} 格开始，把这一列的 ${a.length} 个点依次写进去。` : `第 ${i} 列从第 ${first[i]} 格开始，可是一个点也没有，什么都不写。起点照样要记。`, [map(MAP, i), ...trio({ [i]: "on" }, r)],
+          { vars: { c: i, k }, ask: i === 2 ? { q: "第 2 列是空的。下一步，firstincol[3] 会写上几？", opts: ["0", `${k}，和 firstincol[2] 一样`, "-1"], a: 1, why: "空的列没有往前走，下一列就从同一个地方开始。起点等于下一列的起点，正好表示「这一段是空的」。" } : undefined });
+      }
+      first[S] = k; built = true;
+      put(8, `最后一格写上总数 ${k}。建好了：${S + 1} + ${n} + ${n} = ${S + 1 + 2 * n} 个整数，每个 ${c.w} 字节，一共 ${bytes} 字节；整张表要 ${full} 字节。`, trio({ [S]: "on" }), { vars: { k } });
+      const lo = first[qi], hi = first[qi + 1], span = lo === hi ? "一格也不用看" : hi - lo === 1 ? `row[${lo}]` : `row[${lo}..${hi - 1}]`;
+      put(9, `查${where}。看 firstincol[${qi}] 和 firstincol[${qi + 1}]，是 ${lo} 和 ${hi}。`, trio({ [qi]: "on", [qi + 1]: "on" }), { vars: { i: qi, j: qj },
+        ask: { q: `接下来要在 row 的哪一段里找第 ${qj} 行？`, opts: [`row[0..${n - 1}]`, span, `row[${span === `row[${qi}]` ? qj : qi}]`], a: 1, why: lo === hi ? "两个数一样，中间什么也没有，这一列是空的。" : `从 ${lo} 开始，到 ${hi} 的前一格为止，都是第 ${qi} 列的点。` } });
+      const f = { [qi]: "on", [qi + 1]: "on" }, r = {};
+      for (let m = lo; m < hi; m++) {
+        seen++; const ok = row[m] === qj; r[m] = ok ? "ok" : "on";
+        put(ok ? 10 : [9, 10], ok ? `row[${m}] 是 ${qj}，对上了。点号在 pointnum[${m}]，是 ${num[m]} 号。看了 ${seen} 个点。` : `row[${m}] 是 ${row[m]}，不是 ${qj}，看下一格。`, trio(f, r, [lo, hi - 1]), { vars: { i: qi, j: qj, k: m } });
+        if (ok) return;
+        r[m] = "bad";
+      }
+      put(11, lo === hi ? `第 ${qi} 列是空的，一个点也没看，就知道那里没有。返回 -1。` : `第 ${qi} 列的 ${hi - lo} 个点都看过了，没有第 ${qj} 行。返回 -1，那里没有点。`, trio(f, r, lo === hi ? undefined : [lo, hi - 1]), { vars: { i: qi, j: qj } });
+    },
+    stats: (c, f) => { const z = f[f.length - 1]; return [["占多少字节", z.by == null ? "还没建好" : z.by], ["整张表要多少字节", 64 * c.w], ["查的时候看了几个", z.seen]]; },
+  });
+});
+</script>
+</body>
+</html>

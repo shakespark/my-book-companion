@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="05">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>伪代码写好了，也论证过了，剩下的好像只是把它敲成 C 语言。Bentley 在这里多走了几步：先不放进大系统，给这个小函数单独搭一个能摆弄它的架子。</p>
+<p>手动试几个，插几条断言，让机器把各种大小的数组都测一遍，最后量时间。值得读的是每一步各能抓到什么错，又会漏掉什么错。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 262" role="img" aria-label="左边，函数埋在大系统里，输入要穿过几层才到；右边，脚手架直接造输入、调函数、核对答案"><defs><marker id="ar05" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="f-fg" d="M0 0L8 4L0 8z"/></marker></defs>
+<text class="t-b" x="10" y="20">直接塞进大系统</text>
+<rect class="box" x="10" y="32" width="270" height="186" rx="8"/><text class="t-m" x="22" y="52">登录、界面</text>
+<rect class="box" x="40" y="62" width="226" height="144" rx="8"/><text class="t-m" x="52" y="82">业务规则</text>
+<rect class="box" x="70" y="92" width="182" height="102" rx="8"/><text class="t-m" x="82" y="112">读数据、排序</text>
+<rect class="f-a" x="128" y="134" width="106" height="40" rx="6"/><text class="t-on" x="181" y="159" text-anchor="middle">你的函数</text>
+<path class="ln" d="M16 154H122" marker-end="url(#ar05)"/>
+<text class="t-m" x="10" y="244">想让它碰上空数组，得绕多远？</text>
+<text class="t-b" x="330" y="20">先搭个脚手架</text>
+<rect class="box" x="330" y="62" width="104" height="48" rx="6"/><text x="382" y="91" text-anchor="middle">造一组输入</text>
+<path class="ln" d="M434 86H466" marker-end="url(#ar05)"/>
+<rect class="f-a" x="470" y="66" width="106" height="40" rx="6"/><text class="t-on" x="523" y="91" text-anchor="middle">你的函数</text>
+<path class="ln" d="M523 106V146" marker-end="url(#ar05)"/>
+<rect class="box" x="470" y="150" width="106" height="48" rx="6"/><text x="523" y="179" text-anchor="middle">核对答案</text>
+<path class="ln" d="M470 174H382V116" marker-end="url(#ar05)"/>
+<text class="t-m" x="390" y="166">对，换下一组</text>
+<path class="ln-d" d="M576 174H606V214" marker-end="url(#ar05)"/><text class="t-m" x="632" y="230" text-anchor="end">不对，停下来看</text>
+<text class="t-m" x="330" y="244">n = 0、1、2……一个不落</text></svg><figcaption>本站示意图。左边，输入要穿过好几层才到得了函数，出了错也说不清是哪一层的。右边，想喂什么就喂什么，一秒钟能喂很多次。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="04.html">第 4 章</a>靠推理说明二分搜索为什么对，这一章靠运行再查一遍。两章合起来才是 Bentley 说的「可以信赖」。这里搭的计时架子，第 9 章调优二分搜索时还要用，也会露出它的毛病。</p>
+<div class="heads-up"><p>5.5 节那几行计时数字，先别急着记。作者自己说，看过习题 7 再决定信多少。本页「今天怎么看」里有本站重新量的结果。</p></div>
+<div class="crux"><p>一个函数写好了，你凭什么敢把它放进大系统？「我试过几次，没问题」差在哪里？</p></div>
+<ol class="qs">
+<li>不看书，先列出你会拿哪几组输入去测二分搜索。读完 5.4 节再对一下，漏了哪一类？<span class="sec">5.4</span></li>
+<li>那条「夹住 <code>t</code>」的断言，为什么连正确的程序也会被它拦下？<span class="sec">5.3</span></li>
+<li>测试全过以后，作者还担心什么？<span class="sec">5.6</span></li>
+<li>站着登录不了、坐着就行，你会先问哪一句？<span class="sec">5.10</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">说明为什么不直接把函数塞进大系统。想想你上一次这么干是什么时候，后来花了多久找错。</span></li>
+<li data-sec="1"><span class="what">把伪代码逐行变成 C。很短，留意函数开头写明的两条约定：进来时要什么，出去时给什么。</span></li>
+<li data-sec="2"><span class="what">几行代码的架子，手动试。读到那段有错的程序先停下，自己找出毛病再往下看。</span></li>
+<li data-sec="3"><span class="what">把第 4 章的推理变成能运行的检查。每见一条断言都问一句：它花多少时间，能抓到什么？</span></li>
+<li data-sec="4"><span class="what">让机器来测。先读它测了哪几类输入，再想每一类是冲着哪种错去的。本页的演示就做这件事。</span></li>
+<li data-sec="5"><span class="what">量时间，看是不是真按对数增长。停在这里想：它是按什么顺序找的？这个顺序公平吗？</span></li>
+<li data-sec="6"><span class="what">回头数一数凭什么相信它。重点看作者列的那几样「不会吃惊」的错，都不在函数里面。</span></li>
+<li data-sec="7"><span class="what">五条经验，各一小段。「脚手架」那条讲怎么挑工具，可以和你手头的测试框架比一比。</span></li>
+<li data-sec="8"><span class="what">先做 3、5、7，本页有思路。</span></li>
+<li data-sec="9"><span class="what">推荐了两本书里讲调试和测试的部分，想深入再找。</span></li>
+<li data-sec="10"><span class="what">几个调试故事，全章最好看的一节。每个故事读到怪现象就停，先猜原因。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-scaffold">
+<h3><span class="sec">5.2</span>脚手架 <span class="en">scaffolding</span></h3>
+<p>修水龙头，可以装回墙上再开总闸试，漏了就拆下来重来。也可以在工作台上接一根水管，开大开小随便试，试好了再装。工作台上那套管子不会留在你家墙里，可是没有它，每试一次都要折腾半天。</p>
+<p>脚手架就是这样的代码：不属于产品，只为了方便地摆弄产品里的某一块。它可以小到五行，读两个数、造个数组、调函数、打印结果。也可以长一点，自动造输入、核对答案、计时。</p>
+<p>它值钱在两件事上。一是你能直接控制输入，想要空数组就给空数组。二是出了错，范围只有这个函数，不用怀疑整个系统。</p>
+<p class="use"><b>在这一章：</b>同一个二分搜索先后配了三副架子：手动试的、自动测的、计时的，由一个主函数选着跑。</p>
+</div>
+<div class="concept" id="c-assert">
+<h3><span class="sec">5.3</span>断言 <span class="en">assertion</span></h3>
+<p>做菜的人心里会想：「这时候水应该已经开了。」断言就是把这句话写进代码，让机器到这一步替你看一眼。是真的，什么也不发生；是假的，当场停下，告诉你在哪一行。</p>
+<p>好处是错误离原因近。没有断言，下标算错了，程序可能再跑一阵才在别处崩掉，你得倒着找回来。</p>
+<p>有一条界线书里没有细讲，是本站补的：断言查的是「程序自己有没有写错」。用户输错日期、网络断了、文件不存在，都是正常会发生的事，要用普通的判断去处理，给出像样的提示。分辨的办法是问一句：程序完全写对了，这件事还会发生吗？会，就不该用断言。</p>
+<p class="use"><b>在这一章：</b>返回之前查下标和值，没找到时查左右邻居，每圈查范围有没有变小，搜索之前查数组有没有排好。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>这里的主角是测试。选一个写错的二分搜索，再决定测多大的数组、找哪些数，看这一轮测试抓不抓得到它。四个错各有各的藏身处。开始的设置测了 55 次，先猜能不能抓到。</p>
+<div class="sim" id="sim-05">
+  <div class="sim-head"><span class="tag">演示</span><h3>这个错，你的测试抓得到吗</h3><p class="desc">上半段代码是测试，下半段是被测的函数。测试一组一组地跑，没通过就停。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>「被测的版本」选哪一个写法；「数组大小」选 <code>n</code> 取哪些值；「找哪些数」选只找数组里有的，还是连没有的也找；勾上「也测全相同的数组」，每个大小再加一组全是 10 的数组。</p>
+<p>画面上，<code>x</code> 是数组，最右边变灰的那格是多放的一个，不算在数组里，程序看过了头才会碰到它。下面两排上下对着看：要找的数，和函数返回的下标，没找到应当返回 -1。绿色是这一次答对了，红色是没通过，横线是还没轮到。没通过的那一次会单独重走一遍：蓝色是正在看的格子，红的是出事的地方，范围以外的变灰，<code>l</code>、<code>u</code>、<code>m</code> 标在格子上方。</p>
+<p>「调用了几次」是到现在为止函数被调用的次数。代码写成 JavaScript 的样子，取整和除以 0 按 C 的规矩算：往 0 取整，除以 0 当场崩掉。</p>
+<ol class="qs">
+<li>试试看：开始的设置走到底，55 次全过。把「找哪些数」换成「没有的也找」，第几次调用就抓到了？</li>
+<li>试试看：换成「先做一圈再判断」，没有的也找。只测 <code>n = 10</code>，再换成测 0 到 2，哪一种抓得到？</li>
+<li>试试看：换成「最多转 3 圈」，还是这两种大小各测一次。这回为什么反过来了？</li>
+<li>试试看：换成「按比例猜位置」，<code>n</code> 从 0 到 10，没有的也找，132 次全过。再勾上「也测全相同的数组」呢？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这四问</summary>
+<p>第一问：第 4 次，<code>n = 1</code>，找 -5。只剩一个数、它又比 <code>t</code> 大的时候，<code>u = m</code> 等于没改。要找的数在数组里，就永远走不到这一步。</p>
+<p>第二问：测 0 到 2 的第 2 次调用就抓到，<code>n = 0</code> 时它读了不该读的格子。只测 10，22 次全过。</p>
+<p>第三问：三圈足够对付 7 个以内的数，<code>n = 8</code> 才第一次需要第四圈。所以小数组不能代替大一点的数组，两头都要测。</p>
+<p>第四问：<code>n = 2</code> 那组就崩了。两头的数一样大，按比例算位置时分母是 0。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>先给函数搭脚手架，再放进大系统</h4><p>直接塞进去碰运气，偶尔能成，更多的时候是灾难：出了错，得在庞大的系统里摸索着摆弄这个小函数。单独拿出来测，更容易，也更彻底。</p><span class="sec">章首 5.7</span></div>
+<div class="claim"><h4>小数组常常就够把错逼出来</h4><p>先手动试零个、一个、两个元素。自动测试时从 0 一路测到 100，空数组、容易出错的小规模、2 的幂和它的左右邻居，就都在里面了。</p><span class="sec">5.2 5.4</span></div>
+<div class="claim"><h4>断言让程序自己核对你的理解</h4><p>第 4 章用断言来推理，这里把它们放进代码里跑。要留意代价：查数组有没有排好，只该在所有搜索之前做一次，放进主循环，二分搜索就白写了。</p><span class="sec">5.3</span></div>
+<div class="claim"><h4>枯燥的测试交给机器</h4><p>人手测多了会烦，一烦就出错。写两层循环，每一个位置、每一个空隙都找一遍，再测全相同的数组，只花机器一点时间。</p><span class="sec">5.4</span></div>
+<div class="claim"><h4>速度也要量，量的架子也可能有毛病</h4><p>用二分搜索就是为了快，所以要实测它是不是真快。可是按顺序一个个找，占了高速缓存的便宜，作者在习题里主动指了出来。</p><span class="sec">5.5 5.7 5.8</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>相信一个函数，靠的是几样东西一起：仔细的推导，逐行的翻译，插进去的断言，机器跑的测试，量过的时间。这样之后，作者会为逻辑错误吃惊，却不会为调用者用错它而吃惊。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 3</span>一个人藏错，一个人找错</h3>
+<p>上面的演示是它的单人版。两个人玩更好：藏的人会发现，想藏一个测试抓不到的错并不容易。书后有提示。</p>
+<details class="reveal"><summary>思路</summary>
+<p>别从「改哪一行」想起，从「测试没试过什么」想起。把 5.4 节测的输入列出来：大小 0 到 100，互不相同、间隔都是 10 的数，全相同的数。没列到的地方就能藏：更大的数组、一部分相同一部分不同、间隔不均匀。</p>
+<p>例如让它找到一串相同数的中间那个，再声称返回的是第一个，书里的测试不会反对，因为它只要求返回的下标在范围里。</p>
+<p>书后提示给的搜索词，今天叫变异测试：工具自动在代码里改一处，看测试会不会失败。改了也没人发现，说明测试漏了一块。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 5</span>少花点时间，查出数组没排好</h3>
+<p>很实用。整个查一遍太贵，完全不查又常吃亏。书后有提示，只说了要便宜到什么程度。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先想手里已经有什么。二分搜索每圈都看一个数，记下左边、右边最近一次看过的值，新看的数应当夹在两者之间。不在，数组一定没排好。这样每圈最多多比两次。</p>
+<p>再便宜些：每次搜索随便抽一对相邻的数比一下，只多比一次。</p>
+<p>容易卡在「这能查全吗」。查不全。本站用一千个数试过第一种，每次找一个数组里有的数：全打乱的，一次搜索就有九成九能发现；只有两个数放反的，约百分之一；新来的一个追加在末尾忘了排，两万次里一次也没有报，要找比谁都大的数才撞得上。所以它抓得住「忘了排序」，抓不住「差一点没排好」。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 7</span>换个顺序找，时间差多少</h3>
+<p>值得真的跑一遍，二十行代码，结果很直观。书后答案有作者那台机器上的数，本站的数在「今天怎么看」里。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先猜再量。按顺序找时，这次看的格子和上次几乎一样，数据还在高速缓存里；随机找，后几步每次都跳到新地方。</p>
+<p>容易做错的地方：打乱排列要在开始计时之前做，不然量的是打乱的时间；两种顺序都要通过同一个排列数组去取，不然又多了一样不同；每种多跑几次，看数稳不稳。</p>
+<p>再多做一步：把 <code>n</code> 从一千加到一千万，看两条线在哪里分开。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-assert-vanish" data-kind="找错">
+<h3><span class="sec">5.3</span>只在发布版里读不到配置</h3>
+<div class="scene"><p>开发机上一切正常，测试全过。打成发布版装到服务器上，端口永远是 8080，配置文件怎么改都没用。文件在，格式对，权限也对，程序一句错也没报。</p></div>
+<pre class="src">static int read_conf(const char *path, struct conf *c)
+{
+    FILE *f = fopen(path, &quot;r&quot;);
+    if (f == NULL) return -1;
+    int got = fscanf(f, &quot;%d %d&quot;, &amp;c-&gt;port, &amp;c-&gt;workers);
+    fclose(f);
+    return got == 2 ? 0 : -1;
+}
+
+int main(void)
+{
+    struct conf c = { 8080, 1 };      /* 默认值 */
+    assert(read_conf(&quot;app.conf&quot;, &amp;c) == 0);
+    printf(&quot;port=%d workers=%d\n&quot;, c.port, c.workers);
+    return 0;
+}</pre>
+<p class="ask">什么情况下它会出错？为什么测试发现不了？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>关掉断言编译的时候。C 语言里定义了 <code>NDEBUG</code>，<code>assert(……)</code> 整个消失，括号里的 <code>read_conf</code> 也跟着没了，只剩默认值。测试跑的是开着断言的版本，自然看不到。本站两种都编译过：测试版读到 443，发布版还是 8080。</p>
+<p>断言里只能看，不能干活。把调用挪出来，结果存进变量。</p>
+<p>改到这里还差一步。配置文件读不到，程序写得再对也会发生，所以它根本不该用断言，应当用普通的 <code>if</code>，报一句错再退出。</p>
+<p>还有一个教训：要发布哪一版，就至少把那一版也测一遍。</p>
+<p class="where">书里对应：5.3 断言的艺术</p></details>
+</div>
+<div class="drill" id="d-green-tests" data-kind="找错">
+<h3><span class="sec">5.4</span>测试全绿，每晚却少传几百行</h3>
+<div class="scene"><p>夜里的任务把当天的记录分批上传，每批最多 500 行。写的人配了自动测试，十种大小都测了，连空的都有，全部通过。上线后对账，几乎每天都少一点，少的总是最后那些。</p></div>
+<pre class="src">def batches(rows, k):
+    out = []
+    for i in range(0, len(rows) - k + 1, k):
+        out.append(rows[i:i + k])
+    return out
+
+def test_batches():
+    for n in range(0, 5000, 500):
+        rows = list(range(n))
+        sent = [r for b in batches(rows, 500) for r in b]
+        assert sent == rows</pre>
+<p class="ask">什么样的输入会让它出错？测试为什么一个也没碰到？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>行数不是 500 的整数倍的时候，最后不满一批的全丢了。1234 行只传 1000 行，499 行一行也不传。</p>
+<p>测试的 <code>n</code> 是 0、500、1000……，偏偏都是整数倍。测了十种，其实是同一种。</p>
+<p>改函数：循环到 <code>len(rows)</code> 为止，切片超出末尾时 Python 会自己截短。改测试：每批只放 3 行，<code>n</code> 从 0 到 20 一个不落。规模小了，边界反而全碰到了，还跑得更快。500 这种生产上的数，测试里不必照搬。</p>
+<p class="where">书里对应：5.4 自动测试</p></details>
+</div>
+<div class="drill" id="d-ci-budget" data-kind="估算">
+<h3><span class="sec">5.4</span>从 0 测到一百万</h3>
+<div class="scene"><p>你照 5.4 节的办法测二分搜索：<code>n</code> 从 0 起一个不落，每个 <code>n</code> 把每个位置和每个空隙都找一遍，大约 2n 次。测到一万，本站的笔记本上花了 2.5 秒。同事说线上的表有一百万行，那就测到一百万。</p></div>
+<p class="ask">这一轮要跑多少小时？</p>
+<div class="guess" data-a="7" data-unit="小时" data-tol="2"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>约 7 小时。每个 <code>n</code> 找 2n 次，从 0 加到 N，总共约 N 的平方次。N 大了 100 倍，次数大 10 000 倍，2.5 秒变成 25 000 秒。</p>
+<p>换一条路核对：一百万的平方是 10 的 12 次方，测到一万时每次约 25 纳秒，乘起来也是 25 000 秒。实际会再多些，数组大了每次要多转几圈。这是推算，本站没有真跑。</p>
+<p>更好的办法是挑着测：0 到 100 一个不落，再往上只测 2 的幂和它的左右邻居，直到一百万出头。总共一千多万次，不到一秒。小的一个不落，是因为错多半在那里；大的挑边界，是防「最多转几圈」这类跟规模走的错。</p>
+<p class="where">书里对应：5.4 自动测试</p></details>
+</div>
+<div class="drill" id="d-assert-policy" data-kind="选方案">
+<h3><span class="sec">5.3</span>上线时，哪些检查留着</h3>
+<div class="scene"><p>订单服务在内存里的价目表上做二分搜索，表有 30 万条，每小时换一份新的，每秒查 5000 次。代码里现在有三处断言：</p>
+<ul>
+<li>甲：每次查之前，核对整张表排好了没有；</li>
+<li>乙：每圈核对下标没越界、范围在变小；</li>
+<li>丙：请求里的商品编号格式合法。</li>
+</ul></div>
+<p class="ask">明天上线，你选哪个？</p>
+<ol class="opts">
+<li>全关。测试已经跑过了。</li>
+<li>全留着，安全第一。</li>
+<li>甲挪到换表的时候查一次，乙留着，丙改成普通判断，返回错误信息。</li>
+<li>甲、乙都关，丙留着。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>多半选 C，三处检查的性质不一样。</p>
+<p>甲太贵。本站量过，查一百万个数要 0.24 毫秒左右，30 万条约 0.07 毫秒，每秒 5000 次就占掉一个核的三分之一。可它防的错又很常见，作者自己就常栽在这上面，所以挪到换表时，一小时一次，不合格就继续用旧表。</p>
+<p>乙很便宜，出了事能立刻指到地方。丙不该是断言：编号是外面来的，程序没错它也会错，用断言等于让任何人发个坏请求就弄停服务。</p>
+<p>条件一换答案就变：量出来乙让最要紧的循环慢了一大截，可以关掉；停下来比答错更糟的场合，断言失败要改成记下来再走退路，不能直接退出。</p>
+<p class="where">书里对应：5.3 断言的艺术，5.6 完整的程序</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="有争议">
+<h4>书里的说法：上线时关掉断言，就像下海时脱掉救生衣</h4>
+<dl><dt>书里</dt><dd>先说有的项目把断言编译掉，运行时不花时间；接着引了 Hoare 的这个比方。<span class="sec">5.3</span></dd>
+<dt>当时</dt><dd>书里两种做法都提了，没有给出开着要多花多少时间。</dd>
+<dt>今天</dt><dd>有人量过了。Google 在 2024 年说，给 C++ 标准库加上越界之类的检查，在线上服务里默认开着，平均只慢 0.30%，还查出一千多个错。数据库 SQLite 走另一条路：六千多条断言，发布版全部关掉，因为开着要慢三倍左右。两家的检查贵贱不同，选择也就不同。<span class="asof">核对于 2027-01。依据：Google 安全博客 Retrofitting Spatial Safety 一文；SQLite 官网 How SQLite Is Tested、The Use Of assert() In SQLite</span></dd>
+<dt>另一边</dt><dd>本站在一台 x86 笔记本的 WSL2 上量过：一百万个数里随机找，加上每圈的两条断言，多半只慢几个百分点，和几次测量之间的波动差不多；每次搜索前都查一遍有没有排好，慢两千倍上下。</dd></dl>
+</div>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：公开写出来的脚手架很少见</h4>
+<dl><dt>书里</dt><dd>习题 8 说它用得太少，又很少有人公开讲，还说你找不到像样的，只好来看本书的网站。<span class="sec">5.8</span></dd>
+<dt>当时</dt><dd>书里推荐的《程序设计实践》1999 年出版，用五十页讲调试和测试。</dd>
+<dt>今天</dt><dd>造输入、跑一遍、核对、报告哪里没过，这些有现成的框架，Python 和 Go 的标准库里就带着。开源项目的测试也都公开，最夸张的是 SQLite：按它官网的说法，测试代码是库本身的 590 倍。想看好的脚手架，随便打开一个成熟项目的测试目录就有。<span class="asof">核对于 2027-01。依据：SQLite 官网 How SQLite Is Tested（3.42.0 版的数字）；Python 的 unittest、Go 的 testing</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：按顺序找一遍量出来的时间，不能当成随机找的时间</h4>
+<dl><dt>书里</dt><dd>习题 7 提醒，按顺序找占了高速缓存的便宜。<span class="sec">5.8</span></dd>
+<dt>当时</dt><dd>书后答案：一千个数，随机找慢两成左右；一百万个，慢到 2.7 倍。9.3 节又补了一条，按顺序找时分支也好预测。</dd>
+<dt>今天</dt><dd>差得更远。本站重量了一遍：一千个数慢三成，一百万个约 4 倍，一千万个十二三倍。更要当心的是，按顺序找时，从一万加到一千万，每次的时间只多了三成左右，看上去数组多大都无所谓；随机找，变成原来的八九倍。这里没有把高速缓存和分支预测的影响分开量。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 -O2 在一台 x86 笔记本的 WSL2 上实测两轮、每轮三遍，取中间值</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>测试全过，到底能信多少</h4>
+<p><b>主流看法：</b>Dijkstra 在 60 年代末写过一句常被引用的话：测试能说明程序有错，不能说明程序没错。</p>
+<p><b>作者的看法：</b>没有只靠测试。推导、断言、测试、计时加在一起，才说相信它；即便这样，也只敢说逻辑错误会让人吃惊。</p>
+<p class="ours"><b>本站的评论：</b>「不能说明没错」不等于次数越多越没用，要看覆盖了什么。二分搜索只拿 <code>t</code> 和数组里的数比大小，所以数都不相同时，<code>t</code> 落在哪个位置或空隙就是全部情况，5.4 节的测试在每个 <code>n</code> 上都走全了。真正没试过的是更大的 <code>n</code> 和半重复的数组。换一种写法，该试的就不同：演示里的「按比例猜位置」要拿两头的差当除数，数都不相同时测得再多也照不出毛病，得靠全相同的那组。今天可以让工具随机造数组，再拿从头扫一遍的笨办法对答案。QuickCheck 这类工具还会把出错的输入缩到很小，再交给你看。</p>
+</div>
+<div class="views">
+<h4>找错靠工具，还是靠问对问题</h4>
+<p><b>主流看法：</b>今天的开发环境都带着调试器。不过 2018 年一项研究观察了 458 位开发者，调试器用得没有预想的多，许多人还是靠打印。</p>
+<p><b>作者的看法：</b>摆弄脚手架里的小算法，打印通常比复杂的调试器快，也更有效；大程序里有时也会单步跟踪。更要紧的是相信怪现象背后一定有合理的解释，然后去问。</p>
+<p class="ours"><b>本站的评论：</b>5.10 节那几个故事，破案的都是同一类问题：好的时候和坏的时候，差别在哪？这句话不挑工具。今天的系统散在很多台机器上，很难停下来单步走，打印变成了日志，更需要先想好要问什么。让 AI 帮忙找错也一样，只贴一句报错，它只能猜；说清「什么时候好、什么时候坏、从哪次改动开始」，它和你都快得多。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>方法没有旧，手工活大多有了现成的工具。5.3、5.4 和 5.10 节值得细读，5.1 可以快翻，5.5 的数字配着习题 7 看。带走一张清单就够：空的、一个的、两个的、找不到的、全相同的，再加一个够大的。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>先把函数放进脚手架里折腾够了，再放进大系统；测试有没有用，看它试了哪几类输入。</p>
+<div class="recall">
+<div class="item"><b>五行的脚手架</b><p>读进两个数，造一个 0、10、20……的数组，调一次，打印结果。就靠它，一段几位专业程序员写的二分搜索找 40 时转个不停。</p><span class="sec">5.2</span></div>
+<div class="item"><b>空数组拦住了断言</b><p>「左边的比它小，右边的比它大」听着没错，可是数组空的时候没有左边也没有右边。断言自己也要照顾边界。</p><span class="sec">5.3</span></div>
+<div class="item"><b>脱掉救生衣的水手</b><p>在岸上练习时穿着，下了海反而脱掉。Hoare 用这个比方说测试时开断言、上线就关的人。</p><span class="sec">5.3</span></div>
+<div class="item"><b>从 0 测到 100</b><p>每个位置、每个空隙、比谁都大的、全相同的。本页演示里四个错版本，各要靠不同的一类输入才抓得到。</p><span class="sec">5.4</span></div>
+<div class="item"><b>按顺序找，太舒服了</b><p>计时的架子从头找到尾，数据总在手边，量出来偏快。换成随机找，一百万个数时作者那台机器慢到 2.7 倍。</p><span class="sec">5.5 5.8</span></div>
+<div class="item"><b>站着就登录不了</b><p>两个键帽装反了。坐着盲打没事，站着看键盘就按错。问一句「两次有什么不同」，比猜静电管用。</p><span class="sec">5.10</span></div>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const SIZES = { all: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], small: [0, 1, 2], ten: [10] };
+  const WHAT = { ok: "这是对的版本。", um: "这一版把 u = m - 1 写成了 u = m。", dw: "这一版先做一圈，再判断该不该继续。", r3: "这一版怕停不下来，加了个上限：最多转 3 圈。", ip: "这一版不看正中间，按 t 在两头之间的比例猜位置。" };
+  const div = (a, b) => Math.trunc(a / b) + 0;   // C 的整数除法：往 0 取整
+  // 走一次搜索，记下每圈；kind：ret 正常返回，loop 停不下来，crash 除以 0
+  function search(x, n, t, v) {
+    let l = 0, u = n - 1; const log = [];
+    for (let k = 0; ; k++) {
+      if (v === "ip") { if (!(l <= u && x[l] <= t && t <= x[u])) break; if (l === u) { log.push({ l, u, m: l, hit: true }); return { kind: "ret", r: l, log, l, u }; } }
+      else if (!(v === "dw" && k === 0) && l > u) break;
+      if (v === "r3" && k === 3) return { kind: "ret", r: -1, log, l, u, gave: true };
+      if (v === "ip" && x[u] === x[l]) { log.push({ l, u, m: null }); return { kind: "crash", log, l, u }; }
+      const m = v === "ip" ? l + div((t - x[l]) * (u - l), x[u] - x[l]) : div(l + u, 2), e = { l, u, m };
+      log.push(e);
+      if (x[m] < t) l = m + 1; else if (x[m] > t) u = v === "um" ? m : m - 1; else { e.hit = true; return { kind: "ret", r: m, log, l, u }; }
+      if (l <= u && l === e.l && u === e.u) return { kind: "loop", log, l, u };
+    }
+    return { kind: "ret", r: -1, log, l, u };
+  }
+  const mk = (n) => Array.from({ length: n + 1 }, (_, i) => 10 * i);
+  const same = (n) => { const x = mk(n); x.fill(10, 0, n); return x; };
+  const good = (s, lo, hi) => s.kind === "ret" && s.r >= lo && s.r <= hi;
+  // 四组对照输入：每个错版本恰好在其中一组上出错
+  const CASES = [["n = 0，找 0", 0, 0, mk(0), -1, -1], ["n = 5，找 25", 5, 25, mk(5), -1, -1], ["5 个 10，找 10", 5, 10, same(5), 0, 4], ["n = 8，找 70", 8, 70, mk(8), 7, 7]];
+  // 一轮测试的全部分组
+  function plan(c) {
+    const out = [];
+    for (const n of SIZES[c.size]) {
+      const x = mk(n);
+      out.push({ n, g: "in", x, calls: x.slice(0, n).map((t, i) => [t, i, i]) });
+      if (c.miss === "both") out.push({ n, g: "out", x, calls: [...x.map((t) => [t - 5, -1, -1]), [10 * n, -1, -1]] });
+      if (c.dup && n > 0) out.push({ n, g: "dup", x: same(n), calls: [[10, 0, n - 1], ...(c.miss === "both" ? [[5, -1, -1], [15, -1, -1]] : [])] });
+    }
+    return out;
+  }
+  function program(c) {
+    const L = [], at = {}, add = (k, s) => { L.push(s); if (k) (at[k] = at[k] || []).push(L.length); };
+    add("for", `for (const n of [${c.size === "all" ? "0, 1, 2, …, 10" : SIZES[c.size].join(", ")}]) {`);
+    add("for", "  for (let i = 0; i <= n; i++) x[i] = 10 * i;");
+    add("in", "  for (let i = 0; i < n; i++) want(10 * i, i);");
+    if (c.miss === "both") { add("out", "  for (let i = 0; i <= n; i++) want(10 * i - 5, -1);"); add("out", "  want(10 * n, -1);"); }
+    if (c.dup) { add("dup", "  x.fill(10, 0, n);             // 全改成 10"); add("dup", "  if (n > 0) wantIn(10, 0, n - 1);"); if (c.miss === "both") add("dup", "  if (n > 0) { want(5, -1); want(15, -1); }"); }
+    add("", "}"); add("", "");
+    add("fn", "function find(t) {");
+    add("init", "  let l = 0, u = n - 1;");
+    if (c.ver === "ip") {
+      add("loop", "  while (l <= u && x[l] <= t && t <= x[u]) {");
+      add("hit", "    if (l === u) return l;");
+      add("m", "    const m = l + div((t-x[l])*(u-l), x[u]-x[l]);");
+    } else {
+      add("loop", c.ver === "dw" ? "  do {" : c.ver === "r3" ? "  for (let k = 0; k < 3 && l <= u; k++) {" : "  while (l <= u) {");
+      add("m", "    const m = div(l + u, 2);");
+    }
+    add("lt", "    if (x[m] < t) l = m + 1;");
+    add("gt", c.ver === "um" ? "    else if (x[m] > t) u = m;" : "    else if (x[m] > t) u = m - 1;");
+    add("hit", "    else return m;");
+    add("end", c.ver === "dw" ? "  } while (l <= u);" : "  }");
+    add("no", "  return -1;");
+    add("", "}");
+    return { L, at };
+  }
+  PP.stepper("#sim-05", {
+    controls: [
+      { key: "ver", label: "被测的版本", type: "select", options: [["um", "u = m，忘了减一"], ["dw", "先做一圈再判断"], ["r3", "最多转 3 圈"], ["ip", "按比例猜位置"], ["ok", "对的版本"]], value: "um" },
+      { key: "size", label: "数组大小", type: "select", options: [["all", "n 从 0 到 10"], ["small", "n 从 0 到 2"], ["ten", "只测 n = 10"]], value: "all" },
+      { key: "miss", label: "找哪些数", type: "select", options: [["in", "只找数组里有的"], ["both", "没有的也找"]], value: "in" },
+      { key: "dup", label: "也测全相同的数组", type: "check", value: false },
+    ],
+    code: (c) => program(c).L,
+    run(c, rec) {
+      const { at } = program(c), v = c.ver, groups = plan(c);
+      let calls = 0;
+      // 先悄悄跑一遍，给提问备答案
+      let total = 0, fail = null;
+      for (const g of groups) { for (const [t, lo, hi] of g.calls) { total++; const s = search(g.x, g.n, t, v); if (!good(s, lo, hi)) { fail = { g, t, s, lo }; break; } } if (fail) break; }
+      const ns = { all: "0 到 10", small: "0 到 2", ten: "10" }[c.size];
+      rec({ line: at.for, n: "-", calls, got: "还没", note: `${WHAT[v]}测试要跑的大小是 ${ns}，${c.miss === "both" ? "数组里有的、没有的都找" : "只找数组里有的"}${c.dup ? "，再加全相同的数组" : ""}。还没开始跑，先猜。`, views: [{ k: "text", name: "要测的", parts: [`n = ${ns}`] }],
+        ask: { q: "这一轮测试跑下来，会怎样？", opts: ["全部通过", "有一次没通过"], a: fail ? 1 : 0, why: fail ? "会被抓到。往下走，看是哪一组输入抓到的。" : v === "ok" ? "全部通过，它本来就是对的。" : `${total} 次全部通过，可是这一版有错。往下走，想想漏了哪一类。` } });
+      for (const g of groups) {
+        const res = [], cls = {}; let bad = -1;
+        g.calls.forEach(([t, lo, hi], i) => { if (bad >= 0) { res.push("–"); return; } calls++; const s = search(g.x, g.n, t, v); if (good(s, lo, hi)) { res.push(s.r); cls[i] = "ok"; } else { bad = i; res.push("？"); cls[i] = "bad"; } });
+        const head = g.g === "dup" ? `n = ${g.n}，数组换成 ${g.n} 个 10。` : `n = ${g.n}，`;
+        const views = [{ k: "arr", name: "x", data: g.x, range: [0, g.n - 1] }];
+        if (g.calls.length) views.push({ k: "arr", name: "要找的数", data: g.calls.map((q) => q[0]), cls }, { k: "arr", name: "返回", data: res, cls });
+        if (bad < 0) {
+          const k = g.calls.length;
+          rec({ line: at[g.g], n: g.n, calls, got: "还没", views, note: !k ? "n = 0，数组是空的，没有「数组里有的数」，这一组一次也没调用。" : g.g === "in" ? `${head}数组里有的 ${k} 个数，每个找一遍，下标都对。` : g.g === "out" ? `${head}找 ${k} 个数组里没有的数，都返回 -1。` : `${head}找 ${g.calls.map((q) => q[0]).join("、")}，都对。` });
+          continue;
+        }
+        const [t] = g.calls[bad], s = search(g.x, g.n, t, v), a = { ret: 0, loop: 1, crash: 2 }[s.kind];
+        rec({ line: at[g.g], n: g.n, calls, got: "抓到了", views, note: `${head}找 ${t}，没通过。这是第 ${calls} 次调用，测试停在这里。`,
+          ask: { q: "照下面那段函数走，它错成什么样？", opts: ["返回的下标不对", "停不下来", "程序崩掉"], a, why: ["它正常返回了，只是答案不对。把这一次重走一遍看看。", "有一圈走完，l 和 u 都没变。把这一次重走一遍看看。", "有一步要除以 0。把这一次重走一遍看看。"][a] } });
+        const arr = (e, cl) => [{ k: "arr", name: "x", data: g.x, ptr: e.m === undefined || e.m === null ? { l: e.l, u: e.u } : { l: e.l, u: e.u, m: e.m }, range: [e.l, e.u], cls: cl || {} }];
+        const fr = (line, note, e, cl) => rec({ line, n: g.n, calls, got: "抓到了", note, vars: { l: e.l, u: e.u }, views: arr(e, cl) });
+        fr(at.init, `重走这一次：找 ${t}。开始时 l = 0，u = ${g.n - 1}${g.n === 0 ? "，范围是空的" : ""}。`, { l: 0, u: g.n - 1 });
+        s.log.forEach((e, i) => {
+          const p = `第 ${i + 1} 圈：`;
+          if (e.m === null) { fr(at.m, `${p}两头都是 ${g.x[e.l]}，x[u] - x[l] 等于 0，拿它当分母，程序当场崩掉。`, e, { [e.l]: "bad", [e.u]: "bad" }); return; }
+          const y = g.x[e.m], over = e.m >= g.n;
+          if (e.hit) fr([...at.m, at.hit[at.hit.length - 1]], over ? `${p}没问范围空不空就看了 x[${e.m}]，那是多放的一格，正好是 ${y}，于是返回 ${e.m}。` : `${p}x[${e.m}] 就是 ${t}。`, e, { [e.m]: "bad" });
+          else if (y < t) fr([...at.m, ...at.lt], `${p}看 x[${e.m}]，是 ${y}，比 ${t} 小，l 改成 ${e.m + 1}。`, e, { [e.m]: "on" });
+          else fr([...at.m, ...at.gt], `${p}看 x[${e.m}]，是 ${y}，比 ${t} 大，u 改成 ${v === "um" ? e.m : e.m - 1}${v === "um" && e.u === e.m ? "，可它本来就是这个数" : ""}。`, e, { [e.m]: "on" });
+        });
+        if (s.kind === "loop") fr(at.loop, `l 和 u 跟上一圈一模一样，以后每圈都这样，真的程序会一直转下去。数组里有 ${t} 的话就会答对返回，走不到这一步。`, { l: s.l, u: s.u }, { [s.l]: "bad" });
+        else if (s.gave) fr(at.no, `三圈用完了，可是范围里还剩 x[${s.l}] 没看，它就是 ${t}。函数返回 -1，答错了。`, { l: s.l, u: s.u }, { [s.l]: "bad" });
+        else if (s.kind === "ret") fr(at.fn, `数组是空的，应当返回 -1，它返回了 ${s.r}。只有 n = 0 时才会这样，别的大小看不出来。`, { l: s.l, u: s.u }, { [s.r]: "bad" });
+        return;
+      }
+      const last = groups[groups.length - 1].n, got = v === "ok" ? "没有错可抓" : "漏掉了";
+      if (v === "ok") {
+        rec({ line: at.for, n: last, calls, got: "还没", note: `${calls} 次调用，全部通过。`, views: [{ k: "text", name: "结果", parts: [["全部通过", "ok"]] }],
+          ask: { q: "这说明它一定没有错吗？", opts: ["一定没有", "只说明试过的这些没错"], a: 1, why: "换成有错的版本，也能走到这一步。要说它对，还得加上第 4 章的推理。" } });
+        rec({ line: at.for, n: last, calls, got, note: "测试到此结束。这一版确实是对的，可是光看「全部通过」这四个字，分不出它和漏掉的错版本。", views: [{ k: "text", name: "结果", parts: [["全部通过", "ok"]] }] });
+        return;
+      }
+      const k = CASES.findIndex(([, n, t, x, lo, hi]) => !good(search(x, n, t, v), lo, hi)), [name, n, t, x] = CASES[k], s = search(x, n, t, v);
+      rec({ line: at.for, n: last, calls, got: "还没", note: `${calls} 次调用，全部通过。可是这一版有错。`, views: [{ k: "text", name: "结果", parts: [["全部通过", "ok"]] }],
+        ask: { q: "下面只有一组会让它出错，是哪一组？", opts: CASES.map((q) => q[0]), a: k, why: { um: "数组里没有的数，才会让 u = m 原地打转。", dw: "只有空数组才分得出「先做再判断」和「先判断再做」。", r3: "8 个数，运气最差要看 4 个，三圈不够。", ip: "两头一样大，按比例算位置就要除以 0。" }[v] } });
+      rec({ line: at.fn, n: last, calls, got, note: `${name}：${s.kind === "loop" ? "停不下来" : s.kind === "crash" ? "除以 0，崩掉" : `返回了 ${s.r}，应当是 ${CASES[k][4]}`}。这一轮测试没试过这样的输入，所以全过了。改一改上面的设置，把它抓出来。`, views: [{ k: "arr", name: "x", data: x, range: [0, n - 1] }, { k: "text", name: "要找的数", parts: [[String(t), "bad"]] }] });
+    },
+    stats: (c, f) => { const z = f[f.length - 1]; return [["调用了几次", z.calls], ["测到 n =", z.n], ["抓到错了吗", z.got]]; },
+  });
+});
+</script>
+</body>
+</html>

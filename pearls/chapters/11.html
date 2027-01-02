@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="11">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>排序多半调一下库就行。这一章讲的是库不合用、非得自己写的时候：先写一个三行的插入排序，再写快速排序，一版一版改到接近库的速度。</p>
+<p>值得读的不是哪版最快，是他每改一版都要问：换一种输入，它还快吗？最简单的那版快速排序排一百万个随机整数只要一秒多，换成一百万个相同的数，要两个小时。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 306" role="img" aria-label="十五个数：每次切在正中间，四层切完；每次只切下一个，要十五层"><text class="t-b" x="20" y="24" font-size="15">每次切在正中间</text><text class="t-b" x="352" y="24" font-size="15">每次只切下一个</text><text class="t-m" x="20" y="42" font-size="13">4 层，共比较 34 次</text><text class="t-m" x="352" y="42" font-size="13">15 层，共比较 105 次</text><rect class="box" x="20" y="52" width="268" height="11" rx="2"/><rect class="f-a" x="146" y="52" width="16" height="11" rx="2"/><rect class="box" x="20" y="66" width="124" height="11" rx="2"/><rect class="f-a" x="74" y="66" width="16" height="11" rx="2"/><rect class="box" x="20" y="80" width="52" height="11" rx="2"/><rect class="f-a" x="38" y="80" width="16" height="11" rx="2"/><rect class="box" x="20" y="94" width="16" height="11" rx="2"/><rect class="box" x="56" y="94" width="16" height="11" rx="2"/><rect class="box" x="92" y="80" width="52" height="11" rx="2"/><rect class="f-a" x="110" y="80" width="16" height="11" rx="2"/><rect class="box" x="92" y="94" width="16" height="11" rx="2"/><rect class="box" x="128" y="94" width="16" height="11" rx="2"/><rect class="box" x="164" y="66" width="124" height="11" rx="2"/><rect class="f-a" x="218" y="66" width="16" height="11" rx="2"/><rect class="box" x="164" y="80" width="52" height="11" rx="2"/><rect class="f-a" x="182" y="80" width="16" height="11" rx="2"/><rect class="box" x="164" y="94" width="16" height="11" rx="2"/><rect class="box" x="200" y="94" width="16" height="11" rx="2"/><rect class="box" x="236" y="80" width="52" height="11" rx="2"/><rect class="f-a" x="254" y="80" width="16" height="11" rx="2"/><rect class="box" x="236" y="94" width="16" height="11" rx="2"/><rect class="box" x="272" y="94" width="16" height="11" rx="2"/><rect class="box" x="352" y="52" width="268" height="11" rx="2"/><rect class="f-a" x="352" y="52" width="16" height="11" rx="2"/><rect class="box" x="370" y="66" width="250" height="11" rx="2"/><rect class="f-a" x="370" y="66" width="16" height="11" rx="2"/><rect class="box" x="388" y="80" width="232" height="11" rx="2"/><rect class="f-a" x="388" y="80" width="16" height="11" rx="2"/><rect class="box" x="406" y="94" width="214" height="11" rx="2"/><rect class="f-a" x="406" y="94" width="16" height="11" rx="2"/><rect class="box" x="424" y="108" width="196" height="11" rx="2"/><rect class="f-a" x="424" y="108" width="16" height="11" rx="2"/><rect class="box" x="442" y="122" width="178" height="11" rx="2"/><rect class="f-a" x="442" y="122" width="16" height="11" rx="2"/><rect class="box" x="460" y="136" width="160" height="11" rx="2"/><rect class="f-a" x="460" y="136" width="16" height="11" rx="2"/><rect class="box" x="478" y="150" width="142" height="11" rx="2"/><rect class="f-a" x="478" y="150" width="16" height="11" rx="2"/><rect class="box" x="496" y="164" width="124" height="11" rx="2"/><rect class="f-a" x="496" y="164" width="16" height="11" rx="2"/><rect class="box" x="514" y="178" width="106" height="11" rx="2"/><rect class="f-a" x="514" y="178" width="16" height="11" rx="2"/><rect class="box" x="532" y="192" width="88" height="11" rx="2"/><rect class="f-a" x="532" y="192" width="16" height="11" rx="2"/><rect class="box" x="550" y="206" width="70" height="11" rx="2"/><rect class="f-a" x="550" y="206" width="16" height="11" rx="2"/><rect class="box" x="568" y="220" width="52" height="11" rx="2"/><rect class="f-a" x="568" y="220" width="16" height="11" rx="2"/><rect class="box" x="586" y="234" width="34" height="11" rx="2"/><rect class="f-a" x="586" y="234" width="16" height="11" rx="2"/><rect class="box" x="604" y="248" width="16" height="11" rx="2"/><rect class="f-a" x="20" y="130" width="16" height="11" rx="2"/><text class="t-m" x="44" y="140" font-size="13">这一段拿来当标准的数</text><rect class="box" x="20" y="152" width="16" height="11" rx="2"/><text class="t-m" x="44" y="162" font-size="13">要和它比一次的数</text><text class="t-m" x="20" y="200" font-size="13">条的总长，差不多就是活的多少。</text><text class="t-m" x="20" y="290" font-size="13">换成一百万个数：约 20 层，对一百万层。</text></svg><figcaption>本站示意图。十五个数，每一段先挑一个当标准，别的都和它比一次。切得匀，活很快做完；每次只切下一个，就和插入排序最坏的时候一样慢。</figcaption></figure>
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p>第三部分从这里开始，讲几样常用的工具。前面练的手艺在这里合到一起：<a href="08.html">第 8 章</a>的分治给出主意，<a href="04.html">第 4 章</a>的不变式保证写对，<a href="09.html">第 9 章</a>的代码调优再快一截。<a href="14.html">第 14 章</a>会再讲一种排序，输入再坏也不会慢成平方。</p>
+<div class="heads-up"><p>11.2 节那段快速排序最短、最好记，别直接抄去用。它怕相同的数，也怕已经排好的数，这两种数据平时都很常见。要抄，抄 11.3 节最后那版，连同收尾的插入排序一起，少了它数组没排完。</p></div>
+<div class="crux"><p>一个算法「平均很快」，说的是哪些输入的平均？你手上的数据在不在里面？</p></div>
+<ol class="qs">
+<li>插入排序是平方的，为什么几乎排好的数组它反而做得飞快？<span class="sec">11.1</span></li>
+<li>划分一趟，和插入一个数花的时间差不多，凭什么前者划算得多？<span class="sec">11.2</span></li>
+<li>碰到相等的数，为什么故意停下来做一次看似多余的交换？<span class="sec">11.3</span></li>
+<li>随机挑划分元素以后，「运气不好」的意思变了。从怪谁，变成了怪谁？<span class="sec">11.3</span></li>
+</ol>
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">先说答案：用库。再说什么时候库不够用。想想你上一次自己写排序是为了什么。</span></li>
+<li data-sec="1"><span class="what">三行的插入排序，改两次。每次改完先猜快了多少，再看表。表里的倍数今天不一样了，见「今天怎么看」。</span></li>
+<li data-sec="2"><span class="what">最简单的快速排序。盯住划分那个循环的不变式，自己在纸上走一遍八个数。两条脚注都是他踩过的坑，别跳。</span></li>
+<li data-sec="3"><span class="what">全章的重点。先让最简单的版本垮掉，再一样样补：两头扫、随机挑、小段交给插入排序。前两样，问它防的是哪种输入；第三样只为更快。</span></li>
+<li data-sec="4"><span class="what">几条经验，一页就完。停在「够用就别自己写」那句，它比前面的代码更常用。</span></li>
+<li data-sec="5"><span class="what">先做 3、4、9、11，本页有思路。8 让你给同事写一页选排序的指南，写完会发现自己哪里没想清楚。</span></li>
+<li data-sec="6"><span class="what">Knuth 第 3 卷和 Sedgewick 的书，第 13、14 章也靠它们。想看更多变体再去翻。</span></li>
+</ol>
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-partition">
+<h3><span class="sec">11.2</span>划分 <span class="en">partition</span></h3>
+<p>一队人要按个子排好。老师先拉出一个人，说：比他矮的站左边，不比他矮的站右边。每人只和这一个人比一次，队伍还是乱的，可是这个人站的地方已经定了，以后再也不用动；左边的人和右边的人，也再不用互相比。</p>
+<p>剩下两堆各自照做，直到每堆只剩一个人。这就是快速排序。拉出来的那个人叫划分元素。</p>
+<p>写成代码时，难处在原地做：不另开数组，边扫边换。要守住一句话，比如「扫过的这一段里，前半截都比 t 小，后半截都不比 t 小」。怎样用一句话推出代码，见<a href="04.html#c-invariant">循环不变式</a>。</p>
+<p class="use"><b>在这一章：</b>有两种写法。单向划分从左扫到右，只用一个循环；双向划分从两头往中间走，碰到站错边的就成对交换。</p>
+</div>
+<div class="concept" id="c-worst-case">
+<h3><span class="sec">11.3</span>什么输入让快速排序退化 <span class="en">worst case</span></h3>
+<p>拉出来的人要是个子正好居中，两堆一样大，一百万人约 20 轮就分完。要是他最矮，左边一个人也没有，右边还是一大堆，这一轮只排好了他一个。每轮都这样，就要一百万轮。</p>
+<p>关键是，这种事不靠倒霉。总拿第一个人当标准，队伍又本来就从矮到高，每轮拉出来的都是最矮的。所有人一样高，又用「不比他矮的都站右边」的规矩，也一样。对最简单的那种写法，整齐的数据反而最糟。</p>
+<p class="use"><b>在这一章：</b>两种病，两味药。数都一样，靠双向划分；已经排好，靠随机挑划分元素。只吃一味，另一种病还在。</p>
+</div>
+<h2>动手：单步演示</h2>
+<p>同一组数，换着算法排。先用单向划分排一组随机的数，走到底看看比了几次；再把输入换成「全相同」，猜猜是省事了还是更费事。</p>
+<div class="sim" id="sim-11">
+  <div class="sim-head"><span class="tag">演示</span><h3>插入排序和三种快速排序</h3><p class="desc">看每一趟划分把数组切成多大的两段。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>柱子的颜色：蓝的还没看过；黄的是划分元素 <code>t</code>（插入排序里是正要插进去的那个数）；紫的已经归到左边，橙的已经归到右边；绿的已经排好，快速排序里它们以后不再动。变灰的不归这一趟管。单向划分时，归到左边的都比 <code>t</code> 小；双向划分时，两边都可能有和 <code>t</code> 相等的。</p>
+<p>「和数比较」是拿数组里的数去比的次数，不算判断下标。「挪动或交换」：插入排序里一个数往右挪一格算一次；快速排序里两个不同的格子互换算一次。「套了几层」是递归最深到第几层，只剩一个数的段不算。走到最后一步有两张对照表。</p>
+<ol class="qs">
+<li>试试看：单向划分，随机 8 个数比了 16 次。换成「全相同」，变成几次？再把「几个数」拖到 12，又是几次？</li>
+<li>试试看：还是全相同的 8 个数，换成「双向划分」。明明没有一个数需要动，它却换了 9 次。换来了什么？</li>
+<li>试试看：双向划分，输入换成「已经有序」。问题解决了吗？再换成「双向划分，随机挑」呢？</li>
+<li>试试看：插入排序在三种输入下各比几次？什么时候它比谁都省？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这四问</summary>
+<p>第一问：28 次，12 个数时 66 次。每一趟左边都是空的，只排好一个数，8 个数套了 7 层。</p>
+<p>第二问：比较从 28 次降到 18 次，从 7 层降到 3 层。碰到相等的也停下来换，两头才会在中间碰头，切得匀。8 个数看不出多大差别，看最后那张表：1000 个相同的数，单向要比 499&nbsp;500 次，双向不到 9&nbsp;000 次。随机的 8 个数，双向反而比单向多，26 次对 16 次：两头碰头的那几格，两边各看了一遍。数多了，这点零头就不显眼了。</p>
+<p>第三问：没有。42 次，7 层，和单向一样每趟只切下一个，因为第一个数总是最小的。随机挑以后是 25 次、4 层。</p>
+<p>第四问：随机的 20 次，另外两种都是 7 次。几乎不用挪的时候它最省，所以 11.3 节把收尾的活交给它。</p>
+</details>
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>系统里的排序够用，就别考虑自己写</h4><p>C++ 的 <code>sort</code> 调用最简单，在他的表里也最快，比他调到头的快速排序还快一点。自己写，是因为库用起来别扭，或者解决不了手上那个问题。</p><span class="sec">章首 11.3 11.4</span></div>
+<div class="claim"><h4>快速排序快，是因为一趟划分干的活多</h4><p>划分一趟，通常能把数分成差不多的两半；花差不多的时间，插入排序只能让一个数就位。</p><span class="sec">11.2</span></div>
+<div class="claim"><h4>只拿随机数试过，不算知道它有多快</h4><p>最简单的那版排随机整数很快，碰到一百万个相同的数，从一秒变成两个小时。程序员又常靠排序把相等的东西凑到一起，这种输入不稀奇。</p><span class="sec">11.3</span></div>
+<div class="claim"><h4>随机要放进程序里，别指望数据替你随机</h4><p>随机挑划分元素，再加上双向划分，不管输入什么，期望的时间都正比于 n log n。这个保证来自程序自己掷的骰子，不来自对数据的假设。</p><span class="sec">11.3</span></div>
+<div class="claim"><h4>大头靠换算法，调代码再挣几倍</h4><p>从平方换成 n log n 是决定性的。在这之后，抠代码让插入排序快到原来的四倍，快速排序快到原来的两倍。</p><span class="sec">11.4</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>先用库。非写不可，小任务写插入排序，大任务写快速排序；别只看它排随机数有多快，全相同的、已经排好的输入也要想到。</p>
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 3</span>多小的段就该交给插入排序</h3>
+<p>值得真跑一遍：这是少数能亲手画出一条调参曲线的题。书后有答案，附了他那台机器的图。</p>
+<details class="reveal"><summary>思路</summary>
+<p>固定一组数据，只让门槛变，每个值多跑几遍取最快的。不要去找唯一的最低点，那多半是抖动；找的是一段平的地方，从里面挑一个。</p>
+<p>本站在一台 x86 笔记本的 WSL2 上量了一百万个随机整数（gcc 14.2，<code>-O2</code>）：门槛是 1 时 60 毫秒，到 50 降到 43 毫秒，从 50 一直到 200 几乎是平的。书里说 50 最好，30 到 70 都差不多，放到今天也不吃亏。</p>
+<p>容易忽略的是：曲线跟着数据类型走。比较一次很贵、挪一个很贵的记录，要重新量。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 4</span>再坏的输入，也别把栈撑爆</h3>
+<p>输入够坏的时候，先撑不住的可能是栈，还轮不到嫌它慢。书后有提示；答案只让你去查参考书。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先看栈为什么会深：每趟只切下一个，长的那段就一层套一层，n 个数套 n 层。</p>
+<p>再看两个递归调用，第二个后面什么也不做了，可以改成循环：把 <code>l</code> 或 <code>u</code> 挪一下，回到开头。于是只有一段真的要递归。让哪一段去？让短的去。短的不超过一半，每深一层至少减半，所以最多 log n 层。反过来让长的去，就白改了。</p>
+<p>本站照这样改了双向划分那版，拿 20&nbsp;000 个排好的数去试：原来套 19&nbsp;999 层，改完 2 层。比较次数一次也没少，还是平方。它治的是栈，不治慢。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 9</span>只要第 k 小的那个，不必全排好</h3>
+<p>求中位数、求前百分之一的门槛，用的都是它。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>划分完一趟，划分元素落在第 j 格，它就是第 j 小（从 0 数）。j 正好是 k，结束；不是，k 在哪边就只管哪边，另一边整段扔掉。</p>
+<p>卡住的地方常常是时间：为什么少排一边，就从 n log n 变成了 n？假设每次都对半切，活是 n、n/2、n/4……一路加下去，到不了 2n。</p>
+<p>实际切不了那么匀，所以系数大一点。书后答案引了 Knuth 的结果，找中位数平均约 3.4n 次比较；本站拿十万个数试了 50 组，平均 3.36n。这是平均，最坏仍是平方，所以划分元素一样要随机挑。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 11</span>把等于划分元素的一次收拢</h3>
+<p>重复很多的数据（状态码、城市、等级）用它最合适。书后没有提示，也没有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>把不变式从两段改成三段：左边都小于 t，中间都等于 t，右边都大于 t，中间和右边之间是还没看的。看一个数有三种去向：小了换到左段末尾；相等就留下，往前走；大了换到右段开头。</p>
+<p>容易错在第三种：从右边换过来的那个数还没看过，下标不能前进。</p>
+<p>递归时整个中段都不用管了。本站数过，20&nbsp;000 个数只有四种取值时，双向划分要比 26.9 万次，三段的只要 7.5 万次。代价是全不相同的随机数要多比三成半，因为有的数要问两遍：小吗？大吗？</p>
+</details>
+</div>
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-dead-tokens" data-kind="找错">
+<h3><span class="sec">11.2</span>清理过的推送令牌里还有失效的</h3>
+<div class="scene"><p>推送服务每小时清理一次设备令牌：把失效的换到列表末尾，返回还有几个有效的，后面的全删掉。这样不用另开一个列表。测试里放了五个令牌，第二个是失效的，通过。上线以后，总有一些失效的令牌清不掉。</p></div>
+<pre class="src">def purge(tokens, dead):
+    i, j = 0, len(tokens)
+    while i &lt; j:
+        if dead(tokens[i]):
+            j -= 1
+            tokens[i], tokens[j] = tokens[j], tokens[i]
+        i += 1
+    return j</pre>
+<p class="ask">什么样的列表会让它漏掉失效的令牌？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>从后面换过来的那一个，自己也是失效的时候。换完 <code>i</code> 就往前走了，没人看过它。最短的例子是两个都失效：返回 1，留下一个坏的。只要最后一个失效、前面还有别的失效，就必定出错。</p>
+<p>它想守的话是「<code>tokens[:i]</code> 都有效，<code>tokens[j:]</code> 都失效，中间的没看过」。交换以后，第 <code>i</code> 格装的是「没看过」的数，把它算进左边，这句话就假了。</p>
+<p>改法：换了就不前进，只有这一个有效时才 <code>i += 1</code>。每圈要么 <code>i</code> 加一，要么 <code>j</code> 减一，照样会停。本站把 12 个以内的所有情形枚举过，改完没有一个出错。</p>
+<p class="where">书里对应：11.2 一种简单的快速排序</p></details>
+</div>
+<div class="drill" id="d-unrated-first" data-kind="找错">
+<h3><span class="sec">11.4</span>没评分的跑到了最后</h3>
+<div class="scene"><p>店铺想催顾客评价，把订单按星级从低到高排，没评过的排最前面，先发提醒。星级是 1 到 5，没评过的填 <code>INT_MIN</code>，也就是最小的整数，这样自然在最前。排序用 C 库的 <code>qsort</code>，只写一个比较函数。用评过分的订单测试，顺序都对。</p></div>
+<pre class="src">#define UNRATED INT_MIN
+
+int by_star(const void *a, const void *b)
+{
+    int x = *(const int *)a;
+    int y = *(const int *)b;
+    return x - y;    /* 负数：a 排前面 */
+}</pre>
+<p class="ask">什么样的订单放在一起，顺序就错了？错成什么样？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>既有没评过的、又有评过的时候。<code>INT_MIN</code> 减去 5，比最小的整数还小，装不下，在本站的机器上绕成了一个很大的正数，于是没评过的被当成最大，全排到了最后。C 语言里这种溢出没有规定结果，换个编译器还可能是别的样子。</p>
+<p>改成 <code>return (x &gt; y) - (x &lt; y);</code>，只比，不减。本站用 gcc 14.2 把 7 个以内的所有组合都排过，原来的写法只要两种混在一起就错，改完全对。</p>
+<p>减法这个写法很常见，书后答案 1.1 也用它，那里的数都在 0 到一千万之间，所以没事。调库省掉了排序的错，省不掉比较函数的错。</p>
+<p class="where">书里对应：11.4 原理</p></details>
+</div>
+<div class="drill" id="d-status-sort" data-kind="估算">
+<h3><span class="sec">11.3</span>四百万行，只有四种状态</h3>
+<div class="scene"><p>夜间任务把 400 万行订单按状态排序。状态只有四种，各占四分之一，顺序是乱的。排序是同事从教材抄来的快速排序，用的是单向划分，随机挑划分元素。数不是全相同，同事说不用担心。假设和数比较一次，连同循环的开销算 1 纳秒，栈也够深。</p></div>
+<p class="ask">大约要跑多少分钟？</p>
+<div class="guess" data-a="33" data-unit="分钟" data-tol="3"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>头几趟把四种状态分开，每趟几百万次，可以不算。麻烦在分开以后：每一种有 100 万行，全都相同，单向划分每趟只能切下一个。排这一种要比 100 万的平方的一半，5 × 10 的 11 次方次。四种加起来 2 × 10 的 12 次方次，也就是 2000 秒，约 33 分钟。</p>
+<p>对一下：如果正常，400 万乘以 22 层，不到 10 的 8 次方次，0.1 秒。差了两万倍。随机挑也没用，挑哪一个都一样。</p>
+<p>本站用两万行数过，比较次数是 n 平方的八分之一，和这个算法对得上。推广一下：k 种取值各占一份，就是 n 平方除以 2k。要紧的不是「全不全相同」，是每种重复了多少份。</p>
+<p class="where">书里对应：11.3 更好的几种快速排序</p></details>
+</div>
+<div class="drill" id="d-ticket-status" data-kind="选方案">
+<h3><span class="sec">11.5</span>点一下「状态」，时间顺序乱了</h3>
+<div class="scene"><p>客服后台用 Go 写。工单从数据库取出来时已经按时间排好，一页最多 200 条。客服点「状态」列，希望同一种状态里仍然按时间先后排。同事用标准库的 <code>sort.Slice</code>，只比状态，拿 10 条工单测过，时间顺序没乱。</p></div>
+<p class="ask">你选哪个？</p>
+<ol class="opts">
+<li>就用它，已经测过了。</li>
+<li>换成 <code>sort.SliceStable</code>，还是只比状态。</li>
+<li>还用 <code>sort.Slice</code>，先比状态，状态相同再比时间。</li>
+<li>自己写一个归并排序，保证相等的不换位置。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>B 和 C 都行，A 不行。<code>sort.Slice</code> 不保证相等的元素保持原来的先后。10 条没乱是碰巧：本站用 Go 1.24 试，12 条以内一次没乱，到 13 条，两千次里乱了一千九百多次。小数组走的是插入排序，长一点才换成快速排序那一路。</p>
+<p>选 C，顺序写在比较函数里，不管进来时排没排过。选 B，靠的是进来时已按时间排好；好处是用户接着点别的列，前一次的次序会自然留下来。</p>
+<p>条件一换就变：时间可能相同，C 要再加上工单号；数据不再从按时间排好的查询里来，B 就错了。D 没有理由，库里现成的就是稳定的。</p>
+<p class="where">书里对应：习题 8 提到的稳定性</p></details>
+</div>
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：双向划分比单向划分快</h4>
+<dl><dt>书里</dt><dd>排随机整数，双向那版的用时约是最简单那版的四分之三，交换也更少。<span class="sec">11.3</span></dd>
+<dt>当时</dt><dd>这是他在自己机器上量的。</dd>
+<dt>今天</dt><dd>要看怎么写。本站排一百万个随机整数，两种照直写，用时一样。再把单向划分循环里的 <code>if</code> 去掉：每个数都换一下，<code>m</code> 加 0 或者加 1。活更多了，用时却只有双向的四成。处理器会提前猜 <code>if</code> 走哪边，随机数据猜不准，猜错要重来；没有 <code>if</code> 就不用猜。Alexandrescu 在 2020 年写文章讲过这件事。<span class="asof">核对于 2027-01。依据：D 语言博客 Lomuto’s Comeback；本站用 gcc 14.2（-O2）在 x86 笔记本的 WSL2 上实测，取 9 次里最快的</span></dd>
+<dt>另一边</dt><dd>怕相同的数，这个毛病还在：十万个相同的数，双向约 1 毫秒，它要 3 秒多。</dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：把交换手工写进内循环，只用原来三分之一的时间</h4>
+<dl><dt>书里</dt><dd>插入排序的第二版只改了这一处。他也说，许多优化编译器会替你做。<span class="sec">11.1</span></dd>
+<dt>当时</dt><dd>在他的机器上，每个 n 平方从 11.9 纳秒降到 3.8。</dd>
+<dt>今天</dt><dd>本站排两万个随机整数，手工写进去，反而慢到将近五倍。看汇编，编译器把相邻两个数并成一次 8 字节的读和写；下一圈要读的 8 字节里，有一半是这一圈刚写的，处理器得等它写完。关掉这项自动合并，就又快到两倍半。真正靠得住的是他的第三版：赋值挪到循环外面，开不开都快五倍左右。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2（-O2，加和不加 -fno-tree-vectorize）在 x86 笔记本的 WSL2 上实测，第一版的交换不许内联</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：系统里的排序够用，就别自己写</h4>
+<dl><dt>书里</dt><dd>C 的 <code>qsort</code> 简单，也还算快；C++ 的 <code>sort</code> 又简单又快。<span class="sec">11.4</span></dd>
+<dt>当时</dt><dd>McIlroy 1999 年的文章示范了怎样现造一组数据，把库里的快速排序整成平方。</dd>
+<dt>今天</dt><dd>理由更足了。GNU 的 C++ <code>sort</code> 切得太深时会改用堆排序。本站照 McIlroy 的思路去整它，16&nbsp;000 个数，比较次数只到 n log n 的 3 倍。Go 在 1.19 版也换了新算法，几种常见的情形下更快。<span class="asof">核对于 2027-01。依据：McIlroy, A Killer Adversary for Quicksort；Go 1.19 发布说明；本站在 x86 笔记本的 WSL2 上用 gcc 14.2 实测</span></dd>
+<dt>另一边</dt><dd>库也会有漏洞。LLVM 的 C++ <code>sort</code> 会退化成平方，2014 年有人报告，2021 年底才修好。</dd></dl>
+</div>
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>反正都用库，还学它做什么</h4>
+<p><b>主流看法：</b>日常代码里不该出现手写的排序。</p>
+<p><b>作者的看法：</b>一样。章首和 11.4 节都这么说；他写快速排序，也是拿它来练分治、不变式和代码调优。</p>
+<p class="ours"><b>本站的评论：</b>用得上的是两样零件。划分会换个样子反复出现：把失效的挪到一边、把前 k 名挑出来、按条件原地分两堆，这些库里未必有现成的，写错也最常见。另一样是那个习惯：量完随机输入，马上问「全相同呢？已经排好呢？」散列表、正则、查询计划，都有各自的「全相同」。工具替你写好一段处理数据的代码时，这两句话几乎不花时间，能问出不少问题。</p>
+</div>
+<div class="views">
+<h4>掷骰子的保证，能不能放心</h4>
+<p><b>主流看法：</b>两条路都有人走。一条是随机挑，坏输入就没法事先造好；另一条是照常切，切得太深就换成最坏也不慢的排序，库里常见这种。</p>
+<p><b>作者的看法：</b>随机挑，再配上双向划分，就好。这时期望的时间对任何输入都正比于 n log n；要最坏情况也有保证，他让读者等第 14 章。</p>
+<p class="ours"><b>本站的评论：</b>随机真正改变的是坏运气从哪来。固定挑第一个，坏运气在数据里，同一份数据每次都慢，别人也能故意造一份给你；随机挑以后，坏运气只在骰子里，再跑一次就换了。不过它只管「挑得不巧」，管不了「挑谁都一样」。数据里一大半相同时，随机加单向划分照样是平方。上面那道四种状态的题就是这样。所以作者说的是两样合在一起，少一样都不行。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>代码可以不背，11.3 节要细读。它示范了怎样一步步把「平时很快」变成「什么时候都不太慢」。快慢的数字按今天的机器重量，用库的建议照单全收。赶时间就读 11.2 和 11.3，再把演示里「全相同」和「已经有序」各走一遍。</p>
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>划分切得匀就快，每次只切下一个就慢成平方；双向划分防相同的数，随机挑防排好的数。</p>
+<div class="recall">
+<div class="item"><b>一秒变两小时</b><p>最简单的快速排序，排一百万个随机整数一秒多；换成一百万个相同的数，每趟只切下一个，两个小时。</p><span class="sec">11.3</span></div>
+<div class="item"><b>相等也停下来换</b><p>两头往中间扫，碰到等于 t 的照样停、照样换。交换多了，可是 i 和 j 在中间碰头，最坏的输入变成了最好的。</p><span class="sec">11.3</span></div>
+<div class="item"><b>先换第一个</b><p>划分前，拿第一个数和这一段里随便一个互换。已经排好的数组从此不再是坏输入。</p><span class="sec">11.3</span></div>
+<div class="item"><b>小段先不管</b><p>短到几十个就不再切，留着一小块一小块的乱。最后整个数组跑一遍插入排序，每个数只挪几格。</p><span class="sec">11.3</span></div>
+<div class="item"><b>两天抓一个错</b><p>双向划分那个短短的循环，他自己曾经花了将近两天找一个错。所以 11.2 节先教不容易写错的那种。</p><span class="sec">11.2</span></div>
+<div class="item"><b>短的递归，长的循环</b><p>每深一层至少减半，栈最多 log n 层。20&nbsp;000 个排好的数，从套 19&nbsp;999 层变成 2 层。慢还是慢。</p><span class="sec">习题 4</span></div>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const P = [31, 58, 12, 74, 45, 9, 66, 23, 50, 85, 38, 17];
+  const NAMES = { ins: "插入排序", one: "单向划分", two: "双向划分", pick: "双向划分，随机挑" }, INP = { rand: "随机", up: "已经有序", same: "全相同" };
+  const mk = (k, n) => (k === "same" ? Array(n).fill(40) : k === "up" ? P.slice(0, n).sort((a, b) => a - b) : P.slice(0, n));
+  // 悄悄排一遍：c 和数比较几次，s 挪动或交换几次，d 最深套几层。提问的答案和对照表都从这里来；自测核对它和一步步走的结果一致
+  function count(v, a, r) {
+    const x = a.slice(), n = x.length, o = { c: 0, s: 0, d: 0 };
+    const sw = (p, q) => { if (p !== q) { o.s++; [x[p], x[q]] = [x[q], x[p]]; } };
+    if (v === "ins") { for (let i = 1; i < n; i++) { const t = x[i]; let j = i; while (j > 0 && (o.c++, x[j - 1] > t)) { x[j] = x[j - 1]; j--; o.s++; } x[j] = t; } return o; }
+    const todo = [[0, n - 1, 1]];
+    while (todo.length) {
+      const [l, u, d] = todo.pop(); if (l >= u) continue;
+      o.d = Math.max(o.d, d); if (v === "pick") sw(l, l + r.int(u - l + 1));
+      const t = x[l]; let p = l;
+      if (v === "one") { for (let i = l + 1; i <= u; i++) { o.c++; if (x[i] < t) sw(++p, i); } }
+      else { let i = l + 1, j = u; for (;;) { while (i <= u && (o.c++, x[i] < t)) i++; while (o.c++, x[j] > t) j--; if (i >= j) break; sw(i++, j--); } p = j; }
+      sw(l, p); todo.push([p + 1, u, d + 1], [l, p - 1, d + 1]);
+    }
+    return o;
+  }
+  // 1000 个数的对照表，只算一次
+  const BIG = (() => { const r = PP.rng(11), up = Array.from({ length: 1000 }, (_, i) => i), rand = up.slice(); for (let i = 999; i > 0; i--) { const j = r.int(i + 1); [rand[i], rand[j]] = [rand[j], rand[i]]; } const In = { rand, up, same: Array(1000).fill(40) }; return Object.keys(NAMES).map((v) => [NAMES[v], ...Object.keys(INP).map((k) => count(v, In[k], PP.rng(1000)).c)]); })();
+  const seg = (l, u) => (l > u ? "空的" : l === u ? `x[${l}]` : `x[${l}..${u}]`);
+  PP.stepper("#sim-11", {
+    controls: [
+      { key: "v", label: "算法", type: "select", options: Object.entries(NAMES), value: "one" },
+      { key: "inp", label: "输入", type: "select", options: Object.entries(INP), value: "rand" },
+      { key: "n", label: "几个数", type: "range", min: 5, max: 12, step: 1, value: 8 },
+    ],
+    code: (c) => {
+      if (c.v === "ins") return ["for (let i = 1; i < n; i++) {", "  const t = x[i];", "  let j = i;", "  while (j > 0 && x[j - 1] > t) {", "    x[j] = x[j - 1];", "    j--;", "  }", "  x[j] = t;", "}"];
+      if (c.v === "one") return ["function sort(l, u) {", "  if (l >= u) return;", "  const t = x[l];", "  let m = l;", "  for (let i = l + 1; i <= u; i++) {", "    if (x[i] < t) swap(++m, i);", "  }", "  swap(l, m);", "  sort(l, m - 1);", "  sort(m + 1, u);", "}"];
+      return ["function sort(l, u) {", "  if (l >= u) return;", ...(c.v === "pick" ? ["  swap(l, pick(l, u));"] : []), "  const t = x[l];", "  let i = l + 1, j = u;", "  while (true) {", "    while (i <= u && x[i] < t) i++;", "    while (x[j] > t) j--;", "    if (i >= j) break;", "    swap(i++, j--);", "  }", "  swap(l, j);", "  sort(l, j - 1);", "  sort(j + 1, u);", "}"];
+    },
+    run(c, rec) {
+      const n = c.n, v = c.v, same = c.inp === "same", x = mk(c.inp, n), r = PP.rng(n), done = new Set(), todo = [];
+      let cm = 0, mv = 0, dp = 0; const e = v === "pick" ? 1 : 0;   // 随机挑那一版多一行代码
+      const fr = (line, note, o = {}) => {
+        const cls = {}; for (const k of done) cls[k] = "ok"; Object.assign(cls, o.cls || {});
+        const views = o.views || [{ k: "bars", name: "x", data: x, ptr: o.ptr || {}, range: o.range, cls }];
+        if (!o.views && v !== "ins") { const w = (o.wait || todo).slice().reverse(); views.push({ k: "text", name: "还没排的段", parts: [o.now ? [`正在排 ${seg(...o.now)}`, "on"] : "", o.now && w.length ? "，等着的：" : "", w.length ? w.map((z) => seg(...z)).join("、") : o.now ? "，没有别的等着" : "没有了"] }); }
+        rec({ line, note, ask: o.ask, vars: o.vars || o.ptr || {}, cm, mv, dp, views });
+      };
+      const sw = (p, q) => { if (p === q) return false; mv++; [x[p], x[q]] = [x[q], x[p]]; return true; };
+      const finish = (line) => {
+        for (let k = 0; k < n; k++) done.add(k);
+        const to = c.inp === "rand" ? "same" : "rand", z = count(v, mk(to, n), PP.rng(n)).c;
+        fr(line, `全部排好，一共和数比较了 ${cm} 次。`, { ask: { q: `还是 ${n} 个数、同一个算法，输入换成「${INP[to]}」，比较的次数会怎样？`, opts: ["更少", "一样", "更多"], a: z < cm ? 0 : z === cm ? 1 : 2, why: `「${INP[c.inp]}」比了 ${cm} 次，「${INP[to]}」要比 ${z} 次。${n} 个数太少，说明不了大势，下一步的表里有 1000 个数的。` } });
+        const head = ["写法", ...Object.values(INP)], row = Object.keys(NAMES).indexOf(v), col = Object.keys(INP).indexOf(c.inp) + 1;
+        fr(line, "四种写法、三种输入，各和数比较几次。标出来的是你刚才走的这一格。", { vars: {}, views: [
+          { k: "table", name: `${n} 个数`, head, rows: Object.keys(NAMES).map((w) => [NAMES[w], ...Object.keys(INP).map((k) => count(w, mk(k, n), PP.rng(n)).c)]), cls: { [`${row},${col}`]: "on" } },
+          { k: "table", name: "1000 个数", head, rows: BIG, cls: { [`${row},${col}`]: "on" } }] });
+      };
+      if (v === "ins") {
+        const left = (i) => { let k = 0; while (k < i && x[i - 1 - k] > x[i]) k++; return k; };
+        let asked = false; done.add(0);
+        fr(1, "只看第一个数，一个数总是排好的。从第二个开始，一个个往左插。");
+        for (let i = 1; i < n; i++) {
+          const t = x[i], k = left(i); let j = i, ask;
+          if (i === 1) ask = { q: `${t} 要往左挪几格？`, opts: ["不用挪", "1 格"], a: k, why: k ? `左边是 ${x[0]}，比它大，要给它让位。` : `左边是 ${x[0]}，不比它大，原地不动。` };
+          else if (!asked && (k >= 2 || i === n - 1)) { asked = true; const op = [...new Set([k, 0, i, 1, 2])].slice(0, 3).sort((a, b) => a - b); ask = { q: `左边 ${i} 个已经排好。${t} 要往左挪几格？`, opts: op.map((z) => (z ? `${z} 格` : "不用挪")), a: op.indexOf(k), why: k ? `左边比 ${t} 大的有 ${k} 个，每个都要让一格。` : `左边没有比 ${t} 大的，只比一次就停。` }; }
+          fr(2, `拿起 x[${i}]，是 ${t}，给它在左边找位置。`, { cls: { [i]: "on" }, ptr: { i, j }, vars: { i, j, t }, ask });
+          while (j > 0) {
+            cm++; if (!(x[j - 1] > t)) break;
+            const big = x[j - 1]; x[j] = big; x[j - 1] = t; j--; mv++;
+            fr([5, 6], `${big} 比 ${t} 大，往右挪一格，给它让位。`, { cls: { [i]: "ok", [j]: "on" }, ptr: { i, j }, vars: { i, j, t } });
+          }
+          done.add(i);
+          fr(8, j === 0 ? `左边没有数了，${t} 放在最前面。` : `左边的 ${x[j - 1]} 不比 ${t} 大，停。${t} 就放在 x[${j}]。`, { cls: { [j]: "on" }, ptr: { i, j }, vars: { i, j, t } });
+        }
+        return finish(9);
+      }
+      let first = true, askB = true, askC = true;
+      const split = (l, u) => { const t = x[l]; if (!same) return x.slice(l + 1, u + 1).filter((z) => z < t).length; return v === "one" ? 0 : Math.ceil((u - l) / 2); };   // 左边会剩几个
+      function go(l, u, d) {
+        if (l >= u) { if (l === u) done.add(l); return; }
+        dp = Math.max(dp, d); const now = [l, u], range = [l, u];
+        if (v === "pick") { const k = l + r.int(u - l + 1), val = x[k], moved = sw(l, k); fr(3, moved ? `随机挑到 x[${k}]，是 ${val}，先把它换到最前面。` : `随机挑到的正好是 x[${l}]，不用换。`, { range, now, cls: { [l]: "on" }, ptr: { l, u } }); }
+        const t = x[l], k = u - l; let ask, p;
+        if (first) {
+          first = false; const a = split(l, u), h = k >> 1, op = []; for (const z of [a, h, 0, k, 1]) if (!op.includes(z) && op.length < 3) op.push(z); op.sort((y, z) => y - z);
+          ask = { q: "这一趟划分完，左右两段各剩几个数？", opts: op.map((z) => `左 ${z} 个，右 ${k - z} 个`), a: op.indexOf(a), why: same ? (v === "one" ? `没有一个数比 ${t} 小，所以全留在右边。这一趟只排好了一个数。` : "两头碰到相等的也停下来换，所以 i 和 j 在中间碰头，切得很匀。") : a === 0 ? `没有比 ${t} 小的，左边是空的。这一趟只排好了一个数。` : `比 ${t} 小的有 ${a} 个，都归左边。` };
+        }
+        fr(3 + e, `拿 x[${l}] 当划分元素，t 是 ${t}。别的 ${k} 个数都要和它比。`, { range, now, cls: { [l]: "on" }, ptr: { l, u }, ask });
+        if (v === "one") {
+          let m = l; const col = (i) => { const o = { [l]: "on" }; for (let q = l + 1; q <= i; q++) o[q] = q <= m ? "k4" : "k2"; return o; };
+          for (let i = l + 1; i <= u; i++) {
+            cm++; const y = x[i], ptr = () => ({ l, u, m, i });
+            if (!(y < t)) { fr(5, `x[${i}] 是 ${y}，${y === t ? `和 ${t} 相等，也算` : `不比 ${t} 小，`}留在右边。m 不动。`, { range, now, cls: col(i), ptr: ptr() }); continue; }
+            if (askB && m + 1 < i) { askB = false; fr(6, `x[${i}] 是 ${y}，比 ${t} 小，该归左边。`, { range, now, cls: { ...col(i - 1), [i]: "k4" }, ptr: ptr(), ask: { q: `m 现在是 ${m}。${y} 会和哪一格交换？`, opts: [`x[${m}]`, `x[${m + 1}]`, `x[${i - 1}]`].filter((z, q, s) => s.indexOf(z) === q), a: 1, why: `m 先加一，指到右段的第一个数 ${x[m + 1]}。换完以后，左段多了一个，右段还是连着的。` } }); }
+            m++; const o = x[m], sww = sw(m, i);
+            fr(6, sww ? `x[${i}] 是 ${y}，比 ${t} 小。m 加一，和 ${o} 交换，${y} 归到左边。` : `x[${i}] 是 ${y}，比 ${t} 小。m 加一正好指着它，不用换。`, { range, now, cls: col(i), ptr: ptr() });
+          }
+          p = m;
+        } else {
+          let i = l + 1, j = u; const col = (a, b) => { const o = { [l]: "on" }; for (let q = l + 1; q < a; q++) o[q] = "k4"; for (let q = b + 1; q <= u; q++) if (!o[q]) o[q] = "k2"; return o; };
+          for (;;) {
+            let i0 = i, j0 = j; while (i <= u && (cm++, x[i] < t)) i++;
+            fr(6 + e, (i > i0 ? `i 往右走，跳过 ${x.slice(i0, i).join("、")}，${i - i0 > 1 ? "都" : "它"}比 ${t} 小。` : "") + (i > u ? "走出了右边界，停。" : `i 停在 x[${i}]，${x[i]} ${x[i] === t ? "和 t 相等，也停" : `不比 ${t} 小`}。`), { range, now, cls: col(i, j), ptr: { l, u, i, j } });
+            while (cm++, x[j] > t) j--;
+            const meet = i >= j, askNow = askC && !meet; if (askNow) askC = false;
+            fr(7 + e, (j < j0 ? `j 往左走，跳过 ${x.slice(j + 1, j0 + 1).reverse().join("、")}，${j0 - j > 1 ? "都" : "它"}比 ${t} 大。` : "") + (j === l ? "j 一直走到了 t 自己，停。" : `j 停在 x[${j}]，${x[j]} ${x[j] === t ? "和 t 相等，也停" : `不比 ${t} 大`}。`) + (meet ? "i 和 j 碰头了，这一趟扫完。" : ""), { range, now, cls: col(i, j), ptr: { l, u, i, j },
+              ask: askNow ? { q: same ? "两个数都和 t 相等。接下来会怎样？" : `i 停在 ${x[i]}，j 停在 ${x[j]}。接下来会怎样？`, opts: ["交换，两头各走一格", "不换，两头各走一格", "这一趟到此为止"], a: 0, why: same ? "照样换。换不换结果都一样，要紧的是停下来：两头走得一样快，才会在中间碰头。" : "两个都站错了边，换一下正好都对。" } : undefined });
+            if (meet) break;
+            const a = x[i], b = x[j]; sw(i, j); i++; j--;
+            fr(9 + e, `${a} 和 ${b} 交换。i 往右一格，j 往左一格。`, { range, now, cls: col(i, j), ptr: { l, u, i, j } });
+          }
+          p = j;
+        }
+        const y = x[p], moved = sw(l, p), a = p - l, b = u - p; done.add(p); if (a === 1) done.add(l); if (b === 1) done.add(u);
+        const rest = []; if (b > 1) rest.push([p + 1, u]); if (a > 1) rest.push([l, p - 1]);
+        fr(v === "one" ? 8 : 11 + e, (moved ? `${t} 和 x[${p}] 的 ${y} 交换，落在 x[${p}]，以后不再动。` : `左边是空的，${t} 就留在 x[${l}]，以后不再动。`) + `左边剩 ${a} 个，右边剩 ${b} 个。` + (a === 1 || b === 1 ? "只剩一个的不用排。" : ""), { wait: [...todo, ...rest], cls: { [p]: "ok" }, ptr: v === "one" ? { m: p } : { j: p } });
+        if (b > 1) todo.push([p + 1, u]); go(l, p - 1, d + 1); if (b > 1) todo.pop(); go(p + 1, u, d + 1);
+      }
+      go(0, n - 1, 1); finish(1);
+    },
+    stats: (c, f) => { const z = f[f.length - 1]; return [["和数比较", z.cm], ["挪动或交换", z.mv], ["套了几层", c.v === "ins" ? "不递归" : z.dp]]; },
+  });
+});
+</script>
+</body>
+</html>

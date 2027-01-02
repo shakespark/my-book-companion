@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附录 C · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="ct">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>第 7 章教你估算，估算得有几个基本的数垫底：一次加法多久，一次除法多久，<code>new</code> 一个小东西实际占多少内存。附录 C 就是两个小程序打印出来的这张清单，量的是 Bentley 1999 年前后那台机器。</p>
+<p>数早就旧了，量法没旧。本站照同样的办法在今天的笔记本上重量一遍，再补上附录没量的一项：数据大到高速缓存装不下时，换个次序读，能慢多少。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 322" role="img" aria-label="同样多的数据，顺着读每次一两纳秒，打乱次序以后，数据越大越慢，470 MB 时每次约 136 纳秒"><text class="t-m" x="8" y="16">每读一次花多少纳秒，越短越快</text><rect class="f2" x="330" y="6" width="14" height="10" rx="2"/><text class="t-m" x="350" y="16">按次序走</text><rect class="f1" x="440" y="6" width="14" height="10" rx="2"/><text class="t-m" x="460" y="16">打乱次序走</text><text class="t-b" x="8" y="51">12 KB</text><rect class="f2" x="84" y="34" width="4" height="10" rx="2"/><text class="t-m" x="94" y="44">1.3</text><rect class="f1" x="84" y="47" width="3" height="12" rx="2"/><text class="t-m" x="93" y="58">1</text><text class="t-b" x="8" y="86">120 KB</text><rect class="f2" x="84" y="69" width="4" height="10" rx="2"/><text class="t-m" x="94" y="79">1.3</text><rect class="f1" x="84" y="82" width="11" height="12" rx="2"/><text class="t-m" x="101" y="93">3.1</text><text class="t-b" x="8" y="121">700 KB</text><rect class="f2" x="84" y="104" width="4" height="10" rx="2"/><text class="t-m" x="94" y="114">1.3</text><rect class="f1" x="84" y="117" width="18" height="12" rx="2"/><text class="t-m" x="108" y="128">5.4</text><text class="t-b" x="8" y="156">3.1 MB</text><rect class="f2" x="84" y="139" width="4" height="10" rx="2"/><text class="t-m" x="94" y="149">1.3</text><rect class="f1" x="84" y="152" width="44" height="12" rx="2"/><text class="t-m" x="134" y="163">13</text><text class="t-b" x="8" y="191">11 MB</text><rect class="f2" x="84" y="174" width="5" height="10" rx="2"/><text class="t-m" x="95" y="184">1.4</text><rect class="f1" x="84" y="187" width="119" height="12" rx="2"/><text class="t-m" x="209" y="198">35</text><text class="t-b" x="8" y="226">45 MB</text><rect class="f2" x="84" y="209" width="6" height="10" rx="2"/><text class="t-m" x="96" y="219">1.8</text><rect class="f1" x="84" y="222" width="364" height="12" rx="2"/><text class="t-m" x="454" y="233">107</text><text class="t-b" x="8" y="261">190 MB</text><rect class="f2" x="84" y="244" width="7" height="10" rx="2"/><text class="t-m" x="97" y="254">2.1</text><rect class="f1" x="84" y="257" width="422" height="12" rx="2"/><text class="t-m" x="512" y="268">124</text><text class="t-b" x="8" y="296">470 MB</text><rect class="f2" x="84" y="279" width="7" height="10" rx="2"/><text class="t-m" x="97" y="289">2.1</text><rect class="f1" x="84" y="292" width="462" height="12" rx="2"/><text class="t-m" x="552" y="303">136</text></svg><figcaption>本站实测：同一块数据，同一段代码，每次跳到下一个 64 字节的格子读一个数，只有先后次序不同。x86 笔记本的 WSL2，gcc 14.2 -O2，两轮，每个大小取 5 次里最快的。这台机器的三级缓存，每个核自己用的有 32 KB 和 1 MB 两级，八个核合用的一级有 16 MB。</figcaption></figure>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="3"><span class="what">先空间后时间，各一个小程序。读的时候停两次：只有 1 个字节的结构，为什么占了 48 个字节？量时间的时候，为什么非得把优化关掉？</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-cache">
+<h3><span class="sec">附录C</span>高速缓存 <span class="en">cache</span></h3>
+<p>你在书桌上查资料，书架在隔壁房间。要一本，就走一趟；聪明的做法是一次抱回相邻的一摞，桌上放不下了，再把最久没碰的送回去。下一本正好在这一摞里，伸手就有；不在，又得走一趟。</p>
+<p>处理器也这么干。内存在「隔壁房间」，缓存是桌子。它从不只取一个数，一取就是连着的一行，常见的是 64 字节，装得下 16 个整数。你要是顺着往下读，它还会猜到你要什么，提前去搬。</p>
+<p>所以「读一个数要多久」没有一个固定的答案，要看三件事：数据一共多大，是不是挨着读，下一个在哪里要不要等这一个读出来才知道。链表三样都容易占坏的那头：结点散在各处，地址又写在上一个结点里。</p>
+<p class="use"><b>在这一章：</b>附录里的数组只有几千个整数，又是挨着读的，量不出这件事。上面那张图补的就是它。第 9、10、13、14 章里好几处「快慢倒过来了」，根子都在这里。</p>
+</div>
+<div class="concept" id="c-align">
+<h3><span class="sec">附录C</span>对齐 <span class="en">alignment</span></h3>
+<p>停车场按大车位划线，小车也得占一个整格。处理器读一个 8 字节的数，喜欢它从 8 的倍数的地址开始，编译器就在字段中间塞几个空字节，让它凑到那个位置；整个结构的长度也要凑成最大那个字段的倍数，这样一排结构放在数组里，每一个都对得上。</p>
+<p>编译器不会替你调换字段的先后，于是同样几个字段，次序不同，大小就不同。本站试过：字符、双精度数、字符，占 24 字节；把两个字符挪到一起，占 16。从大到小排，一般就最省。</p>
+<p class="use"><b>在这一章：</b><code>structcdc</code> 里的东西加起来只有 10 个字节，却占了 24 个。差的那 14 个全是垫进去的。</p>
+</div>
+
+<h2>空间：书里的表，今天的表</h2>
+<p>每格两个数：结构本身多大，用 <code>new</code> 要一个实际占多少。单位都是字节。</p>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>结构</th><th>装什么</th><th>书里</th><th>今天</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td>一个整数</td><td>4 / 48</td><td>4 / 32</td></tr>
+<tr><td><code>structc</code></td><td>一个字符</td><td>1 / 48</td><td>1 / 32</td></tr>
+<tr><td><code>structic</code></td><td>整数、字符</td><td>8 / 48</td><td>8 / 32</td></tr>
+<tr><td><code>structip</code></td><td>整数、指针</td><td>8 / 48</td><td><b>16</b> / 32</td></tr>
+<tr><td><code>structdc</code></td><td>双精度数、字符</td><td>16 / 64</td><td>16 / 32</td></tr>
+<tr><td><code>structcdc</code></td><td>字符、双精度数、字符</td><td>24 / 64</td><td>24 / 32</td></tr>
+<tr><td><code>structc13</code></td><td>13 个字符</td><td>13 / 64</td><td>13 / 32</td></tr>
+<tr><td><code>structc28</code></td><td>28 个字符</td><td>28 / 64</td><td>28 / 48</td></tr>
+<tr><td><code>structc29</code></td><td>29 个字符</td><td>29 / 80</td><td>29 / 48</td></tr>
+</tbody></table></div>
+<p>两处变化。一是指针从 4 字节变成 8 字节，带指针的结构跟着变大，<code>structip</code> 正是最普通的链表结点。二是分配器省多了：本站这套（glibc）给每块多记 8 个字节，再凑成 16 的倍数，最少 32。所以 24 字节以内一律占 32，25 到 40 字节占 48。</p>
+<p>拿来估算，记一句就够：<b>小东西一个个 <code>new</code>，今天按 32 字节起算；带一个指针的链表结点，占的是数据的八倍</b>（4 字节的整数占 32 字节）。</p>
+
+<h2>时间：书里的表，今天的表</h2>
+<p>照书里的办法：两重循环各转几千圈，关掉优化，量完减去空循环。单位是纳秒。「快了多少」是两列相除，凑了整。</p>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>做什么</th><th>书里</th><th>今天</th><th>快了多少</th></tr></thead>
+<tbody>
+<tr><td>整数加<br><code>k = i + j</code></td><td>10</td><td>0.3</td><td>约 30 倍</td></tr>
+<tr><td>整数乘<br><code>k = i * j</code></td><td>10</td><td>0.3</td><td>约 35 倍</td></tr>
+<tr><td>整数除<br><code>k = i / j</code></td><td>87</td><td>0.9</td><td>约 100 倍</td></tr>
+<tr><td>浮点加（含一次整数转浮点）<br><code>fj=j; fk=fi+fj</code></td><td>16</td><td>0.45</td><td>约 35 倍</td></tr>
+<tr><td>浮点除（同上）<br><code>fj=j; fk=fi/fj</code></td><td>68</td><td>0.5</td><td>约 140 倍</td></tr>
+<tr><td>两个数组元素相加<br><code>k = x[i] + x[j]</code></td><td>17</td><td>0.45</td><td>约 40 倍</td></tr>
+<tr><td>调函数求较大的一个<br><code>maxfunc(i, j)</code></td><td>44</td><td>0.9</td><td>约 50 倍</td></tr>
+<tr><td>随机数<br><code>rand()</code></td><td>30</td><td>4</td><td>约 7 倍</td></tr>
+<tr><td>开方<br><code>sqrt(j+fi)</code></td><td>178</td><td>1.7</td><td>约 100 倍</td></tr>
+<tr><td>正弦<br><code>sin(j+fi)</code></td><td>334</td><td>7</td><td>约 50 倍</td></tr>
+<tr><td>要 16 字节再还掉<br><code>free(malloc(16))</code></td><td>约 2470</td><td>4.5</td><td>约 550 倍</td></tr>
+<tr><td>要 2000 字节再还掉<br><code>free(malloc(2000))</code></td><td>约 4950</td><td>13.5</td><td>约 370 倍</td></tr>
+</tbody></table></div>
+<p>普通运算快了三四十倍，除法、开方快了一百倍，要内存快了几百倍。<b>每样快的倍数差得很远，所以当年「谁比谁贵」的名次不能直接搬过来。</b></p>
+<p>想在自己的机器上量，照附录里的循环写就行。记得三件事：带一个空循环对照；每样跑几遍，看数稳不稳；想清楚量的是「一串互不相干的」还是「下一次要等上一次的」，后一种常常慢好几倍。</p>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-field-order" data-kind="估算">
+<h3><span class="sec">附录C</span>一亿条订单，字段换个次序</h3>
+<div class="scene"><p>订单结构有四个字段，次序是：付没付款（1 字节）、金额（8 字节整数）、退没退款（1 字节）、店铺号（4 字节整数）。一亿条放在一个大数组里。只把字段的次序重排一下，别的不动。</p></div>
+<p class="ask">能省下多少字节？</p>
+<div class="guess" data-a="8e8" data-unit="字节" data-tol="2"></div>
+<details class="reveal"><summary>想好了再点开</summary><p>原来的次序：付款 1，垫 7，金额 8，退款 1，垫 3，店铺 4，一共 24 字节。</p><p>从大到小排：金额 8，店铺 4，付款 1，退款 1，合计 14，凑到 8 的倍数，是 16 字节。每条省 8 字节，一亿条省 8 亿字节，约 800 MB。</p><p>换一个条件：订单不是放在数组里，而是一条条 <code>new</code> 出来的，在本站这台机器上就一点不省，24 字节和 16 字节的都占 32。这时该先想的是别一条条要。</p><p class="where">书里对应：附录 C 的空间表</p></details>
+</div>
+<div class="drill" id="d-walk-orders" data-kind="估算">
+<h3><span class="sec">附录C</span>顺着链表加总一千万笔</h3>
+<div class="scene"><p>服务里有一千万笔订单，用链表串着。进进出出好几天以后，相邻的两个结点在内存里早就不挨着了。现在要从头走到尾，把金额加起来。机器空闲，用一个线程。</p></div>
+<p class="ask">大约要几秒？</p>
+<div class="guess" data-a="1.3" data-unit="秒" data-tol="3"></div>
+<details class="reveal"><summary>想好了再点开</summary><p>结点一个占 32 字节，一千万个是 320 MB，远大于缓存。每走一步都要去内存取，还得等取回来才知道下一个在哪，按图里最下面几行，一步算 130 纳秒。</p><p>10,000,000 × 130 纳秒 = 1.3 秒。本站用九百七十万个整数真跑了一遍，每个 129 纳秒，对得上。</p><p>同样的数挨着放在数组里，每个 0.22 纳秒，两毫秒就加完，差了将近六百倍。加法本身只占零头，时间全花在取数上。要是链表结点当初是连着分配、没打乱过的，每个只要 1 纳秒。</p><p class="where">书里对应：附录 C；链表和数组的比较在 13.2</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：要一小块内存再还掉，得花几微秒</h4>
+<dl><dt>书里</dt><dd>要 16 字节再还掉，约 2.5 微秒，顶得上两百多次加法。<span class="sec">附录C</span></dd>
+<dt>当时</dt><dd>第 9 章的 Van Wyk 正因为分配太贵，才自己留着用过的结点。</dd>
+<dt>今天</dt><dd>本站量到 4 到 5 纳秒，十几次加法的工夫。glibc 从 2.26 版起给每个线程留一小份现成的空块，刚还掉的马上能再拿走。自己留结点仍然更快：一次要一千个再全还掉，<code>new</code> 和 <code>delete</code> 每个 9 纳秒，自己留着只要 1 纳秒多。只是先量再说，它多半已经不是热点。<span class="asof">核对于 2027-01。依据：glibc 2.26 发布说明；本站用 gcc 14.2 实测</span></dd>
+<dt>另一边</dt><dd>分配便宜了，散着放的代价没有便宜：一个个要来的结点，以后每次去读都可能白等上百纳秒。</dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：除法和取模比别的整数运算贵一个数量级</h4>
+<dl><dt>书里</dt><dd>加减乘都在 10 纳秒上下，除和模约 87 纳秒。<span class="sec">附录C</span></dd>
+<dt>当时</dt><dd>9.2 节把 <code>%</code> 换成一次比较，就是冲着这个差价去的。</dd>
+<dt>今天</dt><dd>照附录的写法量，除法只有加法的三倍左右。那些除法互不相干，处理器可以叠着做。改成下一次要用上一次的结果，差价又回来了：32 位的除法一次约 2.7 纳秒，加法 0.2，差十多倍。除数写死在代码里时，编译器会换成乘法和移位，便宜一些。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 实测，AMD Zen 4 处理器，并看过汇编</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：数组运算的开销不大</h4>
+<dl><dt>书里</dt><dd>取两个元素再相加，只比两个普通变量相加多花 10 纳秒。<span class="sec">附录C</span></dd>
+<dt>当时</dt><dd>他用的数组有五千来个整数，顺着下标走。数据太大时另是一回事，他在 9.2、13.2 两节都遇到过。</dd>
+<dt>今天</dt><dd>同样的条件，仍然不大。条件一换就差远了：数据有几百 MB、次序打乱、下一个的位置要等这一个读出来，每次约 130 纳秒，够做几百次加法。所以今天估程序要跑多久，先问数据装不装得进缓存，再数做了几次运算。<span class="asof">核对于 2027-01。依据：本站实测，见上面的图</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>作者打的那个赌</h4>
+<p><b>主流看法：</b>老书里的绝对时间不能信，比例大致还能信，因为机器是整体变快的。</p>
+<p><b>作者的看法：</b>他在前言里请读者在自己的机器上重量一遍，还说敢打赌，比例会差不多。附录里他又补了一句，这些数只是那台机器上的粗略估计，不要过度解读。</p>
+<p class="ours"><b>本站的评论：</b>这个赌他赢了一半。做的事差不多、数据也不大时，比例常常留得住：第 1 章的位图比 <code>qsort</code> 快 5 倍左右，第 13 章的箱比 <code>set</code> 快 11 倍，都和书里接近。一边在算、一边在等内存的，比例就拉开了：第 13 章的有序链表，书里比数组慢一倍多，今天慢 12 倍。二十多年里算得快了几十倍，去一趟内存没有快那么多。读到书里的比例，先看两边是不是在比同一样东西。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>附录里的数不用记，翻一遍，知道有哪几类就行。值得抄走的是那个两重循环：花十分钟在自己的机器上跑出一张表，估算从此有了垫底的数。再加上本站补的一条：数据大过缓存，次序比运算要紧。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>估算要有自己机器上的几个数垫底，其中最要紧的一个，是去一趟内存要多久。</p>
+<div class="recall">
+<div class="item"><b>一个字节占了 48 个</b><p>书里的 <code>new</code> 给 1 字节的结构占 48 字节。今天少了，仍然要 32。小东西一个个要，占的地方以分配器的说法为准。</p><span class="sec">附录C</span></div>
+<div class="item"><b>垫进去的空字节</b><p>10 个字节的字段占了 24，因为编译器要对齐。把字段从大到小排，常常就省下三分之一。</p><span class="sec">附录C</span></div>
+<div class="item"><b>空循环要先量</b><p>什么都不做的循环也花时间。量完减掉它，才是那个运算本身。优化一开，循环可能整个被删，量出来是零。</p><span class="sec">附录C</span></div>
+<div class="item"><b>同样的数，换个次序</b><p>470 MB 的数据顺着走，一步 2 纳秒；打乱了走，136 纳秒。代码一个字没改。</p><span class="sec">附录C</span></div>
+</div>
+</main>
+</body>
+</html>

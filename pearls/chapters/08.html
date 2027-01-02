@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="08">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>一排数，有正有负，找出连着的一段，让它的和最大。题目一句话，Bentley 给了四种解法：最慢的算十万个数要 15 天，最快的只要 5 毫秒。</p>
+<p>四种解法都不难懂，值得看的是怎么从一种走到下一种：哪里在重复干活，该记住什么，能不能切开来做。这几个问法换一道题还能用。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 206" role="img" aria-label="八个数时四种算法的工作量：算法 1 加 120 次，算法 2 加 36 次，算法 3 加 31 次，算法 4 加 8 次"><text class="t-b" x="8" y="20">算法 1</text><rect class="f-a" opacity="0.14" x="8" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.26" x="25" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.37" x="42" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.49" x="59" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.60" x="76" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.72" x="93" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.83" x="110" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.95" x="127" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="25" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.26" x="42" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.37" x="59" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.49" x="76" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.60" x="93" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.72" x="110" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.83" x="127" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="42" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.26" x="59" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.37" x="76" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.49" x="93" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.60" x="110" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.72" x="127" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="59" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.26" x="76" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.37" x="93" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.49" x="110" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.60" x="127" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="76" y="102" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.26" x="93" y="102" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.37" x="110" y="102" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.49" x="127" y="102" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="93" y="119" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.26" x="110" y="119" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.37" x="127" y="119" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="110" y="136" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.26" x="127" y="136" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="127" y="153" width="14" height="14" rx="2"/><text class="t-b" x="8" y="194">加 120 次</text><text class="t-b" x="170" y="20">算法 2</text><rect class="f-a" opacity="0.14" x="170" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="187" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="204" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="221" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="238" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="255" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="272" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="289" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="187" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="204" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="221" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="238" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="255" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="272" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="289" y="51" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="204" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="221" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="238" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="255" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="272" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="289" y="68" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="221" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="238" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="255" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="272" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="289" y="85" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="238" y="102" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="255" y="102" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="272" y="102" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="289" y="102" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="255" y="119" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="272" y="119" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="289" y="119" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="272" y="136" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="289" y="136" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="289" y="153" width="14" height="14" rx="2"/><text class="t-b" x="170" y="194">加 36 次</text><text class="t-b" x="332" y="20">算法 3</text><rect class="f1" opacity="0.55" x="332" y="34" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="349" y="34" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="366" y="34" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="383" y="34" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="400" y="34" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="417" y="34" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="434" y="34" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="451" y="34" width="14" height="14" rx="2"/><line class="ln" x1="398.5" x2="398.5" y1="30" y2="52"/><rect class="f1" opacity="0.55" x="332" y="68" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="349" y="68" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="366" y="68" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="383" y="68" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="400" y="68" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="417" y="68" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="434" y="68" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="451" y="68" width="14" height="14" rx="2"/><line class="ln" x1="364.5" x2="364.5" y1="64" y2="86"/><line class="ln" x1="432.5" x2="432.5" y1="64" y2="86"/><rect class="f1" opacity="0.55" x="332" y="102" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="349" y="102" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="366" y="102" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="383" y="102" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="400" y="102" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="417" y="102" width="14" height="14" rx="2"/><rect class="f1" opacity="0.55" x="434" y="102" width="14" height="14" rx="2"/><rect class="f2" opacity="0.55" x="451" y="102" width="14" height="14" rx="2"/><line class="ln" x1="347.5" x2="347.5" y1="98" y2="120"/><line class="ln" x1="381.5" x2="381.5" y1="98" y2="120"/><line class="ln" x1="415.5" x2="415.5" y1="98" y2="120"/><line class="ln" x1="449.5" x2="449.5" y1="98" y2="120"/><text class="t-m" x="332" y="146">竖线是切口</text><text class="t-b" x="332" y="194">加 31 次</text><text class="t-b" x="494" y="20">算法 4</text><rect class="f-a" opacity="0.14" x="494" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="511" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="528" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="545" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="562" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="579" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="596" y="34" width="14" height="14" rx="2"/><rect class="f-a" opacity="0.14" x="613" y="34" width="14" height="14" rx="2"/><line class="ln-a" x1="494" x2="620" y1="62" y2="62"/><path class="ln-a" d="M614,57 L621,62 L614,67"/><text class="t-m" x="494" y="84">从左到右一遍</text><text class="t-b" x="494" y="194">加 8 次</text></svg><figcaption>本站示意图，八个数时四种算法各加几次。前两幅里，一格是一对起点和终点，颜色越深加得越多。算法 3 切三层，每层把八个数各加一次，拼接时再加 7 次。算法 4 只走一行。</figcaption></figure>
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="06.html">第 6 章</a>说提速可以在好几个层面上做，这一章专讲其中换算法的那一层。<a href="09.html">第 9 章</a>反过来，算法不动，只抠代码。分治在<a href="11.html">第 11 章</a>的快速排序里还会见到。</p>
+<div class="heads-up"><p>书里约定：全是负数时，答案是「一个都不取」，和为 0。你手上的需求如果要求至少取一个，这几段代码不能直接拿去用，改法见下面的习题 9。</p></div>
+<div class="crux"><p>十万个数能切出大约五十亿段。凭什么不用一段一段看，就敢说这一段最大？</p></div>
+<ol class="qs">
+<li>读完三重循环先停下：最里面那层，有多少次加法是刚刚做过的？<span class="sec">8.1</span></li>
+<li>切成两半、各自找到最大的一段，为什么还不能交卷？<span class="sec">8.3</span></li>
+<li>从左往右只走一遍，手里最少要记住几个数？<span class="sec">8.4</span></li>
+<li>两台机器快慢差三千多万倍，慢的那台靠什么赢？<span class="sec">8.5</span></li>
+</ol>
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">报出开头和结尾的两个时间。先记住这个差距，后面看它是哪一步省出来的。</span></li>
+<li data-sec="1"><span class="what">讲清题目，给出最笨的办法。作者请你停几分钟自己想个更快的，真的停。</span></li>
+<li data-sec="2"><span class="what">两种办法都省掉一层循环，思路不同。看看你先想到的是哪一种，再读另一种。</span></li>
+<li data-sec="3"><span class="what">切成两半来做。细节多，作者允许你跳。不跳的话，盯住「跨过中间」的那段怎么算。</span></li>
+<li data-sec="4"><span class="what">全章的核心，循环里只有两行。停在第一行：加上这个数变成了负的，为什么可以整段扔掉？</span></li>
+<li data-sec="5"><span class="what">实测的时间表，还有一场故意不公平的比赛。看表时横着比一行，再看最后两行。</span></li>
+<li data-sec="6"><span class="what">先讲这道题的来历，再把用过的手法列成六条。每条想一个你自己代码里的例子。</span></li>
+<li data-sec="7"><span class="what">先做 8、9、12、13，本页有思路。有余力再做 10，它和累加表有关。</span></li>
+<li data-sec="8"><span class="what">两本算法教材，加一张当年的光盘。想系统学算法设计再看。</span></li>
+</ol>
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-growth">
+<h3><span class="sec">8.1</span>增长的快慢 <span class="en">order of growth</span></h3>
+<p>一桌人吃饭。每人自我介绍一次，n 个人 n 次。两两碰杯，次数大约是 n² 的一半。任意三个人都要合一张影，张数大约是 n³ 的六分之一。</p>
+<div class="table-wrap"><table><thead><tr><th>人数</th><th>介绍</th><th>碰杯</th><th>合影</th></tr></thead><tbody><tr><td>10</td><td>10</td><td>45</td><td>120</td></tr><tr><td>100</td><td>100</td><td>4950</td><td>161 700</td></tr><tr><td>1000</td><td>1000</td><td>499 500</td><td>1.66 亿</td></tr></tbody></table></div>
+<p>十个人时差别不大，一千个人时，合影这件事就办不成了。碰杯碰得再快也没用：人数乘 10，次数就乘 100。大 O 说的就是这个：规模变大时，活儿按什么比例涨。它不告诉你要几秒。</p>
+<p class="use"><b>在这一章：</b>四种算法分别按 n³、n²、n log n、n 增长。n log n 只比 n 多乘一个涨得很慢的数，n 是一百万时大约是 20。</p>
+</div>
+<div class="concept" id="c-divide">
+<h3><span class="sec">8.3</span>分治 <span class="en">divide and conquer</span></h3>
+<p>想知道去年最长连晴了几天。把日历撕成上下半年，交给两个人各查一半。一个说 9 天，一个说 11 天。答案是 11 吗？</p>
+<p>不一定。六月底连着七月初可能晴了 14 天，这一段被撕成两截，两个人谁都没看到全貌。所以还要补问一句：上半年末尾连晴几天，下半年开头连晴几天，加起来再比。</p>
+<p>分治都是这三步：切开，各自解决（用同样的办法再切），合起来。切开很容易，麻烦通常在合的那一步，因为切口会切断东西。</p>
+<p class="use"><b>在这一章：</b>算法 3 把数组对半切，最大的那段要么在左，要么在右，要么跨过切口。合的那一步从切口往两边各加一遍。</p>
+</div>
+<div class="concept" id="c-scan">
+<h3><span class="sec">8.4</span>扫描时记住什么 <span class="en">scanning</span></h3>
+<p>还是数连晴，这回你一个人，从一月一日翻到年底，不许回头翻。手里要记几个数？</p>
+<p>只记「目前最长的纪录」不够：今天又是晴天，你不知道这一串已经多长。再记一个「到今天为止连晴了几天」，就够了。晴天它加一，下雨它归零；每天拿它和纪录比一比。</p>
+<p>两个数各有各的用处：一个是答案，另一个本身不是答案，是为了明天能接着算。写扫描算法，难的就是找出后面这个数。</p>
+<p class="use"><b>在这一章：</b>书里把它们叫 <code>maxsofar</code> 和 <code>maxendinghere</code>。循环开头，这两个数对已经看过的部分都是准的，这就是<a href="04.html#c-invariant">第 4 章</a>讲的循环不变式。</p>
+</div>
+<h2>动手：单步演示</h2>
+<p>同样八个数，换着算法走。默认是算法 4，从左到右只走一遍。走之前先自己看一眼柱子：哪一段加起来最大？</p>
+<div class="sim" id="sim-08">
+  <div class="sim-head"><span class="tag">演示</span><h3>八个数，五种走法</h3><p class="desc">答案都一样，看它们各自花了多少力气。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>柱子朝上是正数，朝下是负数，没有特别标出来的是蓝色。算法 4 里，演示把变量起名叫 <code>here</code> 和 <code>best</code>，就是书里的 <code>maxendinghere</code> 和 <code>maxsofar</code>；黄色的柱子是以当前这个数结尾的最好一段，绿色是目前的纪录，两段重叠的地方涂黄。算法 1、2、2b 里，黄色是正在算的那一段。算法 3 里，蓝色和橙色是切开的左右两半，黄色是跨过切口的那段（只剩一个数时，就是那个数），变灰的是这会儿不管的部分。走到最后，答案那一段是绿色。程序只算和，那一段从哪到哪是演示替你记的。</p>
+<p>「加减了几次」只数对数据做的加法和减法，不数比较和下标。「n 是 1000 时要几次」是照同样的数法算出来的。下面的曲线图，横轴是有多少个数，纵轴是加减的次数，冲出图外的就不画了。</p>
+<ol class="qs">
+<li>试试看：默认设置走到底，只加了 8 次。走到 <code>x[5]</code> 那个 -9 时，<code>here</code> 掉到 1，为什么没有清零？</li>
+<li>试试看：同一组数，依次换成算法 1、2、2b、3，记下各加减了几次。算法 2 和算法 3 差得多吗？到 1000 个数呢？</li>
+<li>试试看：换成「全是负数」，五种走法各答多少？<code>here</code> 一路上是多少？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这几问</summary>
+<p>第一问：10 加 -9 还剩 1，是正的。后面的数接上它，比自己从头开始多 1，所以留着。只有变成负的，才是累赘。</p>
+<p>第二问：120、36、44、31 次。八个数时算法 2 和算法 3 几乎打平；1000 个数时是 500,500 次对 10,975 次，差 45 倍多。</p>
+<p>第三问：都答 0。每来一个数，加上去都是负的，<code>here</code> 每次都回到 0。</p>
+</details>
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>换一个算法，可以从 15 天变成 5 毫秒</h4><p>同一台 400 MHz 的机器，同样十万个数。中间几行时间表就是用来说这件事的。他在章首也说，这种戏剧性的提速不如第 2 章那种日常好处常见。</p><span class="sec">章首 8.5</span></div>
+<div class="claim"><h4>立方、平方、线性之间比，常系数不太要紧</h4><p>他让 1980 年的家用电脑用解释型 BASIC 跑线性算法，让 533 MHz 的 Alpha 用 C 跑立方算法。两边的常系数差 3300 万倍，n 到 5800 左右，慢机器就追平了。</p><span class="sec">8.5</span></div>
+<div class="claim"><h4>存下算过的东西，就不用再算</h4><p>算法 2 记住上一段的和，算法 4 记住以上一个数结尾的最好结果，算法 2b 事先做好一张累加表。都是拿一点空间换时间。</p><span class="sec">8.2 8.4 8.6</span></div>
+<div class="claim"><h4>碰到数组，先问多来一个数该怎么办</h4><p>假设前面一截已经解决，再添一个元素，答案怎么变？他说数组上的问题经常能这样解。要点是除了旧答案，还得存一点辅助的数据。</p><span class="sec">8.4 8.6</span></div>
+<div class="claim"><h4>证明了不能更快，才睡得踏实</h4><p>这道题每个数都必须看一眼，所以线性算法已经到头。他和 Shamos 起先以为 n log n 多半最好，没几天就被推翻。别的问题，下界可能很难证。</p><span class="sec">8.6 习题 6</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>先看时间按什么比例涨，再想办法改变这个比例：存下算过的、预先整理数据、切开来做、一个一个往后推。找到更快的以后，再问一句还能不能更快。</p>
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 8</span>让切两半的算法也只花线性时间</h3>
+<p>做出来会发现，分治慢不在「切」，在「合」。这个改法今天还有大用，见「今天怎么看」。书后有提示，没有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先看时间花在哪：每次合并都要从切口往两边重新加一遍，每层都要把 n 个数碰一次。要想变快，合并时就不能再碰原来的数。</p>
+<p>那就让每一半多交几样东西上来。合并时缺什么，就让它交什么：跨切口的那段，要用左半「贴着右边的最大和」，右半「贴着左边的最大和」。</p>
+<p>容易卡在下一步：合出来的这一大段，也得能交出这两样。它贴着左边的最大和，可能只在左半里，也可能是整个左半再接上右半的开头，所以还要知道整段的总和。一共四个数，合并只做几次加法和比较，和长度无关，总时间就成了线性。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 9</span>全是负数时，改成交出最大的那个</h3>
+<p>改动看着只有一行，其实是个陷阱，适合动手试。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>第一反应是把 <code>maxsofar</code> 的初值从 0 换成负无穷，书后答案给的也就是这一处改动，没有分算法说。算法 1、2、2b 这样就行，因为它们每次比的都是真实的一段。</p>
+<p>算法 4 只改这一处还不够。本站用 -3、-1、-4 试过，仍然得 0：<code>maxendinghere</code> 一变负就被抬到 0，这个 0 又交给了 <code>maxsofar</code>。0 代表「空的一段」，新定义不许它出现。</p>
+<p>所以算法 4 还要改 <code>maxendinghere</code> 的意思，它现在指「以这个数结尾、至少有一个数」的最大和。它要么接上前面的，要么只有自己，取两者里大的。算法 3 同理，一个元素时照实返回，跨切口的两边也都至少取一个。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 12</span>很多次「这一段都加上 v」，最后才看结果</h3>
+<p>把累加表倒过来用。算在线人数、会议室占用、限时加价，都碰得到这个模样。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>浪费在哪？中间没有人看，却每次都把整段改一遍。能不能只记下「从哪开始加，到哪为止」？</p>
+<p>想象从左往右走，手里拿着「现在该加多少」。走到 <code>l</code>，它多了 v；走过 <code>u</code>，它少了 v。别处都不变。所以每次操作只在两个地方做记号，全部做完后走一遍，把记号累加起来。</p>
+<p>卡住时多半是边界：减号记在 <code>u</code> 还是 <code>u+1</code>？<code>u</code> 自己也要加，所以记在后一格，数组要多留一格。书后答案是从右往左走的，记号的位置因此不同，道理一样。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 13</span>换成二维：找和最大的长方形</h3>
+<p>这才是最初的那道题。能体会一件事：一维的好算法，可以当零件用。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>长方形有四条边，全部试一遍，光是位置就有大约 n 的四次方种。先定住两条：上边在第几行，下边在第几行。</p>
+<p>上下一定，每一列夹在中间的数就可以先加成一个数。二维塌成了一排数，再用算法 4 走一遍，左右两条边就有了。</p>
+<p>剩下一个浪费要去掉：下边往下移一行，每列的和不必重加，添上新的一行就好，这正是算法 2 的手法。上下边约 n²/2 对，每对走一遍 n，合起来是 n³ 级别。</p>
+</details>
+</div>
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-quiet-night" data-kind="找错">
+<h3><span class="sec">8.6</span>凌晨的流量变成了零</h3>
+<div class="scene"><p>监控程序每秒记一个请求数，做成累加表，查任意一段时间只要减一次。白天每秒约 100 个，凌晨 2 点到 5 点每秒 1 个。头三天的报表和日志都对得上。从第四天起，凌晨那几个小时查出来全是 0，白天照样正常。</p></div>
+<pre class="src">/* table[0] 是 0；cnt[i] 是第 i 秒的请求数 */
+static float table[MAXSEC + 1];
+
+void build(const int cnt[], int n)
+{
+    for (int i = 0; i &lt; n; i++)
+        table[i+1] = table[i] + cnt[i];
+}
+
+/* 第 a 秒到第 b 秒（都算）一共多少 */
+long total(int a, int b)
+{
+    return (long)(table[b+1] - table[a]);
+}</pre>
+<p class="ask">下标都是对的。什么样的数据会让它答错？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>总数大、单个小的时候。<code>float</code> 只有 24 位有效的二进制数字，过了 2 的 24 次方（约 1678 万）就不能逐个数整数了。在那以后加 1，结果舍入回原来的数，等于没加。</p>
+<p>这里每天约 757 万个请求，第三天早上过线。第四天凌晨每秒加 1，表一格也不涨，一减就是 0。白天每秒加 100，加得上去，所以看着正常。本站跑过：第四天 2 点到 3 点应为 3600，查出来是 0。</p>
+<p>计数用 64 位整数就好了。确实要存小数，用 <code>double</code>，或者每天从零另起一张表。累加表的误差来自前面所有的数，不只来自你查的那一段。</p>
+<p class="where">书里对应：8.6 原理里的累加数组，习题 7</p></details>
+</div>
+<div class="drill" id="d-best-stretch" data-kind="找错">
+<h3><span class="sec">8.4</span>最赚钱的一段，从还没发生的那天开始</h3>
+<div class="scene"><p>理财小程序要标出「收益最好的连续几天」。写的人在扫描算法上加了起点和终点。多数用户的图都对，有人却截图来问：为什么起点在终点的后面？金额倒是对的。</p></div>
+<pre class="src">function bestRun(gain) {
+  let best = 0, here = 0, from = 0, to = -1;
+  for (let i = 0; i &lt; gain.length; i++) {
+    here += gain[i];
+    if (here &lt; 0) {
+      here = 0;
+      from = i + 1;
+    }
+    if (here > best) {
+      best = here;
+      to = i;
+    }
+  }
+  return { best, from, to };
+}</pre>
+<p class="ask">什么样的收益会让它标错？给出一组最短的。</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>最好的那段过去以后，又亏到清零过一次，而且再也没破纪录。比如 7、-9：最好的是第 0 天，它却答「从第 2 天到第 0 天」。</p>
+<p>毛病在于 <code>from</code> 身兼两职：它是「手上这一段」的起点，却被当成「纪录那一段」的起点交了出去。<code>best</code> 和 <code>to</code> 只在破纪录时更新，<code>from</code> 一清零就变。</p>
+<p>改法是分开记：<code>start</code> 跟着 <code>here</code> 走，破纪录时再把它抄进 <code>from</code>。扫描算法每多记一样东西，都先问它属于哪一边。测试时光比金额发现不了，要把标出来的那段重新加一遍。</p>
+<p>你要是答「天天都亏」，比如只有一个 -5，也算对：它答「从第 1 天到第 -1 天」。这时没有一段可标，改了 <code>from</code> 也没用，画图前要先看 <code>best</code> 是不是 0。</p>
+<p class="where">书里对应：8.4 扫描算法</p></details>
+</div>
+<div class="drill" id="d-sale-day" data-kind="估算">
+<h3><span class="sec">8.5</span>大促那晚的对账</h3>
+<div class="scene"><p>对账脚本用两重循环，拿每笔订单去和每笔支付比对。平时一天 5000 单，跑 0.1 秒，没人在意。大促那天预计 80 万单，支付笔数也跟着涨。有人说：「多 160 倍，十几秒的事。」</p></div>
+<p class="ask">按这个写法，大促那晚大约要跑多少分钟？</p>
+<div class="guess" data-a="43" data-unit="分钟" data-tol="2"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>两重循环，订单多 160 倍，支付也多 160 倍，要比的对数多 160 × 160 = 25 600 倍。0.1 秒乘上去是 2560 秒，约 43 分钟。</p>
+<p>换个算法对一下：5000 × 5000 是 2500 万对，用 0.1 秒，每对 4 纳秒。80 万的平方是 6400 亿对，乘 4 纳秒，也是 2560 秒。</p>
+<p>这里假设每对的开销不变。数据大到装不进高速缓存，只会更慢。</p>
+<p>机器换成快 4 倍的，还要 11 分钟左右。把两边按订单号排好序再一起走一遍，活儿从 n² 变成 n log n，规模乘 160，时间只乘两百五十倍左右。</p>
+<p class="where">书里对应：8.5 节时间表的最后两行</p></details>
+</div>
+<div class="drill" id="d-range-total" data-kind="选方案">
+<h3><span class="sec">8.6</span>任意一段时间卖了多少</h3>
+<div class="scene"><p>后台要查「从几点几分到几点几分一共卖了多少」。数据是三年里每分钟一个数，约 158 万个 64 位整数，整份放在内存的一个数组里。高峰时每秒查 50 次。每天有两千来笔退货，要改历史上某一分钟的数。两个人维护。</p></div>
+<p class="ask">你选哪个？先估一下最笨的做法要多久。</p>
+<ol class="opts">
+<li>每次查询，从头到尾把那一段加一遍。</li>
+<li>做一张累加表，查一次减一下；有退货就把后面的全改一遍。</li>
+<li>每天存一个小计，中间的整天加小计，两头加明细。</li>
+<li>用树状数组，查和改都只碰几十个数。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>多半选 A。起止时间随便挑，平均要加三分之一，约 53 万个数。本站在一台 x86 笔记本的 WSL2 上量过，约 0.1 毫秒。每秒 50 次，占一个核的百分之一都不到。改一笔就是改一个数，没有第二份数据会对不上。</p>
+<p>条件一换答案就变：</p>
+<ul>
+<li>查询涨到每秒几十万次，历史又很少改：选 B。</li>
+<li>明细在数据库或磁盘上，读一行比加一次贵得多：选 C，每天的小计本来也有人要看。</li>
+<li>查得多、改得也多：才轮到 D。</li>
+</ul>
+<p>线性已经够快时，更好的增长率买不到什么，还要多养一份数据。</p>
+<p class="where">书里对应：8.6 原理，习题 11</p></details>
+</div>
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：合适的算法能极大地减少运行时间</h4>
+<dl><dt>书里</dt><dd>十万个数，四种算法依次是 15 天、1.7 分钟、78 毫秒、5 毫秒。<span class="sec">8.5</span></dd>
+<dt>当时</dt><dd>400 MHz 的 Pentium II，用 C 写，部分数字是外推的。</dd>
+<dt>今天</dt><dd>本站重量了一遍，同样用 <code>float</code>，折算到十万个数：一天多、3 秒多、1 毫秒、0.13 毫秒。四种算法各快了十几倍到七十来倍，名次没变。最慢和最快之间的倍数不但没缩小，还拉大了。新机器也救不了立方算法：它跑一天多的活，当年那台机器换成算法 4 只要 5 毫秒。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 -O2 在一台 x86 笔记本的 WSL2 上实测，立方算法量到 2000 个数、平方算法量到 4 万个数，再外推</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：两个平方算法的运行时间差不多</h4>
+<dl><dt>书里</dt><dd>算法 2b 的时间和算法 2 一般相差不到一成，所以没有列进表里。<span class="sec">8.5</span></dd>
+<dt>当时</dt><dd>这是他在自己那台机器上量到的。</dd>
+<dt>今天</dt><dd>同一台新机器上，用 -O2 编译，2b 只要算法 2 的三分之二多一点的时间。再用 -O3，并允许编译器放宽浮点数比大小的规则，2b 只要算法 2 的十八分之一左右，算法 2 却几乎没动。原因在写法：算法 2 每次加法都要等上一次的结果；2b 每次只是查表相减，互不相干，可以一批一起算。大 O 一样，今天也可能差出一个数量级。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 实测，n 从 1 万到 4 万，开关是 -O3 -march=native 加 -fno-signed-zeros -ffinite-math-only</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：不会有比 O(n) 更快的算法了</h4>
+<dl><dt>书里</dt><dd>每个数都得看一眼，少看一个就可能答错。<span class="sec">8.6 习题 6</span></dd>
+<dt>当时</dt><dd>这一章的程序都是一步接一步地跑，总的活和等的时间没有分开说。</dd>
+<dt>今天</dt><dd>总的活仍然省不掉，等的时间可以省。算法 4 每一步都靠上一步，没法直接分给几个核。习题 8 那种改法却可以：每个核扫一段，各交四个数，最后拼起来。本站拿一亿个数试过，四个线程比一个线程快 3.7 倍，答案一样。所以今天问「还能不能更快」，要说清是问总的活，还是问等多久。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 -O2 在同一台机器上实测，各跑 7 次取最小</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：二维的那道题还没有解决</h4>
+<dl><dt>书里</dt><dd>提出二十年了，已知的算法都太慢。书后答案给了立方算法，和 1998 年一个稍快一点的。<span class="sec">8.6 习题 13</span></dd>
+<dt>当时</dt><dd>能证明的下界只有 n²，和 n³ 之间隔着一大截。</dd>
+<dt>今天</dt><dd>有了更快的，但只比 n³ 快一点点，指数还是 3。2016 年有一篇论文说明了为什么难：谁要是把指数真的降到 3 以下，「所有点对之间的最短路」这个研究了几十年的问题也会跟着降下来，而那个问题至今没有人做到。这不是证明降不了，是把两个难题绑在了一起。到底最快能多快，仍然没有定论。<span class="asof">核对于 2027-01。依据：Backurs、Dikkala、Tzamos 的 Tight Hardness Results for Maximum Weight Rectangles；Vassilevska Williams 与 Xu 的 Truly Subcubic Min-Plus Product for Less Structured Matrices</span></dd></dl>
+</div>
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>一分钟想出来的算法，该不该背下来</h4>
+<p><b>主流看法：</b>它早就成了练习题。刷题网站 LeetCode 的第 53 题就是它，讲解里的标准答案是扫描算法，题后还请你再试一次分治。</p>
+<p><b>作者的看法：</b>他讲这道题，是借它展示几种设计手法。他也没有把想出来说成容易的事：Shamos 花一个通宵得到算法 3，两人都觉得大概到头了；几天后统计学家 Kadane 听了介绍，一分钟内勾出了算法 4。</p>
+<p class="ours"><b>本站的评论：</b>背下那几行，换一道题就没用。值得记的是它回答的那个问题：再来一个数，我手里要有什么才能接着算？也不必因为自己没想到而泄气，行家当时也没想到。算法 3 也没有白学：要把活分给几个核，或者数据分在几台机器上，能拼起来的正是它那一路，只会从左扫到右的反而要改写。</p>
+</div>
+<div class="views">
+<h4>大 O 说到哪里为止</h4>
+<p><b>主流看法：</b>选算法先比增长率，常系数放到后面再说。</p>
+<p><b>作者的看法：</b>他用大 O 推导了三节，却先说了它的短处：你还是不知道要跑多久。「常系数不太要紧」，他说的是立方、平方和线性互相比；比多项式涨得还快的，常系数更不要紧。</p>
+<p class="ours"><b>本站的评论：</b>「立方、平方、线性之间」这个限定最容易丢。增长率只差一点，或者数据很少时，常系数说了算。本站量过：只有 8 个数时，平方的算法 2 比 n log n 的算法 3 快将近一倍；16 个数时两者接近；32 个数起，算法 3 才明显领先。所以先拿大 O 淘汰掉没希望的，剩下的几个拿真数据去量。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>全书最该动手的章之一，思路几乎没有过时，旧的是 8.5 节在当年机器上量出来的数。时间紧就读 8.1、8.2、8.4，在纸上把扫描算法走一遍，再看 8.5 节那场不公平的比赛。8.3 节第一遍可以跳，等哪天要把活分给几个核，再回来读。</p>
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>别重算已经算过的；想清楚再来一个数时手里要有什么，十五天的活就能变成几毫秒。</p>
+<div class="recall">
+<div class="item"><b>十五天对五毫秒</b><p>同一台机器，十万个数，找和最大的一段。三重循环要 15 天，从左到右走一遍只要 5 毫秒。</p><span class="sec">8.5</span></div>
+<div class="item"><b>只记两个数</b><p>一个是到目前为止的纪录，一个是以当前这个数结尾的最大和。后一个变成负的就清零，因为带着它只会拖累后面。</p><span class="sec">8.4</span></div>
+<div class="item"><b>切口上的那一段</b><p>切成两半各自找，还不够：最大的那段可能跨过切口。从切口往左、往右各加一遍，再三个里取最大。</p><span class="sec">8.3</span></div>
+<div class="item"><b>家用电脑赢了 Alpha</b><p>1980 年的机器跑解释型 BASIC，常系数差 3300 万倍。可它跑的是线性算法，n 到 5800 就追平，之后越拉越远。</p><span class="sec">8.5</span></div>
+<div class="item"><b>累加表：减一次就够</b><p>先存好从头到每个位置的和，任意一段的和就是两个数相减。3 月到 10 月的销售额，拿到 10 月为止的减去到 2 月为止的。</p><span class="sec">8.2 8.6</span></div>
+<div class="item"><b>一个通宵和一分钟</b><p>Shamos 熬夜想出分治，他和作者都以为多半到头了。研讨会上，统计学家 Kadane 不到一分钟就勾出了线性算法。</p><span class="sec">8.6</span></div>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const SETS = { mix: [4, -6, 5, -2, 7, -9, 3, 4], pit: [6, 3, -12, 2, -1, 8, -3, 4], neg: [-3, -8, -1, -6, -4, -2, -7, -5], pos: [2, 5, 1, 4, 3, 6, 2, 1] };
+  // n 个数时，各算法对数据做几次加减
+  const split = (n) => (n <= 1 ? 0 : n + 1 + split(Math.ceil(n / 2)) + split(Math.floor(n / 2)));
+  const COST = { a1: (n) => (n * (n + 1) * (n + 2)) / 6, a2: (n) => (n * (n + 1)) / 2, a2b: (n) => n + (n * (n + 1)) / 2, a3: split, a4: (n) => n };
+  const CODE = {
+    a1: ["let best = 0;", "for (let i = 0; i < n; i++)", "  for (let j = i; j < n; j++) {", "    let s = 0;", "    for (let k = i; k <= j; k++) s += x[k];", "    best = Math.max(best, s);", "  }", "return best;"],
+    a2: ["let best = 0;", "for (let i = 0; i < n; i++) {", "  let s = 0;", "  for (let j = i; j < n; j++) {", "    s += x[j];   // 接着上一段加", "    best = Math.max(best, s);", "  }", "}", "return best;"],
+    a2b: ["const cum = [0];   // cum[k]：前 k 个数的和", "for (let k = 0; k < n; k++)", "  cum.push(cum[k] + x[k]);", "let best = 0;", "for (let i = 0; i < n; i++)", "  for (let j = i; j < n; j++)", "    best = Math.max(best, cum[j + 1] - cum[i]);", "return best;"],
+    a3: ["function solve(l, u) {", "  if (l === u) return Math.max(0, x[l]);", "  const m = Math.floor((l + u) / 2);", "  const a = solve(l, m);", "  const b = solve(m + 1, u);", "  // reach(p, q)：从 p 加到 q，途中最大的和", "  const c = reach(m, l) + reach(m + 1, u);", "  return Math.max(a, b, c);", "}"],
+    a4: ["let here = 0, best = 0;", "for (let i = 0; i < n; i++) {", "  here = Math.max(0, here + x[i]);", "  best = Math.max(best, here);", "}", "return best;"],
+  };
+  const seg = (a, b) => (a > b ? "空的一段" : a === b ? `x[${a}]` : `x[${a}..${b}]`);
+  PP.stepper("#sim-08", {
+    controls: [
+      { key: "alg", label: "算法", type: "select", options: [["a1", "算法 1：每段从头加"], ["a2", "算法 2：接着上一段加"], ["a2b", "算法 2b：先做累加表"], ["a3", "算法 3：切成两半"], ["a4", "算法 4：扫一遍"]], value: "a4" },
+      { key: "set", label: "哪组数", type: "select", options: [["mix", "有正有负"], ["pit", "中间有个大坑"], ["neg", "全是负数"], ["pos", "全是正数"]], value: "mix" },
+    ],
+    code: (c) => CODE[c.alg],
+    run(c, rec) {
+      const x = SETS[c.set], n = x.length;
+      let adds = 0, best = 0, bs = 0, be = -1;
+      const paint = (a, b, cls, o = {}) => { for (let k = a; k <= b; k++) o[k] = cls; return o; };
+      const record = () => ["text", "目前最大", [[`${best}`, "ok"], `，${seg(bs, be)}`]];
+      const T = ([, name, parts]) => ({ k: "text", name, parts });
+      const frame = (line, note, cls, o = {}) => rec({ line, note, ask: o.ask, adds, best, vars: o.vars, views: [{ k: "bars", name: "x", data: x, ptr: o.ptr, range: o.range, cls }, ...(o.views || []), T(record())] });
+      const finish = (line) => frame(line, best > 0 ? `结束。最大和是 ${best}，就是 ${seg(bs, be)}，一共加减了 ${adds} 次。` : `结束。没有一段的和比 0 大，一个都不取，答案是 0。一共加减了 ${adds} 次。`, paint(bs, be, "ok"));
+
+      if (c.alg === "a4") {
+        let here = 0, s = 0, hit = false, kept = false, drop = false;
+        const look = (i) => ({ ...paint(bs, be, "ok"), ...paint(s, i, "on") });
+        const hv = (i) => T(["", `以 x[${i}] 结尾`, [[`${here}`, "on"], `，${seg(s, i)}`]]);
+        const all = x.reduce((p, q) => p + q, 0);
+        let top = 0; for (let i = 0; i < n; i++) for (let j = i, t = 0; j < n; j++) { t += x[j]; top = Math.max(top, t); }
+        const gs = [...new Set([0, all, Math.max(...x), top])].sort((p, q) => p - q);
+        frame(1, "还没看任何数。here 和 best 都从 0 开始，代表一个都不取。", {}, { vars: { here, best },
+          ask: c.set === "mix" ? undefined : { q: "先看一眼柱子：最大的一段，和是多少？", opts: gs.map(String), a: gs.indexOf(top), why: top === 0 ? "每一段加起来都是负的，不如一个都不取，和是 0。" : top === all ? "没有负数，多取一个总不吃亏，所以全要。" : "记住你的猜法，走下去看它怎么找到这一段。" } });
+        for (let i = 0; i < n; i++) {
+          const was = here, sum = here + x[i], old = best;
+          if (sum < 0 && !hit) {
+            hit = true; const op = [...new Set([0, sum, x[i]])];
+            frame(3, `轮到 x[${i}]，是 ${x[i]}。here 现在是 ${was}，加上它得 ${sum}。`, look(i - 1), { ptr: { i }, vars: { i, here, best },
+              ask: { q: "here 接下来是多少？", opts: op.map(String), a: 0, why: "带着一个负的和往后走，只会拖累后面的数，不如从头来。" } });
+          } else if (sum > 0 && x[i] < 0 && !kept) {
+            kept = true; const op = [...new Set([sum, x[i], 0])];
+            frame(3, `轮到 x[${i}]，是 ${x[i]}，一个负数。here 现在是 ${was}。`, look(i - 1), { ptr: { i }, vars: { i, here, best },
+              ask: { q: "碰到负数，here 变成多少？", opts: op.map(String), a: 0, why: "减了一点，但还是正的。对后面的数来说，接上它仍然比从头开始划算。" } });
+          }
+          adds++; here = Math.max(0, sum); if (sum < 0) s = i + 1;
+          const q3 = kept && !drop && here < was && here > 0 && was === best && x[i] < 0 && i > 3;
+          if (q3) drop = true;
+          frame(3, sum < 0 ? `${was} 加 ${x[i]} 是 ${sum}，负的，扔掉。here 清成 0，下一段从 x[${i + 1}] 起。`.replace(`，下一段从 x[${n}] 起`, "") : `${was} 加 ${x[i]} 是 ${sum}。以 x[${i}] 结尾的最好一段是 ${seg(s, i)}，和是 ${here}。`, look(i), { ptr: { i }, vars: { i, here, best }, views: [hv(i)],
+            ask: q3 ? { q: `here 掉到了 ${here}。best 现在是 ${best}，它会变吗？`, opts: [`不变，还是 ${best}`, `跟着变成 ${here}`, "清成 0"], a: 0, why: "best 是纪录。这一段变差了，不影响前面已经出现过的最好成绩。" } : undefined });
+          if (here > best) { best = here; bs = s; be = i; }
+          frame(4, best > old ? `here 是 ${here}，比原来的纪录 ${old} 大。best 改成 ${best}。` : `here 是 ${here}，没有超过纪录 ${best}。best 不动。`, look(i), { ptr: { i }, vars: { i, here, best }, views: [hv(i)] });
+        }
+        finish(6); return;
+      }
+
+      if (c.alg === "a3") {
+        frame(1, `要解决的是 x[0..${n - 1}]，一共 ${n} 个数。`, {}, { vars: { l: 0, u: n - 1 } });
+        const see = (v, a, b) => { if (v > best) { best = v; bs = a; be = b; } };
+        const solve = (l, u) => {
+          if (l === u) {
+            const v = Math.max(0, x[l]); see(v, l, l);
+            frame(2, x[l] > 0 ? `只剩 x[${l}] 一个数，是 ${x[l]}，最大和就是它。` : `只剩 x[${l}] 一个数，是 ${x[l]}，负的，不如不取，最大和算 0。`, { [l]: "on" }, { ptr: { l, u }, range: [l, u], vars: { l, u } });
+            return v;
+          }
+          const m = Math.floor((l + u) / 2), halves = () => ({ ...paint(l, m, "k1"), ...paint(m + 1, u, "k2") });
+          frame(3, `把 ${seg(l, u)} 从中间切开：左半 ${seg(l, m)}，右半 ${seg(m + 1, u)}。两半各自解决，先左后右。`, halves(), { ptr: { l, m, u }, range: [l, u], vars: { l, m, u } });
+          const a = solve(l, m), b = solve(m + 1, u);
+          if (l === 0 && u === n - 1) frame([4, 5], `两半都解决了：左半最大 ${a}，右半最大 ${b}。`, halves(), { ptr: { l, m, u }, range: [l, u], vars: { a, b },
+            ask: { q: "整个数组的答案是什么？", opts: ["两个里大的那个", "两个加起来", "还不能定"], a: 2, why: "最大的那段也可能跨过切口，左右两边都只看到半截。要再算一次跨过去的。" } });
+          const reach = (p, q) => { let t = 0, hi = 0, at = -1; for (let k = p, d = p <= q ? 1 : -1; d > 0 ? k <= q : k >= q; k += d) { t += x[k]; adds++; if (t > hi) { hi = t; at = k; } } return [hi, at]; };
+          const [lv, la] = reach(m, l), [rv, ra] = reach(m + 1, u); adds++;
+          const cv = lv + rv, ca = la < 0 ? m + 1 : la, cb = ra < 0 ? m : ra, v = Math.max(a, b, cv); see(cv, ca, cb);
+          frame([7, 8], `${seg(l, u)} 的两半都有结果了。从切口往左最多加到 ${lv}，往右最多加到 ${rv}，跨过切口的合起来是 ${cv}。左半 ${a}、右半 ${b}、跨切口 ${cv}，取最大的：${v}。`, { ...halves(), ...paint(ca, cb, "on") }, { ptr: { l, m, u }, range: [l, u], vars: { a, b, c: cv } });
+          return v;
+        };
+        solve(0, n - 1); finish(8); return;
+      }
+
+      // 算法 1、2、2b：每一对起点和终点走一步
+      const cum = [0], twoB = c.alg === "a2b", one = c.alg === "a1";
+      const cv = (cls) => (twoB ? [{ k: "arr", name: "cum", data: cum, cls: cls || {} }] : []);
+      if (twoB) {
+        frame(1, "先做一张表。cum[0] 是 0，代表一个数都没加。", {}, { views: cv() });
+        for (let k = 0; k < n; k++) { cum.push(cum[k] + x[k]); adds++; frame(3, `cum[${k + 1}] = ${cum[k]} 加 ${x[k]} = ${cum[k + 1]}，是前 ${k + 1} 个数的和。`, { [k]: "on" }, { ptr: { k }, vars: { k }, views: cv({ [k + 1]: "on" }) }); }
+        frame(4, "表做好了。下面每一段的和，都从表里取两个数相减。", {}, { views: cv(),
+          ask: { q: "x[2..4] 的和，该拿哪两个相减？", opts: ["cum[5] - cum[2]", "cum[4] - cum[2]", "cum[5] - cum[1]"], a: 0, why: "前 5 个数的和，去掉前 2 个数的和，剩下的正好是 x[2]、x[3]、x[4]。" } });
+      } else frame(1, "best 从 0 开始。接下来把每一对起点 i 和终点 j 都试一遍。", {});
+      for (let i = 0; i < n; i++) {
+        let s = 0;
+        for (let j = i; j < n; j++) {
+          s += x[j]; adds += one ? j - i + 1 : 1;
+          const old = best; if (s > best) { best = s; bs = i; be = j; }
+          const how = one ? `从 x[${i}] 起重新加，加了 ${j - i + 1} 次，得 ${s}` : twoB ? `cum[${j + 1}] - cum[${i}] = ${cum[j + 1]} - ${cum[i]}`.replace(/- (-\d+)$/, "- ($1)") + `，得 ${s}` : j === i ? `换了起点，s 清成 0，加上 x[${j}]，得 ${s}` : `上一段的和加上 x[${j}]，得 ${s}`;
+          const ask = twoB ? undefined : i === 0 && j === 2 ? { q: "接下来要算 x[0..3] 的和。这段代码要做几次加法？", opts: ["1 次", "3 次", "4 次"], a: one ? 2 : 0, why: one ? "它把刚算好的 x[0..2] 忘了，又从 x[0] 加起。浪费就在这里。" : "x[0..2] 的和还在 s 里，添上 x[3] 就行。" }
+            : i === 0 && j === n - 1 ? { q: "起点 0 试完了，起点换成 1。s 该怎么办？", opts: ["清成 0，从 x[1] 加起", "不动，接着加"], a: 0, why: one ? "这一版每换一段都清零，换起点当然也一样。" : "s 里装的是从 x[0] 开始的和，换了起点就用不上了。" } : undefined;
+          frame(one ? [5, 6] : twoB ? 7 : [5, 6], `${seg(i, j)}：${how}。${best > old ? `比 ${old} 大，best 改成 ${best}。` : `没超过 ${best}。`}`, paint(i, j, "on"), { ptr: { i, j }, vars: twoB ? { i, j } : { i, j, s }, views: cv({ [j + 1]: "on", [i]: "on" }), ask });
+        }
+      }
+      finish(CODE[c.alg].length);
+    },
+    stats: (c, f) => [["加减了几次", f[f.length - 1].adds], ["目前最大和", f[f.length - 1].best], ["n 是 1000 时要几次", COST[c.alg](1000).toLocaleString("en")]],
+    after(c, el) {
+      const CAP = 600, line = (k) => Array.from({ length: 33 }, (_, n) => { const v = COST[k](n); return v <= CAP ? v : NaN; });
+      PP.chart(el, { title: "四种算法加减的次数随 n 怎么涨", xlabel: "有多少个数（n）", ylabel: "加减次数", ymax: CAP,
+        series: [{ name: "算法 1", data: line("a1"), c: 2 }, { name: "算法 2", data: line("a2"), c: 4 }, { name: "算法 3", data: line("a3"), c: 3 }, { name: "算法 4", data: line("a4"), c: 1 }] });
+    },
+  });
+});
+</script>
+</body>
+</html>

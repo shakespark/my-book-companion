@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附录 D · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="rl">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>Bentley 1982 年写过一本专讲代码调优的小书，书绝版了，他把里面的 27 条法则收进这个附录，多数后面注明本书哪一节用过。</p>
+<p>它是清单，不用从头读到尾。本站替你做了一件事：凡是编译器有可能代劳的，都写一小段代码，看它今天会不会自己做。会做的，你就按好读的写；不会做的，才值得记住。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 96" role="img" aria-label="二十七条法则今天归谁：编译器做 6 条，看情况 11 条，还得你来 10 条"><rect class="f3" x="20" y="14" width="129" height="30" rx="4"/><text class="t-b" x="24" y="66">编译器做</text><text class="t-m" x="24" y="84">6 条</text><rect class="f2" x="153" y="14" width="240" height="30" rx="4"/><text class="t-b" x="157" y="66">看情况</text><text class="t-m" x="157" y="84">11 条</text><rect class="f1" x="398" y="14" width="218" height="30" rx="4"/><text class="t-b" x="402" y="66">还得你来</text><text class="t-m" x="402" y="84">10 条</text></svg><figcaption>二十七条今天归谁。依据是 gcc 14.2 编出来的 x86 汇编，多数看的是 -O2。别的语言、别的编译器会有出入。</figcaption></figure>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="4"><span class="what">六组法则，当字典查。先有热点，再来翻它。读的时候给每条想一个反例：什么时候照着做会更慢，或者更容易写错？</span></li>
+</ol>
+<div class="heads-up"><p>先读第 9 章再用这张表。没有量过就照着改，多半是把代码改难看，时间一点没省。什么时候该动手，9.1 和 9.4 两节讲得最清楚。</p></div>
+
+<h2>二十七条，今天谁来做</h2>
+<ul class="verdicts"><li><span class="v ok">编译器做</span>按好读的写，编译器会换成快的。</li><li><span class="v mid">看情况</span>有的写法它做得了，有的它不敢或不会。</li><li><span class="v dis">还得你来</span>要改数据、要知道哪种情形常见，只有你能做。</li></ul>
+<p>法则的名字照译本。「书里」后面是附录点到的章节，挑了一两处。</p>
+<h3>D.1　拿空间换时间</h3>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>法则</th><th>说的是</th><th>今天谁来做</th></tr></thead>
+<tbody>
+<tr><td>修改数据结构</td><td>多存一点东西，或换一种存法，让常做的那件事变便宜。<br><span class='asof'>书里：9.2</span></td><td><span class="v dis">还得你来</span><br>编译器不敢动你的数据。把 64 字节的记录里要加总的那个字段单独放成一个数组，本站量到快 16 倍，换成 -O3 -march=native 快 30 倍。</td></tr>
+<tr><td>存储预先计算好的结果</td><td>算一次，记下来，以后查。<br><span class='asof'>书里：8.2</span></td><td><span class="v dis">还得你来</span><br>表小就划算，表大到出了缓存就难说，见「今天怎么看」。</td></tr>
+<tr><td>高速缓存</td><td>最常用的放在最顺手的地方。<br><span class='asof'>书里：9.1、第 13 章</span></td><td><span class="v dis">还得你来</span><br>自己留着用过的结点，仍比 <code>new</code>、<code>delete</code> 快七八倍，只是两边都只有几纳秒了。数据访问不集中时，多一层缓存反而更慢，附录自己提醒过。</td></tr>
+<tr><td>懒惰求值</td><td>用到了才算。<br><span class='asof'>书里没有举例</span></td><td><span class="v dis">还得你来</span><br>今天许多语言把它做进了语法，比如 Python 的生成器。</td></tr>
+</tbody></table></div>
+<h3>D.2　拿时间换空间</h3>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>法则</th><th>说的是</th><th>今天谁来做</th></tr></thead>
+<tbody>
+<tr><td>堆积</td><td>把数据存得更密，取的时候多费一步。<br><span class='asof'>书里：10.2、13.8</span></td><td><span class="v dis">还得你来</span><br>附录里还有半句更要紧：密的往往反而更快。今天多半就是为了这半句，见第 10 章。</td></tr>
+<tr><td>解释程序</td><td>把反复出现的操作写成一小段数据，由一个小程序照着做。<br><span class='asof'>书里：3.2、10.4</span></td><td><span class="v dis">还得你来</span><br>为省代码空间的少了，为「不改程序就能改行为」的多了，见第 3 章。</td></tr>
+</tbody></table></div>
+<h3>D.3　循环</h3>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>法则</th><th>说的是</th><th>今天谁来做</th></tr></thead>
+<tbody>
+<tr><td>将代码移出循环</td><td>每一圈都一样的，只算一次。<br><span class='asof'>书里：11.1</span></td><td><span class="v mid">看情况</span><br>循环里的 <code>sqrt(a)</code>，它会挪出去。写在循环条件里的 <code>strlen(s)</code>，只要循环里改了 <code>s</code>，它就不敢挪，见「练一练」。</td></tr>
+<tr><td>合并测试条件</td><td>内层循环里只留一个判断。<br><span class='asof'>书里：9.2</span></td><td><span class="v dis">还得你来</span><br>「到头了没有」和「是不是它」，在 -O2 下两次比较都还在。哨兵要改数据，只能你来。</td></tr>
+<tr><td>循环展开</td><td>一圈干几圈的活，少管几次下标。<br><span class='asof'>书里：9.2、9.3</span></td><td><span class="v mid">看情况</span><br>第 9 章量过：-O2 时手工展开还有用，-O3 时可能帮倒忙。</td></tr>
+<tr><td>删除赋值</td><td>不搬数，换着名字用。<br><span class='asof'>书里没有举例</span></td><td><span class="v mid">看情况</span><br>三个变量轮流倒手的循环，-O2 下还剩两次搬动。这种改法很伤可读性，先量它是不是热点。</td></tr>
+<tr><td>消除无条件分支</td><td>判断放到循环底下，省一次跳回去。<br><span class='asof'>书里没有举例</span></td><td><span class="v ok">编译器做</span><br>本站看的那些小循环，gcc 都已经转成判断在底下的样子。附录那时就说，这通常是编译器的活。</td></tr>
+<tr><td>循环合并</td><td>两个挨着的循环走同一批数据，并成一个。<br><span class='asof'>书里没有举例</span></td><td><span class="v mid">看情况</span><br>gcc 没有替我合。自己合，也未必赚：-O3 下三千万个数快一成，三千个数反而慢一成多。</td></tr>
+</tbody></table></div>
+<h3>D.4　逻辑</h3>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>法则</th><th>说的是</th><th>今天谁来做</th></tr></thead>
+<tbody>
+<tr><td>利用等价的代数表达式（逻辑）</td><td>换一个更便宜、结果一样的条件。<br><span class='asof'>书里没有举例</span></td><td><span class="v mid">看情况</span><br>「不是（a 或 b）」这类，它会化简。「距离小于 r」换成「距离的平方小于 r 的平方」，它不换，要你来。</td></tr>
+<tr><td>短路单调函数</td><td>只会越加越大的数，过了线就不用再加。<br><span class='asof'>书里：第 10 章、第 13 章、第 15 章</span></td><td><span class="v mid">看情况</span><br>停得早才赚，见「今天怎么看」。</td></tr>
+<tr><td>对测试条件重新排序</td><td>便宜的、常常能定下结果的判断放前面。<br><span class='asof'>书里：答案 9.6</span></td><td><span class="v dis">还得你来</span><br>它不知道哪个判断要去查数据库，哪个常常成立。见「练一练」。</td></tr>
+<tr><td>预先计算逻辑函数</td><td>小范围内的判断，做成一张表。<br><span class='asof'>书里：答案 9.6</span></td><td><span class="v ok">编译器做</span><br>「是不是元音」写成 <code>switch</code>，gcc 编成了查一个 32 位数里的某一位；六种情形各给一个价钱，编成了一张表。</td></tr>
+<tr><td>消除布尔变量</td><td>先记下真假再判断，不如直接分两路写。<br><span class='asof'>书里没有举例</span></td><td><span class="v ok">编译器做</span><br>先赋值再判断的写法，编出来只剩一次比较。按好读的写。</td></tr>
+</tbody></table></div>
+<h3>D.5　函数和过程</h3>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>法则</th><th>说的是</th><th>今天谁来做</th></tr></thead>
+<tbody>
+<tr><td>打破函数层次</td><td>把小函数的内容直接写进调用的地方。<br><span class='asof'>书里：9.2、11.1</span></td><td><span class="v ok">编译器做</span><br>看得见函数的内容，它就自己内联。函数在另一个文件里，要打开链接时优化。</td></tr>
+<tr><td>高效处理常见情况</td><td>什么情形都要对，常见的那种要快。<br><span class='asof'>书里：6.1、9.1</span></td><td><span class="v dis">还得你来</span><br>哪种常见，只有你和监控知道。</td></tr>
+<tr><td>协同程序</td><td>两个程序一边产、一边用，几趟并成一趟。<br><span class='asof'>书里：2.8</span></td><td><span class="v dis">还得你来</span><br>今天用管道、生成器、通道写起来都很短。</td></tr>
+<tr><td>递归函数转换</td><td>改成循环，或者到小规模就换个办法。<br><span class='asof'>书里：第 13 章、11.3</span></td><td><span class="v mid">看情况</span><br>最后一步才调自己的，gcc 改成了循环；「n 加上前面的和」这种，它也改成了循环。一次调自己两回的树，递归还在。小规模换办法要你来写。</td></tr>
+<tr><td>并行性</td><td>让硬件同时干几样。<br><span class='asof'>书里没有举例</span></td><td><span class="v mid">看情况</span><br>一条指令算一批数，它会试；分给几个核，要你来。第 6 章量过。</td></tr>
+</tbody></table></div>
+<h3>D.6　表达式</h3>
+<div class="table-wrap"><table class="terms">
+<thead><tr><th>法则</th><th>说的是</th><th>今天谁来做</th></tr></thead>
+<tbody>
+<tr><td>编译时初始化</td><td>能在运行前算好的就先算好。<br><span class='asof'>书里没有举例</span></td><td><span class="v ok">编译器做</span><br>从 0 到 999 的平方和，编出来就是一个写死的数，循环没了。从文件里读的当然不行。</td></tr>
+<tr><td>利用等价的代数表达式</td><td>换一个更便宜的算法。<br><span class='asof'>书里：6.1、9.2</span></td><td><span class="v mid">看情况</span><br>除以 8 换成移位，除以 10 换成乘法加移位，下标乘步长换成一路加，它都做。牵涉浮点误差的，它不敢擅自换。</td></tr>
+<tr><td>消除公共子表达式</td><td>同一个式子算过一次，就用那次的结果。<br><span class='asof'>书里没有举例</span></td><td><span class="v ok">编译器做</span><br>两处 <code>a*b</code> 只乘了一次。两处 <code>f(a)</code> 仍然调了两次，它怕 <code>f</code> 有副作用。</td></tr>
+<tr><td>成对计算</td><td>两个总是一起要的结果，一次算出来。<br><span class='asof'>书里：13.1</span></td><td><span class="v mid">看情况</span><br><code>a/b</code> 和 <code>a%b</code> 只除了一次，正弦和余弦合成了一次调用。你自己的两个函数，要你来合。</td></tr>
+<tr><td>利用计算机字的并行性</td><td>一次处理一整个字，不一位一位来。<br><span class='asof'>书里：习题 13.8、答案 9.7</span></td><td><span class="v mid">看情况</span><br>逐位数 1 的循环，允许它用新指令时，编成了一条数位数的指令；默认选项下没有。</td></tr>
+</tbody></table></div>
+
+<p>看完这一列，规律很清楚。<b>只动代码、结果保证一样的，编译器大多包了；要动数据、要知道真实的输入长什么样的，都留给了你。</b></p>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-mask-digits" data-kind="找错">
+<h3><span class="sec">附录D</span>给日志打码，平时好好的</h3>
+<div class="scene"><p>这个函数把一条日志里的数字都盖成星号，再写进文件。上线几个月没人抱怨。有一天某个接口把整份返回内容记进了一条日志，服务卡住了。结果是对的，只是慢得离谱。</p>
+<pre class="src">void mask(char *s)
+{
+    for (size_t i = 0; i &lt; strlen(s); i++)
+        if (isdigit((unsigned char)s[i]))
+            s[i] = '*';
+}</pre></div>
+<p class="ask">什么样的日志会让它慢得离谱？为什么开了优化也没用？</p>
+<details class="reveal"><summary>想好了再点开</summary><p>单条很长的日志。每转一圈，<code>strlen</code> 都从头数到尾，长度加到十倍，时间加到一百倍。本站量过：一万字节半毫秒，十万字节 70 多毫秒，一百万字节 9 秒多。</p><p>编译器不挪它，是因为循环里在改 <code>s</code>。写进去的若是 0，长度就变了。你知道写的只会是星号，它没有证明这件事。</p><p>改法是先把长度存进变量，或者直接走到结尾的 0 为止。改完一百万字节不到 1 毫秒。</p><p>只读不写的循环，gcc 会自己把 <code>strlen</code> 挪出去。所以这类错时有时无，更难发现。</p><p class="where">书里对应：附录 D 的循环法则，把不变的计算挪出循环</p></details>
+</div>
+<div class="drill" id="d-risk-order" data-kind="选方案">
+<h3><span class="sec">附录D</span>四道风控检查，谁先谁后</h3>
+<div class="scene"><p>每笔付款要过四道检查，任何一道不通过就拒掉，后面的不用再查。各道互不相干。查内存里的黑名单：0.1 微秒，拦 1%。看金额上限：0.05 微秒，拦 5%。查数据库里最近的订单：2 毫秒，拦 30%。问外面的风控公司：80 毫秒，拦 60%。</p></div>
+<p class="ask">怎样排，平均最省时间？</p>
+<ol class="opts"><li>拦得最多的先：外部、数据库、金额、黑名单</li><li>便宜的先：金额、黑名单、数据库、外部</li><li>金额、黑名单、外部、数据库</li></ol>
+<details class="reveal"><summary>想好了再点开</summary><p>选 B。平均约 55 毫秒：走到外部那一步的付款只剩六成多。A 平均 81 毫秒，每一笔都要先等外面的公司。C 平均约 76 毫秒，外部排在数据库前面，照样几乎笔笔都要等。</p><p>不必四道都排一遍来试。拿「花的时间 ÷ 拦下的比例」，从小到大排就行：金额约 1 微秒，黑名单 10 微秒，数据库约 6.7 毫秒，外部约 133 毫秒。</p><p><b>换一个条件：</b>要是数据库那一道慢到 60 毫秒、又只拦 10%，它的商是 600 毫秒，就该排到外部后面，C 变成最好。要是产品要求把所有不通过的理由都列给用户，就没有捷径可走，四道同时发出去更快。</p><p class="where">书里对应：附录 D 的逻辑法则，给测试条件重新排序</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：公共子表达式，编译器多半能自己消掉</h4>
+<dl><dt>书里</dt><dd>附录只对少数几条注明编译器会做，这是一条，前提是式子里没有函数调用。<span class="sec">附录D</span></dd>
+<dt>当时</dt><dd>他同时说，消除循环末尾的跳转、尾递归、把乘法换成加法，编译器也常常能做。</dd>
+<dt>今天</dt><dd>这条照旧，而且归编译器的越来越多：布尔变量、小范围的判断表、能在编译时算完的循环，本站试的例子它都处理掉了。带函数调用的仍然不敢动，除非看得见函数的内容。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 -O2 编译并看汇编</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：开销大的函数，算一次存进表里，以后直接查</h4>
+<dl><dt>书里</dt><dd>拿一次查表，换一次重算。<span class="sec">附录D</span></dd>
+<dt>当时</dt><dd>附录 C 的表里，一次正弦三百多纳秒，读一个数组元素连算带取二十来纳秒。</dd>
+<dt>今天</dt><dd>要看表多大。正弦做成 3600 格的小表，查一次 0.6 纳秒，现算 16 到 18，快二十多倍。表有 320 MB、又要等上一次的结果才知道查哪一格时，查一次约 130 纳秒，还不如现算。另外，允许编译器放宽浮点规则、成批地算，正弦现算也只要 0.6 纳秒，和小表打平。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 在 x86 笔记本的 WSL2 上实测，最后一种用了 -O3 -march=native -ffast-math</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：过了阈值，就不必再算剩下的变量</h4>
+<dl><dt>书里</dt><dd>几个只会往上加的量，加到超过那条线就可以收工。<span class="sec">附录D</span></dd>
+<dt>当时</dt><dd>少算一项，就省一项。</dd>
+<dt>今天</dt><dd>每加一项就问一次「过线没有」，这一问会妨碍编译器把几项并在一起算。本站拿 64 项求和来比：全加完约 16 纳秒；加到第五项前后就停的，2.5 纳秒；加到一半停的，打平；一直没过线的，37 纳秒，慢一倍多。一条指令能算几项时，全加完只要 4 纳秒多，捷径更难赚到。折中的办法是每算完一小批再问一次。<span class="asof">核对于 2027-01。依据：本站实测，条件同上一张卡</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：循环里每圈都一样的计算，要挪到循环外面</h4>
+<dl><dt>书里</dt><dd>例子是 11.1 节的插入排序。<span class="sec">附录D</span></dd>
+<dt>当时</dt><dd>挪一次赋值，省的是常数倍。</dd>
+<dt>今天</dt><dd>编译器能证明「每圈都一样」时会代劳，证明不了就原样留着，而留下来的常常是最贵的那种。2021 年，一位玩家查《GTA 在线模式》为什么要加载六分钟，发现它解析一份 10 MB 的 JSON 时，每读一项都把剩下的整段文字重新数一遍长度。记住长度、再跳过一处没必要的查重，降到不足两分钟。<span class="asof">核对于 2027-01。依据：t0st 的文章 How I cut GTA Online loading times by 70%，以及 Tom's Hardware 的报道</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>编译器这么能干，这张表还要不要看</h4>
+<p><b>主流看法：</b>别做小聪明的优化，交给编译器。</p>
+<p><b>作者的看法：</b>他把法则列全，也在第 9 章反复说，先找出热点，多数地方不要碰。附录里他自己就注明了哪几条通常由编译器完成。</p>
+<p class="ours"><b>本站的评论：</b>两边不矛盾，只是这张表的用法变了。当年它是「怎么改」的手册，今天更像一张分工表。D.3 到 D.6 里纯粹改写法的那些，读懂就好，碰到老代码里的怪写法，你能认出它当初想省什么。D.1、D.2 两组和「常见情况」「测试的次序」这几条，才是今天还要亲自动手的，它们都在问同一个问题：数据长什么样，哪种情形最多。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>当字典用，不当教程读。D.1 和 D.2 认真看一遍，其余扫一眼名字，知道有这回事。真遇到热点，回来对着「还得你来」的那 10 条挨个问：这里用得上吗？</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>只改写法的，编译器大多替你做了；要改数据、要懂输入的，还得你来。</p>
+<div class="recall">
+<div class="item"><b>动数据的归你</b><p>换存法、记住算过的、把常用的放近处，编译器一样都不会做。本站把一个字段单独放成数组，快了 16 倍。</p><span class="sec">附录D</span></div>
+<div class="item"><b>一百万字节，九秒</b><p>循环条件里写 <code>strlen</code>，循环里又改了字符串，编译器不敢挪。日志一长就卡死。</p><span class="sec">附录D</span></div>
+<div class="item"><b>它怕副作用</b><p>同一个乘法写两遍，只算一次；同一个函数调两遍，就真的调两次。拿不准函数干了什么，它就原样照做。</p><span class="sec">附录D</span></div>
+<div class="item"><b>时间除以拦下的比例</b><p>几道检查，一道不过就停：拿花的时间除以拦下的比例，小的排前面。</p><span class="sec">附录D</span></div>
+<div class="item"><b>捷径也要花钱</b><p>过了线就停，听着稳赚。可是每步都要问一句，走到底时反而慢一倍多。停得早才值。</p><span class="sec">附录D</span></div>
+</div>
+</main>
+</body>
+</html>

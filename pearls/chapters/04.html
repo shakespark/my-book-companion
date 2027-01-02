@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="04">
+<main>
+<h2>这一章在做什么</h2>
+<div class="gist"><p>二分搜索十行就能写完，可是 Bentley 让一百多位专业程序员动手写，九成的人在自己的程序里找出了错。</p>
+<p>这一章拿它当例子，示范另一种写法：先用一句话说清「循环每转一圈，什么事始终是真的」，再让每一行代码都守住这句话。写完以后，凭这句话就能说出程序为什么对、为什么会停。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 256" role="img" aria-label="十五个格子，每看一眼，可能的范围缩小一半多，四眼看完"><text class="t-b" x="8" y="53">第 1 眼</text><text class="t-m" x="8" y="69">比要找的小</text><rect class="f-soft" x="112" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="146" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="180" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="214" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="248" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="282" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="316" y="34" width="30" height="28" rx="4"/><rect class="f-a" x="350" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="384" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="418" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="452" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="486" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="520" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="554" y="34" width="30" height="28" rx="4"/><rect class="f-soft" x="588" y="34" width="30" height="28" rx="4"/><text class="t-b" x="8" y="101">第 2 眼</text><text class="t-m" x="8" y="117">比要找的大</text><rect class="box" x="112" y="82" width="30" height="28" rx="4"/><rect class="box" x="146" y="82" width="30" height="28" rx="4"/><rect class="box" x="180" y="82" width="30" height="28" rx="4"/><rect class="box" x="214" y="82" width="30" height="28" rx="4"/><rect class="box" x="248" y="82" width="30" height="28" rx="4"/><rect class="box" x="282" y="82" width="30" height="28" rx="4"/><rect class="box" x="316" y="82" width="30" height="28" rx="4"/><rect class="box" x="350" y="82" width="30" height="28" rx="4"/><rect class="f-soft" x="384" y="82" width="30" height="28" rx="4"/><rect class="f-soft" x="418" y="82" width="30" height="28" rx="4"/><rect class="f-soft" x="452" y="82" width="30" height="28" rx="4"/><rect class="f-a" x="486" y="82" width="30" height="28" rx="4"/><rect class="f-soft" x="520" y="82" width="30" height="28" rx="4"/><rect class="f-soft" x="554" y="82" width="30" height="28" rx="4"/><rect class="f-soft" x="588" y="82" width="30" height="28" rx="4"/><text class="t-b" x="8" y="149">第 3 眼</text><text class="t-m" x="8" y="165">比要找的小</text><rect class="box" x="112" y="130" width="30" height="28" rx="4"/><rect class="box" x="146" y="130" width="30" height="28" rx="4"/><rect class="box" x="180" y="130" width="30" height="28" rx="4"/><rect class="box" x="214" y="130" width="30" height="28" rx="4"/><rect class="box" x="248" y="130" width="30" height="28" rx="4"/><rect class="box" x="282" y="130" width="30" height="28" rx="4"/><rect class="box" x="316" y="130" width="30" height="28" rx="4"/><rect class="box" x="350" y="130" width="30" height="28" rx="4"/><rect class="f-soft" x="384" y="130" width="30" height="28" rx="4"/><rect class="f-a" x="418" y="130" width="30" height="28" rx="4"/><rect class="f-soft" x="452" y="130" width="30" height="28" rx="4"/><rect class="box" x="486" y="130" width="30" height="28" rx="4"/><rect class="box" x="520" y="130" width="30" height="28" rx="4"/><rect class="box" x="554" y="130" width="30" height="28" rx="4"/><rect class="box" x="588" y="130" width="30" height="28" rx="4"/><text class="t-b" x="8" y="197">第 4 眼</text><text class="t-m" x="8" y="213">就剩它了</text><rect class="box" x="112" y="178" width="30" height="28" rx="4"/><rect class="box" x="146" y="178" width="30" height="28" rx="4"/><rect class="box" x="180" y="178" width="30" height="28" rx="4"/><rect class="box" x="214" y="178" width="30" height="28" rx="4"/><rect class="box" x="248" y="178" width="30" height="28" rx="4"/><rect class="box" x="282" y="178" width="30" height="28" rx="4"/><rect class="box" x="316" y="178" width="30" height="28" rx="4"/><rect class="box" x="350" y="178" width="30" height="28" rx="4"/><rect class="box" x="384" y="178" width="30" height="28" rx="4"/><rect class="box" x="418" y="178" width="30" height="28" rx="4"/><rect class="f-a" x="452" y="178" width="30" height="28" rx="4"/><rect class="box" x="486" y="178" width="30" height="28" rx="4"/><rect class="box" x="520" y="178" width="30" height="28" rx="4"/><rect class="box" x="554" y="178" width="30" height="28" rx="4"/><rect class="box" x="588" y="178" width="30" height="28" rx="4"/><text class="t-m" x="112" y="20">下标 0</text><text class="t-m" x="618" y="20" text-anchor="end">下标 14</text><rect class="f-a" x="112" y="228" width="16" height="16" rx="3"/><text x="136" y="241">这一眼看的数</text><rect class="f-soft" x="262" y="228" width="16" height="16" rx="3"/><text x="286" y="241">如果在，就在这一段里</text><rect class="box" x="462" y="228" width="16" height="16" rx="3"/><text x="486" y="241">肯定不在，不用看了</text></svg><figcaption>本站示意图。十五个排好序的数，每看一眼就划掉一半多，最多看四眼。难的不是这个主意，是边上那一格到底算不算进去。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p>前三章讲怎么把问题问清楚、挑算法、挑数据结构。这一章往下走一层：主意都定了，怎么把代码写对。<a href="05.html">第 5 章</a>接着把这里的伪代码变成 C，搭测试去试它；第 9、11、14 章写难写的循环时，还会用这一章的办法。</p>
+<div class="heads-up"><p>习题 5 短得像热身题，其实是数学里有名的 3x+1 问题，到今天也没有人证出来。当趣闻看，别在上面耗一个晚上。</p></div>
+<div class="crux"><p>测试只能说「试过的这些输入没出错」。没试过的那些，凭什么相信也对？</p></div>
+<ol class="qs">
+<li>合上书，自己先写一遍二分搜索。写完以后，你能说出循环每一圈开头什么是真的吗？<span class="sec">4.1</span></li>
+<li>为什么是 <code>m+1</code>，写成 <code>m</code> 会怎样？<span class="sec">4.2</span></li>
+<li>「结果对」和「会停」为什么要分开说？<span class="sec">4.3</span></li>
+<li>不打算写证明的人，能从这里带走什么？<span class="sec">4.5</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">先说清写代码只占一小块。留意他怎么评价自动验证：那是世纪之交的情况，今天不一样了，见「今天怎么看」。</span></li>
+<li data-sec="1"><span class="what">出题，并且请你放下书自己写。真的写一遍再往下读，后面几节会有意思得多。</span></li>
+<li data-sec="2"><span class="what">从一句话开始，一步步长出完整的程序。每多一行，停下来问：那句话还是真的吗？</span></li>
+<li data-sec="3"><span class="what">逐行论证。嫌细可以先跳，作者自己也这么建议；但讲「会停」的那几段值得读，那是最常出错的地方。</span></li>
+<li data-sec="4"><span class="what">把刚才的做法拆成通用的几条：顺序、分支、循环、函数各怎么论证。想想你最近写的一个函数，对调用者有什么要求。</span></li>
+<li data-sec="5"><span class="what">这套办法在日常工作里放在哪：写的时候、走查、测试、调试、多年后维护。停在「难的部分一次就对」那一段，对照一下自己。</span></li>
+<li data-sec="6"><span class="what">先做 2、6、10，本页有思路。8 留到第 9 章，那里会整节讲它。</span></li>
+<li data-sec="7"><span class="what">只推荐了一本书，Gries 的那本。想正经学证明再去找。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-invariant">
+<h3><span class="sec">4.2</span>循环不变式 <span class="en">loop invariant</span></h3>
+<p>打扑克时一张张抓牌、插进手里，你心里有一句没说出口的话：「手里的牌是排好的。」没抓牌时它是真的，每插一张，插的那一下可能乱，插完又是真的。等牌抓完，这句话就成了你要的结果。</p>
+<p>这就是循环不变式：循环每一圈开头都成立的一句话。用它说明循环是对的，要看三件事：</p>
+<ul>
+<li><b>初始化</b>：第一圈开始之前，它就成立；</li>
+<li><b>保持</b>：这一圈开头成立，走完这一圈还成立；</li>
+<li><b>终止</b>：循环会停，而且停下来时，这句话加上「循环停了」能推出你要的结果。</li>
+</ul>
+<p>它不是什么都不变。变量一直在变，不变的是它们之间的那个关系。</p>
+<p class="use"><b>在这一章：</b>那句话是「要找的数如果在数组里，就一定在 <code>x[l..u]</code> 里」。书里简写成 <code>mustbe(l, u)</code>。</p>
+</div>
+<div class="concept" id="c-termination">
+<h3><span class="sec">4.3</span>一定会停 <span class="en">termination</span></h3>
+<p>想知道一件事会不会没完没了，找一个只会变小、又不能小过零的整数。一盒巧克力每天至少吃一颗，不用知道哪天吃几颗，也知道总有吃完的一天。要是某一天可以吃零颗，这个保证就没了。</p>
+<p>循环也一样：找出一个每圈至少减一的量。找不到，就要当心。不变式管不了这件事：一个什么也不改的死循环，不变式一直成立。</p>
+<p class="use"><b>在这一章：</b>那个量是范围里还剩几个数。每一圈都把看过的那个数也排除掉，所以至少少一个。</p>
+</div>
+<div class="concept" id="c-pre-post">
+<h3><span class="sec">4.4</span>前置条件和后置条件 <span class="en">precondition, postcondition</span></h3>
+<p>寄快递有个约定：你保证东西包好、地址写清（前置条件），快递公司保证送到（后置条件）。地址写错了没送到，不怪快递公司。</p>
+<p>函数也可以这么看：调用的人保证进来时什么是真的，函数保证出去时什么是真的。好处是两边可以分开想：写函数的人不用操心调用者会干什么，调用的人也不用再看函数里面。</p>
+<p class="use"><b>在这一章：</b>二分搜索的前置条件是数组已经排好序。没排好就去调它，代码一行没错，答案照样可能是错的。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>一圈一圈地走二分搜索，每一步都查一次不变式。先用对的版本走一遍，再换成有错的版本。每个有错的版本只改了一行，或者只动了数据；先猜它会出什么事，再走。</p>
+<div class="sim" id="sim-04">
+  <div class="sim-head"><span class="tag">演示</span><h3>二分搜索，不变式一直亮着</h3><p class="desc">看范围怎么缩，也看那句话在哪一步变成假的。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>格子上方的 <code>l</code>、<code>u</code>、<code>m</code> 是三个下标现在指着的地方；变灰的格子已经排除了；正在看的那个数会标出来，找到了变绿，红的是出了错的地方（还没看就被漏掉的数，或者原地打转时反复看的那个）。「不变式」那一行，由演示拿着答案替你核对：程序自己并不知道那个数在哪，它只能靠推理。如果要找的数不在数组里，那句话怎么都成立，因为它说的是「如果在」。</p>
+<p>「看了几个数」是取过几次正中间。「范围里还剩」是 <code>l</code> 到 <code>u</code> 之间有几个数，它每圈都该变小。「数组大小」调小了，排在后面的数就不在数组里了。</p>
+<ol class="qs">
+<li>试试看：对的版本找 58，看了 4 个数；再找数组里没有的 40，也看了 4 个。没找到，凭什么敢说「不在」？</li>
+<li>试试看：换成「<code>l = m</code>」，找 58 居然答对了。再找 71，它在哪一圈开始原地打转？只测过 58 的人会怎么想？</li>
+<li>试试看：换成「<code>l &lt; u</code> 才继续」，找 58。不变式一直成立，答案却是错的。错在哪一步推理？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这三问</summary>
+<p>第一问：停下来时范围是空的。「如果在，就在这一段里」，这一段里什么也没有，所以不在。</p>
+<p>第二问：第 5 圈，范围停在 <code>x[10..11]</code>。只测过 58 的人会以为写对了，所以测一个数不够，<a href="05.html">第 5 章</a>讲怎么多测。</p>
+<p>第三问：停下来只说明 <code>l</code> 和 <code>u</code> 相等，不说明范围空了。<code>x[9]</code> 还没看，就下了「不在」的结论。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>懂了算法，离写对代码还差一截</h4><p>二分搜索人人会讲，给了几个小时还是九成的人写出错。历史上也这样：他引 Knuth 的考证，第一篇讲二分搜索的论文是 1946 年，头一个没有错的发表版本要等到 1962 年。</p><span class="sec">4.1</span></div>
+<div class="claim"><h4>先定下那句话，代码跟着它长出来</h4><p>不是写完再补证明。初值取什么、该加一还是减一，都从「怎样让那句话继续为真」推出来，不靠试。</p><span class="sec">4.2</span></div>
+<div class="claim"><h4>「停下时结果对」和「会停」要分开论证</h4><p>不变式只管前一半。会不会停，要另找理由：每圈至少丢掉一个数。他课上那些程序里，最常见的错就是死循环。</p><span class="sec">4.3</span></div>
+<div class="claim"><h4>验证的主要好处之一，是给了程序员一种说话的语言</h4><p>程序员对程序的理解比测试用例深，只是平时说不出来。断言把它写进代码，走查、测试、调试和多年后的维护都用得上。</p><span class="sec">4.5</span></div>
+<div class="claim"><h4>它只是写对程序的一小部分</h4><p>问题没问清、算法挑错了，代码写得再严也没用；而把代码写简单，通常才是关键。逐行论证到这一章的细度，他自己平时也很少做。</p><span class="sec">章首 4.3 4.5</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>写难写的循环时，先定下每圈都成立的那句话，每写一行都守住它；再另外说明每圈变小的是什么，证明它会停。平时不必写到这一章这么细，但这套办法要常用。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 2</span>同一个数有好几份时，找到最前面的那份</h3>
+<p>最值得做的一道。改一改不变式，代码就跟着变了，正好体会「先有那句话，后有代码」。书后有提示，答案在 9.3 节。</p>
+<details class="reveal"><summary>思路</summary>
+<p>直接的想法是找到一个以后往前挪，可是全是同一个数时，就挪成了从头数到尾。</p>
+<p>换一句话来守：让 <code>l</code> 始终站在「比 t 小」的一边，<code>u</code> 始终站在「不比 t 小」的一边。开头没有这样的格子怎么办？当作数组两头各有一个假想的数，左边无穷小，右边无穷大，<code>l</code> 从 -1、<code>u</code> 从 n 出发。</p>
+<p>每圈看正中间，它属于哪边就把哪边的下标挪过去，这回不加一也不减一。两个下标挨着时停，<code>u</code> 就是分界，再看一眼那里是不是 t（先确认没有越界）。</p>
+<p>容易卡住的地方：这里写 <code>l = m</code> 为什么不会死循环？因为只要两个下标没挨着，正中间就严格在它们之间，每圈照样变小。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 6</span>咖啡罐里最后一颗豆子是什么颜色</h3>
+<p>没有代码的不变式题。随机摸豆子，每一步都说不准，最后的结果却早就定了。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先看会不会停：不管摸到什么，罐里每次正好少一颗。</p>
+<p>再找什么没变。别盯着总数，把三种情况各写一行：两黑、两白、一黑一白，看白豆少了几颗。你会发现它要么不少，要么一次少两颗。于是「白豆是单数还是双数」从头到尾不变，拿它和「只剩一颗」一对，颜色就出来了。</p>
+<p>卡住时多半是在算概率。题目里的「随机」是用来分散注意力的。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 10</span>故意写错，看论证在哪一步断掉</h3>
+<p>上面的演示就是这道题的一个版本。先把四个有错的版本各走一遍，再打开思路。</p>
+<details class="reveal"><summary>思路</summary>
+<p>四个错，断在四个不同的地方：</p>
+<ul>
+<li><code>l</code> 从 1 开始：断在初始化，还没进循环，那句话就可能是假的。演示里要找 4 才看得到，找别的数照样答对。</li>
+<li>小于写成小于等于：断在保持，找到的那个数被当成「太小」扔了。</li>
+<li><code>l = m</code>：不变式一直成立，断在会不会停。范围只剩一两个数时，正中间就是 <code>l</code>，把 <code>l</code> 改成 <code>m</code> 等于没改，什么也没变小。</li>
+<li><code>l &lt; u</code> 才继续：不变式成立，也会停，断在最后那步推理。停下时范围未必空，还剩一个数没看。</li>
+</ul>
+<p>所以三件事一件都不能省。「数组没排好」那一版不算代码的错，是调用的人没守约定。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-empty-dedupe" data-kind="找错">
+<h3><span class="sec">4.3</span>没有订单的那天</h3>
+<div class="scene"><p>每晚把当天的订单号排好序，交给这个函数去掉重复的，返回去重后还剩几个。上线几个月都没事。某个节假日一单也没有，第二天的报表里却冒出一笔订单。</p></div>
+<pre class="src">/* id[0..n-1] 已排好序；去重后的结果放在最前面 */
+int dedupe(long id[], int n)
+{
+    int k = 1;
+    for (int i = 1; i &lt; n; i++)
+        if (id[i] != id[k-1])
+            id[k++] = id[i];
+    return k;
+}</pre>
+<p class="ask">什么输入会让它出错？写出循环守着的那句话，看它从哪里开始就是假的。</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p><code>n</code> 是 0 的时候。它返回 1，调用的人就去读 <code>id[0]</code>，读到的是缓冲区里上次剩下的东西。</p>
+<p>循环守着的话是：「<code>id[0..k-1]</code> 正好是前 <code>i</code> 个数去重的结果。」<code>k = 1, i = 1</code> 让它成立，靠的是「至少有一个数」，这个前提没写出来。空数组时初始化就不成立，循环一圈也没转，错误直接交了出去。</p>
+<p>两种改法：开头加一句 <code>if (n == 0) return 0;</code>，或者把「n 至少是 1」写成前置条件，让调用的人负责。前一种更省心。</p>
+<p class="where">书里对应：4.3 理解程序，4.4 原理</p></details>
+</div>
+<div class="drill" id="d-same-second" data-kind="找错">
+<h3><span class="sec">4.3</span>导出任务跑了一夜还没完</h3>
+<div class="scene"><p>脚本分页导出一张表。<code>fetch(since, size)</code> 返回时间戳不早于 <code>since</code> 的前 <code>size</code> 行，按时间排好，时间戳精确到秒。翻页时边界上的行会取到两次，写的人想到了：按 <code>id</code> 存，重复的盖掉就行。平时几分钟跑完，做过一次批量导入之后，它再也停不下来了。</p></div>
+<pre class="src">def export(fetch, size, out):
+    since = 0
+    while True:
+        page = fetch(since, size)
+        for r in page:
+            out[r["id"]] = r
+        if len(page) &lt; size:
+            break
+        since = page[-1]["ts"]</pre>
+<p class="ask">表里有什么样的数据，它就停不下来？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>同一秒里有 <code>size</code> 行或更多的时候。批量导入正好会造出这种数据。某一次取回来的整页都是这一秒的，<code>since</code> 改成的还是原来那个值，下一次取回同一页，后面的行永远轮不到。</p>
+<p>问一句「每圈变小的是什么」就能发现：写的人以为是「还没导出的行」，可是这段代码只保证 <code>since</code> 不后退，没保证它前进。</p>
+<p>改法是让游标每圈一定往前走：按（时间戳，id）两列排序，游标也记两列，取严格大于它的行。只把条件改成「晚于 <code>since</code>」不行，不死循环了，却会漏掉同一秒里没取完的行。</p>
+<p class="where">书里对应：4.3 理解程序</p></details>
+</div>
+<div class="drill" id="d-try-all" data-kind="估算">
+<h3><span class="sec">4.5</span>干脆把所有输入都试一遍</h3>
+<div class="scene"><p>同事写了个取中点的函数 <code>mid(l, u)</code>，两个参数都是 32 位整数。有人说：别证明了，机器这么快，所有输入都跑一遍就是证明。假设一台机器每秒能验 10 亿组输入。</p></div>
+<p class="ask">全部跑完要多少年？</p>
+<div class="guess" data-a="585" data-unit="年" data-tol="3"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>两个 32 位参数，一共 2 的 64 次方组。2 的 10 次方约等于一千，所以 2 的 60 次方比 10 的 18 次方略大，约 1.15 × 10 的 18 次方，再乘 16，约 1.84 × 10 的 19 次方组。除以每秒 10 的 9 次方，是 1.84 × 10 的 10 次方秒。一年约 3.15 × 10 的 7 次方秒，得 585 年上下。64 台这样的机器一起跑，也要 9 年。</p>
+<p>换成只有一个 32 位参数，答案就反过来了：约 43 亿组，几秒钟。本站在一台 x86 笔记本的 WSL2 上真跑过一个这样的小函数，单核不到 5 秒。这时穷举确实比证明省事，也一样可靠。</p>
+<p>所以先数一数输入有多少种，再决定要不要费脑子。</p>
+<p class="where">书里对应：4.5 程序验证的角色</p></details>
+</div>
+<div class="drill" id="d-ip-range" data-kind="选方案">
+<h3><span class="sec">4.4</span>查一个 IP 属于哪一段</h3>
+<div class="scene"><p>线上服务每个请求都要查来源 IP 落在哪个地址段。表里有 40 万段，每段有起点和终点，段和段之间有空隙，每天夜里整份换新。服务由三个人轮流维护，所用语言的标准库里有现成的二分搜索。</p></div>
+<p class="ask">你选哪个？选了以后，最该担心的是哪里？</p>
+<ol class="opts">
+<li>自己写二分搜索，配一组测试。</li>
+<li>用标准库找「第一个起点大于这个 IP 的段」，退一格，再核对终点。</li>
+<li>从头扫到尾，简单，不会写错。</li>
+<li>自己写，再用证明工具证一遍。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>多半选 B。循环交给用了很多年的库，三个人谁接手都看得懂。扫一遍平均要看二十万段，每个请求都做太慢；自己证一份，以后每次改都得有人会证。</p>
+<p>选了 B，风险就挪了地方：退一格会不会退到表外（IP 比所有起点都小），落在空隙里有没有当成命中，还有前置条件：表要按起点排好、段不能重叠。夜里换表时把整份查一遍，不合格就继续用旧表。不查的话，它不会报错，只会悄悄答错。</p>
+<p>条件一换答案就变：只有二十段，选 C；标准库没有，或者要抠每一纳秒，选 A，用这一章的办法写；错一次就出人命，才轮到 D。</p>
+<p class="where">书里对应：4.4 原理</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：自动验证程序还停在嘴上</h4>
+<dl><dt>书里</dt><dd>从 60 年代末谈到他写书时，除了极少数例外，还是说得多、做得少。<span class="sec">章首</span></dd>
+<dt>当时</dt><dd>大体符合实情，他自己也说有极少数例外。</dd>
+<dt>今天</dt><dd>已经有大件的真东西。操作系统内核 seL4 的 C 代码有机器检查过的正确性证明。亚马逊云的授权引擎每秒被调用约 10 亿次，团队花四年用带证明功能的语言 Dafny 重写，2024 年换上线。<span class="asof">核对于 2027-01。依据：seL4 项目网站的证明说明；亚马逊论文 Formally Verified Cloud-Scale Authorization 的摘要</span></dd>
+<dt>另一边</dt><dd>这些是专门的团队花几年做的，日常代码绝大多数仍然靠测试和审查。证明也只保证「符合写下来的规格」，规格漏了的、假设里说好不管的，它都不管。</dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：l 和 u 的平均值总在两者之间</h4>
+<dl><dt>书里</dt><dd>取中点写 <code>(l + u) / 2</code>，论证时用的就是这一条。<span class="sec">4.3</span></dd>
+<dt>当时</dt><dd>数组没那么大，碰不到。书后习题 1 的答案也想到了溢出，说要给 <code>l + u</code> 限定范围，但没有说数组多大会出事。</dd>
+<dt>今天</dt><dd>数学上永远对，32 位整数里不一定。2006 年 Joshua Bloch 撰文说，他给 Java 标准库写的二分搜索有同样的毛病：数组到了十亿个元素上下，加起来超过上限，变成负数。本站试过：2 的 30 次方个元素没事，再多一个，找一个比谁都大的数，第 31 圈就算出负的下标。改写成 <code>l + (u - l) / 2</code> 就好了。<span class="asof">核对于 2027-01。依据：Bloch 在 Google Research 博客的文章；本站用 gcc 14.2 在 x86 笔记本的 WSL2 上实测</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：要论证循环正确，就得说明每圈都保住不变式</h4>
+<dl><dt>书里</dt><dd>初始化、保持、终止，三样都要有。<span class="sec">4.4</span></dd>
+<dt>当时</dt><dd>这一章里是靠人手工推的，他自己平时也不会推得这么细。</dd>
+<dt>今天</dt><dd>2015 年有个响亮的例子。Java 给对象排序用的 TimSort，注释里写着不变式，内部记各段长度的那个小数组开多大，也照它算。一组研究者用工具 KeY 去证，证不下去：有一种情况，那一步并没有把不变式完全修好。他们顺着缺口造出一组输入，让排序真的越界崩溃。这段代码此前出过错、修过一次，没修好。<span class="asof">核对于 2027-01。依据：de Gouw 等人 Verifying OpenJDK’s Sort Method for Generic Collections</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>证明过的程序，为什么还是有错</h4>
+<p><b>主流看法：</b>光证明不够，还得测。Bloch 在那篇文章里就这么说，例子正是这本书：证过、测过的二分搜索，还是藏着错。</p>
+<p><b>作者的看法：</b>他没有说证过就万无一失。写完程序他说的是「有些信心」，第 1 道习题又主动指出，这份证明还没管溢出和越界。</p>
+<p class="ours"><b>本站的评论：</b>证明没有推错，是它说的「整数」和机器里的整数不一样。这种错，证明反而最好找：把每一步用到的前提列出来，「加起来不会超」就在里面，只是正文没把它写出来，到习题和答案才提。测试很难碰到它，谁会拿十亿个元素去测一个十行的函数？所以教训不是别证明，是把前提也写下来。</p>
+</div>
+<div class="views">
+<h4>不写证明的人，学这个有什么用</h4>
+<p><b>主流看法：</b>多数团队靠测试、审查和类型检查，很少有人给普通业务代码写证明。</p>
+<p><b>作者的看法：</b>不用那么正式，但这套语言要常用。他还说起一件尴尬事：难的部分认真对待，一次就对；容易的部分随手写，错都在那里。</p>
+<p class="ours"><b>本站的评论：</b>最划算的是一行注释：在循环上方写下每圈都成立的那句话。写不出来，通常说明还没想清楚。工具替你写代码的时候更用得着：代码来得快了，判断它对不对仍然是你的事，问「守住的是什么、每圈变小的是什么」比从头读一遍快。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>全书最值得慢读的章之一。自动验证的现状和取中点的写法要按今天的来，方法本身没有旧。赶时间就读标着「先读」的几节，4.3 嫌细可以只看讲「会停」的那几段，再把演示里的四个错版本走一遍。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>先写下循环每圈都成立的那句话，再让每行代码守住它，最后指出每圈变小的是什么。</p>
+<div class="recall">
+<div class="item"><b>九成的人写错</b><p>一百多位专业程序员，几个小时，一个十行的程序。大多数人交卷时以为自己写对了。</p><span class="sec">4.1</span></div>
+<div class="item"><b>守住的那句话</b><p>要找的数如果在数组里，就在 <code>x[l..u]</code> 里。开头 0 和 n-1 让它成立，每圈的加一减一让它继续成立，范围空了就能断定不在。</p><span class="sec">4.2</span></div>
+<div class="item"><b>少了一个加一</b><p><code>l = m + 1</code> 写成 <code>l = m</code>，范围只剩一两个数时就可能原地打转。不变式没坏，坏的是「每圈至少少一个」。</p><span class="sec">4.3</span></div>
+<div class="item"><b>函数像一份约定</b><p>进来之前数组排好了，出去时答案就对。没排好，代码没错，答案照样可能错。</p><span class="sec">4.4</span></div>
+<div class="item"><b>难的没错，容易的错了</b><p>难写的地方坐下来认真推，一次就对；容易的地方随手写，错都出在那里。</p><span class="sec">4.5</span></div>
+<div class="item"><b>十亿个元素以后</b><p><code>(l + u) / 2</code> 在 32 位整数里会加过头变成负数。书里这段代码和 Java 标准库都有过这个毛病，2006 年才广为人知。</p><span class="sec">4.3</span></div>
+</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const A = [4, 9, 13, 18, 26, 31, 37, 44, 52, 58, 63, 71, 79, 86, 92, 99];
+  const look = (l, u) => (l > u ? `x[${l}..${u}]（空的）` : `x[${l}..${u}]`);
+  // 先悄悄跑一遍，给「这一版会怎样」那个提问备好答案：0 答对，1 明明在却说不在，2 停不下来
+  function outcome(x, t, ver) {
+    let l = ver === "first" ? 1 : 0, u = x.length - 1;
+    while (ver === "early" ? l < u : l <= u) {
+      const m = Math.floor((l + u) / 2), was = l + "," + u;
+      if (x[m] < t || (ver === "eq" && x[m] === t)) l = ver === "stuck" ? m : m + 1;
+      else if (x[m] > t) u = m - 1;
+      else return 0;
+      if (was === l + "," + u) return 2;
+    }
+    return x.includes(t) ? 1 : 0;
+  }
+  PP.stepper("#sim-04", {
+    controls: [
+      { key: "t", label: "要找的数", type: "select", options: [[58, "58"], [4, "4"], [18, "18"], [71, "71"], [40, "40（数组里没有）"], [100, "100（比谁都大）"]], value: 58 },
+      { key: "n", label: "数组大小", type: "range", min: 4, max: 16, step: 1, value: 12 },
+      { key: "ver", label: "版本", type: "select", options: [["ok", "对的版本"], ["first", "l 从 1 开始"], ["eq", "小于写成小于等于"], ["stuck", "l = m，忘了加一"], ["early", "l < u 才继续"], ["unsorted", "代码对，数组有两个数放反了"]], value: "ok" },
+    ],
+    code: (c) => [
+      c.ver === "first" ? "let l = 1, u = n - 1;" : "let l = 0, u = n - 1;",
+      c.ver === "early" ? "while (l < u) {" : "while (l <= u) {",
+      "  const m = Math.floor((l + u) / 2);",
+      (c.ver === "eq" ? "  if (x[m] <= t) " : "  if (x[m] < t) ") + (c.ver === "stuck" ? "l = m;" : "l = m + 1;"),
+      "  else if (x[m] > t) u = m - 1;",
+      "  else return m;",
+      "}",
+      "return -1;",
+    ],
+    run(c, rec) {
+      const x = A.slice(0, c.n), t = c.t, v = c.ver;
+      if (v === "unsorted") { const j = Math.min(10, c.n - 1), i = j - 2; [x[i], x[j]] = [x[j], x[i]]; }
+      const at = x.indexOf(t);
+      let l = v === "first" ? 1 : 0, u = c.n - 1, broke = false, round = 0;
+      const holds = () => at < 0 || (l <= at && at <= u);
+      const frame = (line, note, o = {}) => {
+        const ok = holds();
+        if (!ok && !broke) { broke = true; note += ` 不变式在这一步坏了：${t} 明明在 x[${at}]，却不在 ${look(l, u)} 里。`; }
+        const ptr = o.m === undefined ? { l, u } : { l, u, m: o.m };
+        rec({ line, note, ask: o.ask, ok, left: Math.max(0, u - l + 1), vars: ptr,
+          views: [{ k: "arr", name: "x", data: x, ptr, range: [l, u], cls: o.cls || {} },
+            { k: "text", name: "不变式", parts: [`如果 ${t} 在数组里，它就在 ${look(l, u)} 里：`, [ok ? "成立" : "坏了", ok ? "ok" : "bad"]] }] });
+      };
+      const need = Math.floor(Math.log2(c.n)) + 1, nums = [...new Set([need, Math.ceil(c.n / 2), c.n])].sort((a, b) => a - b);
+      const what = { first: "这一版的 l 从 1 开始。", eq: "这一版把小于写成了小于等于。", stuck: "这一版写的是 l = m，忘了加一。", early: "这一版要 l 小于 u 才继续。", unsorted: "代码是对的，可是数组里有两个数放反了。" }[v];
+      const res = outcome(x, t, v);
+      const WHY = ["这一次会答对。换个数再试试，未必每次都这么走运。", `${t} 在 x[${at}]，它会返回 -1。走下去看错出在哪一步。`, "走到某一圈，范围不再变小。看看那时还剩几个数。"];
+      if (v !== "ok") rec({ line: { first: 1, eq: 4, stuck: 4, early: 2, unsorted: 1 }[v], note: `${what}还没开始走，先猜结果。`, ok: true, left: c.n, views: [{ k: "arr", name: "x", data: x }],
+        ask: { q: `用它找 ${t}，会怎样？`, opts: ["答对", "明明在，却说不在", "停不下来"], a: res, why: WHY[res] } });
+      frame(1, `开始时，范围是 ${look(l, u)}，${u - l + 1} 个数。`, {
+        ask: v === "ok"
+          ? { q: `${c.n} 个数，运气最差的时候，要看几个才能有结果？`, opts: nums.map(String), a: nums.indexOf(need), why: `每看一个，剩下的最多一半。${c.n} 个数最多看 ${need} 个。` }
+          : undefined });
+      while (v === "early" ? l < u : l <= u) {
+        round++;
+        const m = Math.floor((l + u) / 2), one = l === u, l0 = l, u0 = u;
+        if (one) frame(2, `范围里只剩 x[${l}] 一个数了。`, { ask: { q: "只剩一个数，还要再走一圈吗？", opts: ["要，它还没看过", "不用，肯定就是它"], a: 0, why: "不变式说的是「如果在，就在这里」，没说一定在。不看一眼，就不知道。" } });
+        const a = `x[${l}..${m - 1}]`, b = `x[${m + 1}..${u}]`, d = x[m] < t ? `x[${m}..${u}]` : `x[${l}..${m}]`;
+        const go = x[m] < t || (v === "eq" && x[m] === t);
+        frame(3, `第 ${round} 圈：正中间是 x[${m}]，等于 ${x[m]}。`, { m, cls: { [m]: "on" },
+          ask: round === 1 && x[m] !== t ? { q: `${x[m]} 比 ${t} ${x[m] < t ? "小" : "大"}。照这段代码，范围变成哪一段？`, opts: [a, b, d], a: x[m] < t ? (v === "stuck" ? 2 : 1) : 0,
+            why: v === "stuck" && x[m] < t ? `这一版没有加一，x[${m}] 看过了还留在范围里。` : `x[${m}] 已经看过，不是它，所以连它一起排除。` } : undefined });
+        if (go) {
+          l = v === "stuck" ? m : m + 1;
+          frame(4, x[m] === t ? `x[${m}] 就是 ${t}，可是「小于等于」把它也当成太小，l 改成 ${l}，找到的数扔掉了。` : v === "stuck" ? `${x[m]} 比 ${t} 小。l 改成 ${l}，x[${m}] 自己还留着。` : `${x[m]} 比 ${t} 小，按排好序算，左边的都更小。l 改成 ${l}，左边连同 x[${m}] 都不要了。`);
+        } else if (x[m] > t) {
+          u = m - 1;
+          frame(5, `${x[m]} 比 ${t} 大，按排好序算，右边的都更大。u 改成 ${u}，右边连同 x[${m}] 都不要了。`);
+        } else { frame(6, `x[${m}] 就是 ${t}。返回 ${m}，结束。`, { m, cls: { [m]: "ok" } }); return; }
+        if (l === l0 && u === u0) { frame(2, `走了一圈，范围还是 ${look(l, u)}，和上一圈一模一样。以后每圈都这样，真的程序会一直转下去。演示到这里停。`, { cls: { [m]: "bad" } }); return; }
+      }
+      const tail = at >= 0 ? `返回 -1，可是 ${t} 明明在 x[${at}]。答错了。` : `返回 -1，${t} 确实不在。`;
+      frame(8, (l > u ? "范围空了，循环结束。" : `l 和 u 相等，这一版就不继续了，可是 x[${l}] 还没看过。`) + tail, at >= 0 ? { cls: { [at]: "bad" } } : {});
+    },
+    stats: (c, f) => {
+      const k = f.findIndex((z) => !z.ok);
+      return [["看了几个数", f.filter((z) => z.line === 3).length], ["范围里还剩", f[f.length - 1].left], ["不变式坏在第几步", k < 0 ? "没坏" : k + 1]];
+    },
+  });
+});
+</script>
+</body>
+</html>

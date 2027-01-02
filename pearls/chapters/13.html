@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 13 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="13">
+<main>
+
+<h2>这一章在做什么</h2>
+<div class="gist"><p>问题小得不能再小：存一堆不重复的整数，能往里加，最后按顺序交出来。Bentley 用五种结构各做一遍，接口一样，再放到同一台机器上比。</p>
+<p>值得读的是比出来的结果。有序数组和有序链表，按大 O 算一样快，链表还省了挪动，实测却是数组赢。这一章教你在大 O 之外再看两样东西：占多少地方，按什么顺序去碰内存。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 300" role="img" aria-label="上面一条里八个数挨着放，下面两条里八个结点按插入先后放，指针在两条之间来回跳"><defs><marker id="m13" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="f-a" d="M0 0L8 4L0 8z"/></marker></defs><text class="t-b" x="32" y="20">数组：8 个数挨着放，共 32 字节</text><rect class="f-soft" x="32" y="32" width="34" height="28" rx="3"/><text x="49" y="51" text-anchor="middle">3</text><rect class="f-soft" x="68" y="32" width="34" height="28" rx="3"/><text x="85" y="51" text-anchor="middle">6</text><rect class="f-soft" x="104" y="32" width="34" height="28" rx="3"/><text x="121" y="51" text-anchor="middle">11</text><rect class="f-soft" x="140" y="32" width="34" height="28" rx="3"/><text x="157" y="51" text-anchor="middle">14</text><rect class="f-soft" x="176" y="32" width="34" height="28" rx="3"/><text x="193" y="51" text-anchor="middle">19</text><rect class="f-soft" x="212" y="32" width="34" height="28" rx="3"/><text x="229" y="51" text-anchor="middle">22</text><rect class="f-soft" x="248" y="32" width="34" height="28" rx="3"/><text x="265" y="51" text-anchor="middle">27</text><rect class="f-soft" x="284" y="32" width="34" height="28" rx="3"/><text x="301" y="51" text-anchor="middle">30</text><rect class="box" x="320" y="32" width="34" height="28" rx="3"/><rect class="box" x="356" y="32" width="34" height="28" rx="3"/><rect class="box" x="392" y="32" width="34" height="28" rx="3"/><rect class="box" x="428" y="32" width="34" height="28" rx="3"/><rect class="box" x="464" y="32" width="34" height="28" rx="3"/><rect class="box" x="500" y="32" width="34" height="28" rx="3"/><rect class="box" x="536" y="32" width="34" height="28" rx="3"/><rect class="box" x="572" y="32" width="34" height="28" rx="3"/><text class="t-m" x="608" y="76" text-anchor="end">这一整条是 64 字节，一次搬进高速缓存</text><text class="t-b" x="32" y="108">链表：8 个结点，每个 16 字节，先来的在前</text><rect class="box" x="32" y="150" width="140" height="28" rx="3"/><rect class="f-soft" x="32" y="150" width="34" height="28" rx="3"/><text x="49" y="169" text-anchor="middle">19</text><text class="t-m" x="138" y="169" text-anchor="middle">指针</text><rect class="box" x="176" y="150" width="140" height="28" rx="3"/><rect class="f-soft" x="176" y="150" width="34" height="28" rx="3"/><text x="193" y="169" text-anchor="middle">6</text><text class="t-m" x="282" y="169" text-anchor="middle">指针</text><rect class="box" x="320" y="150" width="140" height="28" rx="3"/><rect class="f-soft" x="320" y="150" width="34" height="28" rx="3"/><text x="337" y="169" text-anchor="middle">27</text><text class="t-m" x="426" y="169" text-anchor="middle">指针</text><rect class="box" x="464" y="150" width="140" height="28" rx="3"/><rect class="f-soft" x="464" y="150" width="34" height="28" rx="3"/><text x="481" y="169" text-anchor="middle">11</text><text class="t-m" x="570" y="169" text-anchor="middle">指针</text><rect class="box" x="32" y="240" width="140" height="28" rx="3"/><rect class="f-soft" x="32" y="240" width="34" height="28" rx="3"/><text x="49" y="259" text-anchor="middle">30</text><text class="t-m" x="138" y="259" text-anchor="middle">指针</text><rect class="box" x="176" y="240" width="140" height="28" rx="3"/><rect class="f-soft" x="176" y="240" width="34" height="28" rx="3"/><text x="193" y="259" text-anchor="middle">3</text><text class="t-m" x="282" y="259" text-anchor="middle">指针</text><rect class="box" x="320" y="240" width="140" height="28" rx="3"/><rect class="f-soft" x="320" y="240" width="34" height="28" rx="3"/><text x="337" y="259" text-anchor="middle">22</text><text class="t-m" x="426" y="259" text-anchor="middle">指针</text><rect class="box" x="464" y="240" width="140" height="28" rx="3"/><rect class="f-soft" x="464" y="240" width="34" height="28" rx="3"/><text x="481" y="259" text-anchor="middle">14</text><text class="t-m" x="570" y="259" text-anchor="middle">指针</text><path class="ln-a" d="M282 240L193 180" marker-end="url(#m13)"/><path class="ln-a" d="M282 150C302 124 451 124 481 148" marker-end="url(#m13)"/><path class="ln-a" d="M570 178L481 238" marker-end="url(#m13)"/><path class="ln-a" d="M570 240L49 180" marker-end="url(#m13)"/><path class="ln-a" d="M138 178L337 238" marker-end="url(#m13)"/><path class="ln-a" d="M426 240L337 180" marker-end="url(#m13)"/><path class="ln-a" d="M426 178L49 238" marker-end="url(#m13)"/><text class="t-m" x="608" y="288" text-anchor="end">两条，各 64 字节；箭头从 3 走到 30</text></svg><figcaption>本站示意图，按今天 64 位机器上的大小画，假设每一条正好对齐。同样的 8 个数，数组从左读到右；链表要顺着箭头在两条之间来回跳。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="12.html">第 12 章</a>要生成一串不重复的随机整数，其中一种做法需要一个「集合」，当时直接用了库里现成的。这一章把那个集合打开，自己做。位向量是<a href="01.html">第 1 章</a>的老朋友；一次要来一大块内存的办法在<a href="09.html">第 9 章</a>见过；换成存单词，就是<a href="15.html">第 15 章</a>的散列表。</p>
+<div class="heads-up"><p>13.2、13.3 两节的表，秒数是作者当年那台机器的，二级缓存只有 0.5 MB。看名次和倍数就好，今天重量的结果在「今天怎么看」。13.1 的接口只供教学，作者自己说了，别直接搬进项目。</p></div>
+<div class="crux"><p>两种结构的大 O 一模一样，凭什么一个比另一个快一倍？</p></div>
+<ol class="qs">
+<li>链表插入时不用挪东西，只做了数组一半的活，为什么反而慢？先写下你的猜测再读。<span class="sec">13.2</span></li>
+<li>二分搜索树没有做平衡，作者凭什么放心？<span class="sec">13.3</span></li>
+<li>箱和位向量比前三种快，是利用了数据的什么性质？换一种数据还行吗？<span class="sec">13.4</span></li>
+<li>拼写检查器为什么敢用一个偶尔会认错的结构？<span class="sec">13.8</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">把问题缩到最小：只有整数，没有别的数据跟着。想想你手头哪个功能，剥到底也是「查一堆东西里有没有它」。</span></li>
+<li data-sec="1"><span class="what">先定接口，再用库里的集合做出第一版。留意他对这一版的评价，到 13.3 节的表里，它就是用来对照的那一行。</span></li>
+<li data-sec="2"><span class="what">全章最该慢读的一节。看表之前先猜名次；读到链表一步步改快的那几段，停下来分清每一步省的是什么。</span></li>
+<li data-sec="3"><span class="what">树的插入和按序输出。表里带星号的是优化过的版本。想一想：数据要是从小到大来，这棵树长什么样？</span></li>
+<li data-sec="4"><span class="what">两种只对整数管用的结构。停在箱的那行除法上：为什么要先加 1？本页第一道找错题就是它。</span></li>
+<li data-sec="5"><span class="what">五种结构放进一张大 O 表。拿它和前面两张计时的表对着看：大 O 说出了什么，漏掉了什么。</span></li>
+<li data-sec="6"><span class="what">先做 4、6、8、11，本页有思路。5 和 7 是 13.3 节那个优化版的做法，书后有现成答案。</span></li>
+<li data-sec="7"><span class="what">两本算法教材的对应章节，用到再查。</span></li>
+<li data-sec="8"><span class="what">边栏，可以单独读，很精彩：内存装不下词典，就一层层地压。停在「每个单词只留一位」那里，想想会出什么错。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-bst">
+<h3><span class="sec">13.3</span>二分搜索树 <span class="en">binary search tree</span></h3>
+<p>想象一串岔路口，每个路口立着一块牌子，写着一个数。你手里也有一个数：比牌子小就往左，大就往右，走到没有路口的地方，就在那里立一块新牌子。</p>
+<p>这样立起来的牌子有个好处：任何一块牌子，左边那片全比它小，右边那片全比它大。所以按「先走完左边、再念自己、再走右边」的次序，念出来就是从小到大。</p>
+<p>它快不快，要看长得矮不矮。数来得乱，左右差不多一样多，一百万个数走二十几步到几十步就到头。数从小到大来，每个都往右走，树就成了一条线，和链表没有两样。同一批数，先后不同，树的样子就不同。</p>
+<p class="use"><b>在这一章：</b>插入的数是随机的，所以作者没有去做平衡。这是用数据的性质换来的省事，数据一变就不成立。</p>
+</div>
+<div class="concept" id="c-bins">
+<h3><span class="sec">13.4</span>箱 <span class="en">bin, bucket</span></h3>
+<p>邮局分信，先按街区扔进格子，再在格子里排门牌。只要各街区的信差不多一样多，每个格子里就只有几封，排起来不费劲。</p>
+<p>箱就是这么做的：把数的范围切成等宽的几段，一段一个箱，用一次除法算出该进哪个箱，再插进箱里的小链表。箱本身有先后，所以从第一个箱念到最后一个，就是从小到大。</p>
+<p>它也有一个前提：数要铺得开。要是信全寄到同一条街，别的格子空着，这一格堆成山，就退回成一条长链表了。</p>
+<p class="use"><b>在这一章：</b>m 个数配 m 个箱，数又是均匀的，平均一箱一个。作者说它可以看成一种散列；散列表在<a href="15.html">第 15 章</a>细讲。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>同一串数，一个个插进五种结构里。每来一个数，先想两件事：要和几个已有的数比？要挪动几个？数都在 0 到 31 之间。</p>
+<div class="sim" id="sim-13">
+  <div class="sim-head"><span class="tag">演示</span><h3>同一串数，五种结构各长什么样</h3><p class="desc">换结构，再换插入的先后，看哪一种怕哪一串。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>蓝底的是这一步比过的数（箱和位向量亮的是这次去看的那个箱、那一位），绿的是刚放进去的（或者本来就在的）数。三个统计数的数法：「和已有的数比了几次」，一个数算一次；「挪了几个数」只有数组会有，改指针不算；「输出时走过几格」，数组、链表、树是有几个数走几格，箱要多看 8 个箱口，位向量要把 32 位从头看到尾。位向量插入时只看自己那一位，不和别的数比，所以比较次数是 0。</p>
+<p>链表的画面有两行：上面一行是结点在内存里的位置，先来的在前；下面一行是顺着指针走的次序。箱有 8 个，每个管 5 个数，最后一个箱轮不到。</p>
+<ol class="qs">
+<li>试试看：随机顺序，先数组再链表。比较都是 19 次，数组另外挪了 14 个数，链表一个没挪。那书里为什么是数组快？走链表时盯着「内存里的结点」那一行看。</li>
+<li>试试看：二分搜索树，把顺序从随机换成从小到大。树从几层变成几层，比较次数呢？</li>
+<li>试试看：箱，比一比「从小到大」和「从小到大，挤在一头」。都是升序，为什么只有后一组变慢？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这几问</summary>
+<p>第一问：链表每走一步，下一个结点可能在内存的任何地方，要等它取来才知道再下一个在哪；数组的下一个数就在旁边，一起搬进来了。比的次数一样，每次的价钱不一样。</p>
+<p>第二问：4 层变成 8 层，13 次变成 28 次，和链表那一栏一样多。</p>
+<p>第三问：箱不在乎先后，只在乎铺得开不开。前一组散在 7 个箱里，只比 1 次；后一组挤在 2 个箱里，比了 13 次。</p>
+<div class="table-wrap"><table><thead><tr><th>比较次数 ＋ 挪动个数</th><th>随机</th><th>从小到大</th><th>挤在一头</th><th>8 个数占几个字</th></tr></thead><tbody><tr><td>有序数组</td><td>19 ＋ 14</td><td>28</td><td>28</td><td>8</td></tr><tr><td>有序链表</td><td>19</td><td>28</td><td>28</td><td>16</td></tr><tr><td>二分搜索树</td><td>13</td><td>28</td><td>28</td><td>24</td></tr><tr><td>箱</td><td>1</td><td>1</td><td>13</td><td>24</td></tr><tr><td>位向量</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>最后一列照 13.5 节的算法：一个数、一个指针各算一个 32 位的字，哨兵不算。今天的指针多半是两个字，链表、树和箱还要更大。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>遇到数据结构的问题，先找现成的通用工具</h4><p>库里的集合几行就写成，好维护，也好扩展。然后才问：这个问题有没有特别的性质可以利用？这一章有，所以专门写的代码能快得多。</p><span class="sec">13.5</span></div>
+<div class="claim"><h4>活少的不一定快</h4><p>链表插入时不用挪动，只做一半的活。可是 4 万个数，数组用 11.1 秒，调到最好的链表用 25.4 秒。他给了两条原因：链表占的内存多一倍；数组挨着读，链表在内存里来回跳。</p><span class="sec">13.2</span></div>
+<div class="claim"><h4>这一章最见效的改动，是把许多次分配内存并成一次</h4><p>开头就要来一大块，用到再一个个发出去。省掉很多次昂贵的调用，结点也小了：搜索树从 56 MB 降到 16 MB。但换一台机器，同一招在链表上只快了一成。</p><span class="sec">13.2 13.3 13.5</span></div>
+<div class="claim"><h4>知道数据是什么样，就能换来更快的结构</h4><p>数是整数、范围有限，可以用位向量；数铺得均匀，可以用箱；插入的先后是随机的，搜索树就不用管平衡。每一条省事，都对应着数据的一个性质。</p><span class="sec">13.3 13.4</span></div>
+<div class="claim"><h4>肯让出一点正确，能省下大量空间</h4><p>spell 不存单词本身，只在一张很大的表里给它记一位。平均每 4000 个错词会放过一个，而一份草稿里的错很少超过 20 个，所以跑一百次最多碰上一次。那张表绝大多数位是 0，于是只存是 1 的位置，再压成相邻的差，词典才装进 64 KB。</p><span class="sec">13.8</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>先用库。不够快，再看数据有什么性质能利用，然后盯住空间：占得少、挨着读、少分配，时间跟着降下来。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 4</span>不用递归，把数插进有序链表</h3>
+<p>很短的程序，写起来却总是多出一个特殊情况。值得自己卡一下。书后有答案，给了两版。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先照直觉写：一路往后走，走到比它大的结点前面，接上去。写完你会发现，插在最前面时要改的是 <code>head</code>，插在中间时要改的是上一个结点的 <code>next</code>，于是同样的判断写了两遍。</p>
+<p>问一句：这两处要改的东西，有什么共同点？都是「一个指着后面那个结点的指针」。那就别记「我站在哪个结点」，改成记「我手里捏着哪个指针」，也就是用一个指向指针的指针。开头它捏着 <code>head</code>，每走一步就捏住下一个 <code>next</code>。插入时只改手里这一个，两种情况合成一种。</p>
+<p>学会这一手，搜索树的插入也能照写：捏着的是左指针还是右指针，不用管。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 6</span>从小到大插进去，五种结构各会怎样</h3>
+<p>上面的演示已经走过小的。难的是说准「箱什么时候也会变慢」。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>插入的是 0、1、2……一直到 m-1，范围却有 n 那么大。数组每次都放在末尾，几乎不用挪，链表也一样，所以量到的差不多全是「找位置」的时间。搜索树长成一条线。</p>
+<p>箱要多想一步：一个箱管 n/m 那么宽，这 m 个数又全挤在范围的最前面。n 比 m 大得越多，挤得越狠。本站插两万个数：n 取一百万，一个箱五十来个数，和随机的差不多快；n 取十亿，全在第一个箱里，慢了两百多倍。</p>
+<p>习题 1 里也藏着这种输入：要选的个数和范围一样大时，Floyd 的算法（讲法在<a href="12.html">第 12 章</a>）正好从小到大往里插。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 8</span>让位向量一次处理一大批位</h3>
+<p>位向量插入很快，慢在开头清零和最后输出：不管存了几个数，都要把整个范围一位一位走过去。书后没有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>清零不用一位位来，一次写一个字就是 32 个或 64 个位；或者向系统要一块本来就是 0 的内存。</p>
+<p>输出也先看整个字：是 0 就整个跳过。一亿个位里只有一百万个 1，64 位的字大约一半是 0，这一跳就省了很多。不是 0 的字，再想办法只在有 1 的地方停：今天的处理器有一条指令，直接告诉你最低的那个 1 在第几位；取出来，抹掉它，再找下一个。</p>
+<p>用多宽的单位？先试机器一次能处理的最宽的整数，今天多半是 64 位。本站把清零交给 <code>calloc</code>，输出照这样改，n 是一亿、存一百万个数时，从头到尾快了四倍。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 11</span>最快交出一串排好序、不重复的随机数</h3>
+<p>整章的总复习：这回没有接口管着你。书后没有答案，也没有唯一的答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先问：中途真的需要知道「它在不在集合里」吗？只要最后那串数，就可以先随便生成，再排序、去掉重复的，不够再补。一个集合都不用建。</p>
+<p>再看 n 比 m 大多少。数很密，位向量最快，因为扫一遍 n 位不亏；数很稀，扫位向量的时间就白花了，排序更好。<a href="12.html">第 12 章</a>那个顺着走一遍的算法，出来就是有序的，可是要走 n 步，也只在密的时候划算。</p>
+<p>本站在 n 是一亿、m 是一百万时量过：按整字处理的位向量最快，优化过的箱要两倍的时间，排序去重要两倍半。n 换成 2 的 32 次方，排序去重反超位向量六倍多。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-late-crash" data-kind="找错">
+<h3><span class="sec">13.4</span>一到深夜就崩</h3>
+<div class="scene"><p>统计服务把一天的请求按时间分段计数，<code>count</code> 数组有 <code>parts</code> 格。段数一直用 24、96、288，几年没事。有人嫌图太粗，把段数改成 500。白天一切正常，当天深夜服务崩了。</p></div>
+<pre class="src">/* sec 是当天的第几秒，0 到 86399 */
+void tally(int sec, int parts, int count[])
+{
+    int width = 86400 / parts;
+    count[sec / width]++;
+}</pre>
+<p class="ask">什么样的段数、一天里的哪些时刻会让它出错？怎么改？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>段数除不尽 86400 的时候。<code>width</code> 往下取整，每段都短了一点，<code>parts</code> 段加起来盖不满一天，剩下的尾巴没有格子放。500 段时每段 172 秒，只盖到第 86000 秒，也就是 23:53:20，之后算出的下标是 500 到 502，写到数组外面去了。24、96、288 都除得尽，所以从来没事。段数比 86400 还大就更直接：除以 0。</p>
+<p>书里的箱写成除以 <code>1 + maxval/bins</code>，那个 1 就是防这件事：宁可每段宽一点，末尾的箱空着，也不越界。</p>
+<p>想分得匀，就先乘后除：<code>sec * parts / 86400</code>。作者提醒过这种写法会溢出；这里段数不超过两万多就没事，再大要先换成 64 位。</p>
+<p class="where">书里对应：13.4 用于整数的结构</p></details>
+</div>
+<div class="drill" id="d-coupon-twice" data-kind="找错">
+<h3><span class="sec">13.4</span>第一次来领，就说领过了</h3>
+<div class="scene"><p>每个用户限领一张券，用位向量记谁领过。原来一个字是 32 位，有人为了快改成 64 位：移 5 位改成移 6 位，31 改成 63，类型也换了。测试用的是编号 0 到 30，全对。上线后有人投诉：第一次来，就说领过了。程序跑在 x86 上，用 gcc 编译。</p></div>
+<pre class="src">static uint64_t seen[MAXID / 64 + 1];
+
+int first_time(int id)        /* 第一次来返回 1 */
+{
+    uint64_t *w = &amp;seen[id &gt;&gt; 6];
+    if (*w &amp; (1 &lt;&lt; (id &amp; 63)))
+        return 0;
+    *w |= 1 &lt;&lt; (id &amp; 63);
+    return 1;
+}</pre>
+<p class="ask">哪两个用户会撞在一起？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>在同一个 64 位的字里、编号正好相差 32 的两个人。比如 5 号领过以后，37 号就领不到了；69 号没事，那一位在下一个字里。</p>
+<p>漏改的是那个 <code>1</code>。它是 32 位的 <code>int</code>，移动 32 位以上，C 语言没有规定结果。在这台机器上，处理器只看移动数的低 5 位，移 37 位等于移 5 位，于是两个人用了同一位。编号不到 32 的人怎么测都对，所以测试没发现。</p>
+<p>改成 <code>(uint64_t)1 &lt;&lt; (id &amp; 63)</code>，两处都要改。本站拿三十万组随机编号对过：出错的正好是含有这种编号对的那些组，改完一组也不错。</p>
+<p class="where">书里对应：13.4 用于整数的结构，习题 8</p></details>
+</div>
+<div class="drill" id="d-bad-links" data-kind="估算">
+<h3><span class="sec">13.8</span>每个恶意网址只留一位</h3>
+<div class="scene"><p>手机浏览器想在本地拦恶意网址。名单有 200 万个，学 spell 的办法：把每个网址散列成 32 位的数，在一张 2 的 32 次方位的表里把那一位置 1。查的时候，那一位是 1 就拦。一个用户每天打开 200 个没问题的网址。</p></div>
+<p class="ask">平均几天会误拦一次？</p>
+<div class="guess" data-a="10.7" data-unit="天" data-tol="2"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>假设散列得均匀。表有约 43 亿位，200 万位是 1，一个好网址碰巧落在上面的机会约是两千一百分之一。每天 200 个，差不多十天半碰上一次。直接拦掉太烦人，所以碰上了应该再查一次完整名单。</p>
+<p>这张表有 512 MB，手机受不了。再学 spell 一步：把 200 万个数排好序，只存相邻两个的差。平均差两千一百多，每个用 16 位存，一共 4 MB；直接存 32 位的数要 8 MB。</p>
+<p>想少误拦，把散列值加长到 40 位：误拦变成七年半一次，代价是每个差值多存 8 位左右，总共再加 2 MB。</p>
+<p class="where">书里对应：13.8 一个实际搜索问题</p></details>
+</div>
+<div class="drill" id="d-room-neighbors" data-kind="选方案">
+<h3><span class="sec">13.5</span>前一场和后一场是哪场</h3>
+<div class="scene"><p>会议中心的预订服务。每来一个新预订，要按开始时间找出紧挨着它的前一场和后一场，好安排接待；开始时间一样的，按编号分先后。平时挂着约 5 万场，随时新增、取消，每秒几百次。预订大致按时间先后来。</p></div>
+<p class="ask">你选哪个？</p>
+<ol class="opts">
+<li>散列集合，开始时间当键。</li>
+<li>照 13.3 节写一棵二分搜索树，不管平衡。</li>
+<li>标准库里的有序集合。</li>
+<li>一个排好序的数组，二分找位置，插入时整块挪。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>C 和 D 都行。C++、Java 的库里有 C，它自己管平衡，前后两场一问就有。Python 标准库没有，就用 D：听着笨，可是 5 万个数很小，整块挪动又是机器最拿手的活。本站量过，把 4 万个整数一个个插进有序数组，平均一次不到一微秒。</p>
+<p>A 只会答「有没有这个时间」，答不出「前一场是哪场」。B 正好踩中弱点：预订差不多按先后来，树长成一条线，找一次动不动就要走几万步。</p>
+<p>条件一换就变：5000 万场，D 在中间插一次就要挪上亿字节，只能选 C；只问某个时间有没有人订，选 A；要是预订的先后完全随机，B 也能跑，只是没有理由自己写。</p>
+<p class="where">书里对应：13.2 线性结构，13.3 二分搜索树，13.5 原理</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：调好的链表要花数组两倍的时间</h4>
+<dl><dt>书里</dt><dd>往有序结构里插 4 万个数，数组 11.1 秒，一次分配好结点的链表 25.4 秒。<span class="sec">13.2</span></dd>
+<dt>当时</dt><dd>指针 4 字节，一个结点 8 字节，比一个整数大一倍。</dd>
+<dt>今天</dt><dd>方向没变，差距大得多。本站重量：1 万个数时链表是数组的 6 倍，4 万个数时约 12 倍。指针变长了，一个结点也从 8 字节变成 16 字节。数组还能更快：改用二分搜索找位置、整块挪动，4 万个数时又快了 8 倍，链表没法这么改。C++ 的设计者 Stroustrup 多年来拿一道很像的题讲课，他说题目就是 Bentley 出给他的；他的结论是少存、存紧、按猜得到的次序去读。<span class="asof">核对于 2027-01。依据：本站在一台 x86 笔记本的 WSL2 上量的，gcc 14.2，-O2，各跑三次取中间值；Stroustrup 个人网站的常见问题页</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：专门写的代码能比库里的集合快得多</h4>
+<dl><dt>书里</dt><dd>范围一亿、存一百万个数，库里的 <code>set</code> 用 9.38 秒，优化过的箱用 1.02 秒。<span class="sec">13.3</span></dd>
+<dt>当时</dt><dd>位向量用 3.72 秒，和优化过的搜索树差不多。</dd>
+<dt>今天</dt><dd>同样的规模，箱比 <code>set</code> 快 11 倍多，和书里的比例差不多；位向量按整字处理，快 24 倍。不过今天先该试的是另一种用库的办法：把数全放进数组，排序，去重。三四行，不写任何结构，也比 <code>set</code> 快将近 10 倍，内存只用十二分之一。前提是只在最后要一次结果；边插边查就不行。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2、-O2 实测，机器同上，各跑三次取中间值</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：范围到 2 的 32 次方时，位向量就不好办了</h4>
+<dl><dt>书里</dt><dd>那要半 GB 内存，他写的是「不幸」。<span class="sec">13.4</span></dd>
+<dt>当时</dt><dd>他那台机器空闲内存约 80 MB，根本放不下。</dd>
+<dt>今天</dt><dd>半 GB 放得下了，问题换成值不值得扫。本站在 2 的 32 次方的范围里量过：存一百万个数，位向量比排序去重慢 6 倍多，时间花在碰一遍这半 GB 上；一千万个，打平；五千万个，位向量快 4 倍。所以先看密不密，再看装不装得下。又大又稀的，可以用压缩过的位图，<a href="01.html">第 1 章</a>讲过一种。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2、-O2 实测，机器同上</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：允许偶尔认错，能把词典压进很小的内存</h4>
+<dl><dt>书里</dt><dd>散列成 27 位的数，排好序，只存相邻的差，平均每个词 13.6 位。<span class="sec">13.8</span></dd>
+<dt>当时</dt><dd>这是 1978 年的程序。用几个散列函数的同类做法，布隆过滤器，1970 年就发表了。</dd>
+<dt>今天</dt><dd>两样都在用。数据库引擎 RocksDB 用布隆过滤器先问「可能在吗」，答不在就不用读盘。Chrome 存恶意网址时用过一个结构，和 spell 几乎同一路：网址的 32 位散列前缀排好序，只存 16 位的差，平均一个约 2 字节，比它原先的布隆过滤器（约 25 位）还省。谷歌下发这份名单的接口，也是排序、求差、再压缩。<span class="asof">核对于 2027-01。依据：Chromium 源码 prefix_set.h 的注释；谷歌 Safe Browsing v4 文档的压缩一节；RocksDB 博客</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>大 O 一样，为什么差出好几倍</h4>
+<p><b>主流看法：</b>大 O 仍然是第一把尺子，但它数的是步数，不管每一步多贵。Stroustrup 讲那道题，要人留意的正是每一步怎么碰内存；他也提醒，别把它听成「链表一律不好」。</p>
+<p><b>作者的看法：</b>他先猜链表会稍快，量出来正相反，于是一条条去找原因。他没有说数组总是对的，还指出同一招换台机器可能没用。</p>
+<p class="ours"><b>本站的评论：</b>这一节最值得学的是他的顺序：先猜，再量，猜错了就追到底。结论会随机器变，今天的差距就比书里大了几倍。实用的粗算法是多问一句：下一个要读的东西，机器猜得到在哪吗？猜得到，多做一倍的活也可能更快。反过来，一共几十个元素，或者结点本身就很大、手里已经捏着要改的位置，链表照样合适。</p>
+</div>
+<div class="views">
+<h4>五种结构，今天还需要自己写吗</h4>
+<p><b>主流看法：</b>多半不用，库已经替你想过缓存了。Rust 的有序集合不用二分搜索树，用 B 树，一个结点里挨着放好几个数；文档里说，理论上搜索树比得最少，实际上一个数一个结点太费。谷歌的 C++ 库给的数是，存 32 位整数，<code>std::set</code> 一个要 40 字节，它的 B 树只要 5 字节上下。</p>
+<p><b>作者的看法：</b>先找通用工具；这个问题有特别的性质，才值得专门写。</p>
+<p class="ours"><b>本站的评论：</b>两边不矛盾。按你要问什么来挑：只在最后要一次顺序，排序去重；只问在不在，散列集合；要问前一个后一个、边插边查，库里的有序集合；整数又密，位向量，几行就写完。五种里今天最少需要自己写的是搜索树，可它最该懂：库里的有序集合，是它加上「保证长得矮」。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>数字全旧了，道理反而更硬。13.2 节值得慢读，那是全书讲「算法一样，快慢不同」最清楚的一段。13.3、13.4 看懂结构就行，代码可以扫过去。边栏别跳：将近半个世纪前为了 64 KB 想出来的办法，浏览器里还有它的影子。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>挑数据结构，大 O 之外再看两样：占多少地方，按什么顺序去碰内存。</p>
+<div class="recall">
+<div class="item"><b>猜错了的作者</b><p>他以为链表不用挪动，该稍快一点。第一版链表比数组慢了十来倍，改掉递归、并掉分配，还是要两倍多的时间。</p><span class="sec">13.2</span></div>
+<div class="item"><b>48 字节装一个整数</b><p>结点一个个地要，每个占 48 字节，4 万个撑破二级缓存；一次要一整块，每个只占 8 字节，正好装得下。</p><span class="sec">13.2</span></div>
+<div class="item"><b>树长成一条线</b><p>演示里的 8 个数，随机插 4 层，从小到大插 8 层。随机的数不用管平衡，真实的数据常常是排着队来的。</p><span class="sec">13.3</span></div>
+<div class="item"><b>箱和那个加 1</b><p>除一下就知道进哪个箱，均匀时平均一箱一个数。除数里的加 1，是为了最后那点尾巴不越界。</p><span class="sec">13.4</span></div>
+<div class="item"><b>一位一个单词</b><p>3 万个词散列到 2 的 27 次方个位置，只记有没有。约四千个错词放过一个，再存相邻的差，整部词典 64 KB。</p><span class="sec">13.8</span></div>
+<div class="item"><b>不建集合也行</b><p>只要最后那串有序的数，就全放进数组，排序，去重。本站量过，比库里的集合快将近 10 倍。</p><span class="sec">习题 11</span></div>
+</div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ORD = { rnd: [19, 6, 27, 11, 30, 3, 22, 14], asc: [3, 6, 11, 14, 19, 22, 27, 30], low: [0, 1, 2, 3, 4, 5, 6, 7], dup: [19, 6, 27, 6, 11, 19, 3, 14] };
+  const TOP = 32, NB = 8, W = 1 + TOP / NB;      // 数在 0..31；8 个箱，每个管 5 个数
+  const CODE = {
+    arr: ["function insert(t) {", "  let i = 0;", "  while (i < n && x[i] < t) i++;", "  if (i < n && x[i] === t) return;", "  for (let j = n; j > i; j--)", "    x[j] = x[j - 1];", "  x[i] = t; n++;", "}", "for (let i = 0; i < n; i++)", "  out.push(x[i]);"],
+    list: ["function insert(t) {", "  let prev, p = head;", "  while (p && p.val < t) { prev = p; p = p.next; }", "  if (p && p.val === t) return;", "  const q = { val: t, next: p };", "  if (prev) prev.next = q; else head = q;", "  n++;", "}", "for (let p = head; p; p = p.next) out.push(p.val);"],
+    bst: ["function insert(t) {", "  let up, p = root;", "  while (p && p.val !== t) {", "    up = p;", "    p = t < p.val ? p.left : p.right;", "  }", "  if (p) return;", "  const q = { val: t };", "  if (!up) root = q;", "  else if (t < up.val) up.left = q;", "  else up.right = q;", "  n++;", "}", "function walk(p) {", "  if (!p) return;", "  walk(p.left); out.push(p.val); walk(p.right);", "}"],
+    bins: ["function insert(t) {", "  const b = Math.floor(t / 5);", "  let prev, p = bin[b];", "  while (p && p.val < t) { prev = p; p = p.next; }", "  if (p && p.val === t) return;", "  const q = { val: t, next: p };", "  if (prev) prev.next = q; else bin[b] = q;", "  n++;", "}", "for (const h of bin)", "  for (let p = h; p; p = p.next) out.push(p.val);"],
+    bits: ["function insert(t) {", "  if (bit[t] === 1) return;", "  bit[t] = 1;", "  n++;", "}", "for (let i = 0; i < 32; i++)", "  if (bit[i]) out.push(i);"],
+  };
+  const LOOK = { arr: 3, list: 3, bst: [3, 4, 5], bins: [2, 3, 4], bits: 2 }, DUP = { arr: 4, list: 4, bst: 7, bins: 5, bits: 2 };
+  const PUT = { arr: [5, 6, 7], list: [5, 6, 7], bst: [8, 9, 10, 11, 12], bins: [6, 7, 8], bits: [3, 4] }, OUT = { arr: [9, 10], list: 9, bst: [14, 15, 16], bins: [10, 11], bits: [6, 7] };
+  // 选项：正确的数加两个别的数，从小到大排
+  const pick = (real, others) => { const s = [real]; for (const v of others) if (s.length < 3 && v >= 0 && !s.includes(v)) s.push(v); s.sort((a, b) => a - b); return { opts: s.map(String), a: s.indexOf(real) }; };
+  PP.stepper("#sim-13", {
+    controls: [
+      { key: "s", label: "结构", type: "select", options: [["arr", "有序数组"], ["list", "有序链表"], ["bst", "二分搜索树"], ["bins", "箱"], ["bits", "位向量"]], value: "arr" },
+      { key: "ord", label: "插入顺序", type: "select", options: [["rnd", "随机"], ["asc", "从小到大"], ["low", "从小到大，挤在一头"], ["dup", "随机，有重复"]], value: "rnd" },
+    ],
+    code: (c) => CODE[c.s],
+    run(c, rec) {
+      const seq = ORD[c.ord], S = c.s, came = [], have = [];      // came：先来后到；have：排好序
+      let cmp = 0, mov = 0, walk = 0, root = 0, k = -1, out = 0;
+      const deep = (t) => { const r = []; let p = root; while (p) { r.push(p.v); if (p.v === t) break; p = t < p.v ? p.l : p.r; } return r; };
+      const grow = (t) => { const q = { v: t }, d = deep(t); if (!d.length) { root = q; return; } let p = root; while (p.v !== d[d.length - 1]) p = t < p.v ? p.l : p.r; if (t < p.v) p.l = q; else p.r = q; };
+      const inBin = (b) => have.filter((v) => Math.floor(v / W) === b);
+      const pad = (d) => [...d, ...Array(8 - d.length).fill("")];
+      const paint = (d, seen, neu) => { const r = {}; d.forEach((v, i) => { if (v === neu) r[i] = "ok"; else if (seen.includes(v)) r[i] = "on"; }); return r; };
+      function views(seen, neu, ptr) {
+        const V = [{ k: "text", name: "插入的先后", parts: seq.flatMap((v, i) => [i ? "  " : "", i === k ? [String(v), "on"] : i < k ? `${v}✓` : String(v)]) }];
+        if (S === "arr") V.push({ k: "arr", name: "数组 x", data: pad(have), ptr: ptr || {}, cls: paint(have, seen, neu) });
+        if (S === "list") V.push({ k: "arr", name: "内存里的结点", data: pad(came), cls: paint(came, seen, neu) },
+          { k: "text", name: "顺着指针走", parts: ["head", ...have.flatMap((v) => [" → ", v === neu ? [String(v), "ok"] : seen.includes(v) ? [String(v), "on"] : String(v)]), " → 尾"] });
+        if (S === "bst") { const cp = (p) => p && { v: p.v, cls: p.v === neu ? "ok" : seen.includes(p.v) ? "on" : "", l: cp(p.l), r: cp(p.r) }; V.push(root ? { k: "tree", name: "树", root: cp(root) } : { k: "text", name: "树", parts: ["还是空的"] }); }
+        if (S === "bins") { const cls = {}; if (k >= 0 && !out) cls[`${Math.floor(seq[k] / W)},0`] = "on"; V.push({ k: "table", name: "箱", head: ["箱", "管哪一段", "里面的链表"], rows: Array.from({ length: NB }, (_, b) => [b, b * W < TOP ? `${b * W}～${Math.min(TOP, b * W + W) - 1}` : "轮不到", inBin(b).join(" → ") || "空"]), cls }); }
+        if (S === "bits") V.push({ k: "bits", name: "位向量 bit", data: Array.from({ length: TOP }, (_, i) => (have.includes(i) ? 1 : 0)), cls: k >= 0 && !out ? { [seq[k]]: neu === undefined ? "on" : "ok" } : {} });
+        if (out) V.push({ k: "arr", name: "输出", data: out });
+        return V;
+      }
+      const frame = (line, note, o = {}) => rec({ line, note, ask: o.ask, vars: { n: have.length }, cmp, mov, walk, views: views(o.seen || [], o.neu, o.ptr) });
+      // 开头：树先问一句会长几层
+      const uniq = [...new Set(seq)];
+      let ask0;
+      if (S === "bst") { for (const t of uniq) grow(t); const ds = uniq.map(deep), best = ds.reduce((a, b) => (b.length > a.length ? b : a)); root = 0;
+        ask0 = { q: "照这个先后插完，树有几层？（树根算第 1 层）", ...pick(best.length, [4, 8, 3, 6]), why: `最长的一条路是 ${best.join(" → ")}，${best.length} 层。` }; }
+      frame(1, `要插 ${seq.length} 个数，一开始什么都没有。`, { ask: ask0 });
+      seq.forEach((t, kk) => {
+        k = kk;
+        const n = have.length, i = have.filter((v) => v < t).length, dup = have[i] === t, b = Math.floor(t / W);
+        const box = S === "bins" ? inBin(b) : have, j = box.filter((v) => v < t).length;
+        const seen = S === "bits" ? [] : S === "bst" ? deep(t) : box.slice(0, j + (j < box.length ? 1 : 0));
+        if (S !== "arr" && (S === "bits" ? kk === 4 : [1, 4, 6].includes(kk))) {
+          const why = { list: "从头开始，一直看到第一个不比它小的为止；要是都比它小，就一直看到尾。", bst: "从树根往下，一层只看一个。", bins: "先算出进哪个箱，只和那个箱里的数比。", bits: "第几位就是它自己，直接去看那一位，和别的数无关。" }[S];
+          frame(1, `下一个数是 ${t}。已经有 ${n} 个数了。`, { ask: { q: `插入 ${t}，要和几个已有的数比？`, ...pick(seen.length, [n, 0, 1, 2, 3]), why } });
+        }
+        cmp += seen.length;
+        // 第一步：找位置
+        const many = seen.length ? `比了 ${seen.length} 次。` : "";
+        let note;
+        if (S === "arr") note = !n ? `${t} 来了。数组还是空的，不用比。` : dup ? `${t} 来了。从头比，x[${i}] 就是 ${t}。${many}` : i < n ? `${t} 来了。从头比，x[${i}] 是 ${have[i]}，比 ${t} 大，停：它该放在下标 ${i}。${many}` : `${t} 来了。${n} 个全比完，都比它小，该放在最后。${many}`;
+        if (S === "list") note = !n ? `${t} 来了。链表还是空的，不用比。` : dup ? `${t} 来了。顺着指针走，碰到了 ${t} 自己。${many}` : i < n ? `${t} 来了。顺着指针走，走到 ${have[i]}，比 ${t} 大，停：插在它前面。${many}` : `${t} 来了。一直走到尾，都比它小，接在最后。${many}`;
+        if (S === "bst") note = !n ? `${t} 来了。树还是空的，不用比。` : dup ? `${t} 来了。从树根往下走：${seen.join(" → ")}，碰到了它自己。${many}` : `${t} 来了。从树根往下走：${seen.map((v) => `比 ${v} ${t < v ? "小，往左" : "大，往右"}`).join("；")}。前面没有路了。${many}`;
+        if (S === "bins") note = `${t} 来了。${t} 除以 5 取整是 ${b}，进 ${b} 号箱。` + (!box.length ? "箱是空的，不用比。" : dup ? `箱里碰到了 ${t} 自己。${many}` : j < box.length ? `箱里走到 ${box[j]}，比它大，停。${many}` : `箱里的都比它小，接在最后。${many}`);
+        if (S === "bits") note = `${t} 来了。直接看第 ${t} 位，是 ${dup ? "1，已经有了" : "0，还没有"}。`;
+        const ask = S === "arr" && !dup && [1, 4, 6].includes(kk) ? { q: `放进 ${t}，要挪动几个数？`, ...pick(n - i, [i, n, 0, 1, 2]), why: n === i ? "它比谁都大，后面没有数，不用挪。" : `比 ${t} 大的有 ${n - i} 个，都要往右让一格。` } : undefined;
+        frame(LOOK[S], note, { seen, ptr: S === "arr" && n ? { i } : undefined, ask });
+        // 第二步：放进去
+        if (dup) { frame(DUP[S], `${t} 已经在集合里，直接返回，什么都不改。`, { seen, neu: t }); return; }
+        if (S === "arr") mov += n - i;
+        if (S === "bst") grow(t);
+        const up = seen[seen.length - 1], prev = box[j - 1];
+        have.splice(i, 0, t); came.push(t);
+        const done = {
+          arr: n - i ? `从最右边开始，${n - i} 个数各往右挪一格，${t} 放进 x[${i}]。` : `不用挪，${t} 放进 x[${i}]。`,
+          list: `新结点放在内存里下一个空位。${prev === undefined ? "head " : `${prev} 的指针`}改指 ${t}，${t} ${j < n ? `指向 ${have[i + 1]}` : "后面是尾"}。一个数都没挪。`,
+          bst: up === undefined ? `${t} 当树根。` : `${t} 挂在 ${up} 的${t < up ? "左" : "右"}边。别的结点一个没动。`,
+          bins: `${t} 插进 ${b} 号箱的链表，箱里现在有 ${box.length + 1} 个数。`,
+          bits: `把第 ${t} 位改成 1。`,
+        }[S];
+        frame(PUT[S], done, { neu: t });
+      });
+      k = seq.length;
+      const n = have.length;
+      if (S === "bst") frame(OUT.bst, "都插完了，该按从小到大输出。", { ask: { q: "在每个结点上，按什么次序做，出来才是从小到大？", opts: ["先自己，再左边，再右边", "先左边，再自己，再右边", "先左边，再右边，再自己"], a: 1, why: "左边的全比自己小，右边的全比自己大，所以自己排在中间。" } });
+      if (S === "bins") frame(OUT.bins, "都插完了，该按从小到大输出。", { ask: { q: "哪些箱要先排一下序？", opts: ["都不用，挨个箱念过去就行", "装了两个以上的箱要排", "全部倒出来一起排"], a: 0, why: "箱和箱之间本来就有先后，箱里的链表插入时已经排好了。" } });
+      if (S === "bits") frame(OUT.bits, "都插完了，该按从小到大输出。", { ask: { q: `只存了 ${n} 个数，输出时要看几位？`, ...pick(32, [n, 2 * n]), why: "不看就不知道哪一位是 1，所以要从第 0 位看到第 31 位。" } });
+      walk = S === "bits" ? TOP : S === "bins" ? NB + n : n; out = have.slice();
+      frame(OUT[S], { arr: `从头抄到尾，${n} 格，已经排好了。`, list: `顺着指针走一遍，${n} 个结点。` + (came.every((v, i) => v === have[i]) ? "这次来的先后正好就是大小的先后，所以在内存里也是挨着走的。" : "在内存里是跳着走的。"), bst: `每个结点都先左、再自己、再右，${n} 个结点各到一次。`, bins: `${NB} 个箱口都要看，再加箱里的 ${n} 个数，一共走过 ${NB + n} 格。`, bits: `从第 0 位看到第 31 位，是 1 就输出，${TOP} 格。` }[S] + (n < seq.length ? ` 来了 ${seq.length} 个数，重复的只留一份，剩 ${n} 个。` : ""));
+    },
+    stats: (c, f) => { const z = f[f.length - 1]; return [["和已有的数比了几次", z.cmp], ["挪了几个数", z.mov], ["输出时走过几格", z.walk]]; },
+  });
+});
+</script>
+</body>
+</html>

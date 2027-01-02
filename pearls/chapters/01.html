@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="01">
+<main>
+
+<h2>这一章在做什么</h2>
+<div class="gist"><p>有人问：怎样给一个磁盘文件排序？照字面回答，要写几百行、花一个星期。多问几句，几十行、几个小时就够了。</p>
+<p>这一章把这几句话怎么问的、问出来的每个条件后来用在哪，完整走了一遍。最后用上的办法叫位图，简单到不像排序：每个数占一格，来了就打个勾，再从头念一遍。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 262" role="img" aria-label="五个没排序的数各自挂到自己号码的格子里，从左往右念一遍就排好了"><text class="t-b" x="8" y="22">来的顺序</text><line class="ln" x1="137" y1="62" x2="340" y2="126"/><line class="ln" x1="237" y1="62" x2="140" y2="126"/><line class="ln" x1="337" y1="62" x2="540" y2="126"/><line class="ln" x1="437" y1="62" x2="220" y2="126"/><line class="ln" x1="537" y1="62" x2="420" y2="126"/><rect class="box" x="120" y="34" width="34" height="28" rx="4"/><text x="137" y="53" text-anchor="middle">7</text><rect class="box" x="220" y="34" width="34" height="28" rx="4"/><text x="237" y="53" text-anchor="middle">2</text><rect class="box" x="320" y="34" width="34" height="28" rx="4"/><text x="337" y="53" text-anchor="middle">12</text><rect class="box" x="420" y="34" width="34" height="28" rx="4"/><text x="437" y="53" text-anchor="middle">4</text><rect class="box" x="520" y="34" width="34" height="28" rx="4"/><text x="537" y="53" text-anchor="middle">9</text><rect class="box" x="43" y="128" width="34" height="28" rx="4"/><text class="t-m" x="60" y="147" text-anchor="middle">0</text><text class="t-m" x="60" y="173" text-anchor="middle">0</text><rect class="box" x="83" y="128" width="34" height="28" rx="4"/><text class="t-m" x="100" y="147" text-anchor="middle">0</text><text class="t-m" x="100" y="173" text-anchor="middle">1</text><rect class="f-a" x="123" y="128" width="34" height="28" rx="4"/><text class="t-on" x="140" y="147" text-anchor="middle">1</text><text class="t-m" x="140" y="173" text-anchor="middle">2</text><rect class="box" x="163" y="128" width="34" height="28" rx="4"/><text class="t-m" x="180" y="147" text-anchor="middle">0</text><text class="t-m" x="180" y="173" text-anchor="middle">3</text><rect class="f-a" x="203" y="128" width="34" height="28" rx="4"/><text class="t-on" x="220" y="147" text-anchor="middle">1</text><text class="t-m" x="220" y="173" text-anchor="middle">4</text><rect class="box" x="243" y="128" width="34" height="28" rx="4"/><text class="t-m" x="260" y="147" text-anchor="middle">0</text><text class="t-m" x="260" y="173" text-anchor="middle">5</text><rect class="box" x="283" y="128" width="34" height="28" rx="4"/><text class="t-m" x="300" y="147" text-anchor="middle">0</text><text class="t-m" x="300" y="173" text-anchor="middle">6</text><rect class="f-a" x="323" y="128" width="34" height="28" rx="4"/><text class="t-on" x="340" y="147" text-anchor="middle">1</text><text class="t-m" x="340" y="173" text-anchor="middle">7</text><rect class="box" x="363" y="128" width="34" height="28" rx="4"/><text class="t-m" x="380" y="147" text-anchor="middle">0</text><text class="t-m" x="380" y="173" text-anchor="middle">8</text><rect class="f-a" x="403" y="128" width="34" height="28" rx="4"/><text class="t-on" x="420" y="147" text-anchor="middle">1</text><text class="t-m" x="420" y="173" text-anchor="middle">9</text><rect class="box" x="443" y="128" width="34" height="28" rx="4"/><text class="t-m" x="460" y="147" text-anchor="middle">0</text><text class="t-m" x="460" y="173" text-anchor="middle">10</text><rect class="box" x="483" y="128" width="34" height="28" rx="4"/><text class="t-m" x="500" y="147" text-anchor="middle">0</text><text class="t-m" x="500" y="173" text-anchor="middle">11</text><rect class="f-a" x="523" y="128" width="34" height="28" rx="4"/><text class="t-on" x="540" y="147" text-anchor="middle">1</text><text class="t-m" x="540" y="173" text-anchor="middle">12</text><rect class="box" x="563" y="128" width="34" height="28" rx="4"/><text class="t-m" x="580" y="147" text-anchor="middle">0</text><text class="t-m" x="580" y="173" text-anchor="middle">13</text><line class="ln-a" x1="43" y1="190" x2="590" y2="190"/><path class="ln-a" d="M582 184 L592 190 L582 196"/><text class="t-b" x="140" y="215" text-anchor="middle">2</text><text class="t-b" x="220" y="215" text-anchor="middle">4</text><text class="t-b" x="340" y="215" text-anchor="middle">7</text><text class="t-b" x="420" y="215" text-anchor="middle">9</text><text class="t-b" x="540" y="215" text-anchor="middle">12</text><text class="t-m" x="43" y="246">从左往右念一遍，只念是 1 的格子</text></svg><figcaption>本站示意图。五个数按来的顺序各找各的格子，谁也没和谁比过大小。格子本来就是按顺序排的，念一遍就排好了。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p>第一部分的开头，也给全书定了个调子：先把问题问清楚，再动手。<a href="02.html">第 2 章</a>接着讲看清问题以后怎么找到巧办法，开头的第一个问题又用到位图；<a href="13.html">第 13 章</a>把位图包装成一个集合，和别的几种存法放在一起比。</p>
+<div class="heads-up"><p>书后答案 1 和 3 的 C 程序不检查输入。混进一行不是数字的，读数的循环就停不下来；数太多或者太大，会写到数组外面去。拿来做实验可以，别直接搬到线上。要检查些什么，习题 7 让你自己想。</p></div>
+<div class="crux"><p>别人来问「怎么做某件事」，你怎么知道他真正要解决的是不是这件事？</p></div>
+<ol class="qs">
+<li>读到他的第一个回答时停一下：换成你，会先回答，还是先问？问哪几句？<span class="sec">1.1</span></li>
+<li>问出来的条件里，哪几条少了任何一条，位图就不能直接用？<span class="sec">1.4</span></li>
+<li>要的空间少了，为什么反而更快？<span class="sec">1.5</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">只有一个问题。先别往下看，在纸上写下你会怎么回答。</span></li>
+<li data-sec="1"><span class="what">一问一答。每读到一个新条件就停下来想：这个条件能让程序省掉什么？</span></li>
+<li data-sec="2"><span class="what">把聊天整理成输入、输出、约束。看看哪些话被留下，哪些被扔掉。想好你的方案再翻过去。</span></li>
+<li data-sec="3"><span class="what">三种设计，差别在输入读几遍、要不要中间文件。停在最后那个问题上：八百万个位，怎么装下一千万个数？</span></li>
+<li data-sec="4"><span class="what">答案和三步伪代码。留意他列出的三个条件，拿你手头的数据逐条对一对。</span></li>
+<li data-sec="5"><span class="what">从一件小事里总结出来的几条。重点看讲时间和空间的那段，他说的和常听到的不一样。</span></li>
+<li data-sec="6"><span class="what">先做 5、7、9、10，本页有思路。11 和 12 是脑筋急转弯，想五分钟再看答案，挺好玩。</span></li>
+<li data-sec="7"><span class="what">两本书，一本讲怎么把需求说清楚，一本讲人为什么会卡住。有兴趣再找。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-bitmap">
+<h3><span class="sec">1.4</span>位图 <span class="en">bitmap, bit vector</span></h3>
+<p>班主任手里有一张名单，学号从 1 印到 50。早上学生进教室，先来后到全是乱的，来一个就在他的学号旁边打个勾。人到齐以后，从上往下念打了勾的，就是按学号排好的到校名单。老师没有排过序，顺序是名单上早就印好的。</p>
+<p>位图就是这张名单，每个学号只占一个位（bit）：1 是来过，0 是没来。数本身不用存，它是几，就看第几位。</p>
+<p>它也有名单的毛病。换成全校五千人的名单，哪怕只来了三个，也得把五千行念完。同一个学生进来两次，勾还是一个，看不出来。想在旁边记点别的，比如几点到的，一个位放不下。</p>
+<p class="use"><b>在这一章：</b>号码都小于一千万，所以开一千万个位，合 125 万字节。同样这么多数，每个存成 32 位整数，要 4000 万字节。</p>
+</div>
+<div class="concept" id="c-multipass">
+<h3><span class="sec">1.3</span>多趟算法 <span class="en">multiple-pass algorithm</span></h3>
+<p>收发室要把一大筐信按门牌号排好，桌上却只有十个格子，楼里有四十户。办法是分四趟：第一趟翻遍整筐，只挑 1 到 10 号的放进格子，按顺序收走；第二趟再翻一遍整筐，挑 11 到 20 号的……</p>
+<p>桌子只有四分之一大，代价是整筐信要翻四遍。每一趟只管一段号码，段和段之间本来就有先后，所以一趟接一趟收走的信，连起来就是排好的。</p>
+<p>要紧的是原来那筐信一直在，能从头再翻。信要是一封封递进来、看过就没了，这个办法就用不上。</p>
+<p class="use"><b>在这一章：</b>有两种多趟，别弄混。1.3 节的 40 趟，每趟把 25 万个整数原样装进内存再排；习题 5 的两趟，每趟用的是半张位图。下面的演示走的是后一种。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>七个数，都小于 16，用位图给它们排序。先用默认设置走一遍，看顺序是在哪一步冒出来的。再换成有毛病的输入，或者让位图变短、多走几趟。</p>
+<div class="sim" id="sim-01">
+  <div class="sim-head"><span class="tag">演示</span><h3>位图排序：先打勾，再从头念</h3><p class="desc">看每个数落在哪一格，也看哪些数丢了没人知道。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>「输入」是文件里的数，按来的顺序排；「位图」每格一个位，格子下面的数字就是它代表的那个数；「输出」是已经写出去的。蓝框是这一步正在处理的格子，绿框是刚输出的数，红框是出了问题的数（重复的，或者太大的）。位图里边框加重的格子是 1。</p>
+<p>「分几趟」把 0 到 15 平分成几段，每趟只管一段，位图只开一段那么长。「先检查再置位」打开以后，碰到太大的数或者已经是 1 的位，就报错停下，不打开就当没看见。书里的伪代码只有一趟，也没有检查范围；演示为了能分趟，多了一句「不归这趟管就跳过」。</p>
+<p>「读了几次数」是从输入里取数的总次数，同一个数每趟都要再取一次。「看了几格」是输出时检查过多少个位。「输出 / 输入」两边不相等，就是丢了数，或者中途停下了。</p>
+<ol class="qs">
+<li>试试看：默认设置走到底，记下四个统计数。改成分 4 趟再走到底，哪个变小了，哪个变大了，哪个没变？</li>
+<li>试试看：换成「3 来了两次」，走到底，输出几个？打开检查再走，它在读到第几个数时停下？</li>
+<li>试试看：换成「有一个 20」，不开检查。它和重复的 3 一样丢了，丢的原因一样吗？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这三问</summary>
+<p>第一问：位图从 16 位变成 4 位，读数从 7 次变成 28 次，看的格数都是 16，没变。内存省到四分之一，输入要多读三遍。</p>
+<p>第二问：输出 6 个，少了一个，程序一声不吭。打开检查，读到第 5 个数（第二个 3）就停下。</p>
+<p>第三问：不一样。重复的 3 找得到格子，只是那格已经是 1，再写一次看不出来；20 根本没有格子，哪一趟都不要它。所以要查两件事：在不在范围里，来过没有。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>把问题问清楚，仗就打赢了九成</h4><p>他一上来就推荐磁盘归并排序，后来承认这是头一个错。问出「都是 7 位整数、不重复、没有附带数据」以后，一刻钟就找到了办法，估计要写一周的程序，几个小时写完。</p><span class="sec">1.1 1.5</span></div>
+<div class="claim"><h4>位图能用，靠三个不常见的条件</h4><p>数的范围不大，没有重复，除了这个数没有别的数据。平常的排序很少同时满足这三条。不全满足时也有出路：把数当下标，每格放大一点，存个计数或者更复杂的东西。</p><span class="sec">1.4 1.5</span></div>
+<div class="claim"><h4>内存不够，可以拿多读几遍来换</h4><p>每趟只处理一段数，就不需要中间文件，代价是整个输入要反复读。趟数越多，每趟要的内存越小。</p><span class="sec">1.3 1.5</span></div>
+<div class="claim"><h4>省了空间，时间常常也跟着省</h4><p>大家爱说时间和空间只能换着来，他碰到的更多是两样一起省：要处理的数据少了，还能留在内存里，不用去碰磁盘。他加了个前提：原先的设计离最好还差得远，才有这种好事。</p><span class="sec">1.5</span></div>
+<div class="claim"><h4>好设计是减到没有东西可减</h4><p>简单的程序通常更可靠、更快，也更好维护。但他也承认，这个程序是照着这几个条件量身做的，条件一变就很难改。</p><span class="sec">1.5</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>先问清楚要解决什么，把特别的条件一条条找出来，再挑一个正好用上这些条件的结构。这一回，程序的长短、写它的时间、跑它的时间，一起降了下来。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 5</span>内存一点都不能多，怎么办</h3>
+<p>位图要 125 万字节，说好的却只有一百万左右。两条路都值得想：一条靠数据，一条靠算法。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先别急着改算法，回头看数据：差的是五分之一，号码里有没有五分之一是永远不会出现的？想想电话号码的第一位能不能随便取。能排除掉两个开头，就只剩八百万种，正好一百万字节。</p>
+<p>找不到这种规律，就走两趟：先管小的一半，再管大的一半。每趟 500 万个位，62.5 万字节，读输入的时间翻倍。</p>
+<p>容易卡住的地方：总想把两趟并成一趟。位图只有一半大，另一半的数读到了也没处放，只能重读。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 7</span>输入不老实的时候，程序该怎么办</h3>
+<p>书后没有给答案，可是它离日常工作最近。演示里的重复和 20 是其中两种。</p>
+<details class="reveal"><summary>思路</summary>
+<p>把「一行文字变成一个置好的位」拆开，每一步问一句：这里假定了什么？是数字；不小于 0；小于 n；以前没来过。四个假定，就是四种坏输入。</p>
+<p>再想碰到了怎么办。停下报错、跳过并记下来、照常处理，都说得通，要看谁在用：这里说过重复就是错，那就该报出来。</p>
+<p>最容易漏的是「不是数字」。C 里写「<code>scanf</code> 不返回 <code>EOF</code> 就继续」，碰到字母时它返回 0，也不往前挪，循环永远停不下来。改成「返回 1 才继续」，停下以后再看是读完了，还是读坏了。</p>
+<p>测试数据不用大：空文件、0、n-1、n、-1、重复的数、一行字母，各来一份。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 9</span>不清零，怎么知道一格有没有用过</h3>
+<p>整章最巧的一道。数组很大，只用得到几格，不想先花时间把它清成 0，可是没清过的格子里是乱的。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>自然的想法是加一个「用过没有」的标记数组。可是它也得先清零，又绕回来了。</p>
+<p>换个方向：另外记一张登记表，用过一格就在表尾写下它的编号，表有多长用一个变量记着。只有这个变量要清零。</p>
+<p>查一格用没用过，翻整张表太慢，所以每格旁边再记一句「我登记在第几行」。这句话也可能是乱的，没关系，去那一行核对：行号要在表里（不是负数，也没超过表长），那一行写的也正好是我。两边对得上，才算数。</p>
+<p>乱的值碰巧说对行号也不怕，因为那一行写的是别人。代价是多用两个一样大的数组。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 10</span>顾客报电话号码，店员怎么马上找到订单</h3>
+<p>题目说的是「数据库」，条件里却没说要用计算机。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先问清是什么东西：一家店，几天内要取的货，订单是纸的。数量不大，一个文件柜就装得下。</p>
+<p>剩下的问题是分多少格、按号码的哪几位分。按开头几位分，附近的顾客号码开头差不多，单子会挤在几个格子里。按最后两位分，每格的单子差不多多，拿到号码直接去那一格翻几张就行。</p>
+<p>这就是散列，只是装在木格子里。<a href="15.html">第 15 章</a>有装在内存里的版本。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-last-ids" data-kind="找错">
+<h3><span class="sec">1.4</span>签了到，却总显示没签</h3>
+<div class="scene"><p>签到服务用位图记今天谁来过。用户编号从 0 到 <code>maxId - 1</code>，<code>maxId</code> 是用户总数。测试时造了 1000 个用户，全对。上线以后一直没有报错，却有两三个人反复投诉：明明签了到，页面总说没签。</p></div>
+<pre class="src">function makeSeen(maxId) {
+  const bits = new Uint8Array(maxId &gt;&gt; 3);
+  return {
+    add(id) { bits[id &gt;&gt; 3] |= 1 &lt;&lt; (id &amp; 7); },
+    has(id) {
+      return (bits[id &gt;&gt; 3] &gt;&gt; (id &amp; 7) &amp; 1) === 1;
+    },
+  };
+}</pre>
+<p class="ask">用户总数是什么样的数时会出错？倒霉的是哪几个编号？为什么不报错？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>总数不是 8 的倍数的时候。<code>maxId &gt;&gt; 3</code> 是往下取整，最后不满 8 个的那几位没有分到字节。比如总数是 1000003，只开了 125000 个字节，编号 1000000、1000001、1000002 没地方放。1000 正好是 8 的倍数，所以测试碰不到。</p>
+<p>不报错是因为 JavaScript 的定长数组越界写会被忽略，越界读也不报错，只给一个空值，算出来就是「没签」。同样的错写在 C 里，会改到别人的内存。</p>
+<p>改成 <code>(maxId + 7) &gt;&gt; 3</code>，往上取整。编号等于或大于总数的，也该在 <code>add</code> 里拦下来报错，不然新注册的用户会遇到同样的事。测试要挑 7、8、9 这种挨着边界的总数。</p>
+<p class="where">书里对应：1.4 实现概要，习题 2、习题 7</p></details>
+</div>
+<div class="drill" id="d-read-once" data-kind="找错">
+<h3><span class="sec">1.3</span>分两趟以后，大的号码全没了</h3>
+<div class="scene"><p>脚本把一份工单编号排好序再输出，编号都小于 <code>n</code>，不重复。机器内存小，就照这一章的办法分 <code>k</code> 趟。单元测试传进去的是列表，<code>k</code> 取 1、2、4 都对。上线后传进去的是打开的文件，没有报错，输出却少了一大截。</p></div>
+<pre class="src">def sort_ids(lines, n, k):
+    size = (n + k - 1) // k
+    for p in range(k):
+        lo = p * size
+        seen = bytearray(size)
+        for line in lines:
+            v = int(line)
+            if lo &lt;= v &lt; lo + size:
+                seen[v - lo] = 1
+        for i in range(size):
+            if seen[i]:
+                yield lo + i</pre>
+<p class="ask">传什么进去、<code>k</code> 取多少时会出错？丢的是哪些编号？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>传进去的东西只能读一遍，而且 <code>k</code> 不小于 2 的时候。打开的文件读到末尾以后，再循环一次得到的是空的，不会自动回到开头。于是只有第一趟读到了数，后面每趟都是空转，凡是不归第一趟管的编号全丢了。<code>k</code> 是 1 时只读一遍，所以也对。</p>
+<p>多趟算法有个没写出来的前提：输入能从头再读。列表能，文件要先回到开头，网络流和管道根本不能。</p>
+<p>改法：每趟开头重新打开文件，或者让调用的人传「怎么打开」，不传打开好的东西。再补一道总账：读进来几个、写出去几个，对不上就报错。这一条能抓住一大类悄悄丢数的错。</p>
+<p class="where">书里对应：1.3 程序设计，1.5 原理</p></details>
+</div>
+<div class="drill" id="d-year-of-days" data-kind="估算">
+<h3><span class="sec">1.4</span>记下一整年里每天谁来过</h3>
+<div class="scene"><p>一个应用有 5 亿个注册用户，编号从 0 连着排。产品想知道任意一天有谁来过，打算每天存一张不压缩的位图，一个用户一位，存满一年。</p></div>
+<p class="ask">一年的位图一共多大？</p>
+<div class="guess" data-a="22.8" data-unit="GB" data-tol="2"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>一天：5 亿个位，除以 8 是 6250 万字节，62.5 MB。乘 365 天，约 228 亿字节，22.8 GB（1 GB 按 10 亿字节算）。一块普通硬盘就放得下。</p>
+<p>再和另一种存法比：每天只存来过的人的编号，5 亿以内的编号用 4 字节。假设每天来 3000 万人，一天 120 MB，差不多是位图的两倍。</p>
+<p>两边打平的地方很好算：一个编号 32 位，位图里一个人 1 位，所以来的人超过三十二分之一，位图就更小。5 亿的三十二分之一约是 1560 万。</p>
+<p>换一个条件，答案就反过来：每天只来 100 万人，编号一天才 4 MB，位图还是 62.5 MB。位图的大小只看一共有多少人，不看来了几个。</p>
+<p class="where">书里对应：1.4 实现概要，1.5 原理</p></details>
+</div>
+<div class="drill" id="d-slowest-100" data-kind="选方案">
+<h3><span class="sec">1.1</span>怎么给 80 GB 的日志排序</h3>
+<div class="scene"><p>同事问你：昨天的访问日志有 80 GB，机器内存 16 GB，怎么按耗时排序？他已经写了两天外部归并，还没调通。你多问了两句，才知道是这么回事：每天早上开会前，他要看昨天最慢的 100 条请求。</p></div>
+<p class="ask">你劝他选哪个？</p>
+<ol class="opts">
+<li>把归并写完，两天都花了。</li>
+<li>用系统自带的 <code>sort</code> 按耗时排好，取最后 100 行。</li>
+<li>从头读一遍，手里只留到目前为止最慢的 100 条。</li>
+<li>每天导进数据库，给耗时那一列建索引。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 C。他要的不是一个排好序的文件，是 100 条记录。读一遍，新来的比手里最快的那条慢，就换掉它，内存只要放 100 条，二十来行。手里这 100 条用堆来管最省事，<a href="14.html">第 14 章</a>讲。</p>
+<p>B 也能交差，今天晚上就能用：系统的 <code>sort</code> 放不下时会自己写临时文件。代价是要备好差不多 80 GB 的临时空间，每天还要多等一阵。只查这一次的话，选 B 更省事。</p>
+<p>条件一换就变：明天要按用户查，后天要按接口查，选 D；下游真的要一整份排好的文件，才是 B。选 A 的理由只剩「已经写了两天」，那不算理由。</p>
+<p class="where">书里对应：1.1 一次友好的对话，1.5 原理</p></details>
+</div>
+<div class="drill" id="d-phone-dedupe" data-kind="选方案">
+<h3><span class="sec">1.5</span>给两千万个手机号去重</h3>
+<div class="scene"><p>每月一次，要给一份名单去重：一行一个 11 位手机号，约 2000 万行，都是 1 开头。在一台 4 GB 内存的旧机器上跑，慢几分钟没关系。同事刚读完这一章，想用位图。</p></div>
+<p class="ask">你选哪个？</p>
+<ol class="opts">
+<li>位图，11 位数每个号码占一位。</li>
+<li>位图，去掉开头的 1，只管后 10 位。</li>
+<li>一行命令：<code>sort -u</code>。</li>
+<li>写段 Python，全放进一个 <code>set</code>。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 C。一个月一次，慢点没关系，一行命令谁都能接手，内存不够它会自己用磁盘。</p>
+<p>A 要一千亿个位，12.5 GB，放不下。B 用的是习题 5 那个想法：开头不变，就不用给它留地方，降到 1.25 GB，能跑。可是一百亿个格子里只有 2000 万个是 1，千分之二，绝大部分内存装的是 0；把号码排成一个 8 字节整数的数组，也才 160 MB。</p>
+<p>D 跑得动，但比看上去费：本站用 Python 3.13 试过，装 11 位的数，每个要占 60 字节左右，2000 万个约 1.2 GB。</p>
+<p>条件一换就变：名单涨到 10 亿行，排数组要 8 GB，位图还是 1.25 GB，这时 B 最好。稠密不稠密，差别就在这里。</p>
+<p class="where">书里对应：1.5 原理，习题 5</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：除去读写，位图排序比库里的 qsort 快好几倍</h4>
+<dl><dt>书里</dt><dd>一百万个小于一千万的数，除去读写文件，<code>qsort</code> 用 2.4 秒，位图用 0.5 秒。数在书后答案 3 里。<span class="sec">习题 3</span></dd>
+<dt>当时</dt><dd>两边加上读写是 12.6 秒和 10.7 秒，时间大半花在读写上。</dd>
+<dt>今天</dt><dd>本站照同样的规模重量了一遍：除去读写，位图比 C 的 <code>qsort</code> 快 5 倍左右，和书里的比例差不多；比 C++ 的 <code>std::sort</code> 快两倍半。可是每样都不到十分之一秒，只跑一次的话，没人察觉得到。值不值得写，要看这段代码跑多少次。<span class="asof">核对于 2027-01。依据：本站在一台 x86 笔记本的 WSL2 上量的，gcc 14.2，-O2，各跑五次取中间值</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：位图适合表示稠密的集合</h4>
+<dl><dt>书里</dt><dd>范围有限、数又多，每个最多出现一次，才是位图的主场。<span class="sec">1.5</span></dd>
+<dt>当时</dt><dd>这一章用的是不压缩的位图，有多大范围就开多少位。</dd>
+<dt>今天</dt><dd>对不压缩的位图，这句话照旧。不过今天的搜索和数据分析系统里，常用的是压缩过的位图，稀疏的也能存。有一种叫 Roaring，把范围切成一段段，每段 65536 个数，各自挑省地方的存法：稠密的段用位图，稀疏的段只列出有哪些数，连成片的只记起止。Lucene、Spark、ClickHouse 都在用。<span class="asof">核对于 2027-01。依据：Roaring Bitmaps 项目网站；Lemire 等人介绍 CRoaring 的论文摘要</span></dd></dl>
+</div>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：大数组只用几格时，值得自己记账来躲开清零</h4>
+<dl><dt>书里</dt><dd>清零本身可能很花时间。空间便宜、时间宝贵、用得又稀疏，可以考虑多花两个数组来躲开它。<span class="sec">习题 9</span></dd>
+<dt>当时</dt><dd>书后答案说，这道题出自 1974 年的一本算法教材。</dd>
+<dt>今天</dt><dd>新要来的大块内存，Linux 本来就保证是 0，用到哪一页才真的去准备哪一页。本站试过 4 亿字节的数组只用 1000 处：自己清零，比直接用 <code>calloc</code> 慢几十倍；记账的办法也快，可还是比 <code>calloc</code> 慢七成左右，又多占两个数组的地址空间。<span class="asof">核对于 2027-01。依据：Linux 手册 mmap(2)；本站用 gcc 14.2 在 WSL2 上实测</span></dd>
+<dt>另一边</dt><dd>同一块数组要反复清空时，这一招还有用：把登记表的长度改回 0，就算全清了。</dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>那通电话里，还有一句可以追问</h4>
+<p><b>主流看法：</b>提问的人和 Bentley，一开始都把它当成一道算法题：磁盘上的文件怎么排。</p>
+<p><b>作者的看法：</b>错在回答得太快。问清楚了数据长什么样，问题就变简单了。</p>
+<p class="ours"><b>本站的评论：</b>他问出了数据的特点，这一步很漂亮。可是「为什么不用系统的排序」，对方只说有不明的技术原因，就过去了。书后答案 3 有一张后来量的表：排一百万个数，系统排序用了 89 秒、0.8 MB 内存，落在「几分钟、1 MB」以内。不过他说的是最多一千万个，照比例推要一刻钟上下，就超了。所以还得接着问：平常到底有多少个？要是远没有那么多，又能用上系统排序，也许一行代码都不用写。今天这一条更要紧：现成的工具多，自己写之前，先弄清楚为什么不能用。</p>
+</div>
+<div class="views">
+<h4>省空间真的也省时间吗</h4>
+<p><b>主流看法：</b>书里说，编程的老话和理论里到处是拿时间换空间、拿空间换时间。</p>
+<p><b>作者的看法：</b>他自己碰到的，更常是一起省。前提是原来的设计还差得远。</p>
+<p class="ours"><b>本站的评论：</b>今天没有磁盘掺和，这话也常常说得通。本站拿同一个程序试过：一千万格的表，每格 1 位、1 字节、4 字节各开一份，随机打一百万个勾。碰一个位要多算几步，可打勾还是 1 位的那份最快，4 字节的要慢四五倍。多半是因为小表大半能待在处理器的高速缓存里，大表要一趟趟去内存取（<a href="ct.html">附录 C 那一页</a>细讲）。放大到一亿格、打一千万个勾，1 位的那份也有 12.5 MB，差不多要占满最大的那层缓存，多半也得常去内存取，差距就缩到四成左右。所以省到能挤进更快的那一层，才有大甜头；省了却还在同一层，只有小甜头。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>很短，值得一口气读完。位图是好工具，可更值得带走的是 1.1 节那几个问题：要排的是什么、有多少、有什么特别、为什么不用现成的。具体的秒数和 1 MB 的限制是那个年代的，当故事看。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>先问清楚到底要排什么；都是不重复的小整数，就一个数占一位，打完勾从头念一遍。</p>
+<div class="recall">
+<div class="item"><b>答得太快</b><p>人家问怎么给磁盘文件排序，他张口就讲归并。多问几句才知道，要排的只是一千万以内、不重复的电话号码。</p><span class="sec">1.1</span></div>
+<div class="item"><b>来了就打勾</b><p>第 i 位是 1，就是 i 来过。一千万个位，125 万字节。读一遍打勾，再从头扫一遍，输出就是排好的。</p><span class="sec">1.4</span></div>
+<div class="item"><b>三个条件</b><p>范围不大、不重复、没有附带数据。少了「不重复」，第二个 3 会悄悄丢掉，程序一声不吭。</p><span class="sec">1.4</span></div>
+<div class="item"><b>还差 25 万字节</b><p>两条路：电话号码不会用 0 和 1 开头，省掉五分之一；或者分两趟，每趟只管一半，输入读两遍。</p><span class="sec">习题 5</span></div>
+<div class="item"><b>空间省了，时间也省了</b><p>数据小到能留在内存里，就不用碰磁盘，大约 10 秒跑完，比单纯读写多不了多少。</p><span class="sec">1.5</span></div>
+<div class="item"><b>木格子和信鸽</b><p>订单按电话最后两位分进一百个格子；图纸拍成胶片，让鸽子送。题目没说非用计算机不可。</p><span class="sec">习题 10、11</span></div>
+</div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const N = 16, IN = { ok: [11, 3, 14, 6, 0, 9, 5], dup: [11, 3, 14, 6, 3, 9, 5], big: [11, 3, 14, 6, 20, 9, 5] };
+  PP.stepper("#sim-01", {
+    controls: [
+      { key: "d", label: "输入", type: "select", options: [["ok", "七个不同的数"], ["dup", "3 来了两次"], ["big", "有一个 20"]], value: "ok" },
+      { key: "k", label: "分几趟", type: "select", options: [[1, "1 趟"], [2, "2 趟"], [4, "4 趟"]], value: 1 },
+      { key: "chk", label: "先检查再置位", type: "check", value: false },
+    ],
+    code: (c) => [
+      `const n = ${N}, k = ${c.k}, size = n / k;`,
+      "for (let p = 0; p < k; p++) {",
+      "  const lo = p * size, bit = Array(size).fill(0);",
+      "  for (const v of input) {",
+      ...(c.chk ? ["    if (v >= n) throw Error('太大');"] : []),
+      "    if (v < lo || v >= lo + size) continue;",
+      ...(c.chk ? ["    if (bit[v - lo]) throw Error('重复');"] : []),
+      "    bit[v - lo] = 1;",
+      "  }",
+      "  for (let i = 0; i < size; i++)",
+      "    if (bit[i]) output.push(lo + i);",
+      "}",
+    ],
+    run(c, rec) {
+      const inp = IN[c.d], size = N / c.k, e = c.chk ? 1 : 0;
+      const L = { init: 3, read: 4, big: 5, skip: 5 + e, dup: 7, set: 6 + 2 * e, scan: 8 + 2 * e, out: 9 + 2 * e, end: 10 + 2 * e };
+      const out = []; let bit = Array(size).fill(0), lo = 0;
+      const frame = (line, note, o = {}) => rec({ line, note, ask: o.ask, rd: !!o.rd, sc: !!o.sc, size, made: out.length,
+        views: [{ k: "arr", name: "输入", data: inp, cls: o.ic || {} },
+          { k: "bits", name: c.k > 1 ? `位图（这一趟管 ${lo} 到 ${lo + size - 1}）` : "位图", data: bit, base: lo, cls: o.bc || {} },
+          { k: "arr", name: "输出", data: out.length ? out : [""], cls: o.oc || {} }] });
+      const bad = c.d === "dup" ? 4 : c.d === "big" ? 4 : -1;
+      if (bad >= 0) frame(1, c.d === "dup" ? "输入里有两个 3。还没开始走，先猜结果。" : "输入里有一个 20，可是位图只准备了 0 到 15。还没开始走，先猜结果。", { ic: { [bad]: "bad" },
+        ask: { q: "这组数走下来会怎样？", opts: ["七个数都输出", "少输出一个，也不吭声", "停下来报错"], a: c.chk ? 2 : 1,
+          why: c.chk ? "打开了检查，碰到不该有的数就停。看它停在哪一句。" : "没有一句代码去查它。看它是在哪一步不见的。" } });
+      for (let p = 0; p < c.k; p++) {
+        lo = p * size; bit = Array(size).fill(0);
+        frame(L.init, c.k === 1 ? `位图开 ${size} 位，全部是 0。第几位就代表几：第 3 位管 3。` : `第 ${p + 1} 趟：位图只有 ${size} 位，这一趟管 ${lo} 到 ${lo + size - 1}，先全部清零。`, {
+          ask: p === 1 ? { q: "第二趟开始了。输入要从头再读一遍吗？", opts: ["要，上一趟跳过的数没有留下来", "不用，上一趟已经读过了"], a: 0, why: "上一趟读到不归它管的数就跳过了，没有地方存。每多一趟，就多读一遍输入。" } : undefined });
+        for (let j = 0; j < inp.length; j++) {
+          const v = inp[j], mine = v >= lo && v < lo + size;
+          if (p === 0 && j === 0) frame(L.read, `从输入里读到第一个数，${v}。`, { ic: { 0: "on" },
+            ask: { q: `读到 ${v}，接下来怎么办？`, opts: [`把第 ${v} 位置成 1`, "把第 0 位置成 1，它最先到", "这一趟跳过它"], a: mine ? 0 : 2,
+              why: mine ? "数是几，就去第几位。第几个到的，位图不关心。" : `这一趟只管 ${lo} 到 ${lo + size - 1}，${v} 留给后面的某一趟。` } });
+          if (c.chk && v >= N) { frame(L.big, `读到 ${v}，比 ${N - 1} 大，没有它的位置。报错，停下。前面读过的数也还没输出，要等人来看输入。`, { rd: 1, ic: { [j]: "bad" } }); return; }
+          if (!mine) { frame(L.skip, v >= N ? `读到 ${v}。位图里没有它的位置，跳过。${c.k > 1 ? "哪一趟都不管它，" : ""}也没有人报错。` : `读到 ${v}，不归这一趟管，跳过。`, { rd: 1, ic: { [j]: v >= N ? "bad" : "on" } }); continue; }
+          if (bit[v - lo]) {
+            if (c.chk) { frame(L.dup, `又读到 ${v}，第 ${v} 位已经是 1，说明它来过。报错，停下。`, { rd: 1, ic: { [j]: "bad" }, bc: { [v]: "bad" } }); return; }
+            frame(L.set, `又读到 ${v}，第 ${v} 位已经是 1，再写一次还是 1。第二个 ${v} 没有留下痕迹。`, { rd: 1, ic: { [j]: "bad" }, bc: { [v]: "bad" } }); continue;
+          }
+          bit[v - lo] = 1;
+          frame(L.set, `读到 ${v}，把第 ${v} 位置成 1。`, { rd: 1, ic: { [j]: "on" }, bc: { [v]: "on" } });
+        }
+        const mineAll = inp.filter((v) => v >= lo && v < lo + size), ones = bit.filter(Boolean).length;
+        const first = [...new Set([mineAll[0], Math.min(...mineAll), Math.max(...mineAll)])].sort((a, b) => a - b);
+        frame(L.scan, `${inp.length} 个数读完了${c.k > 1 ? "一遍" : ""}。接下来从第 ${lo} 位开始，一格一格往右看。`, {
+          ask: p === 0 && first.length > 1 ? { q: "最先输出的会是哪个数？", opts: first.map(String), a: first.indexOf(Math.min(...mineAll)), why: "从最小的一格开始看，碰到的第一个 1 就是最小的数。谁先来的，位图里没记。" } : undefined });
+        for (let i = 0; i < size; i++) {
+          const v = lo + i; if (bit[i]) out.push(v);
+          frame(L.out, bit[i] ? `第 ${v} 位是 1，输出 ${v}。` : `第 ${v} 位是 0，${v} 没有来过，不输出。`, { sc: 1, bc: { [v]: bit[i] ? "ok" : "on" }, oc: bit[i] ? { [out.length - 1]: "ok" } : {},
+            ask: c.d === "ok" && p === 0 && i === 0 ? { q: `位图里有 ${ones} 个 1。这一趟总共要看几格？`, opts: [`${ones} 格，有几个 1 就看几格`, `${size} 格，每格都看`], a: 1, why: "哪几格是 1，事先不知道，只能都看。所以范围很大、数却很少的时候，位图不划算。" } : undefined });
+        }
+      }
+      const lost = inp.length - out.length;
+      frame(L.end, lost ? `走完了。读进 ${inp.length} 个数，只输出 ${out.length} 个，${c.d === "dup" ? "少的是第二个 3" : "少的是 20"}。程序没有报错。` : `走完了。读进 ${inp.length} 个数，输出 ${out.length} 个，已经排好。从头到尾没有拿两个数比过大小。`, lost ? { ic: { [bad]: "bad" } } : {});
+    },
+    stats: (c, f) => {
+      const z = f[f.length - 1];
+      return [["位图几位", z.size], ["读了几次数", f.filter((x) => x.rd).length], ["看了几格", f.filter((x) => x.sc).length], ["输出 / 输入", `${z.made} / ${IN[c.d].length}`]];
+    },
+  });
+});
+</script>
+</body>
+</html>

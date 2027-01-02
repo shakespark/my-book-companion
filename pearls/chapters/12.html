@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="12">
+<main>
+
+<h2>这一章在做什么</h2>
+<div class="gist"><p>从 200 个里随机挑 20 个，不许重复，每种挑法的机会都一样。听着像五分钟的活，难处在「都一样」三个字：写错了不会报错，输出看着照样随机。</p>
+<p>Bentley 拿这个小程序走完一整套做法：先把题目问对，再挑一个算法写出来，写完了还回头找另外几种解法。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 262" role="img" aria-label="从四个数里选两个的所有走法，每走一步标着机会，六条路乘起来都是六分之一">
+<text class="t-m" x="96" y="18" text-anchor="middle">开始</text><text class="t-m" x="221" y="18" text-anchor="middle">看过 0</text><text class="t-m" x="346" y="18" text-anchor="middle">看过 1</text><text class="t-m" x="471" y="18" text-anchor="middle">看过 2</text><text class="t-m" x="596" y="18" text-anchor="middle">看过 3</text>
+<text x="4" y="55">还要 2 个</text><text x="4" y="140">还要 1 个</text><text x="4" y="225">选够了</text>
+<line class="ln" x1="96" y1="50" x2="346" y2="50"/><line class="ln" x1="221" y1="135" x2="471" y2="135"/><line class="ln" x1="346" y1="220" x2="596" y2="220"/>
+<line class="ln-a" x1="96" y1="50" x2="346" y2="220"/><line class="ln-a" x1="221" y1="50" x2="471" y2="220"/><line class="ln-a" x1="346" y1="50" x2="596" y2="220"/>
+<circle class="f-fg" cx="96" cy="50" r="6"/><circle class="f-fg" cx="221" cy="50" r="6"/><circle class="f-fg" cx="346" cy="50" r="6"/><circle class="f-fg" cx="221" cy="135" r="6"/><circle class="f-fg" cx="346" cy="135" r="6"/><circle class="f-fg" cx="471" cy="135" r="6"/><circle class="f-fg" cx="346" cy="220" r="6"/><circle class="f-fg" cx="471" cy="220" r="6"/><circle class="f-fg" cx="596" cy="220" r="6"/>
+<text x="158" y="43" text-anchor="middle">2/4</text><text x="283" y="43" text-anchor="middle">1/3</text><text x="283" y="128" text-anchor="middle">2/3</text><text x="408" y="128" text-anchor="middle">1/2</text><text x="408" y="213" text-anchor="middle">1</text><text x="533" y="213" text-anchor="middle">1</text>
+<text x="168" y="88">2/4</text><text x="293" y="88">2/3</text><text x="418" y="88">1</text><text x="293" y="173">1/3</text><text x="418" y="173">1/2</text><text x="543" y="173">1</text>
+<text class="t-m" x="96" y="254">横着走：这个数不要。斜着走：这个数要了。分数是走这一步的机会。</text>
+</svg><figcaption>本站示意图：从 0、1、2、3 里选两个。从左上走到右下一共六条路，正好是六种选法。随便挑一条，把路上的分数乘起来，都是 1/6。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="11.html">第 11 章</a>讲排序，这一章换一道更小的题，重点不在算法多巧，在从接到需求到写完回头看的整个过程。其中「往集合里塞」那种解法要用的集合怎么实现，留给<a href="13.html">第 13 章</a>，那里会拿五种结构来比。</p>
+<div class="heads-up"><p>想动手跑这一章的代码，随机数别照抄书后答案 1 的写法。它是按一次只给 15 位的 <code>rand()</code> 写的，在今天的 Linux 上会算出负数，抽样全乱。见「今天怎么看」第一张卡。</p></div>
+<div class="crux"><p>怎样挑，才算每种结果的机会都一样？程序写出来以后，又怎么知道它真的做到了？</p></div>
+<ol class="qs">
+<li>用户要的程序，和 Bentley 建议的程序，差在哪里？他凭什么改人家的需求？<span class="sec">12.1</span></li>
+<li>轮到下一个数时，选中它的机会为什么要跟着前面的结果变？<span class="sec">12.2</span></li>
+<li>几种解法各拿什么换什么？m、n 多大时，你会换一种？<span class="sec">12.3</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">两句话的开场。知道后面是一个小程序的故事就行。</span></li>
+<li data-sec="1"><span class="what">用户提了需求，作者问你有什么建议。停在这里，先想一条自己的，再看他怎么改。</span></li>
+<li data-sec="2"><span class="what">全章的主算法。读到 m=2、n=5 那个小例子，自己把第二步的两个机会算出来，再往下看。</span></li>
+<li data-sec="3"><span class="what">另外几种解法。末尾说多生成一些再去重：去重后若还多出来，要再随机去掉几个，不能砍尾巴，想想为什么。</span></li>
+<li data-sec="4"><span class="what">把刚才的故事拆成五步。对照自己最近一次接需求，跳过了哪一步？</span></li>
+<li data-sec="5"><span class="what">9、10、11、12 本页有思路。2 在本页的概念里讲。想量一量各种写法的快慢，做 5。</span></li>
+<li data-sec="6"><span class="what">只推荐 Knuth 的第 2 卷。要自己写随机数生成器再去翻。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-uniform-sample">
+<h3><span class="sec">12.1</span>公平的取样 <span class="en">uniform random sample</span></h3>
+<p>甲、乙、丙、丁四个人，抽两个去洗碗。抛一枚硬币：正面甲乙去，反面丙丁去。每个人洗碗的机会都是一半，看着很公平。</p>
+<p>可是甲和丙永远不会搭档。四个人里挑两个，本来有六种搭法，这个办法只用到两种。</p>
+<p>所以「公平」有两种说法，一强一弱：</p>
+<ul>
+<li><b>弱的</b>：每个人被选中的机会一样；</li>
+<li><b>强的</b>：每一种组合被选中的机会一样，六种搭法各六分之一。</li>
+</ul>
+<p>做到强的，弱的自动成立；反过来不行。只数每个人中了几次，查不出硬币那种毛病。</p>
+<p class="use"><b>在这一章：</b>题目要的是强的那种。习题 2 就是请你找一个只做到弱的办法，书后有答案。</p>
+</div>
+<div class="concept" id="c-sequential">
+<h3><span class="sec">12.2</span>顺着走一遍 <span class="en">selection sampling</span></h3>
+<p>十个人排成一队，你手里有三张票，从头走到尾，走到谁面前当场决定给不给，不能回头。</p>
+<p>给每个人的机会，是「手里还剩几张票」除以「还没走到的有几个人」。第一个人是 3/10。给了他，第二个人是 2/9；没给，第二个人是 3/9。</p>
+<p>第二个人会不会吃亏？把两种情形加起来：3/10 × 2/9 + 7/10 × 3/9，还是 3/10。</p>
+<p>票不会多发：发完了，机会就是 0。也不会剩下：剩三张票、剩三个人时，机会是 3/3，人人都给。</p>
+<p class="use"><b>在这一章：</b>人是 0 到 n-1 这些数，票是 m。因为按顺序走，选出来的天生就排好了序。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>从 0 到 n-1 里随机选 m 个。先用「顺着走一遍」，看机会怎样一步步变；再换成别的做法，比一比用了几个随机数。其中「每个数都按 m/n 选」是有毛病的做法，先猜它错在哪。</p>
+<div class="sim" id="sim-12">
+  <div class="sim-head"><span class="tag">演示</span><h3>随机挑 m 个，五种做法</h3><p class="desc">看每一步的机会从哪里来，也看随机数用了几个。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>代码里的 <code>rnd(k)</code> 是从 0 到 k-1 里随机取一个。绿的格子是选中的；标出来的是正在看、或者刚抽到的；划掉变灰的是看过、没要的。打乱数组那一种，格子里的数会换位置，左边绿的那一段是已经选定的。「用了几个随机数」是调用过几次 <code>rnd</code>。「换一组随机数」改的是种子，同一个种子每次走出来都一样。</p>
+<p>演示下面可以打开「连跑 3000 次」：同样的做法换着随机数跑 3000 遍，画出每个数一共被选中几次，虚线是应该有的次数。</p>
+<ol class="qs">
+<li>试试看：默认设置走到底，机会从哪一个数开始变成了 0？</li>
+<li>试试看：换成「每个数都按 m/n 选」，把随机数从第 1 组换到第 6 组，各选出几个？再打开「连跑 3000 次」，那条线平不平？</li>
+<li>试试看：把 m 和 n 都调成 6。「往集合里塞」用了几个随机数？换成 Floyd 的做法呢？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这三问</summary>
+<p>第一问：选中 0、4、5 以后就够了，从 6 开始机会是 0，后面抽到什么都不要。</p>
+<p>第二问：第 1 到第 6 组，各选出 1、1、3、4、5、4 个，只有一组碰巧正好 3 个。可是线是平的：第 6 组连跑 3000 次，每个数该中 900 次，实际都在 852 到 931 次之间。每个数都公平，要的个数却没保证，正好 3 个的只有 755 次。</p>
+<p>第三问：塞集合要看运气，第 1 到第 6 组各用 11、15、15、12、13、11 个，连跑 3000 次平均将近 15 个。Floyd 的做法永远是 6 个。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>先看用户要解决的事，再看他提的做法</h4><p>用户想把几百个选区名全敲进去，让程序挑。Bentley 说，输入的大部分会被丢掉，就别准备那么多输入。程序只收 m 和 n 两个数，给出该挑第几个，人自己去名单上数。用户很满意。</p><span class="sec">12.1</span></div>
+<div class="claim"><h4>用「还要几个」除以「还剩几个」当机会，顺着走一遍就够了</h4><p>不多不少正好 m 个，输出自带顺序，只占几十个字节。他从 Knuth 的书里找到这个算法，半小时写完，13 行 BASIC，用了很多年没出问题。</p><span class="sec">12.2</span></div>
+<div class="claim"><h4>题做完了，还值得问一句：换个办法行不行</h4><p>手上的题用不着更快的程序。他接着找别的解法，是为以后的题做准备：顺着走要花和 n 成正比的时间，塞集合要花内存，打乱数组两样都要花。没有哪一种处处都好。</p><span class="sec">12.3</span></div>
+<div class="claim"><h4>多想一小时，能少写一天</h4><p>他见过太多程序员想一分钟就动手，然后写上一天。先用伪代码和抽象的数据类型把几种设计摆出来，再挑一种，用直白的代码和手边最强的现成操作去写。</p><span class="sec">12.4</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>弄清真正的问题，说成一句干净的话，多找几种解法，用简单的代码实现一种，最后回头再看一遍。实际做的时候会在这几步之间来回跳。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 9</span>m 接近 n 时，也只用 m 个随机数</h3>
+<p>往集合里塞，越到后来越容易抽到旧的，白费随机数。能不能一个都不浪费？演示里有 Floyd 的做法，先自己想。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>从小一号的问题想起。假设已经从前 j 个数（0 到 j-1）里公平地选好了 s-1 个，现在放进一个新数 j，要从 0 到 j 里选 s 个。</p>
+<p>在 0 到 j 里抽一个 t。没选过就放 t；选过了，别重抽，放 j。j 是新来的，前面不可能选过它，所以一定放得进去。</p>
+<p>容易卡住的地方：撞上就放 j，不是偏袒它吗？算一下。j 被选中，要么直接抽到它，要么抽到了已选的 s-1 个之一，一共 s 种，机会是 s/(j+1)。从 j+1 个数里选 s 个，每个数本来就该是这个机会。</p>
+<p>这只说明 j 没被偏袒。每种组合是不是也一样，本站把 n 不超过 7 的情形全部列出来数过，都一样。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 10</span>不知道一共几行，随机挑一行</h3>
+<p>顺着走一遍要先知道 n，这道题偏不告诉你。解法短得惊人，<a href="15.html">第 15 章</a>还会用到。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>手里始终留一行，并且守住一句话：「读到第 i 行时，前 i 行里每一行在我手里的机会都是 1/i。」这就是<a href="04.html#c-invariant">循环不变式</a>。</p>
+<p>第 i 行来了，按 1/i 的机会换上它。原先手里那行，换之前的机会是 1/(i-1)，没被换掉的机会是 (i-1)/i，乘起来也是 1/i。那句话继续成立，文件在哪里结束都不怕。</p>
+<p>本站补一步：要留 m 行也行。前 m 行先留下；第 i 行来了，按 m/i 的机会收下它，再从手里随机扔掉一行。这叫蓄水池取样（reservoir sampling），书里没有讲。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 11</span>刮彩票，赢的机会有多大</h3>
+<p>题目大方地给了你一小时 CPU 时间。值得做，是因为它在考你会不会中计。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>第一反应是把 16 个数的排列全试一遍。先估一下：16 的阶乘约 2.1 × 10 的 13 次方，每秒 10 亿种也要将近 6 小时，一小时不够。</p>
+<p>第二反应是随机模拟，得到一个近似的数。别停在这里，问一句：这 16 个数里，哪些刮出来对输赢没有影响？把它们划掉，看剩下的几个数谁先谁后。到这一步，答案在纸上数得出来，而且是精确的。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 12</span>怎么测一个输出本来就不一样的程序</h3>
+<p>作者说他自己有一版就栽在这里：输出看着随机，其实不是。这道题比算法本身更常用得上。</p>
+<details class="reveal"><summary>思路</summary>
+<p>没有标准答案可比，就分三层查：</p>
+<ul>
+<li><b>每次都该成立的</b>：正好 m 个、不重复、都在范围里。m 取 0、1、n 各试一次。</li>
+<li><b>跑很多次才看得出的</b>：数每个数中了几次。跑 3000 次、该中 900 次的，实际差几十次很正常，差几百次就是错了。</li>
+<li><b>组合</b>：n 取 4 或 5，把每种组合中了几次也数一遍。抛硬币选洗碗工那种做法，前两层都过，只有这一层抓得住。</li>
+</ul>
+<p>测试里用固定的种子，出了错才能重现。书后答案指向另一本书里测概率程序的一节。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-weekend-shuffle" data-kind="找错">
+<h3><span class="sec">12.3</span>周末值班，谁排第一</h3>
+<div class="scene"><p>小组每周五跑一次脚本，把名单打乱，排第一的人周末值班。传进去的名单次序固定，每次都一样。代码审查时大家都说没问题：每个位置都随机换过了。</p></div>
+<pre class="src">function shuffle(a) {
+  for (let i = 0; i &lt; a.length; i++) {
+    const j = Math.floor(Math.random() * a.length);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}</pre>
+<p class="ask">小组有几个人的时候，它不公平？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>三个人或更多。一两个人时碰巧是公平的。</p>
+<p>三个人时，循环三圈，每圈有三种可能，一共 27 种走法，机会相同。排列却只有 6 种，27 分不匀。全部列出来数：三种次序各有 5 种走法，另三种各有 4 种。排第一的走法，名单上第一个人 9 种，第二个人 10 种，第三个人 8 种。人再多也分不匀。</p>
+<p>改法：<code>j</code> 只从 <code>i</code> 到末尾里挑，写成 <code>i + Math.floor(Math.random() * (a.length - i))</code>。定下来的位置不再动，三个人是 3 × 2 × 1 种走法，每种次序正好一种。</p>
+<p class="where">书里对应：12.3 设计空间，打乱数组那段</p></details>
+</div>
+<div class="drill" id="d-same-winner" data-kind="找错">
+<h3><span class="sec">12.1</span>礼品老是同一个人拿</h3>
+<div class="scene"><p>会员表的 <code>id</code> 是从 1 往上编的整数。每天抽一位会员送礼品，为了不扫全表，先随机取一个号，再拿不小于它的第一行。上线时测过，每个人都抽得到。半年后有人投诉：怎么老是同一个人中奖？</p></div>
+<pre class="src">def lucky(db):
+    top = db.execute(
+        "SELECT MAX(id) FROM users").fetchone()[0]
+    r = random.randint(1, top)      # 1 和 top 都可能取到
+    row = db.execute(
+        "SELECT id FROM users WHERE id &gt;= ? "
+        "ORDER BY id LIMIT 1", (r,)).fetchone()
+    return row[0]</pre>
+<p class="ask">表里的号是什么样子时，它不公平？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>号与号之间隔得不一样远的时候，第一个号和 0 之间也算一段。多半是删过账号。随机数落进空当里，都归空当后面的那个人。每个人的机会，是他的号减去前一个人的号，再除以最大的号；最前面那个人，减去 0。</p>
+<p>本站试过：1 到 100 号和 901 到 1000 号，共 200 人。901 号一个人占了八成。</p>
+<p>要是每一段都相等，比如 2、4、6 这样只有双数号，它倒是公平的。只剩 101 到 200 号就不行，101 号一个人占一半。</p>
+<p>改法：对行数随机，不对号随机。先数出有几行，随机取一个第几行，按 <code>id</code> 排好再跳过去取。跳很远时会慢，那就先把号都取出来，再从里面挑。</p>
+<p class="where">书里对应：12.1 问题，先说清「谁和谁的机会一样」</p></details>
+</div>
+<div class="drill" id="d-cut-the-tail" data-kind="找错">
+<h3><span class="sec">12.3</span>新用户从来收不到问卷</h3>
+<div class="scene"><p>从 <code>n</code> 个用户里挑 <code>m</code> 个发问卷，用户按注册先后编成 0 到 n-1 号。怕抽到重复的，就多抽一成，去掉重复、排好序，取够 <code>m</code> 个。产品经理发现，最近注册的人几乎没有一份答卷。</p></div>
+<pre class="src">def pick_users(n, m):
+    need = int(m * 1.1)
+    while True:
+        got = {random.randrange(n) for _ in range(need)}
+        if len(got) &gt;= m:
+            return sorted(got)[:m]</pre>
+<p class="ask">m 和 n 满足什么条件时，它不公平？（m 不超过 n）</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>m 至少是 10，并且 m 小于 n。</p>
+<p>去重以后只要还多于 m 个，砍掉的总是号最大的几个。m 不到 10 时，多抽的一成取整后是零个，不够就全部重来，反而公平。m 等于 n 时人人都要，也没什么可偏的。</p>
+<p>它还有一个毛病：n 上千、m 占到 n 的三成，多抽一成几乎凑不够 m 个，循环停不下来。</p>
+<p>本站试过：一万人里挑一千，每人本该有 10% 的机会。跑 2000 遍，最后 200 个号平均只有万分之一上下。</p>
+<p>改法：多出来的也要随机去掉，<code>sorted(random.sample(sorted(got), m))</code>。这样公平了，可是停不下来的毛病还在。两样都治的，是一开始就写 <code>sorted(random.sample(range(n), m))</code>。</p>
+<p class="where">书里对应：12.3 设计空间，末尾「先多生成一些」那个例子</p></details>
+</div>
+<div class="drill" id="d-coupon-codes" data-kind="估算">
+<h3><span class="sec">12.5</span>六位券码快发完了</h3>
+<div class="scene"><p>优惠券的码是六位数字，从 000000 到 999999，一共 100 万个。发券时随机生成一个，查一下发过没有，发过就重新生成。这次活动要发 90 万张。</p></div>
+<p class="ask">发完 90 万张，一共要生成多少次随机数？</p>
+<div class="guess" data-a="2300000" data-unit="次" data-tol="1.5"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>约 230 万次。已经发了 k 张时，抽到新码的机会是剩下的占比，平均要抽 100 万 ÷（100 万 - k）次。</p>
+<p>从 0 加到 90 万，约等于 100 万乘以 ln(100/10)，也就是 2.303 × 100 万。</p>
+<p>换个算法对一下：前 50 万张约 69 万次（ln 2），再到 75 万张又是 69 万次，再到 87.5 万张又是 69 万次，加起来 208 万；剩下 2.5 万张每张八到十次，约 22 万。合起来 230 万。本站真跑了一遍，也是 230 万次。</p>
+<p>平均每张不到三次，还受得了。难受的是尾巴：最后一张平均要 10 次；要是 100 万张全发，总共约 1440 万次，最后一张平均就要 100 万次。这时改成把码打乱了依次发。习题 9 的做法也不浪费随机数，可是选完要再打乱：100 万个全要时，它放进去的次序就是 0、1、2……</p>
+<p class="where">书里对应：习题 4，提示里说的「赠券收集问题」</p></details>
+</div>
+<div class="drill" id="d-log-sample" data-kind="选方案">
+<h3><span class="sec">12.3</span>从二十亿行日志里抽一万行</h3>
+<div class="scene"><p>每天约 20 亿行日志，具体多少行，读完才知道。每晚一个任务从头到尾读一遍，要顺手抽出正好 1 万行，第二天给人工检查。机器有 2 GB 内存，每行约 200 字节。读一遍要两个小时。</p></div>
+<p class="ask">你选哪个？</p>
+<ol class="opts">
+<li>先读一遍数出总行数，再读一遍，按「还要几行」除以「还剩几行」的机会挑。</li>
+<li>手里一直留 1 万行，第 i 行来了，按 1 万除以 i 的机会收下，随机顶掉手里一行。</li>
+<li>每行都按二十万分之一的机会留下。</li>
+<li>全部读进内存打乱，取前 1 万行。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 B。读一遍就够，行数不用先知道，手里只有 1 万行，约 2 MB，抽出来正好 1 万。</p>
+<p>A 也公平，可是多读一遍，多花两小时。C 最简单，只是行数不准：平均 1 万行，上下差一两百行是常事。D 要 400 GB 内存。</p>
+<p>条件一换，答案就变。「大约 1 万行就行」，选 C，还能分给很多台机器各抽各的，不用商量。总行数早就有人记着，选 A，抽出来还保持原来的次序。</p>
+<p>要看的是一个用户从头到尾的经过，四个都不行：每一行各抽各的，一个人的记录会被拆散。这时该抽的是人：把用户号散列成一个数，落在某一段里的用户，所有的行都留下。</p>
+<p class="where">书里对应：12.3 设计空间，习题 10</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：把两次 rand() 乘加起来，当作大随机数</h4>
+<dl><dt>书里</dt><dd>书后答案 1 用 <code>RAND_MAX*rand() + rand()</code> 得到约 30 个随机位。<span class="sec">12.5</span></dd>
+<dt>当时</dt><dd>题目说 <code>rand()</code> 通常给 15 个随机位左右，乘加起来正好放进 32 位整数。</dd>
+<dt>今天</dt><dd>要看平台。微软的 C 库，<code>RAND_MAX</code> 仍是 32767，没事。Linux 的 glibc 里它是 2147483647，这个乘法会溢出。本站试过：一半的结果是负数。用它从 200 个里挑 20 个，平均挑出 60 个，180 号以后一次也没被挑中。程序不报错，输出还像模像样。C++ 用 <code>&lt;random&gt;</code> 里的生成器和 <code>uniform_int_distribution</code>，别的语言用标准库的随机整数函数。<span class="asof">核对于 2027-01。依据：微软 C 运行库文档；glibc 的 stdlib.h；本站用 gcc 14.2 实测，溢出按补码回绕</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：n 很大时，顺着走一遍会比较慢</h4>
+<dl><dt>书里</dt><dd>n 是 2 的 32 次方时，在他的机器上要 12 分钟。<span class="sec">12.2</span></dd>
+<dt>当时</dt><dd>1999 年前后的机器。</dd>
+<dt>今天</dt><dd>同样走 2 的 32 次方步，本站量到约 11 秒。时间仍和 n 成正比，n 到了 48 位，照样要八天多，所以道理没变，「很大」的门槛高了。本站挑 100 万个来比：n 是 1000 万时，顺着走约 0.08 秒，塞集合要 1.2 秒；n 到 5 亿，两边打平；再大，塞集合才赢。塞一个数花的时间，够顺着走过几百个数。<span class="asof">核对于 2027-01。依据：本站在一台 x86 笔记本的 WSL2 上用 g++ 14.2 -O2 实测，随机数用 mt19937_64，输出写进 /dev/null</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：用上标准库，真代码和伪代码一样短</h4>
+<dl><dt>书里</dt><dd>用 C++ 的 <code>set</code>，不用再操心集合怎么实现。<span class="sec">12.3</span></dd>
+<dt>当时</dt><dd>C++ 标准库里有集合、排序和洗牌，没有取样，得自己写。</dd>
+<dt>今天</dt><dd>连取样都有现成的。C++17 加了 <code>std::sample</code>，gcc 14 的实现，碰到能重复遍历的输入，用的就是「还要几个、还剩几个」。Python 的 <code>random.sample</code> 看名单比要抽的个数大多少，二选一：大得不多，复制一份，抽走一个就拿末尾的补上；大得多，用集合记下抽过的，撞上了重抽。都是这一章讲的路子。命令行有 <code>shuf -n</code>，本站拿它从一亿行里挑 5 行，内存不到 13 MB。<span class="asof">核对于 2027-01。依据：cppreference 的 std::sample 页；gcc 14 的 stl_algo.h 和 Python 3.13 的 random.py 源码；coreutils 9.7 实测</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：随机数远大于 n，取余就行</h4>
+<dl><dt>书里</dt><dd>处处写 <code>bigrand() % n</code>，前提是 <code>bigrand</code> 返回的数远远大于 m 和 n。<span class="sec">12.1</span></dd>
+<dt>当时</dt><dd>前提写得很清楚。</dd>
+<dt>今天</dt><dd>要紧的还是这个前提。随机数有 2 的 31 次方种，n 是 200，前 48 个数各多出约千万分之一的机会，不用管。只有 32768 种，n 是 20000，前 12768 个数的机会就是别人的两倍。今天的库干脆不留这个尾巴：Python 抽到范围外的数就扔掉重抽。自己写时照着做，或者直接调库。<span class="asof">核对于 2027-01。依据：本站按余数逐个数过；Python 3.13 的 random.py 源码</span></dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>看着随机，凭什么相信</h4>
+<p><b>主流看法：</b>用现成的洗牌算法，别自己想。2010 年微软在欧洲推出挑选浏览器的页面，各家的次序本该随机，有人一测，自家的 IE 有一半时候排在第五位，换个浏览器打开，偏法还不一样。原来是写了个比较函数交给排序，指望它把次序弄乱。查出原因的 Rob Weir 就是这么劝的。</p>
+<p><b>作者的看法：</b>题目一定，马上去翻 Knuth，想过几种设计，挑了书里现成的算法。他也承认，这一章里有个程序的第一版，输出看着随机，其实不是，还把「怎么测」留作习题。</p>
+<p class="ours"><b>本站的评论：</b>这类错最麻烦的地方，是它不出事。不崩溃，不报错，看一次输出看不出来，吃亏的人也说不清哪里不对。所以凡是写了随机的代码，都值得多写十行：跑几万次，数一数。现在常有工具替你写这种代码，洗牌少写一个 <code>i</code> 照样跑得欢，数一遍比读一遍可靠。</p>
+</div>
+<div class="views">
+<h4>改掉用户的需求，改得对吗</h4>
+<p><b>主流看法：</b>动手前先和用户聊清楚，这一条如今很少有人反对，难的是聊到什么程度。</p>
+<p><b>作者的看法：</b>用户说出来的需求，常常夹着做法。做法可以参考，不要因此看不见别的路。</p>
+<p class="ours"><b>本站的评论：</b>他改得对，是因为当时名单印在纸上，几百个名字要用手敲。换到今天，名单多半已经在电子表格里，用户原来的想法反而更好：贴进去，直接出名字，不用回头去数第几个。同一道题，输入从哪里来一变，答案就翻过来。该记住的是他的道理：程序大半用不上的输入，就别费力去准备。「只收两个数」只是当时的答案。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>短，好读，建议从头读到尾。算法记住「还要几个除以还剩几个」就够了，平时直接调库；书后答案里那个随机数函数不要用。最值得带走的是两个习惯：写之前多问一句题目对不对，写完之后跑几万次数一数。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>从头走到尾，每个数按「还要几个」除以「还剩几个」的机会选，正好选够，每种组合一样可能。</p>
+<div class="recall">
+<div class="item"><b>几百个名字，换成两个数</b><p>用户想把选区名全敲进去。程序反正要丢掉大半，不如只问 m 和 n，告诉他挑第几个。一小时的活变成几分钟。</p><span class="sec">12.1</span></div>
+<div class="item"><b>机会一路在变</b><p>m=2、n=5：第一个数 2/5；选了它，下一个 1/4，没选，下一个 2/4。票发完机会是 0，票和人一样多时机会是 1。</p><span class="sec">12.2</span></div>
+<div class="item"><b>抛硬币选洗碗工</b><p>甲乙或者丙丁，每人一半机会，可甲和丙永远不搭档。每个人公平，不等于每种组合公平。</p><span class="sec">12.1</span></div>
+<div class="item"><b>纸袋里摸纸条</b><p>西点军校的一个学生说，把名单复印一份，剪成条，放进纸袋摇一摇再摸。连程序都省了。</p><span class="sec">12.3</span></div>
+<div class="item"><b>撞上了就放新来的</b><p>习题 9，Floyd 的做法：抽到选过的，不重抽，改放这一轮的新数 j。m 个随机数，一个不多。</p><span class="sec">12.5</span></div>
+<div class="item"><b>三个人洗牌，27 分给 6</b><p>每一圈都从整个数组里挑一个来换，27 种走法分不匀 6 种次序。只从还没定的里面挑，就公平了。</p><span class="sec">12.3</span></div>
+</div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const R = (a, b) => Array.from({ length: b - a }, (_, i) => a + i), list = (a) => (a.length ? a.join("、") : "还没有");
+  // 只跑不画：连跑 3000 次时用。返回 { got, used }
+  function sample(algo, m, n, r) {
+    let used = 0; const rnd = (k) => { used++; return r.int(k); };
+    if (algo === "seq") { const got = []; let need = m, left = n; for (let i = 0; i < n; i++) { if (rnd(left) < need) { got.push(i); need--; } left--; } return { got, used }; }
+    if (algo === "fixed") { const got = R(0, n).filter(() => rnd(n) < m); return { got, used }; }
+    if (algo === "set") { const S = new Set(); while (S.size < m) S.add(rnd(n)); return { got: [...S], used }; }
+    if (algo === "floyd") { const S = new Set(); for (let j = n - m; j < n; j++) { const t = rnd(j + 1); S.add(S.has(t) ? j : t); } return { got: [...S], used }; }
+    const x = R(0, n); for (let i = 0; i < m; i++) { const j = i + rnd(n - i); [x[i], x[j]] = [x[j], x[i]]; } return { got: x.slice(0, m), used };
+  }
+  // 给提问凑选项：数值相同的只留一个，正确的放进去，按大小排
+  function chances(right, others) {
+    const all = [right]; for (const o of others) if (o[0] >= 0 && o[1] > 0 && o[0] <= o[1] && !all.some((z) => z[0] * o[1] === o[0] * z[1])) all.push(o);
+    const pick = all.slice(0, 3).sort((a, b) => a[0] / a[1] - b[0] / b[1]);
+    return { opts: pick.map((z) => `${z[0]}/${z[1]}`), a: pick.indexOf(right) };
+  }
+  const CODE = {
+    seq: ["let need = m, left = n;", "for (let i = 0; i < n; i++) {", "  if (rnd(left) < need) {", "    pick(i);", "    need--;", "  }", "  left--;", "}"],
+    fixed: ["for (let i = 0; i < n; i++) {", "  if (rnd(n) < m)", "    pick(i);", "}"],
+    set: ["const S = new Set();", "while (S.size < m) {", "  const t = rnd(n);", "  if (!S.has(t)) S.add(t);", "}", "return sorted(S);"],
+    shuf: ["const x = range(0, n);", "for (let i = 0; i < m; i++) {", "  const j = i + rnd(n - i);", "  swap(x, i, j);", "}", "return sorted(x.slice(0, m));"],
+    floyd: ["const S = new Set();", "for (let j = n - m; j < n; j++) {", "  const t = rnd(j + 1);", "  if (!S.has(t)) S.add(t);", "  else S.add(j);", "}", "return sorted(S);"],
+  };
+  PP.stepper("#sim-12", {
+    controls: [
+      { key: "algo", label: "做法", type: "select", options: [["seq", "顺着走一遍"], ["fixed", "每个数都按 m/n 选（有毛病）"], ["set", "往集合里塞"], ["shuf", "打乱前 m 个"], ["floyd", "Floyd 的做法（习题 9）"]], value: "seq" },
+      { key: "m", label: "选几个 m", type: "range", min: 1, max: 6, step: 1, value: 3 },
+      { key: "n", label: "一共几个 n", type: "range", min: 6, max: 16, step: 1, value: 10 },
+      { key: "seed", label: "换一组随机数", type: "range", min: 1, max: 6, step: 1, value: 3 },
+    ],
+    code: (c) => CODE[c.algo],
+    run(c, rec) {
+      const { algo, m, n } = c, r = PP.rng(c.seed), got = [], skip = new Set(); let used = 0;
+      const rnd = (k) => { used++; return r.int(k); };
+      const row = (o = {}) => { const cls = {}; skip.forEach((i) => (cls[i] = "dim")); got.forEach((i) => (cls[i] = "ok")); if (o.on !== undefined) cls[o.on] = "on"; return { k: "arr", name: `0 到 ${n - 1}`, data: R(0, n), ptr: o.ptr || {}, cls }; };
+      const put = (line, note, views, o = {}) => rec({ line, note, views, vars: o.vars || {}, ask: o.ask, used, got: got.length });
+
+      if (algo === "seq") {
+        let need = m, left = n, told = false;
+        for (let i = 0; i < n; i++) {
+          let ask;
+          if (i === 0) ask = { q: `${n} 个数里要选 ${m} 个。选中 0 的机会该是多少？`, ...chances([m, n], [[1, n], [1, m], [m + 1, n], [1, 2]]), why: `${n} 个数机会均等，要 ${m} 个，所以是 ${m}/${n}。` };
+          else if (i === 1) ask = { q: `${got.length ? "0 选中了" : "0 没选中"}。选中 1 的机会该是多少？`, ...chances([need, left], [[m, n], [m, left], [m - 1, left], [1, left]]), why: `还要 ${need} 个，还剩 ${left} 个没看，所以是 ${need}/${left}。` };
+          else if (!told && (need === 0 || need === left)) { told = true; ask = { q: need ? `还要 ${need} 个，没看的也正好 ${left} 个。接下来会怎样？` : `已经选够 ${m} 个，还有 ${left} 个没看。后面还会再选中吗？`, opts: need ? ["剩下的全选中", "还要看运气"] : ["不会了", "还可能选中"], a: 0, why: need ? `机会是 ${need}/${left}，也就是 1，随机数抽到什么都算数。所以不会选不够。` : `机会是 0/${left}，也就是 0，随机数抽到什么都没用。所以不会选多。` }; }
+          put(3, `轮到 ${i}。${ask ? "先想一想再往下走。" : `还要 ${need} 个，还剩 ${left} 个没看，选中它的机会是 ${need}/${left}。`}`, [row({ on: i, ptr: { i } }), { k: "text", name: "选中它的机会", parts: ask ? ["想一想"] : ["还要 ", [String(need), "on"], " 个 ÷ 还剩 ", [String(left), "on"], ` 个 = ${need}/${left}`] }], { vars: { need, left, i }, ask });
+          const t = rnd(left), ch = `${need}/${left}`;
+          if (t < need) { got.push(i); need--; left--; put([4, 5, 7], `机会是 ${ch}。从 0 到 ${left} 里抽到 ${t}，比 ${need + 1} 小，选中 ${i}。还要的少一个，剩下的也少一个。`, [row({ ptr: { i } }), { k: "text", name: "已经选中", parts: [list(got)] }], { vars: { need, left, i } }); }
+          else { skip.add(i); left--; put(7, `机会是 ${ch}。从 0 到 ${left} 里抽到 ${t}，不比 ${need} 小，${i} 不要。只有剩下的少一个。`, [row({ ptr: { i } }), { k: "text", name: "已经选中", parts: [list(got)] }], { vars: { need, left, i } }); }
+        }
+        put(8, `走完了。选出 ${list(got)}，正好 ${m} 个，而且天生排好了序。`, [row()]);
+      } else if (algo === "fixed") {
+        put(1, `这一种做法，每个数都用同样的机会 ${m}/${n}，不管前面选了几个。`, [row()], { ask: { q: `想要 ${m} 个。这样跑一次，会正好选出 ${m} 个吗？`, opts: ["一定正好", "说不准，可能多也可能少"], a: m === n ? 0 : 1, why: m === n ? `m 和 n 一样大，机会是 ${m}/${n}，也就是 1，每个数都会选中。毛病要在 n 比 m 大时才看得到。` : `平均是 ${m} 个，可是每个数各抽各的，谁也不管别人。走下去看这一次是几个。` } });
+        for (let i = 0; i < n; i++) { const t = rnd(n), y = t < m; if (y) got.push(i); else skip.add(i); put(y ? [2, 3] : 2, `轮到 ${i}。从 0 到 ${n - 1} 里抽到 ${t}，${y ? `比 ${m} 小，选中` : `不比 ${m} 小，不要`}。`, [row({ ptr: { i } }), { k: "text", name: "已经选中", parts: [list(got)] }], { vars: { i } }); }
+        put(4, `走完了。想要 ${m} 个，选出 ${got.length} 个${m === n ? "。m 和 n 一样大才这样，把 n 调大再看" : got.length === m ? "。这一次碰巧正好，换一组随机数再看" : got.length > m ? "，多了" : "，不够"}。`, [row()]);
+      } else if (algo === "set") {
+        put(1, "集合 S 是空的。", [row()], { ask: m === 1 ? { q: "抽第一个数，会不会和以前的重复？", opts: ["不会", "可能会"], a: 0, why: "集合还是空的，没有东西可以撞。" } : { q: `要凑够 ${m} 个不同的数，得抽几次？`, opts: [`正好 ${m} 次`, `至少 ${m} 次，可能更多`], a: 1, why: "抽到已经有的就白抽了，要重来。" } });
+        let asked = false;
+        while (got.length < m) {
+          const k = got.length;
+          if (!asked && k >= 2 && k === m - 1) { asked = true; put(2, `S 里有 ${k} 个，还差一个。`, [row(), { k: "text", name: "抽到的先后", parts: [list(got)] }], { ask: { q: `再从 ${n} 个数里抽一个，撞上已有的机会是多大？`, ...chances([k, n], [[1, n], [k, m], [m, n], [1, 2]]), why: `已有 ${k} 个，随便抽一个，${n} 种里有 ${k} 种会撞上。选得越满，撞得越多。` } }); }
+          const t = rnd(n), dup = got.includes(t); if (!dup) got.push(t);
+          put([3, 4], dup ? `抽到 ${t}，S 里已经有了。这一次白抽，再来。` : `抽到 ${t}，S 里没有，放进去。`, [row({ ptr: { t } }), { k: "text", name: "抽到的先后", parts: [list(got)] }], { vars: { t, size: got.length } });
+        }
+        put(6, `够了。抽到的先后是 ${list(got)}，输出前排一次序。一共抽了 ${used} 次。`, [row()]);
+      } else if (algo === "shuf") {
+        const x = R(0, n), at = Math.min(1, m - 1);
+        const arr = (i, ptr = {}) => { const cls = {}; for (let k = 0; k < i; k++) cls[k] = "ok"; return { k: "arr", name: "x", data: x, ptr, cls }; };
+        put(1, `先把 0 到 ${n - 1} 按顺序放进数组。`, [arr(0)]);
+        for (let i = 0; i < m; i++) {
+          if (i === at) put(2, i ? `前 ${i} 个位置定了，轮到 x[${i}]。` : "轮到 x[0]。", [arr(i, { i })], { ask: { q: `x[${i}] 该从哪一段里挑，才公平？`, opts: [`x[${i}..${n - 1}]，连它自己也算`, `x[${i + 1}..${n - 1}]，不算它自己`].concat(i ? [`x[0..${n - 1}]，整个数组`] : []), a: 0, why: i ? "定好的不能再动，还没定的每一个机会都要一样，包括现在就站在这里的那个。" : "每一个数都要有机会，包括现在就站在这里的那个。" } });
+          const j = i + rnd(n - i), v = x[j]; [x[i], x[j]] = [x[j], x[i]]; got.push(v);
+          put([3, 4], j === i ? `从 x[${i}..${n - 1}] 里抽到 j = ${j}，就是它自己，不用动。选中 ${v}。` : `从 x[${i}..${n - 1}] 里抽到 j = ${j}，把那里的 ${v} 换到 x[${i}]。选中 ${v}。`, [arr(i + 1, { i, j })], { vars: { i, j } });
+        }
+        if (n > m) put(5, `前 ${m} 个位置都定了。`, [arr(m)], { ask: { q: `后面还有 ${n - m} 个位置，要接着打乱吗？`, opts: ["不用", "要，不然不公平"], a: 0, why: "要的只是前 m 个，它们已经定了，后面再怎么换都不影响。" } });
+        put(6, `取前 ${m} 个：${list(got)}。输出前排一次序。用了 ${used} 个随机数，可是数组要占 ${n} 个位置。`, [arr(m)]);
+      } else {
+        put(1, `集合 S 是空的。j 会从 ${n - m} 走到 ${n - 1}，一共 ${m} 轮。`, [row()], { ask: { q: "这一种做法，一共要抽几个随机数？", opts: [`正好 ${m} 个`, `至少 ${m} 个，可能更多`], a: 0, why: "每一轮抽一个，撞上了也不重抽，所以有几轮就是几个。" } });
+        let asked = false;
+        for (let j = n - m; j < n; j++) {
+          const t = rnd(j + 1), dup = got.includes(t);
+          if (dup && !asked) { asked = true; put(3, `这一轮 j = ${j}，从 0 到 ${j} 里抽到 ${t}，S 里已经有了。`, [row({ ptr: { t, j } })], { vars: { j, t }, ask: { q: "撞上了，怎么办？", opts: [`放 ${j}`, "重抽一个"], a: 0, why: `前面几轮最多只抽到 ${j - 1}，所以 ${j} 一定还没选过，放得进去，也不用再抽。` } }); }
+          got.push(dup ? j : t);
+          put(dup ? 5 : [3, 4], dup ? `这一轮 j = ${j}，抽到 ${t}，S 里已经有了，改放 ${j}。` : `这一轮 j = ${j}，从 0 到 ${j} 里抽到 ${t}，S 里没有，放进去。`, [row({ ptr: { t, j } }), { k: "text", name: "放进去的先后", parts: [list(got)] }], { vars: { j, t } });
+        }
+        put(7, `${m} 轮走完，选出 ${got.slice().sort((a, b) => a - b).join("、")}，正好 ${m} 个，用了 ${used} 个随机数。`, [row()]);
+      }
+    },
+    stats: (c, f) => { const z = f[f.length - 1]; return [["用了几个随机数", z.used], ["选中了几个", z.got]]; },
+    after(c0, el) {
+      const c = { ...c0 }, txt = PP.h("p", { class: "longrun" }), box = PP.h("div", {});
+      const d = PP.h("details", { class: "reveal" }, PP.h("summary", {}, "连跑 3000 次（走完再打开）"), txt, box);
+      let done = false;
+      d.addEventListener("toggle", () => {
+        if (!d.open || done) return; done = true;
+        const N = 3000, r = PP.rng(1000 + c.seed), hit = Array(c.n).fill(0); let exact = 0, used = 0;
+        for (let k = 0; k < N; k++) { const z = sample(c.algo, c.m, c.n, r); z.got.forEach((v) => hit[v]++); if (z.got.length === c.m) exact++; used += z.used; }
+        const want = (N * c.m) / c.n;
+        txt.textContent = `每个数应该被选中约 ${Math.round(want)} 次，实际最少 ${Math.min(...hit)} 次，最多 ${Math.max(...hit)} 次。3000 次里，正好选出 ${c.m} 个的有 ${exact} 次。平均每次用 ${(used / N).toFixed(1)} 个随机数。`;
+        PP.chart(box, { series: [{ name: "被选中的次数", data: hit, c: 1 }], xlabel: "哪个数", ylabel: "次", ymin: 0, ymax: Math.ceil((want * 1.4) / 100) * 100, hlines: [{ y: want, label: "应该有的次数" }], title: "3000 次里每个数被选中的次数" });
+      });
+      el.replaceChildren(d);
+    },
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="02">
+<main>
+
+<h2>这一章在做什么</h2>
+<div class="gist"><p>三个小问题，第一眼都像要写一大段复杂的程序。换个看法以后，每个都只剩几行。</p>
+<p>值得读的不是这三个答案，是中间那一步：拿到一个问题，先不写代码，想想手里有哪些现成的动作，换一个什么动作进来，难题就没了。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 262" role="img" aria-label="三个问题：八个数里缺了哪个；把前三格挪到最后面；哪些词用的是同一把字母"><text class="t-b" x="8" y="28">A 缺了哪个？</text><text class="t-m" x="8" y="47">0 到 7 本该都有</text><text class="t-m" x="8" y="64">内存放不下所有的数</text><rect class="box" x="200" y="18" width="34" height="28" rx="4"/><text x="217" y="37" text-anchor="middle">5</text><rect class="box" x="240" y="18" width="34" height="28" rx="4"/><text x="257" y="37" text-anchor="middle">2</text><rect class="box" x="280" y="18" width="34" height="28" rx="4"/><text x="297" y="37" text-anchor="middle">7</text><rect class="box" x="320" y="18" width="34" height="28" rx="4"/><text x="337" y="37" text-anchor="middle">0</text><rect class="box" x="360" y="18" width="34" height="28" rx="4"/><text x="377" y="37" text-anchor="middle">3</text><rect class="box" x="400" y="18" width="34" height="28" rx="4"/><text x="417" y="37" text-anchor="middle">6</text><rect class="box" x="440" y="18" width="34" height="28" rx="4"/><text x="457" y="37" text-anchor="middle">1</text><text class="t-b" x="492" y="37">缺的是：？</text><text class="t-b" x="8" y="112">B 前 3 个挪到最后</text><text class="t-m" x="8" y="131">只有几十个字节</text><text class="t-m" x="8" y="148">可以临时用</text><rect class="f-a" x="200" y="92" width="34" height="28" rx="4"/><text class="t-on" x="217" y="111" text-anchor="middle">31</text><rect class="f-a" x="240" y="92" width="34" height="28" rx="4"/><text class="t-on" x="257" y="111" text-anchor="middle">32</text><rect class="f-a" x="280" y="92" width="34" height="28" rx="4"/><text class="t-on" x="297" y="111" text-anchor="middle">33</text><rect class="f-soft" x="320" y="92" width="34" height="28" rx="4"/><text x="337" y="111" text-anchor="middle">34</text><rect class="f-soft" x="360" y="92" width="34" height="28" rx="4"/><text x="377" y="111" text-anchor="middle">35</text><rect class="f-soft" x="400" y="92" width="34" height="28" rx="4"/><text x="417" y="111" text-anchor="middle">36</text><rect class="f-soft" x="440" y="92" width="34" height="28" rx="4"/><text x="457" y="111" text-anchor="middle">37</text><rect class="f-soft" x="480" y="92" width="34" height="28" rx="4"/><text x="497" y="111" text-anchor="middle">38</text><path class="ln" d="M358 124v12m-5 -6l5 7l5 -7"/><rect class="f-soft" x="200" y="140" width="34" height="28" rx="4"/><text x="217" y="159" text-anchor="middle">34</text><rect class="f-soft" x="240" y="140" width="34" height="28" rx="4"/><text x="257" y="159" text-anchor="middle">35</text><rect class="f-soft" x="280" y="140" width="34" height="28" rx="4"/><text x="297" y="159" text-anchor="middle">36</text><rect class="f-soft" x="320" y="140" width="34" height="28" rx="4"/><text x="337" y="159" text-anchor="middle">37</text><rect class="f-soft" x="360" y="140" width="34" height="28" rx="4"/><text x="377" y="159" text-anchor="middle">38</text><rect class="f-a" x="400" y="140" width="34" height="28" rx="4"/><text class="t-on" x="417" y="159" text-anchor="middle">31</text><rect class="f-a" x="440" y="140" width="34" height="28" rx="4"/><text class="t-on" x="457" y="159" text-anchor="middle">32</text><rect class="f-a" x="480" y="140" width="34" height="28" rx="4"/><text class="t-on" x="497" y="159" text-anchor="middle">33</text><text class="t-m" x="530" y="111">现在</text><text class="t-m" x="530" y="159">要变成</text><text class="t-b" x="8" y="206">C 谁和谁是一伙？</text><text class="t-m" x="8" y="225">用的字母一样</text><text class="t-m" x="8" y="242">只是排法不同</text><rect class="box" x="200" y="200" width="55" height="28" rx="4"/><text x="227" y="219" text-anchor="middle">east</text><rect class="box" x="261" y="200" width="55" height="28" rx="4"/><text x="288" y="219" text-anchor="middle">cat</text><rect class="box" x="322" y="200" width="55" height="28" rx="4"/><text x="349" y="219" text-anchor="middle">seat</text><rect class="box" x="383" y="200" width="55" height="28" rx="4"/><text x="410" y="219" text-anchor="middle">lamp</text><rect class="box" x="444" y="200" width="55" height="28" rx="4"/><text x="471" y="219" text-anchor="middle">act</text><rect class="box" x="505" y="200" width="55" height="28" rx="4"/><text x="532" y="219" text-anchor="middle">teas</text><rect class="box" x="566" y="200" width="55" height="28" rx="4"/><text x="593" y="219" text-anchor="middle">palm</text></svg><figcaption>本站示意图，三个问题的缩小版。数据只有几个时，看一眼就有答案；换成 40 亿个数、几百字节内存、23 万个词，就要动脑筋了。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p><a href="01.html">第 1 章</a>讲先把问题问清楚。这一章接着问：问清以后，用哪几个基本的动作去拼答案？<a href="03.html">第 3 章</a>换到数据上，讲数据结构选对了，程序会短多少。这里拿来就用的二分搜索，<a href="04.html">第 4 章</a>才讲怎么写对。</p>
+<div class="heads-up"><p>三个问题值得先自己想，想完再往下读：本页从「先过一遍」那一节起就会说破。另外，2.8 节的 C 程序照抄下来，用新版的 gcc 编不过，原因在「今天怎么看」里。</p></div>
+<div class="crux"><p>一个问题看着很难，是它真的难，还是手里拿的动作不对？</p></div>
+<ol class="qs">
+<li>文件里的数有重复，为什么照样能断定「这一半里一定有缺的」？<span class="sec">2.2</span></li>
+<li>三种旋转都对，也都不费内存。书里为什么偏爱掉三次头的那种？<span class="sec">2.3</span></li>
+<li>找变位词要用排序，可是谁也没要求输出有序。那排序是来干什么的？<span class="sec">2.4</span></li>
+<li>想到第一个办法时，该动手写，还是再等等？<span class="sec">2.5</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">说明「算法」在这一章指什么：不是高深的理论，是写程序前后多想一步。两段，很快。</span></li>
+<li data-sec="1"><span class="what">摆出三个问题。在这里合上书，每个至少想十分钟，把想到的最笨的办法也写下来。</span></li>
+<li data-sec="2"><span class="what">二分搜索除了查表还能干什么。停在那个只有一行坏数据的文件上，猜猜怎么试十次就找到它，再看问题 A。</span></li>
+<li data-sec="3"><span class="what">同一个问题，几种做法排着队上。每看一种，先想它多花了什么：时间、内存，还是写错的风险。</span></li>
+<li data-sec="4"><span class="what">先算两种笨办法要跑多久，再给出好办法。看到「好好想想」那里真的停一下。</span></li>
+<li data-sec="5"><span class="what">把前面用过的几样收拢成几条。最后讲「有点懒」的那一段最值得慢读。</span></li>
+<li data-sec="6"><span class="what">先做 2、5、7，本页有思路。4 要上机量，本站替你量了一遍，见「今天怎么看」。</span></li>
+<li data-sec="7"><span class="what">一句话，指到第 8 章的书单。</span></li>
+<li data-sec="8"><span class="what">三个小程序接成一条流水线。留意每个程序有多短，是因为中间那步交给了现成的排序。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-signature">
+<h3><span class="sec">2.4</span>标识 <span class="en">signature</span></h3>
+<p>通讯录里有三条：「138-0000-1234」「+86 138 0000 1234」「13800001234」。一条条比，要想各种写法怎么互相变。换个办法：每条都去掉空格、横线和国家码，写成同一种样子。样子相同的就是同一个号码，比都不用比，排个序它们就挨在一起了。</p>
+<p>这个统一的样子就是标识。好标识要守两条：</p>
+<ul>
+<li><b>该算一样的，标识一定一样</b>。不然会漏。</li>
+<li><b>不该算一样的，标识一定不一样</b>。不然会错认。</li>
+</ul>
+<p>它只管「一样」，管不了「差不多」。甲像乙、乙像丙，甲和丙却未必像，这样的东西分不成一类一类的，也就定不出标识。</p>
+<p class="use"><b>在这一章：</b>变位词的标识是把字母排好序。east、seat、teas 都变成 aest，排一次序就凑到了一起。</p>
+</div>
+<div class="concept" id="c-primitive">
+<h3><span class="sec">2.3</span>基本操作 <span class="en">primitive</span></h3>
+<p>有个看图软件，只有「左右翻」和「上下翻」两个按钮，没有「旋转」。想把照片转 180 度，两个按钮各按一下就行。</p>
+<p>基本操作就是手里这些现成的按钮：不用再想它里面怎么做，直接拿来拼。同一个问题，按钮选得不同，难度差很多。只许「把一个数从这格搬到那格」，旋转一个数组就要小心算下标；允许「把一段掉个头」，三句话就写完了。</p>
+<p>所以卡住的时候，除了在步骤上使劲，还可以换一套按钮。</p>
+<p class="use"><b>在这一章：</b>三个问题各换进来一个动作：数一数这一半有几个、把一段掉个头、给每个词算一个标识。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>把数组开头的 <code>i</code> 个数挪到最后面，其余的往前补，只准多用一格临时的地方。三种做法各走一遍。走之前先猜：哪种读写数组的次数最少？</p>
+<div class="sim" id="sim-02">
+  <div class="sim-head"><span class="tag">演示</span><h3>向量旋转的三种做法</h3><p class="desc">结果都一样，看它们各自怎么走、碰了数组多少次。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p>「左移几格」就是 <code>i</code>。格子底下的色条标的是出身：一种颜色是原来的前段（前 <code>i</code> 个），另一种是后段，走完以后两种颜色正好对调。底色变了的是这一步刚动过的格子；划掉的数已经抄走了，那一格等着被填；变灰的格子这一轮不用管。</p>
+<p>「读写数组的次数」把每一次读、每一次写都算一次，放进临时变量 <code>t</code> 不算。两格对换一次，是两读两写，共 4 次。「平均每格」是这个数除以 <code>n</code>。</p>
+<ol class="qs">
+<li>试试看：用开头的设置（n 是 10，左移 4 格），三种做法各走到底，记下读写次数。哪种最少？它就一定最快吗？</li>
+<li>试试看：换成杂技，左移 3 格走几圈？左移 4 格呢？把 n 改成 12，左移 4 格又是几圈？</li>
+<li>试试看：块交换，n 是 10、左移 4 格，记下每一轮前段和后段的长度。最后两段一样长，那个长度和第二问里的圈数有什么关系？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这三问</summary>
+<p>第一问：杂技 20 次，块交换 32 次，求逆 40 次。次数最少的是杂技，可是本站在真机器上量，它多半最慢，见「今天怎么看」第一张卡。</p>
+<p>第二问：1 圈、2 圈、4 圈，是 <code>i</code> 和 <code>n</code> 的最大公约数。</p>
+<p>第三问：4 和 6，4 和 2，2 和 2。每轮拿长的减短的，减到相等为止，这正是求最大公约数的老办法，所以停下来的 2 就是第二问里的 2 圈。习题 3 问的就是这件事。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>灵机一动，普通程序员也会有</h4><p>它不像高深的算法，要先做大量研究。只要肯在写之前、写的时候和写完以后认真想，就有机会碰上。</p><span class="sec">章首</span></div>
+<div class="claim"><h4>二分搜索能解的问题，远不止查表</h4><p>说清三件事就能用：范围是什么，怎么表示它，怎么探一下就知道该留哪一半。找文件里唯一的坏行、找缺了的整数、解方程、调试程序，都可以这么看。</p><span class="sec">2.2</span></div>
+<div class="claim"><h4>选对了基本操作，难写的程序会变得很难写错</h4><p>旋转用「掉个头」来拼，只有三句。Kernighan 说他们在编辑器里用它，第一次跑就对；先前用链表写的类似代码有好几个错。</p><span class="sec">2.3</span></div>
+<div class="claim"><h4>要把同类的东西找齐，先给每个东西算一个标识</h4><p>问题拆成两个小的：选什么当标识，怎么把标识相同的凑到一起。后一件事交给排序。这里排序是用来凑堆的，顺序本身没人关心。</p><span class="sec">2.4 2.5</span></div>
+<div class="claim"><h4>好程序员有点懒，但懒得有分寸</h4><p>不急着把第一个想法写成代码，坐下来等一等；到了该写的时候又要动手。什么时候算「该」，只能靠解题和事后回想攒经验。</p><span class="sec">2.5</span></div>
+</div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 250" role="img" aria-label="十六个可能的数，文件里有十四个，每轮数一数两半各有几个，留下装不满的一半，四轮找到缺的数"><text class="t-b" x="8" y="33">第 1 轮</text><rect class="box" x="80" y="14" width="268" height="28" rx="4"/><text class="t-m" x="214" y="33" text-anchor="middle">0–7：8 个位置，来了 8 个</text><rect class="f-soft" x="356" y="14" width="268" height="28" rx="4"/><text class="t-b" x="490" y="33" text-anchor="middle">8–15：8 个位置，来了 6 个</text><path class="ln" d="M490 44v14m-5 -6l5 7l5 -7"/><text class="t-b" x="8" y="85">第 2 轮</text><rect class="box" x="80" y="66" width="268" height="28" rx="4"/><text class="t-m" x="214" y="85" text-anchor="middle">8–11：4 个，来了 4 个</text><rect class="f-soft" x="356" y="66" width="268" height="28" rx="4"/><text class="t-b" x="490" y="85" text-anchor="middle">12–15：4 个，来了 2 个</text><path class="ln" d="M490 96v14m-5 -6l5 7l5 -7"/><text class="t-b" x="8" y="137">第 3 轮</text><rect class="f-soft" x="80" y="118" width="268" height="28" rx="4"/><text class="t-b" x="214" y="137" text-anchor="middle">12–13：来了 1 个</text><rect class="box" x="356" y="118" width="268" height="28" rx="4"/><text class="t-m" x="490" y="137" text-anchor="middle">14–15：来了 1 个</text><path class="ln" d="M214 148v14m-5 -6l5 7l5 -7"/><text class="t-b" x="8" y="189">第 4 轮</text><rect class="box" x="80" y="170" width="268" height="28" rx="4"/><text class="t-m" x="214" y="189" text-anchor="middle">12：来了 1 个</text><rect class="f-soft" x="356" y="170" width="268" height="28" rx="4"/><text class="t-b" x="490" y="189" text-anchor="middle">13：没有来</text><rect class="f-soft" x="80" y="222" width="16" height="16" rx="4"/><text x="104" y="235">留下的一半：来的比位置少。第 3 轮两边都不满，留哪边都行。</text></svg><figcaption>本站示意图，第二条主张里「找缺了的整数」的缩小版。每轮只问一句：这一半有几个位置，来了几个数？来的比位置少，就一定有空位。有重复也不怕，重复只会让空位更多。</figcaption></figure>
+<p class="sowhat"><b>合起来：</b>弄清用户要什么以后，下一步是问：用哪些基本操作来解它？这一章的每个灵机一动，都是换进来一个新的基本操作，问题就简单了。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 2</span>43 亿个整数里，找一个出现过两次的</h3>
+<p>和问题 A 正好反过来，能看出你是记住了答案，还是懂了那个道理。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先确认一定有重复：32 位整数只有约 42.95 亿种，来了 43 亿个，装不下。问题 A 留「装不满的一半」，这里留「装不下的一半」：来的数比位置多，里面必有重复。</p>
+<p>多半会卡在时间上。问题 A 每轮至少扔掉一半的数；这里可能一个也扔不掉，比如所有的数都相同，每一轮都要把 43 亿个从头读一遍。</p>
+<p>换个问法：为了保证有重复，这一半要留多少个数？有 m 个位置，留 m+1 个就够了，多出来的直接丢掉。这样每轮要读的数又是一半一半地少，总量回到了和 n 成正比。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 5</span>三段 abc，怎么变成 cba</h3>
+<p>检查你是不是真的把「掉个头」当成了按钮。想通了只有四句。书后有提示。</p>
+<details class="reveal"><summary>思路</summary>
+<p>别从怎么搬开始想。先把整排掉个头，看看得到什么：三段的先后已经对了，只是每段里面是倒着的。再把每一段各自掉个头，就正过来了。先各段、后整排，也一样。</p>
+<p>这样一来，两段换位置只是它的特例，四段、十段也不用再想。把一句话的词序倒过来、每个词本身不倒，也是同一个办法：整句掉个头，再把每个词掉个头。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 7</span>磁带上的大矩阵要转置，50 小时变半小时</h3>
+<p>磁带如今多半只用来存档，这个想法却不限于磁带：自己不好挪，就让排序替你挪。书后有提示和答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>先想笨办法慢在哪。书里没说原来的程序怎么写；如果是每凑出新的一行就把磁带从头过一遍，那要过四千遍（这是本站的猜测）。</p>
+<p>再问：手里有什么现成的东西，能在磁带上把记录重新排位置？系统自带的排序程序。它只认键，那就给它一个键：每条记录前面写上列号和行号，按列号排，列号相同的按行号排，出来的顺序就是转置以后的顺序。最后把这两个号去掉。</p>
+<p>变位词那题用标识把同类的凑到一起，这题用键把每条记录送到该去的位置。两次都是自己只写前后两个小程序，重活交给排序。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-cart-key" data-kind="找错">
+<h3><span class="sec">2.5</span>买的东西不一样，却被归成一类</h3>
+<div class="scene"><p>小店只卖五样东西，想知道哪些顾客买的一模一样。写的人给每辆购物车算一个标识：按固定的商品顺序，把各样的件数连起来。试了几十单都对。上线后有一天，报表把两辆明显不同的车归在了一起。</p></div>
+<pre class="src">SKUS = ["milk", "bread", "egg", "rice", "soap"]
+
+def key(cart):
+    return "".join(str(cart.get(s, 0)) for s in SKUS)
+
+def group(carts):
+    g = defaultdict(list)
+    for name, cart in carts.items():
+        g[key(cart)].append(name)
+    return list(g.values())</pre>
+<p class="ask">什么样的两辆车会被当成一样？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>有一样东西买到 10 件以上的时候。甲买 1 盒奶、12 个面包，乙买 11 盒奶、2 个面包，连起来都是 <code>112000</code>。件数变成两位，就看不出数字从哪里断开了。</p>
+<p>每样都不到 10 件时，它永远不会错，所以小单子试多少也试不出来。</p>
+<p>对照标识的两条：买得一样，标识一样，这条守住了；买得不一样，标识就不一样，这条破了。改法是别让边界丢掉：中间加逗号，或者干脆拿一组数 <code>(1, 12, 0, 0, 0)</code> 当键。</p>
+<p>自己定标识时，问一句：只看标识，能不能把原来要比的东西还原出来？能，就不会错认。</p>
+<p class="where">书里对应：2.4 排序，2.5 原理</p></details>
+</div>
+<div class="drill" id="d-plugin-bisect" data-kind="找错">
+<h3><span class="sec">2.2</span>二分找出来的插件是冤枉的</h3>
+<div class="scene"><p>编辑器装了 16 个插件，一启动就崩。一个插件都不开就不崩；已经会崩的，再多开几个也照样崩。同事写了个脚本：<code>crashes(列表)</code> 只开列表里的插件试一次，崩了返回真。他拿已知的坏插件逐个试过，16 个位置都找得对。这一次，脚本报出来的插件关掉以后，照样崩。</p></div>
+<pre class="src">def find_bad(plugins, crashes):
+    if not crashes(plugins):
+        return None
+    while len(plugins) &gt; 1:
+        half = len(plugins) // 2
+        left, right = plugins[:half], plugins[half:]
+        plugins = left if crashes(left) else right
+    return plugins[0]</pre>
+<p class="ask">什么情况下，它会报出一个无辜的插件？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>两个插件要一起开才崩的时候。切开以后它们分在两边，左边单独不崩，脚本就断定坏的在右边，可是右边单独也不崩。后面每一步都在错的那半里找。本站试过：3 号和 10 号冲突，它报的是 16 号；随便挑两个冲突的，120 种里有 88 种报出无辜的。</p>
+<p>二分的前提是「扔掉这一半以后，要找的一定还在剩下那一半」。这里没有人检查过右边。</p>
+<p>改法是每次都从头开起，只改「开前几个」：前 m 个崩，就往少了试；不崩，就往多了试。开得更多不会让崩溃消失，所以一定有一个分界，分界上的那个就是冲突双方里靠后的一个。120 种全对。书里那位找坏行的人，每次喂给程序的也是文件开头的一段。</p>
+<p class="where">书里对应：2.2 无处不在的二分搜索</p></details>
+</div>
+<div class="drill" id="d-missing-passes" data-kind="估算">
+<h3><span class="sec">2.2</span>一个字节也不往外写，要多久</h3>
+<div class="scene"><p>问题 A 搬到今天：40 亿个 32 位编号放在一个文件里，找一个没用过的。磁盘快满了，不许写临时文件。于是每一轮都把原文件从头读到尾，只数「落在当前范围前一半的有几个」，再决定留哪一半。顺着读每秒 1 GB（10 的 9 次方字节），计算的时间不算。</p></div>
+<p class="ask">找到为止，大约要几分钟？</p>
+<div class="guess" data-a="8.5" data-unit="分钟" data-tol="2"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>一个编号 4 字节，文件是 16 GB，读一遍 16 秒。范围从 2 的 32 次方减到 1，每轮减半，要 32 轮。32 × 16 = 512 秒，约 8.5 分钟。</p>
+<p>换成书后答案那种写临时文件的做法：每轮数据至少少一半，读的总量不超过 32 GB，写的也不超过 32 GB，合起来 64 秒上下。</p>
+<p>再给它 256 KB 内存呢？开 65536 个 4 字节的计数器，第一遍按编号的高 16 位分组计数，一定有一组不满 65536 个；第二遍只看这一组，用 8 KB 的<a href="01.html">位图</a>找空位。两遍 32 秒，也不用写盘。</p>
+<p>每轮不一定只能分两半。内存多一点，一轮分成六万多份，32 轮就变成了 2 轮。</p>
+<p class="where">书里对应：2.2 无处不在的二分搜索</p></details>
+</div>
+<div class="drill" id="d-dup-customers" data-kind="选方案">
+<h3><span class="sec">2.5</span>300 万条客户记录，合并重复的</h3>
+<div class="scene"><p>两家公司合并，客户表有 300 万条。同一个人可能有好几条：手机号写法各异，姓名偶尔有错字，地址有新有旧。活干一次，以后每月增量跑一遍。合错了，一个人会看到另一个人的订单。</p></div>
+<p class="ask">你从哪个开始？</p>
+<ol class="opts">
+<li>两两算相似度，超过 0.9 就合并。</li>
+<li>手机号整理成统一写法，拿它当标识，排序，把相同的凑到一起。</li>
+<li>整条记录算一个散列值，相同的合并。</li>
+<li>先做 B，再只在手机号对不上的记录里，按「同城、同姓」分成小组，组内算相似度，交给人看。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>先做 B，做完看剩下多少，值得再做 D。</p>
+<p>A 要比约 4.5 × 10 的 12 次方对，就算每对 1 微秒，也要五十多天。还有个更深的麻烦：甲像乙、乙像丙，就把三条都并成一个人，可是甲和丙可能一点也不像。C 太严，多一个空格就不算一样，几乎什么也合不上。</p>
+<p>D 的路子是拿一个粗的标识把可能相同的圈到一起，再在小组里慢慢比。代价是圈错了组就永远碰不上，比如搬了家的人。</p>
+<p>条件一换答案就变：只有三千条，A 也就几秒；一家人共用一个手机号的情况多，B 的标识就得加上姓名；合错了没什么后果，比如只用来估计人数，D 可以不要人看。</p>
+<p class="where">书里对应：2.5 原理</p></details>
+</div>
+<div class="drill" id="d-chart-window" data-kind="选方案">
+<h3><span class="sec">2.3</span>图上永远显示最近十分钟</h3>
+<div class="scene"><p>监控页面画一条曲线，数据是一个 6 万个数的数组。每秒来 100 个新点，最老的 100 个要去掉。画图的库只收一个从旧到新排好的数组。有人刚读完 2.3 节，想把三次掉头用上。</p></div>
+<p class="ask">你选哪个？</p>
+<ol class="opts">
+<li>三次掉头左移 100 格，再把新点写进最后 100 格。</li>
+<li>用语言自带的整块复制，往前挪 100 格，再写新点。</li>
+<li>不挪，做成一个圈：记住最老的点在哪，新点盖掉它。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 B。老的 100 个本来就不要了，这不是旋转，是往前挪一段。本站用 Node 试，类型数组（typed array）整块挪一次约几微秒，一秒才一次，怎么写都不会卡，挑最好懂的就行。A 白白保住了 100 个要扔的数。</p>
+<p>C 每次只写 100 个数，最省。可是画图的库要排好的数组，交给它之前还得接成一条，省下的又还回去了。</p>
+<p>条件一换答案就变：一页有几千条曲线、每来一个点就更新，或者库能分两段画，选 C；数组很大、前段又不能丢、内存也不够再开一份，才真的是 2.3 节的问题。</p>
+<p>用一个巧办法之前，先对一下它要解决的限制你有没有。</p>
+<p class="where">书里对应：2.3 基本操作的威力</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：旋转距离大于 2 时，块交换最快</h4>
+<dl><dt>书里</dt><dd>书后答案 2.4 里他量过：求逆很稳，杂技挪得远了就慢下来，因为它跳着取数，高速缓存帮不上忙。</dd>
+<dt>当时</dt><dd>400 MHz 的 Pentium II，一百万个元素。</dd>
+<dt>今天</dt><dd>求逆稳、杂技慢，没有变。数组 200 MB、挪 50 格时，杂技花的时间是求逆的十二倍左右。变的是头名：本站用 <code>-O2</code> 编译，块交换和求逆基本打平；换成 <code>-O3 -march=native</code>，编译器让块交换一次搬好几个数，挪 50 格比求逆快三倍左右。谁最快要看编译选项。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 在一台 x86 笔记本的 WSL2 上量，元素 4 字节，一百万个取 31 次的中位数，200 MB 的取 3 次</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：把所有单词两两比一遍，至少要跑一整夜</h4>
+<dl><dt>书里</dt><dd>23 万个词，比一次至少 1 微秒，合 14.7 小时。他的三段流水线只要 18 秒。<span class="sec">2.4 2.8</span></dd>
+<dt>当时</dt><dd>说的是他自己那台机器。</dd>
+<dt>今天</dt><dd>不用一夜了。本站造了 23 万个假词，单核两两比，每次现数字母，约 9 纳秒一次，全部比完约 8 分钟（抽了百分之一推算的）。流水线也快了，0.4 秒左右。两边差一千多倍，和当年差近三千倍是同一类差距。词再多十倍，两两比的时间涨一百倍，又是一整夜。<span class="asof">核对于 2027-01。依据：本站用 gcc 14.2 和系统自带的 sort 在 WSL2 上实测</span></dd></dl>
+</div>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：输入只有小写字母、单词不超过 100 个字母，sign 程序就能用</h4>
+<dl><dt>书里</dt><dd>他写明了这两条假定，大写字母事先转成小写。<span class="sec">2.8</span></dd>
+<dt>当时</dt><dd>按老的 C89 标准编，补上头文件就行，今天的 gcc 在这个模式下也只给一句警告。</dd>
+<dt>今天</dt><dd>gcc 14 默认直接报错：比较函数的参数写成了 <code>char *</code>，而 <code>qsort</code> 要的是 <code>const void *</code>。改了这处，还有两件事要当心。正好 100 个字母的词会多写一格，因为末尾还有个结束符。碰到 é 这样的字母，按字节排会把不同的词认成一样；同一个 é 又有两种编码，还会漏。要先统一编码，再按字符排。<span class="asof">核对于 2027-01。依据：GCC 14 的移植说明；本站用 gcc 14.2 编译、用地址检查工具和 Python 实测</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：调试程序也可以用二分搜索</h4>
+<dl><dt>书里</dt><dd>有人在约一千行的输入里找一行坏的，只跑了十次。程序一声不吭就死掉时，也可以这样找出错的语句。<span class="sec">2.2</span></dd>
+<dt>当时</dt><dd>书里的例子是人自己动手切。</dd>
+<dt>今天</dt><dd>成了现成的命令。<code>git bisect</code> 在提交历史上二分，找出哪一次提交引入了毛病，<code>git bisect run</code> 还能配上测试脚本自己跑。本站造了 1000 次提交，让第 618 次起出错，它试了 10 次就指出来了。<span class="asof">核对于 2027-01。依据：Git 手册 git-bisect 一页；本站用 git 2.47 实测</span></dd>
+<dt>另一边</dt><dd>它信你每一次的判断。测试时好时坏，一次误判就会被带到错的那一半。</dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>灵感是等来的吗</h4>
+<p><b>主流看法：</b>常听到的劝告是先写个能跑的版本，再慢慢改好，别坐着空想。</p>
+<p><b>作者的看法：</b>好程序员会坐下来等一等，不急着写第一个想法；同时要在合适的时候动手。分寸只能从经验里来。</p>
+<p class="ours"><b>本站的评论：</b>「等」容易让人误会成发呆。这一章的三个灵机一动，都可以变成主动去问的话：哪些东西该算一样，能不能给它们同一个标识？这件事能不能用两三个现成的动作拼出来？能不能一下扔掉一半，又确信要找的还在？三句都问过还没有头绪，就写最笨的版本。笨版本不白写：等你想出巧的，正好拿它来对答案。</p>
+</div>
+<div class="views">
+<h4>今天真要旋转一个数组，用哪种</h4>
+<p><b>主流看法：</b>有现成的就用现成的。C++ 标准库里有 <code>std::rotate</code>，gcc 14 的那一份对普通数组走的是对换的路子，和块交换是一家。</p>
+<p><b>作者的看法：</b>正文推崇求逆，省时间、省空间，短得很难写错；书后他又量出，距离大于 2 时块交换更快。</p>
+<p class="ours"><b>本站的评论：</b>先问能不能不挪，再问能不能借一块临时的地方。本站量下来，挪得不远时，先抄走一小段、再整块前移，比三种原地做法都快好几倍；要借的那段有几十兆时，它反而最慢。非原地不可，就调库；没有库，写三次掉头。杂技适合用来想明白道理：它碰数组的次数最少，却常常最慢，说明光数动作猜不出快慢，还得看它怎么碰内存。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>这一章短，三个问题都先想再看，收获比读十遍答案大。「先找对基本操作」和「给同类的东西算一个标识」今天天天用得上；运行时间和那段 C 代码按今天的来。赶时间就读 2.1 到 2.4，演示里至少把求逆和杂技各走一遍。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>先别写代码，想想换进来哪个基本操作，难题就不难了。</p>
+<div class="recall">
+<div class="item"><b>装不满的那一半</b><p>40 亿个数的文件，找一个里面没有的：数一数两半各来了几个，来得少的那半一定有空位。一次扔一半，重复也不碍事。</p><span class="sec">2.2</span></div>
+<div class="item"><b>掉三次头</b><p>前段掉个头，后段掉个头，整排再掉个头，两段就换了位置。Kernighan 用在编辑器里，第一次跑就对。</p><span class="sec">2.3</span></div>
+<div class="item"><b>动得最少，却最慢</b><p>杂技每个数只读一次、写一次，比求逆少一半。可是它跳着取数，数组一大，挪得稍远就慢好多倍。</p><span class="sec">2.3</span></div>
+<div class="item"><b>先这样排，再那样排</b><p>每个词里的字母横着排一遍，得到标识；所有的词按标识竖着排一遍，变位词就挨在一起了。</p><span class="sec">2.4</span></div>
+<div class="item"><b>18 秒和一整夜</b><p>同一本 23 万词的字典，流水线 18 秒，两两比要十几个小时。今天是 0.4 秒和约 8 分钟，两种办法还是差一千多倍。</p><span class="sec">2.4 2.8</span></div>
+<div class="item"><b>有点懒</b><p>第一个想法先别急着写成代码。等多久才合适，没有公式，只能解完题再回头想，慢慢攒。</p><span class="sec">2.5</span></div>
+</div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const V0 = 21;                                   // 格子里的数从 21 起，免得和下标混
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a), uniq = (a) => [...new Set(a)];
+  const span = (a, b) => (a === b ? `${a}` : `${a}…${b}`), seg = (a, b) => (a === b ? `x[${a}]` : `x[${a}..${b}]`);
+  const CODE = {
+    rev: ["function flip(p, q) {   // 把 x[p..q] 掉个头", "  while (p < q) {", "    [x[p], x[q]] = [x[q], x[p]];", "    p++; q--;", "  }", "}", "flip(0, i - 1);", "flip(i, n - 1);", "flip(0, n - 1);"],
+    jug: ["const laps = gcd(i, n);", "for (let s = 0; s < laps; s++) {", "  const t = x[s];", "  let to = s, from = (s + i) % n;", "  while (from !== s) {", "    x[to] = x[from];", "    to = from; from = (from + i) % n;", "  }", "  x[to] = t;", "}"],
+    blk: ["let lo = 0, a = i, b = n - i;  // 前段 a 个，后段 b 个", "while (a !== b) {", "  if (a < b) {", "    swapRuns(lo, lo + b, a);", "    b -= a;", "  } else {", "    swapRuns(lo, lo + a, b);", "    lo += b; a -= b;", "  }", "}", "swapRuns(lo, lo + a, a);"],
+  };
+  PP.stepper("#sim-02", {
+    controls: [
+      { key: "how", label: "做法", type: "select", options: [["rev", "求逆（掉三次头）"], ["jug", "杂技（一圈圈地挪）"], ["blk", "块交换"]], value: "rev" },
+      { key: "n", label: "数组大小 n", type: "range", min: 8, max: 16, step: 1, value: 10 },
+      { key: "i", label: "左移几格 i", type: "range", min: 1, max: 7, step: 1, value: 4 },
+    ],
+    code: (c) => CODE[c.how],
+    run(c, rec) {
+      const n = c.n, i = c.i, x = Array.from({ length: n }, (_, k) => V0 + k), goal = [...x.slice(i), ...x.slice(0, i)];
+      const aim = `${span(V0 + i, V0 + n - 1)} 在前，${span(V0, V0 + i - 1)} 在后`;
+      let rw = 0, sw = 0, laps = 0, t = null;
+      const frame = (line, note, o = {}) => {
+        const cls = {}; x.forEach((v, k) => { cls[k] = v < V0 + i ? "k1" : "k2"; }); Object.assign(cls, o.cls);
+        const arr = { k: "arr", name: "x", data: x, ptr: o.ptr || {}, cls }; if (o.range) arr.range = o.range;
+        const views = [arr, { k: "text", name: "要变成", parts: [aim] }];
+        if (c.how === "jug") views.push({ k: "text", name: "手里的 t", parts: [t === null ? "空的" : [`${t}`, "on"]] });
+        rec({ line, note, ask: o.ask, vars: o.vars || { n, i }, views, rw, sw, laps });
+      };
+      const swap = (p, q) => { [x[p], x[q]] = [x[q], x[p]]; rw += 4; sw++; };
+      const done = (line) => frame(line, x.every((v, k) => v === goal[k]) ? `走完了。${aim}，和要的一样。一共读写数组 ${rw} 次。` : "走完了，可是和要的不一样。");
+
+      if (c.how === "rev") {
+        const h = Math.floor, parts = [h(i / 2), h((n - i) / 2), h(n / 2)], all = parts[0] + parts[1] + parts[2];
+        const flip = (p, q) => { const r = [p, q]; while (p < q) { swap(p, q); frame(3, `x[${p}] 和 x[${q}] 对换：${x[p]} 到了前面，${x[q]} 到了后面。`, { range: r, ptr: { p, q }, cls: { [p]: "on", [q]: "on" }, vars: { p, q } }); p++; q--; } };
+        const o1 = [parts[2], all, 2 * n];
+        frame(7, `先把前段 ${seg(0, i - 1)} 掉个头${i === 1 ? "。只有一个数，掉头等于没动" : ""}。`, { range: [0, i - 1], ask: { q: "三次掉头加起来，一共要对换多少对？", opts: o1.map((k) => `${k} 对`), a: 1, why: `前段 ${parts[0]} 对，后段 ${parts[1]} 对，整排 ${parts[2]} 对，加起来 ${all} 对。单数个时，正中间那个不用动。` } });
+        flip(0, i - 1);
+        frame(8, `前段弄好了。再把后段 ${seg(i, n - 1)} 掉个头${n - i === 1 ? "，它也只有一个数，不用动" : ""}。`, { range: [i, n - 1] });
+        flip(i, n - 1);
+        const o2 = uniq([x[0], x[i], x[n - 1]]);
+        frame(9, "两段里面都倒过来了，两段的先后还没动。最后把整排掉个头。", { ask: { q: "整排掉个头以后，最前面会是几？", opts: o2.map(String), a: o2.indexOf(x[n - 1]), why: `现在排在最后的 ${x[n - 1]} 会换到最前面。整排一掉头，两段对调了位置，每段里面也又正了过来。` } });
+        flip(0, n - 1); done(9);
+      } else if (c.how === "jug") {
+        const g = gcd(i, n), o1 = uniq([g, 1, i, 2, 3]).slice(0, 3).sort((a, b) => a - b);
+        frame(1, `从一格出发，每次去 ${i} 格以外取一个数填回来，走到头就从 x[0] 那边接着数，绕回出发的那格算一圈。`, { ask: { q: "要走几圈，才能让每个数都挪到位？", opts: o1.map((k) => `${k} 圈`), a: o1.indexOf(g), why: g === 1 ? `${i} 和 ${n} 的最大公约数是 1，一圈就把 ${n} 格全走到了。` : `每步跨 ${i} 格，一圈只走得到 ${n / g} 格，剩下的要另起一圈。${i} 和 ${n} 的最大公约数是 ${g}，正好 ${g} 圈。` } });
+        for (let s = 0; s < g; s++) {
+          t = x[s]; rw++;
+          let to = s, from = (s + i) % n;
+          const o2 = uniq([x[1], x[i], x[n - i]]);
+          frame(3, `第 ${s + 1} 圈从 x[${s}] 出发。把 ${t} 抄到手里的 t，x[${s}] 就可以填新的数了。`, { cls: { [s]: "dim" }, ptr: { s }, vars: { s, t }, ask: s === 0 ? { q: "x[0] 该填哪个数？", opts: o2.map(String), a: o2.indexOf(x[i]), why: `整个数组左移 ${i} 格，所以 x[0] 等的是 x[${i}] 里的 ${x[i]}。` } : undefined });
+          while (from !== s) {
+            x[to] = x[from]; rw += 2;
+            const was = to; to = from; from = (from + i) % n;
+            frame(6, `x[${to}] 的 ${x[was]} 填进 x[${was}]。现在轮到 x[${to}] 等着被填。`, { cls: { [was]: "on", [to]: "dim" }, ptr: { s, to }, vars: { s, to, from, t },
+              ask: from === s && s === 0 ? { q: `下一个该取的是 x[0] 原来的数，可 x[0] 已经换成 ${x[0]} 了。原来的数在哪？`, opts: ["在手里的 t", "还在 x[0]", "已经丢了"], a: 0, why: `出发时先把 ${t} 抄到了 t，就是为了这一步。` } : undefined });
+          }
+          x[to] = t; rw++; laps++; const v = t; t = null;
+          frame(9, `绕回出发的那格了。把手里的 ${v} 填进 x[${to}]，第 ${s + 1} 圈走完。`, { cls: { [to]: "on" }, ptr: { s, to }, vars: { s, to } });
+        }
+        done(10);
+      } else {
+        let lo = 0, a = i, b = n - i, r = 0, last = "";
+        const V = () => ({ lo, a, b });
+        const runs = (line, p, q, m) => { const rg = [lo, lo + a + b - 1]; for (let k = 0; k < m; k++) { swap(p + k, q + k); frame(line, `x[${p + k}] 和 x[${q + k}] 对换。这一轮要换 ${m} 对，这是第 ${k + 1} 对。`, { range: rg, ptr: { p: p + k, q: q + k }, cls: { [p + k]: "on", [q + k]: "on" }, vars: V() }); } };
+        for (;;) {
+          r++;
+          const m = Math.min(a, b); let ask;
+          if (r === 1) ask = a === b ? { q: "两段一样长。对换一轮以后，还剩几个没到位？", opts: ["0 个", `${a} 个`], a: 0, why: "前段整个去了后面，后段整个来了前面，一轮就完。" }
+            : a < b ? { q: `前段短，${a} 个。拿它跟后段的哪 ${a} 个对换，换完就再也不用动它？`, opts: [`后段最前面的 ${a} 个`, `后段最后面的 ${a} 个`], a: 1, why: "前段最后该待在整排的末尾，所以直接跟末尾那几个换。" }
+            : { q: `后段短，${b} 个。拿它跟前段的哪 ${b} 个对换，换完就再也不用动它？`, opts: [`前段最前面的 ${b} 个`, `前段最后面的 ${b} 个`], a: 0, why: "后段最后该待在整排的开头，所以直接跟开头那几个换。" };
+          else if (r === 2) { const o = uniq([m, Math.max(a, b), a + b]); ask = { q: "这一轮要对换几对？", opts: o.map((k) => `${k} 对`), a: 0, why: a === b ? `两段一样长，换 ${m} 对就全部到位。` : `短的那段有 ${m} 个，就换 ${m} 对。剩下的又是同一个问题，只是更短了。` }; }
+          frame(a === b ? 11 : 2, `${last}第 ${r} 轮：${seg(lo, lo + a + b - 1)} 还没到位，前段 ${a} 个，后段 ${b} 个。`, { range: [lo, lo + a + b - 1], vars: V(), ask });
+          if (a === b) { runs(11, lo, lo + a, a); break; }
+          if (a < b) { runs(4, lo, lo + b, a); b -= a; last = `刚换到末尾的 ${a} 个到位了。`; }
+          else { runs(7, lo, lo + a, b); lo += b; a -= b; last = `刚换到开头的 ${b} 个到位了。`; }
+        }
+        done(11);
+      }
+    },
+    stats: (c, f) => { const z = f[f.length - 1]; return [["读写数组的次数", z.rw], ["平均每格", (z.rw / c.n).toFixed(1)], c.how === "jug" ? ["走完几圈", z.laps] : ["对换了几对", z.sw]]; },
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 15 章 · 编程珠玑导读</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/chapters.js"></script>
+<script src="../assets/pp.js"></script>
+</head>
+<body data-page="15">
+<main>
+
+<h2>这一章在做什么</h2>
+<div class="gist"><p>三个关于文字的小问题：一本书里每个词出现了几次？最长的一段重复文字是哪一段？能不能让程序照着一本书的习惯，自己写出新句子？</p>
+<p>第一个用散列表。后两个用的是同一招：记下每个位置，按「从这里往后的文字」排个序，开头相同的就挨在一起了。三个程序都很短，最后一个会写出像模像样的胡话。</p></div>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 282" role="img" aria-label="一句话的八个位置按后面的文字排好序，以今天开头的三条挨在一起，左边用它找最长重复，右边用它挑下一个词">
+<text class="t-m" x="8" y="20">原文：</text><text class="t-b" x="52" y="20">今天 下雨 ， 明天 下雪 ， 今天 下雨 ， 今天 打伞</text>
+<text class="t-m" x="196" y="52">每个词记一个位置，按后面的文字排序</text>
+<rect class="box" x="196" y="62" width="236" height="22" rx="4"/><text x="206" y="78">下雨 ， 今天 打伞</text>
+<rect class="box" x="196" y="86" width="236" height="22" rx="4"/><text x="206" y="102">下雨 ， 明天 下雪 ……</text>
+<rect class="box" x="196" y="110" width="236" height="22" rx="4"/><text x="206" y="126">下雪 ， 今天 下雨 ……</text>
+<rect class="f-soft" x="196" y="134" width="236" height="22" rx="4"/><text x="206" y="150">今天 下雨 ， 今天 打伞</text>
+<rect class="f-soft" x="196" y="158" width="236" height="22" rx="4"/><text x="206" y="174">今天 下雨 ， 明天 下雪 ……</text>
+<rect class="f-soft" x="196" y="182" width="236" height="22" rx="4"/><text x="206" y="198">今天 打伞</text>
+<rect class="box" x="196" y="206" width="236" height="22" rx="4"/><text x="206" y="222">打伞</text>
+<rect class="box" x="196" y="230" width="236" height="22" rx="4"/><text x="206" y="246">明天 下雪 ， 今天 ……</text>
+<path class="ln-a" d="M188 145 H176 V169 H188"/>
+<text class="t-b" x="8" y="134">用法一：找重复</text><text x="8" y="154">这两条前三个词相同</text><text x="8" y="174">最长的重复就是它</text>
+<path class="ln-a" d="M440 138 H452 V200 H440"/>
+<text class="t-b" x="464" y="142">用法二：接下一个词</text><text x="464" y="164">今天的后面：</text><text x="464" y="184">下雨 2 次，打伞 1 次</text><text x="464" y="204">按这个比例抽一个</text>
+<text class="t-m" x="196" y="272">逗号打头的三条没有画</text>
+</svg><figcaption>本站示意图。排一次序，两种用法：相邻的比一比，就有最长的重复；找到「今天」那一组，就知道它后面常跟什么。</figcaption></figure>
+
+<h2>读之前：这一章在全书的哪里</h2>
+<div class="linehere"></div>
+<p>全书最后一章，前面的工具都用上了：<a href="02.html">第 2 章</a>「排个序，让同类的东西挨在一起」，<a href="09.html">第 9 章</a>能找到第一次出现的二分搜索，<a href="12.html">第 12 章</a>「不知道总数也能公平地抽一个」，<a href="13.html">第 13 章</a>比过的几种集合。先读过第 2 章，15.2 节就很好懂。</p>
+<div class="heads-up"><p>15.1 节那个散列函数，自己统计词频时好用，别抄进接收外来数据的服务：别人算得准它，能造出全撞在一起的键。见「今天怎么看」。</p></div>
+<div class="crux"><p>文字很长，要问的片段可以从任何地方开始、到任何地方结束。事先准备一份什么东西，才能很快地答？</p></div>
+<ol class="qs">
+<li>同样是数单词，散列表比平衡树少做了什么，又丢了什么？<span class="sec">15.1</span></li>
+<li>一段文字的子串多得数不清，为什么 n 个指针就够了？<span class="sec">15.2</span></li>
+<li>照着前面几个词挑下一个词，看一个、两个、三个，写出来有什么不一样？<span class="sec">15.3</span></li>
+</ol>
+
+<h2>分节地图</h2>
+<ol class="secmap">
+<li data-sec="0"><span class="what">开场白，一分钟读完。想想你手头的数据，有多少其实就是字符串。</span></li>
+<li data-sec="1"><span class="what">数单词，先用库，再自己写一个散列表。停在两组时间那里：快出来的部分，是因为自己写，还是因为换了结构？</span></li>
+<li data-sec="2"><span class="what">后缀数组，这一章最要紧的一节。看到排序之前先停一下：一段文字出现两次，在这些指针里会是什么样子？</span></li>
+<li data-sec="3"><span class="what">先看几段样文，再看程序。读样文时猜一猜每一段往前看了几个字母或几个词；读程序时找找前面几章的老朋友。</span></li>
+<li data-sec="4"><span class="what">散列、平衡树、后缀数组各管什么，一样一句。合上书自己先说一遍，再对。</span></li>
+<li data-sec="5"><span class="what">先做 6、9、15，本页有思路。想动手就做 11，改成看字母，几十行就能玩起来。</span></li>
+<li data-sec="6"><span class="what">一句话，指回第 8 章列过的算法书。</span></li>
+</ol>
+
+<h2>先过一遍：这一章的概念</h2>
+<div class="concept" id="c-hash">
+<h3><span class="sec">15.1</span>散列表 <span class="en">hash table</span></h3>
+<p>小区的快递架按手机尾号的最后两位分成一百格。取件时不用从头找，看一眼尾号，走到那一格，在几个包裹里翻。</p>
+<p>散列表就是这样：用一个函数把键算成格子的号码，撞到同一格的串成一条链，到了格子里再一个个比。快，靠两件事：格子够多，而且分得匀。两件里缺一件，某些格子就可能堆得很长，翻起来和从头找差不多。</p>
+<p>它和<a href="13.html#c-bins">第 13 章的箱</a>很像，不同在格号怎么来：箱按大小分，格与格之间还有先后；散列故意把键打散，先后次序就没了。所以想按字母顺序输出，要另外排序。</p>
+<p class="use"><b>在这一章：</b>键是单词，格子有 29989 个。格号的算法是每来一个字母，就把手上的数乘 31 再加上它，最后对格子数取余。</p>
+</div>
+<div class="concept" id="c-suffix-array">
+<h3><span class="sec">15.2</span>后缀数组 <span class="en">suffix array</span></h3>
+<p>把一句歌词从第一个字抄到完，写一张卡片；再从第二个字抄到完，写一张；每个字都这样来一张。然后把卡片按字典顺序排好。</p>
+<p>歌词里任何一小段，都是某张卡片的开头。于是两件事变容易了：查一段文字在不在，像翻字典一样二分；找重复的段落，只要看相邻的卡片，因为开头相同的都排在一起。</p>
+<p>真写程序时不抄卡片，只记「从第几个字开始」。一个字一个数，原文还是那一份。这些从某处到结尾的文字叫后缀，排好序的那串位置就是后缀数组。</p>
+<p class="use"><b>在这一章：</b>15.2 节每个字符一个指针，用来找最长的重复；15.3 节每个单词一个指针，用来查一个短语后面跟过什么。</p>
+</div>
+<div class="concept" id="c-markov">
+<h3><span class="sec">15.3</span>马尔可夫文本 <span class="en">Markov text</span></h3>
+<p>手机输入法会猜下一个词：你打了「生日」，它推「快乐」，因为你以前常这么打。要是每次都从推荐里随便点一个，就会点出一句通顺又莫名其妙的话。</p>
+<p>马尔可夫文本就是这样写出来的。规矩只有一条：下一个词怎么挑，只看手上最近的 k 个词，更早的一概忘掉。挑的时候照原文里的比例，跟过三次的，机会是跟过一次的三倍。</p>
+<p>k 叫「阶」。同样说 2 阶，可以是看前两个字母，也可以是看前两个单词，差别很大，读的时候先分清。</p>
+<p class="use"><b>在这一章：</b>先按字母写，再按单词写，各从 1 阶往上加。程序做的是单词的那种。</p>
+</div>
+
+<h2>动手：单步演示</h2>
+<p>默认的做法是写句子：给程序一小段原文，从开头 k 个词起步，一个词一个词往外写。每一步先去原文里找「手上这几个词」出现过的地方，再从后面跟着的词里抽一个。先猜有几种可能，再走。换一个做法，可以看后缀怎样排序、怎样找出最长的重复。</p>
+<div class="sim" id="sim-15">
+  <div class="sim-head"><span class="tag">演示</span><h3>照着一小段话，随机写新的话</h3><p class="desc">看 k 从 1 变到 3，写出来的东西怎样从胡话变成照抄。</p></div>
+  <div class="sim-body"><p>需要浏览器打开脚本才能运行。</p></div>
+</div>
+<p><b>写句子</b>：标点也算一个词，词之间空一格。「往前看几个词」就是 k；「抽签的种子」换一个，抽出来的结果就换一组。蓝底的是手上最近的 k 个词，以及它们在原文里出现的地方；绿底的是原文里跟在后面的词，还有刚写下的那个；表里绿底的那一行是抽中的。「有得选的步数」数的是后面不止一种词可挑的步子；「照抄最长一段」是写出来的话里，有几个词连着和原文某处一模一样。真的程序先把指针排好序，再用二分搜索找到这几处，演示里直接标在原文上。</p>
+<p><b>找最长的重复</b>：表里每行是一条后缀，正在比的两行是蓝底，绿底的一行是目前最长重复所在的地方。「对上的字符」是每一对开头相同的字符数加起来。「排序用的串」只在这个做法里有用，k 和种子只在写句子时有用。</p>
+<ol class="qs">
+<li>试试看：默认设置（k 是 2，种子 1）走到底，第一句写的是什么？原文里有这句话吗？</li>
+<li>试试看：把 k 改成 3，换几个种子。为什么每次都一样？再改成 1，读起来又怎样？</li>
+<li>试试看：换成找最长的重复，<code>tarantara</code> 和九个 <code>a</code> 一样长，「对上的字符」各是多少？串再长十倍，第二种会怎样？</li>
+</ol>
+<details class="reveal"><summary>走完了，对一下这三问</summary>
+<p>第一问：「小猫 追 到 河边 。」原文里没有，有的是「小猫 追 到 门口」和「小狗 追 到 河边」。每两个词的衔接都是原文有过的，拼起来是新的。</p>
+<p>第二问：这段原文太短，任何连着的三个词后面都只跟过一种词，没得选，只能照抄。k 是 1 时几乎步步有得选，种子 2 写出来的是「小猫追小狗追小狗追小狗……」，一直在打转。</p>
+<p>第三问：11 和 36。九个 <code>a</code> 相邻两条几乎整条相同，对上的是 1 加到 8；长十倍，大约多一百倍。这就是习题 7 说的坏输入。</p>
+</details>
+
+<h2>读完：作者到底说了什么</h2>
+<div class="claims">
+<div class="claim"><h4>表示一批单词，主要有两条路</h4><p>平衡树把单词整个拿来比大小，一直有序，最坏情况也有保证。散列要看进单词里面，把每个字母都算进去，平均很快，可是没有顺序，也没有最坏情况的保证。</p><span class="sec">15.1</span></div>
+<div class="claim"><h4>专门写的散列表比库里的映射快得多</h4><p>数《圣经》里的单词，插入这一步从 4.9 秒降到 0.5 秒，代码 30 行。不过库也不都慢：这个散列表用了库里的 <code>strcmp</code>，后缀数组用了 <code>qsort</code>，都很高效。</p><span class="sec">15.1 15.4</span></div>
+<div class="claim"><h4>后缀数组用 n 个指针管住所有子串</h4><p>每个字符一个指针，排好序，相同的片段就到了一起。《伊利亚特》八十万个字符，4.8 秒找出最长的重复。常见的文字上，时间花在排序上；坏输入会慢得多，留给了习题 7。</p><span class="sec">15.2 15.5</span></div>
+<div class="claim"><h4>只看前面几个词，就能写出像样的胡话</h4><p>按单词写，1 阶差不多能念出声，3 阶是原文的长短语接起来的。拿来逗乐，2 阶通常最有味道。</p><span class="sec">15.3</span></div>
+<div class="claim"><h4>短语用一个指针就能代表</h4><p>指向连着 k 个单词的开头，不用把它们抄出来。书里的程序比 Kernighan 和 Pike 的短一半左右，在作者的机器上，内存少一个数量级，输入近 1 MB 时速度差不多。</p><span class="sec">15.3</span></div>
+</div>
+<p class="sowhat"><b>合起来：</b>散列平均快，平衡树有序又有保证，后缀数组能查任意的片段和短语。库的部件方便，通用的接口有时要拿速度来换。</p>
+
+<h2>习题挑着做</h2>
+<div class="exer">
+<h3><span class="sec">习题 9</span>两篇文字里都有的最长一段</h3>
+<p>查抄袭、比两个版本的文件，问的都是它。做完这道，后缀数组就算真懂了。书后有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>第一个念头是把两篇接起来，照 15.2 节的办法找最长重复。两个坑：重复的两处可能都在同一篇里；一段「相同」的文字可能跨过接缝。</p>
+<p>后一个好办，中间放一个结束符，比到那里就停。前一个，要求相邻两条一条来自前篇、一条来自后篇。</p>
+<p>容易不放心的是：只看相邻的够吗？最好的那两条中间，要是夹着别的后缀呢？夹在中间的，开头至少也有那么长是相同的。从前篇的那条一路走到后篇的那条，总有一步跨过去，那一步的两条就是答案。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 6</span>给一句新的话，在库存里找开头对得最长的一处</h3>
+<p>编辑器里边打字边定位，就是这件事。书后没有答案。</p>
+<details class="reveal"><summary>思路</summary>
+<p>新的话多半不在数组里，二分搜索会说「没找到」。别急着丢掉，它停下的地方有用：那是这句话该插进去的位置。</p>
+<p>排好序的东西，离得越近，相同的开头越长。所以开头对得最长的，只可能是插入位置左右两边的两条，各比一次就行。</p>
+<p>每多打一个字，答案只会在原来那一段里缩小，不必从头再来。界面上可以一边打，一边亮出对得上的那几处。</p>
+</details>
+</div>
+<div class="exer">
+<h3><span class="sec">习题 15</span>香农翻书的办法，差在哪</h3>
+<p>随便翻开一页，往后读到手上这个词，记下它后面那个。听上去公平极了，其实不完全是。书后有提示。</p>
+<details class="reveal"><summary>思路</summary>
+<p>提示里的文档有一百万个词，<code>x</code> 只出现在「<code>x y x z</code>」里。按真实的比例，<code>x</code> 后面是 <code>y</code> 和 <code>z</code> 的机会一样大。</p>
+<p>现在随便翻一处往后读（读到末尾就从头接着）。几乎总是先碰到前面那个 <code>x</code>，记下 <code>y</code>。只有正好翻到 <code>y</code> 或者第二个 <code>x</code> 上，才会记下 <code>z</code>：一百万个起点里只有两个。</p>
+<p>一般的规律是：某一处被选中的机会，正比于它和前一次出现之间隔了多远。挤在一起的吃亏。词散得匀，偏差就小。要完全公平，得把每一处都看过再抽，15.3 节的程序就是这样做的。</p>
+</details>
+</div>
+
+<h2>练一练：找错、估算、选方案</h2>
+<div class="drill" id="d-negative-shard" data-kind="找错">
+<h3><span class="sec">15.1</span>扩到 12 台以后，有一个用户天天报错</h3>
+<div class="scene"><p>缓存服务用散列值决定一个键放在哪台机器上。写的人知道散列值可能是负数，特意处理了。8 台机器时跑了一年没事，扩到 12 台后，绝大多数用户都正常，只有一个用户每次打开都报「数组下标越界」。</p></div>
+<pre class="src">// n 是机器台数；返回 0 到 n-1
+func pick(key string, n int32) int32 {
+	var h int32
+	for i := 0; i &lt; len(key); i++ {
+		h = 31*h + int32(key[i])
+	}
+	if h &lt; 0 {
+		h = -h
+	}
+	return h % n
+}</pre>
+<p class="ask">这个用户的键有什么特别？为什么 8 台的时候没事？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>这个用户的键散列出来正好是 -2147483648，32 位整数里最小的那个。最大的正数只到 2147483647，所以取反以后放不下，绕回来还是它自己，仍是负的。<code>polygenelubricants</code> 就是这样一个键：本站跑过，12 台时算出 -8。</p>
+<p>8 台时没事，是因为这个数是 2 的 31 次方，除以 8 正好除尽，余数是 0。台数是 1、2、4、8、16 这种 2 的幂时都碰不到。</p>
+<p>约 43 亿个散列值里只有这一个会出错，随机测试几乎抓不到，可是碰上的那个键次次都错。改成无符号整数就好：<code>uint32(h) % uint32(n)</code>，连取反都不用。15.1 节的散列函数用的正是无符号整数。</p>
+<p class="where">书里对应：15.1 单词</p></details>
+</div>
+<div class="drill" id="d-bot-last-words" data-kind="找错">
+<h3><span class="sec">15.3</span>仿写日志的机器人，有时崩有时不崩</h3>
+<div class="scene"><p>运维群里有个逗乐的机器人，照着值班日志随机写句子，每次最多写 <code>limit</code> 个词。同一份日志，有时写得好好的，有时抛出 <code>KeyError</code>。换一份日志，又怎么跑都不崩。（日志至少有 <code>k</code> 个词。）</p></div>
+<pre class="src">def build(words, k):
+    table = {}
+    for i in range(len(words) - k):
+        key = tuple(words[i:i+k])
+        table.setdefault(key, []).append(words[i+k])
+    return table
+
+def talk(words, k, limit):
+    table = build(words, k)
+    out = words[:k]
+    while len(out) &lt; limit:
+        key = tuple(out[-k:])
+        out.append(random.choice(table[key]))
+    return out</pre>
+<p class="ask">什么样的日志会让它崩？为什么只是有时？</p>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>日志最后 <code>k</code> 个词，在前面没有原样出现过的时候。它们后面没有词，<code>build</code> 就没给它们建条目。写着写着走到这几个词，一查表就崩。走不走得到，要看抽签，也要看 <code>limit</code> 够不够长，所以时好时坏。</p>
+<p>如果最后 <code>k</code> 个词前面也出现过，表里就有它，怎么跑都不崩。</p>
+<p>改法：查之前先看有没有，没有就停；或者建表时把开头 <code>k</code> 个词接到末尾，让文字首尾相连。本站拿 4000 份随机的短文字试过，上面的条件和真的出错一一对上，两种改法都没再崩。</p>
+<p>书里的程序在末尾补了空词，挑到它就停。</p>
+<p class="where">书里对应：15.3 生成文本</p></details>
+</div>
+<div class="drill" id="d-genome-pointers" data-kind="估算">
+<h3><span class="sec">15.2</span>给人的基因组建一个后缀数组</h3>
+<div class="scene"><p>人的基因组按 31 亿个字母算，A、C、G、T 每个存一字节。照 15.2 节的办法，每个字母配一个指针，在一台 64 位的机器上。</p></div>
+<p class="ask">光是指针，要多少 GB 内存？（1 GB 按 10 亿字节算）</p>
+<div class="guess" data-a="24.8" data-unit="GB" data-tol="1.3"></div>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>64 位机器上一个指针 8 字节，31 亿乘 8，是 248 亿字节，24.8 GB。换个算法对一下：文字每个字母 1 字节，指针是它的 8 倍，3.1 GB 乘 8，一样。加上文字本身，近 28 GB。</p>
+<p>不必真用指针，存「从第几个字母开始」就行。32 位无符号整数能数到约 43 亿，够用，一下减到 12.4 GB。带符号的只到约 21 亿，不够，照搬 <code>int</code> 会出错。</p>
+<p>还想省，可以隔一段才存一个位置，其余的用到时再算。这是拿时间换空间，基因比对的工具里有人这么做。</p>
+<p class="where">书里对应：15.2 短语</p></details>
+</div>
+<div class="drill" id="d-part-number" data-kind="选方案">
+<h3><span class="sec">15.2</span>记得零件号中间几位，要查手册</h3>
+<div class="scene"><p>维修手册全文 300 MB，每天夜里整份换新，白天不改。师傅们常常只记得零件号中间的几位，要查它在手册里出现的所有地方。高峰时每秒 2000 次查询，服务器有 16 GB 内存。</p></div>
+<p class="ask">你选哪个？</p>
+<ol class="opts">
+<li>每次查询把全文扫一遍。</li>
+<li>给每个单词建逆向索引：这个词在哪些地方出现过。</li>
+<li>夜里建好后缀数组，白天二分搜索。</li>
+<li>把所有子串都放进散列表。</li>
+</ol>
+<details class="reveal"><summary>想好了再点开</summary>
+<p>选 C。中间几位也是某条后缀的开头，二分大约 29 步就到，同样开头的都挨着，一次全拿到。位置用 4 字节存，3 亿个是 1.2 GB，放得下。</p>
+<p>A：就算每秒扫 3 GB，一次也要 0.1 秒，2000 次要 200 个核。B：索引的键是整个零件号，中间几位查不到。D：子串的个数随长度的平方涨，放不下。</p>
+<p>条件一换答案就变。每天只查几十次，选 A，不用维护任何东西。只查完整的词，选 B，又小又好更新。手册白天随时在改，C 就难受了，插一个字，后面的位置全变；这时可以把 B 的键从单词换成连着的三个字符，照样能查中间几位。</p>
+<p class="where">书里对应：15.2 短语</p></details>
+</div>
+
+<h2>今天怎么看</h2>
+<div class="today" data-verdict="过时了">
+<h4>书里的说法：散列函数用质数表长配乘数 31</h4>
+<dl><dt>书里</dt><dd>照老规矩取一个接近单词个数的质数，乘数用流行的 31。书里也说明了，散列没有最坏情况的保证。<span class="sec">15.1</span></dd>
+<dt>当时</dt><dd>输入是一本《圣经》，没有人会跟它作对。</dd>
+<dt>今天</dt><dd>输入常常来自陌生人。<code>Aa</code> 和 <code>BB</code> 在乘数 31 下散列值相同，拿它们拼，要多少撞在一起的键就有多少。本站造了 32768 个，放进照这个规矩写的表，比同样多的随机键慢约三百倍。2011 年底有公告警告，Java、PHP、Python 等语言的散列表都怕这一手，特意造的请求能让服务器满负荷。后来 Python 默认给字符串的散列加上每次运行都不同的随机数，Java 8 把撞得太多的格子改成平衡树。接外面来的数据，照抄这个函数会吃亏，用有这类防备的表。库里的也不是都有：g++ 的 <code>unordered_map</code>，字符串散列的起始值是写死的。<span class="asof">核对于 2027-01。依据：oCERT-2011-003 公告；Python 文档 PYTHONHASHSEED 一条；OpenJDK 的 JEP 180；g++ 14 的头文件；本站实测</span></dd></dl>
+</div>
+<div class="today" data-verdict="要打折">
+<h4>书里的说法：自己写的散列表比库里的映射快一个数量级</h4>
+<dl><dt>书里</dt><dd>插入《圣经》的单词，<code>map</code> 用 4.9 秒，自己写的用 0.5 秒。<span class="sec">15.1</span></dd>
+<dt>当时</dt><dd>多数标准库里，<code>map</code> 是平衡树，书里没有拿库的散列表来比。</dd>
+<dt>今天</dt><dd>2011 年的 C++ 标准加进了散列表 <code>unordered_map</code>。本站数了一份 79 万词的《圣经》，只量插入：自己写的比 <code>map</code> 快三到五倍，和 <code>unordered_map</code> 差不多。差距主要在树和散列之间，不在自己写和用库之间。要省事又要快，先换成库里的散列表。<span class="asof">核对于 2027-01。依据：本站用 g++ 14.2 -O2 在一台 x86 笔记本的 WSL2 上量的，每种 7 次取中位数</span></dd></dl>
+</div>
+<div class="today" data-verdict="还成立">
+<h4>书里的说法：原文加上 n 个指针就能表示每个子串</h4>
+<dl><dt>书里</dt><dd>排好序以后，找重复、查短语都靠它。<span class="sec">15.2</span></dd>
+<dt>当时</dt><dd>八十万个字符的《伊利亚特》，4.8 秒。</dd>
+<dt>今天</dt><dd>本站用差不多的文本重做，不到 0.2 秒。这个结构也用得更大了：有研究者给 5 万亿个词元建了后缀数组，数出任意一串出现过几次，平均不到 20 毫秒；给大语言模型清理训练数据，也有人用它找逐字重复的长段。基因比对工具在压缩过的索引里找到匹配后，靠它换算出在基因组上的位置。<span class="asof">核对于 2027-01。依据：Infini-gram 论文；Lee 等人 Deduplicating Training Data Makes Language Models Better；BWA-MEM2 的论文介绍；本站实测</span></dd>
+<dt>另一边</dt><dd>建的时候别只靠 <code>qsort</code>。书后答案 7 提醒过，把一份大文件接两遍就是现实里的坏输入。本站拿 20 万个字符接上自己的拷贝，排了 5 秒多；同样长、没有整份重复的文字只要 0.07 秒。今天有最坏情况也是线性时间的建法和现成的库。</dd></dl>
+</div>
+
+<h2>本站怎么看</h2>
+<div class="views">
+<h4>这个小程序和大语言模型，像在哪，差在哪</h4>
+<p><b>主流看法：</b>常有人说，大语言模型不过是「猜下一个词」的机器。</p>
+<p><b>作者的看法：</b>书写在大语言模型之前，只谈马尔可夫文本：按单词写，2 阶最好玩，3 阶大段来自原文。书后提示里说，有的商业语音识别器靠的就是三个一组的统计，这套办法不只是玩具。</p>
+<p class="ours"><b>本站的评论：</b>像的是外面那圈循环：看着已有的字，算出下一个的机会，抽一个，接上，再来。差在机会怎么来。这一章是查表，随便给它几个词起头，只要没在原文里这样连着出现过，它就一个字也接不下去；k 越大，越容易这样，也越像照抄。大语言模型不查原文，它从大量文字里学出一组数，没见过的开头也给得出机会，往前看得也远得多。所以这个类比说明得了「一次一个词」，说明不了它为什么答得对题。照抄的毛病倒是两边都有：有研究发现，训练数据里重复多，模型就更容易逐字背出来。</p>
+</div>
+<div class="views">
+<h4>该自己写，还是用库</h4>
+<p><b>主流看法：</b>常见的劝告是先用库，量出来不够快再说。</p>
+<p><b>作者的看法：</b>两样都用。库的集合和映射方便，通用的接口有代价；<code>strcmp</code>、<code>qsort</code> 就很高效。写二分搜索和比较函数之前，还先看了库是怎么写的。</p>
+<p class="ours"><b>本站的评论：</b>动手重写之前，先问慢在哪一层。多半是结构选错了：只要数次数，不需要顺序，却用了一直保持有序的树。换个库里的结构，改一行就够。结构对了还不够快，才轮到自己写；那时最值得学的是作者先去读库的代码。</p>
+</div>
+<p class="verdict"><b>本站的总体看法：</b>15.2 和 15.3 值得慢读：同一个主意，先找重复，再写胡话，代码都短。15.1 的比较要按今天的库重看，那个散列函数别拿去接外面的数据。赶时间就读 15.2，再把演示里的 k 从 1 调到 3。</p>
+
+<h2>精彩回顾</h2>
+<p class="recall-line"><b>一句话：</b>记下每个位置，按后面的文字排个序，相同的片段就挨在一起：既能找重复，又能照着写新的。</p>
+<div class="recall">
+<div class="item"><b>排一次序，两种用法</b><p>相邻两条比一比，得到最长的重复；找到开头相同的那一组，看后面跟着什么，就能接下一个词。</p><span class="sec">15.2 15.3</span></div>
+<div class="item"><b>4.9 秒对 0.5 秒</b><p>数《圣经》的单词，30 行自己写的散列表快了一个数量级。今天库里也有散列表，本站量出来和自己写的差不多快。</p><span class="sec">15.1</span></div>
+<div class="item"><b>小猫追到河边</b><p>演示里 k 是 2 时写出的第一句，原文没有，衔接却处处有来历。k 是 1 会打转，k 是 3 只剩照抄。</p><span class="sec">15.3</span></div>
+<div class="item"><b>香农翻书</b><p>翻到哪页算哪页，往后读到这个词，记下后面那个。没有计算机也能做，只是挤在一起的词会吃亏。</p><span class="sec">15.3</span></div>
+<div class="item"><b>Aa 和 BB</b><p>乘数 31 算出来一样大。拿它们拼出几万个撞在一起的键，散列表就退成一条长链。</p><span class="sec">15.1</span></div>
+<div class="item"><b>同一份文件接两遍</b><p>不用谁来捣乱，文字整段重复，逐字比较的排序就会慢几十倍。</p><span class="sec">15.2</span></div>
+</div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const W = "小猫 追 小狗 ， 小狗 追 皮球 ， 皮球 滚 到 河边 。 小狗 追 到 河边 ， 小猫 追 到 门口 。 门口 有 皮球 ， 小猫 抱 着 皮球 睡 着 了 。".split(" ");
+  const MORE = 12, say = (a) => `「${a.join(" ")}」`;
+  const same = (a, b) => { let n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; };
+  // 写出来的话里，最长有几个词连着和原文某处一模一样
+  const copied = (out) => { let m = 0; for (let i = 0; i < out.length; i++) for (let j = 0; j < W.length; j++) m = Math.max(m, same(out.slice(i), W.slice(j))); return m; };
+
+  function gen(c, rec) {
+    const k = c.k, r = PP.rng(c.seed), out = W.slice(0, k);
+    let choice = 0;
+    const show = (line, note, o = {}) => {
+      const hit = {};
+      for (const p of o.at || []) for (let j = 0; j < k; j++) hit[p + j] = "on";
+      for (const p of o.at || []) if (p + k < W.length) hit[p + k] = "ok";
+      const spaced = (ws, cls) => ws.flatMap((w, i) => [cls(i) ? [w, cls(i)] : w, " "]);
+      const views = [{ k: "text", name: "原文", parts: spaced(W, (i) => hit[i]) },
+        { k: "text", name: "写出来的", parts: spaced(out, (i) => (o.wrote && i === out.length - 1 ? "ok" : !o.wrote && !o.last && i >= out.length - k ? "on" : "")) }];
+      if (o.at) views.push({ k: "table", name: "出现过的地方", head: ["从原文第几个词起", "后面跟着"], rows: o.at.map((p) => [p + 1, W[p + k] || "（原文到头了）"]), cls: { [`${o.at.indexOf(o.pick)},0`]: "ok", [`${o.at.indexOf(o.pick)},1`]: "ok" } });
+      rec({ line, note, ask: o.ask, views, choice, wrote: out.length - k, run: copied(out) });
+    };
+    let stop = false;
+    for (let step = 0; step < MORE && !stop; step++) {
+      const hand = out.slice(-k), at = [];
+      for (let p = 0; p + k <= W.length; p++) if (same(W.slice(p, p + k), hand) === k) at.push(p);
+      const kinds = [...new Set(at.map((p) => W[p + k]).filter(Boolean))], tail = at.some((p) => p + k >= W.length);
+      let ask;
+      if (step === 0 || ((step === 3 || step === 7) && kinds.length !== 1)) {
+        const top = Math.max(3, kinds.length), opts = []; for (let q = kinds.length ? 1 : 0; q <= top; q++) opts.push(q);
+        ask = { q: `在原文里找一找：${say(hand)}后面跟过几种不同的词？`, opts: opts.map((q) => `${q} 种`), a: opts.indexOf(kinds.length),
+          why: (kinds.length ? `跟过${kinds.map((w) => `「${w}」`).join("")}。` : "") + (tail ? "原文最后那一处，后面没有词了，不算。" : "") + (kinds.length === 1 ? "没得选，只能照着原文写。" : kinds.length ? "下一步从这里面抽。" : "") };
+      } else if (step === 3 || step === 7) {
+        const opts = ["小猫", "皮球", "。", "到"].filter((w) => w !== kinds[0]).slice(0, 2); opts.splice(step % 3, 0, kinds[0]);
+        ask = { q: `手上是${say(hand)}。到原文里找一找，它后面跟过哪个词？`, opts, a: step % 3, why: `原文里它后面只跟过「${kinds[0]}」${tail ? "（最后一处后面没有词了）" : "，抽不抽签都一样"}。` };
+      }
+      show(step === 0 ? [1, 3] : 3, (step === 0 ? `先把原文开头的 ${k} 个词抄下来。` : "") + `手上是${say(hand)}，去原文里找它。`, { ask });
+      let seen = 0, pick = -1;
+      for (const p of at) if (r.int(++seen) === 0) pick = p;
+      if (kinds.length > 1) choice++;
+      const found = at.length === 1 ? "只找到 1 处" : `找到 ${at.length} 处`, draw = at.length === 1 ? "" : `抽到从第 ${pick + 1} 个词起的那一处，`;
+      if (pick + k >= W.length) { show([5, 6, 7], `${found}。${draw}它在原文的末尾，后面没有词了，停。`, { at, pick }); stop = true; } else {
+        out.push(W[pick + k]);
+        show([5, 6, 8], `${found}。${draw}${kinds.length === 1 && !tail ? "后面只跟过这一种词，" : ""}写下「${W[pick + k]}」。`, { at, pick, wrote: true });
+      }
+    }
+    const n = copied(out);
+    show(stop ? 7 : 2, `${stop ? "没写满就停了" : `写满 ${MORE} 个新词，停`}。整句是${say(out)}，${n === out.length ? "从头到尾和原文一模一样。" : `最长有 ${n} 个词连着和原文相同，其余是拼出来的。`}`, { last: true });
+  }
+
+  function dup(c, rec) {
+    const s = c.str, n = s.length, suf = [...s].map((_, i) => s.slice(i)), sorted = suf.slice().sort((a, b) => (a < b ? -1 : 1));
+    const from = (t) => n - t.length, com = sorted.slice(1).map((t, i) => same(sorted[i], t)), top = Math.max(...com), askAt = com.indexOf(top);
+    let best = 0, where = -1, pairs = 0, sum = 0;
+    const show = (line, note, o = {}) => {
+      const list = o.raw ? suf : sorted, cls = {};
+      if (where >= 0) cls[`${where},1`] = "ok";
+      for (const i of o.pair || []) cls[`${i},0`] = cls[`${i},1`] = "on";
+      if (o.last && where >= 0) cls[`${where},1`] = "ok";
+      rec({ line, note, ask: o.ask, pairs, sum, best, views: [{ k: "table", name: o.raw ? "每个位置一条后缀" : "排好序的后缀", head: ["从第几个字符起", "后缀", "和下一条相同"], cls,
+        rows: list.map((t, i) => [from(t) + 1, t, !o.raw && i < pairs ? com[i] : ""]) }] });
+    };
+    show(1, `「${s}」有 ${n} 个字符，每个位置记一条。表里把后缀整条写出来是给你看的，程序只记位置。`, { raw: true,
+      ask: { q: "按字典顺序排好以后，最前面是哪一条？", opts: [sorted[1], sorted[0], s], a: 1, why: sorted[1].startsWith(sorted[0]) ? "两条开头相同时，先到头的那条排在前面。" : `先看第一个字母，${sorted[0][0]} 最靠前。` } });
+    show(2, "排好了。开头相同的后缀现在挨在一起，接下来只比相邻的两条。");
+    for (let i = 0; i + 1 < n; i++) {
+      if (i === askAt) show(5, `比第 ${i + 1} 行和第 ${i + 2} 行。`, { pair: [i, i + 1], ask: { q: "这两条的开头，有几个字符相同？", opts: (top ? [top - 1, top, top + 1] : [0, 1]).map((q) => `${q} 个`), a: top ? 1 : 0, why: top ? `相同的是「${sorted[i].slice(0, top)}」。` : "第一个字符就不一样。" } });
+      pairs = i + 1; sum += com[i];
+      const better = com[i] > best; if (better) { best = com[i]; where = i; }
+      show(better ? [5, 6] : 5, `第 ${i + 1} 行和第 ${i + 2} 行，开头有 ${com[i]} 个字符相同${com[i] ? `：「${sorted[i].slice(0, com[i])}」` : ""}。${better ? "比之前的都长，记下来。" : best ? `没有超过 ${best}。` : ""}`, { pair: [i, i + 1] });
+    }
+    show(8, best ? `最长的重复是「${sorted[where].slice(0, best)}」，${best} 个字符。一共比了 ${pairs} 对，对上 ${sum} 个字符。` : `比了 ${pairs} 对，一个字符也没对上：这个串里没有重复。`, { last: true });
+  }
+
+  PP.stepper("#sim-15", {
+    controls: [
+      { key: "alg", label: "做法", type: "select", options: [["gen", "写句子"], ["dup", "找最长的重复"]], value: "gen" },
+      { key: "k", label: "往前看几个词", type: "range", min: 1, max: 3, step: 1, value: 2 },
+      { key: "seed", label: "抽签的种子", type: "range", min: 1, max: 6, step: 1, value: 1 },
+      { key: "str", label: "排序用的串", type: "select", options: [["tarantara", "tarantara"], ["aaaaaaaaa", "aaaaaaaaa（九个 a）"], ["planet", "planet（没有重复）"]], value: "tarantara" },
+    ],
+    code: (c) => c.alg === "gen" ? [
+      "const out = text.slice(0, k);   // text 末尾补了一个空词",
+      `while (out.length < k + ${MORE}) {`,
+      "  const hand = out.slice(-k);",
+      "  let seen = 0, next = '';",
+      "  for (const p of placesOf(hand))",
+      "    if (randomBelow(++seen) === 0) next = text[p + k];",
+      "  if (next === '') break;",
+      "  out.push(next);",
+      "}",
+    ] : [
+      "const start = [...s].map((_, i) => i);   // 只记位置",
+      "start.sort(bySuffix);",
+      "let best = 0, at = 0;",
+      "for (let i = 0; i + 1 < start.length; i++) {",
+      "  const same = common(start[i], start[i + 1]);",
+      "  if (same > best) { best = same; at = start[i]; }",
+      "}",
+      "return s.slice(at, at + best);",
+    ],
+    run(c, rec) { c = { ...c, k: +c.k, seed: +c.seed }; (c.alg === "gen" ? gen : dup)(c, rec); },
+    stats: (c, f) => { const z = f[f.length - 1]; return c.alg === "gen" ? [["写了几个新词", z.wrote], ["有得选的步数", z.choice], ["照抄最长一段", z.run]] : [["比过几对", z.pairs], ["对上的字符", z.sum], ["目前最长", z.best]]; },
+  });
+});
+</script>
+</body>
+</html>
