@@ -4,7 +4,7 @@
 - **译本（用户读的就是这份）**：《编程珠玑（第2版·修订版）》，黄倩、钱丽艳 译，刘田 审校，`source/zh/编程珠玑.epub`。
   从纸书扫描 PDF 识别，另一个 AI 校对过两轮，主编复查过；纸书印错也已在里面改正。同目录有扫描 PDF（280 页，没有文字层，PDF 页 = 书页 + 15），
   全书识别文字在 `source/ocr-zh/<PDF 页>.json`，可以 grep 找页。
-- 目录 `pearls/`，网址 https://t.miaowuao.cn/pearls/ 。localStorage 键前缀 `pp-`（同步白名单见 `NEXT_STEPS.md`），共享脚本 `assets/pp.js`。
+- 目录 `pearls/`，网址 https://t.miaowuao.cn/pearls/ 。localStorage 键前缀 `pp-`（已登记），共享脚本 `assets/pp.js`。
 - 进度和待办在 `NEXT_STEPS.md`。
 
 ## 用户在 B 步的回答（2027-01-02）
