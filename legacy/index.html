@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老 C/C++ 系统改造手册</title>
+<meta name="description" content="老 C/C++ 系统怎么改造：定目标、摸底、选形态、划模块、逐刀替换、守边界、记决定。每步有做法、命令和脚本，还有边看边填的表。取材《Fundamentals of Software Architecture》第二版。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131c,#e9ecf7);--soft:light-dark(#eef2ff,#141a2e);--mut:light-dark(#4d5468,#a9b1c9);--line:light-dark(#c9d2ee,#2d3654);--blue:light-dark(#1240e0,#8ea6ff);--strip:#1240e0;--bad:light-dark(#b3261e,#ff9a8f);--mid:light-dark(#8a5200,#f3bd6a);--ok:light-dark(#0b6b3a,#7fdca6);--cjk:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,var(--cjk);overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",var(--cjk);font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;margin:36px 0 8px}
+p,ul,ol{max-width:44em;margin:10px 0}li{margin:5px 0}a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}.band>p,.band>ul,.band>ol{max-width:1160px}.band>p>*,.band li{max-width:46em}
+.hero{background:var(--strip);color:#fff}.hero p{font-size:19px;max-width:1160px}.hero p span{display:block;max-width:40em}
+.alt{background:var(--soft)}
+nav{position:static;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.scroll,pre{overflow-x:auto}nav .scroll{display:flex;gap:4px;padding:0 max(5vw,16px,calc(50vw - 580px));margin-inline-start:-12px}
+nav a{flex:none;padding:12px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}nav a b{color:var(--ok);font-weight:600}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
+.pics figure{margin:0;background:#fff;color:#10131c;padding:16px}.pics svg{display:block;width:100%;height:auto}figcaption{font-size:16px;line-height:1.5}
+.src{display:inline-block;font-size:14px;line-height:1.4;padding:1px 7px;margin-inline-start:4px;border:1px solid var(--blue);color:var(--blue);border-radius:3px;white-space:nowrap}
+.src.me{border-color:var(--mid);color:var(--mid)}.hero .src{border-color:#fff;color:#fff}
+pre{background:light-dark(#10131c,#05070f);color:#e9ecf7;padding:14px 16px;margin:0;font:15px/1.55 ui-monospace,Consolas,Menlo,monospace;max-height:460px;overflow:auto}
+code{font:15px/1.5 ui-monospace,Consolas,Menlo,monospace;background:var(--soft);padding:1px 4px;overflow-wrap:anywhere}.alt :not(pre)>code{background:var(--bg)}pre code{all:unset}
+.code{margin:12px 0 18px}.code>div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px;margin-bottom:6px}
+button{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);border-radius:4px;cursor:pointer}
+button.main{background:var(--strip);border-color:var(--strip);color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:17px;width:100%;min-height:44px;padding:8px 10px;color:var(--ink);background:var(--bg);border:1px solid light-dark(#8792b5,#53608c);border-radius:4px}
+textarea{min-height:84px;line-height:1.55;resize:vertical}input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--strip)}
+label{display:block;font-size:16px;color:var(--mut)}label>input,label>textarea,label>select{margin-top:3px;color:var(--ink)}
+fieldset{border:0;margin:0;padding:0}
+.work{border:2px solid var(--blue);padding:clamp(14px,2.4vw,24px);margin:28px auto 0;background:var(--bg)}.work>h3{margin-top:0;color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.item{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.item>*{grid-column:span 12}
+@media(min-width:760px){.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s9{grid-column:span 9}}
+@media(min-width:760px){.item>.s3{grid-column:span 3}.item>.s4{grid-column:span 4}.item>.s6{grid-column:span 6}.item>.s9{grid-column:span 9}}
+.warn{color:var(--bad);font-size:16px;margin:0}.good{color:var(--ok);font-size:16px;margin:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 20px}.tick{display:flex;gap:10px;padding:7px 0;color:var(--ink);font-size:17px;cursor:pointer;line-height:1.5}
+table{border-collapse:collapse;width:100%;margin:12px auto;font-size:16px;line-height:1.55}th,td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}td:first-child{font-weight:600}
+.done{margin-top:28px;border-top:3px solid var(--ink);padding-top:10px}.done h3{margin-top:0}
+.risk{font:600 20px/44px "Space Grotesk",var(--cjk)}.r1{color:var(--ok)}.r2{color:var(--mid)}.r3{color:var(--bad)}
+details{margin:14px auto}summary{cursor:pointer;padding:8px 0;color:var(--blue);font-weight:600}
+#state{font-size:16px}#toast[hidden]{display:none}footer p{margin:0;font-size:16px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:520px;background:var(--ink);color:var(--bg);padding:10px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center;z-index:9;border-radius:4px}
+#say{font-size:18px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td:not(:first-child)::before{content:attr(data-l) "：";color:var(--mut)}}
+</style></head><body>
+
+<header class="band hero">
+<h1>老 C/C++ <span style="white-space:nowrap">系统改造手册</span></h1>
+<p><span>先把现在的行为录下来，再看清谁依赖谁，然后一次只换一块，新旧并存，随时能切回去。不整体重写，也不急着拆成很多服务。</span></p>
+<div class="pics">
+<figure><svg viewBox="0 0 340 210" role="img" aria-label="现在：各部分都连着中间的全局变量和公共头文件，彼此也互相调用"><g stroke="#b3261e" stroke-width="2.5" fill="none"><path d="M60 40L170 105L280 40M60 170L170 105L280 170M60 40L60 170L280 40L280 170L60 40M60 170H280M60 40H280"/></g><g fill="#fff" stroke="#10131c" stroke-width="2"><rect x="18" y="20" width="84" height="40"/><rect x="238" y="20" width="84" height="40"/><rect x="18" y="150" width="84" height="40"/><rect x="238" y="150" width="84" height="40"/></g><rect x="102" y="80" width="136" height="50" fill="#b3261e"/><g font-size="17" text-anchor="middle" fill="#10131c" font-family="sans-serif"><text x="60" y="46">网络</text><text x="280" y="46">协议</text><text x="60" y="176">业务</text><text x="280" y="176">存储</text><text x="170" y="111" fill="#fff">全局变量</text></g></svg><figcaption>现在：大家都读写同一批全局变量，动一处不知道会坏哪处。</figcaption></figure>
+<figure><svg viewBox="0 0 340 210" role="img" aria-label="目标：业务在上，只向下依赖网络、协议接口和存储；协议接口后面新旧两份实现并存"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1240e0"/></marker></defs><g stroke="#1240e0" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M130 50L62 84"/><path d="M170 50V84"/><path d="M210 50L278 84"/></g><g stroke="#1240e0" stroke-width="2.5" fill="none"><path d="M150 126L108 158M190 126L232 158" stroke-dasharray="6 4"/></g><g fill="#fff" stroke="#10131c" stroke-width="2"><rect x="110" y="10" width="120" height="40"/><rect x="18" y="86" width="84" height="40"/><rect x="238" y="86" width="84" height="40"/><rect x="62" y="160" width="92" height="40"/></g><rect x="118" y="86" width="104" height="40" fill="#1240e0"/><rect x="186" y="160" width="92" height="40" fill="#eef2ff" stroke="#1240e0" stroke-width="2"/><g font-size="17" text-anchor="middle" fill="#10131c" font-family="sans-serif"><text x="170" y="36">业务</text><text x="60" y="112">网络</text><text x="280" y="112">存储</text><text x="170" y="112" fill="#fff">协议接口</text><text x="108" y="186">旧实现</text><text x="232" y="186">新实现</text></g></svg><figcaption>目标：依赖只朝一个方向，新旧实现藏在同一个接口后面，用配置切换。</figcaption></figure>
+</div>
+<p><span style="font-size:17px;margin-top:20px">标 <b class="src">书</b> 的是《Fundamentals of Software Architecture》第二版（Mark Richards、Neal Ford，O’Reilly 2025）的内容，用我的话转述，数字是章号。标 <b class="src me">补充</b> 的是我加的：书里的例子多用 Java 和 .NET，也没有专门一章讲旧系统怎么迁，C/C++ 和迁移的做法大多靠补充。页上的脚本在一个小样例上跑通过，没在真实的老系统上试过。</span><span style="font-size:17px;margin-top:10px">你填的内容只存在这台浏览器里，不会上传。换设备或清理浏览器之前，到页末把它复制出来。</span></p>
+</header>
+<nav aria-label="步骤"><div class="scroll" id="nav"></div></nav>
+
+<section class="band" id="goal">
+<h2>先定三件最要紧的事</h2>
+<p>改造最容易失败在什么都想要。把想要的全列出来，然后只留三件，以后每次取舍都拿这三件来判。 <b class="src">书 5</b></p>
+<p>书里的做法是先列到七条左右，再请业务方从中挑三条，不排名次，因为排名会吵个没完。选中的每一条都要能量，“更稳定”量不了，“每月崩溃 6 次降到 1 次”能量。 <b class="src">书 5、6</b></p>
+<fieldset class="work"><h3>我的目标</h3>
+<div class="item" style="border:0;padding-top:0"><label>为什么现在要改？写具体的痛处，比如上次出了什么事<textarea id="why"></textarea></label><label>这次明确不做什么<textarea id="notdo"></textarea></label></div>
+<p style="margin-bottom:0">挑三件（最多三件）：</p><div class="pick" id="pick"></div><div id="top"></div>
+<div class="row"><button id="exgoal">填一份示例看看</button></div></fieldset>
+<div class="done" data-step="goal"></div>
+</section>
+
+<section class="band alt" id="survey">
+<h2>摸底：看清谁依赖谁</h2>
+<p>摸底只看不改。要拿到四样东西：一条命令能编出来的构建、一张依赖图、一份全局变量清单、一份“常改又复杂”的文件清单。 <b class="src me">补充</b></p>
+<div id="c1"></div><div id="c2"></div><div id="c3"></div>
+<p>两张清单都靠前的文件，就是最该先理清的地方。复杂但多年没人动的文件先放着，它没有在花你的钱。 <b class="src me">补充</b></p>
+<h3>给耦合分轻重</h3>
+<p>两处代码“改一边，另一边也得跟着改”，就叫耦合。书里借用一套分级：越往下越难发现、越难改；同样的耦合，隔着模块比在同一个模块里危险得多。所以改造的方向是<strong>把跨模块的强耦合往上挪，挪不动的就收进同一个模块</strong>。 <b class="src">书 3</b> 表里的 C/C++ 例子和改法是 <b class="src me">补充</b></p>
+<table class="stack"><thead><tr><th>两边要一致的是</th><th>在 C/C++ 里的样子</th><th>怎么减轻</th></tr></thead><tbody id="conn"></tbody></table>
+<h3>先看得出逻辑模块，再谈部署</h3>
+<p>先画“系统做哪些事、这些事怎么配合”，别一上来就画进程和数据库，不然看不出功能散在了哪里。 <b class="src">书 8</b> 老代码常常几百个文件堆在一个目录，这不妨碍划模块：先用文件名通配符在规则文件里划，边界理清了再搬目录。 <b class="src me">补充</b></p>
+<div class="done" data-step="survey"></div>
+</section>
+
+<section class="band" id="shape">
+<h2>选目标形态：默认先做模块化单体</h2>
+<p>方向还不清楚时，书里建议从模块化单体起步：还是一个程序，但按业务分成边界清楚的模块，以后要拆也有地方下刀。 <b class="src">书 11</b></p>
+<p>C/C++ 有一点和书里的 Java 例子不同：同一个进程里，任何一个野指针都能写坏别的模块的内存。模块边界拦得住人乱调用，拦不住内存出错。所以会崩的、解析外部输入的、包着第三方库的那部分，更值得单独放一个进程。 <b class="src me">补充</b></p>
+<fieldset class="work"><h3>答五个问题，看看该往哪走</h3><div id="quiz"></div><div id="say" aria-live="polite"></div></fieldset>
+<table class="stack"><thead><tr><th>形态</th><th>适合</th><th>代价</th><th>落到 C/C++ 上</th></tr></thead><tbody id="shapes"></tbody></table>
+<p>真要拆进程，先记三条：进程间默认用同步调用，需要时才上异步 <b class="src">书 19</b>；协议从第一天就带版本号，“版本好管”是个常见误会 <b class="src">书 9</b>；共用一个数据库时，服务别超过 12 个左右 <b class="src">书 14</b>。</p>
+<div class="done" data-step="shape"></div>
+</section>
+
+<section class="band alt" id="mods">
+<h2>划模块：一句话说得清才算一个</h2>
+<ul>
+<li><strong>按流程或按“谁做什么”来找模块</strong>，先猜一版，再边做边改，别指望一次划对。 <b class="src">书 8</b></li>
+<li><strong>小心叫 Manager、Handler、Engine、Processor 的东西。</strong>这种名字说不出它干什么，最后什么都往里装。 <b class="src">书 8</b></li>
+<li><strong>用一句话写职责。</strong>句子里冒出“并且、还、以及”，多半是两个模块。 <b class="src">书 8</b></li>
+<li><strong>知道得越少越好。</strong>A 只该告诉 B 一声，B 之后要通知谁、记什么账，A 不用知道。这样做只是把耦合挪了地方，总量未必减少，要看挪过去之后是不是更顺。 <b class="src">书 8</b></li>
+</ul>
+<fieldset class="work"><h3>我的模块表</h3><p>边填边查：名字、职责、依赖成环都会提示。填完下面会生成规则文件，第六步的脚本直接用它。</p>
+<div id="modlist"></div><div class="row"><button class="main" id="addmod">加一个模块</button><button id="exmod">填一份示例看看</button></div>
+<div id="modsay" aria-live="polite" style="margin-top:14px"></div><div id="rules"></div></fieldset>
+<h3>接口头文件怎么写 <b class="src me">补充</b></h3>
+<ul>
+<li>每个模块只有一个对外目录，比如 <code>net/include/net/</code>，其余头文件别的模块不许包含。</li>
+<li>结构体尽量不透露成员：头文件里只写 <code>struct Session;</code>，成员放进 <code>.c/.cpp</code>。以后改成员，别的模块不用重编。</li>
+<li>每个接口写清三件事：<strong>谁释放内存、能不能多线程同时调、出错怎么报</strong>。老系统的崩溃大多藏在这三件事里。</li>
+<li>跨动态库的边界只用 C 类型，异常不许飞出去，谁分配谁释放。</li>
+</ul>
+<details><summary>插件接口的样板头文件（走“核心加插件”时用）</summary><div id="c4"></div><p>书里对插件有两条告诫：核心要稳定，老在变的东西别放核心；插件之间不要互相依赖。 <b class="src">书 13</b> 另外，别急着 <code>dlclose</code> 卸载插件：线程、回调和静态对象还在用它时，卸载就会崩。 <b class="src me">补充</b></p></details>
+<div class="done" data-step="mods"></div>
+</section>
+
+<section class="band" id="cut">
+<h2>一次只切一刀</h2>
+<p>一刀指“把一块旧实现换成新实现”，从动手到能上线最好不超过两周，超过就再切小。 <b class="src me">补充</b></p>
+<ol>
+<li><strong>录。</strong>用真实输入跑旧程序，把输出存下来。旧程序的毛病也照录，先保证“改完一样”，修毛病另算一刀。</li>
+<li><strong>找接缝。</strong>找一个能换掉实现又不用改调用方的地方：一个函数、一个头文件，或链接时换一个 <code>.o</code>。</li>
+<li><strong>隔。</strong>在接缝处立一个接口，旧代码原样搬到接口后面，这一步不改行为，单独提交、单独上线。</li>
+<li><strong>写。</strong>在同一个接口后面写新实现。</li>
+<li><strong>比。</strong>影子模式：对外仍用旧结果，同时跑新的，只记差异。有副作用的（写库、发包）不能直接跑两遍，要把副作用截住再比。新代码要是写坏内存，影子模式下照样会拖垮整个程序，所以先在测试里用内存检查跑干净。</li>
+<li><strong>切。</strong>用配置切到新的，先切一小部分流量。留着开关，能马上切回去。</li>
+<li><strong>拆。</strong>稳定一段时间后删掉旧实现和开关。不删，你就永远在维护两套。</li>
+</ol>
+<p><b class="src me">补充</b> 以上是迁移老系统的通行做法，书里没有展开。</p>
+<h3>先切哪里 <b class="src me">补充</b></h3>
+<ul><li>第一刀挑<strong>不起眼、常改、输入输出清楚</strong>的：编解码、格式转换、配置解析。目的是把录、隔、比、切这套流程走通一遍。</li><li>接着是外围：日志、数据库访问、第三方库，给每样立一个接口。</li><li>再处理全局变量：先收进一个结构体，再当参数传进去，最后才拆开归各模块。</li><li>线程模型和主循环放最后。它牵动所有人，没有前面的保护网就别动。</li></ul>
+<div id="c5"></div><div id="c6"></div>
+<fieldset class="work"><h3>我的切割清单</h3><p>风险 = 影响 × 可能性，各打 1 到 3 分：1–2 低，3–4 中，6–9 高。先想影响，再想可能性；可能性拿不准就先打 3。团队没用过的技术直接算 9。 <b class="src">书 22</b></p><div id="cutlist"></div><div class="row"><button class="main" id="addcut">加一刀</button><button id="sortcut">按风险从低到高排</button><button id="excut">填一份示例看看</button></div></fieldset>
+<p style="margin-top:20px">打分最好几个人先各打各的，再放一起对。分歧大的地方，往往是有人知道别人不知道的事。 <b class="src">书 22</b></p>
+<div class="done" data-step="cut"></div>
+</section>
+
+<section class="band alt" id="guard">
+<h2>守住边界：交给机器查</h2>
+<p>靠评审守边界太晚，等看到时依赖已经铺开了。书里的办法是把架构规矩写成自动检查，放进每次构建，并先让开发的人明白它在防什么。 <b class="src">书 6</b> 书里用的工具查不了 C/C++，所以下面这个脚本是另写的。 <b class="src me">补充</b></p>
+<p>老系统一查肯定满屏违规，不可能一次还清。先把现有的记成旧账，只拦新增的，还一条划一条。</p>
+<div id="c7"></div><div id="c8"></div>
+<p>脚本的盲区：它不看 <code>#if 0</code>，不追宏拼出来的包含路径；函数指针、共享内存、数据库表这些运行时的耦合，它都看不见。文件同时符合两个模块时算先写的那个。</p>
+<h3>再加两道网</h3><div id="c9"></div><div id="c10"></div>
+<p>复杂度的尺子：书里说业界一般接受 10 以下，作者自己希望在 5 以下。 <b class="src">书 6</b> 老代码别照这个卡，只要求<strong>改过的函数不比原来更复杂</strong>。 <b class="src me">补充</b></p>
+<div class="done" data-step="guard"></div>
+</section>
+
+<section class="band" id="adr">
+<h2>记下为什么这么定</h2>
+<p>为什么比怎么做更重要。代码看得出怎么做，看不出当时为什么，于是同一件事过几个月又吵一遍。每个重要决定写一页，编号存着，改主意时写新的，把旧的标成“已被取代”。 <b class="src">书 1、21</b></p>
+<p>老系统也值得补几份：挑最影响结构的旧决定，追问当时为什么、现在还成不成立。 <b class="src">书 21</b> 书里提醒大公司别把它和代码放一个仓库，怕有人看不到；人少的话，放在代码旁边的 <code>docs/adr/</code> 最省事。 <b class="src me">补充</b></p>
+<fieldset class="work"><h3>我的决定</h3><div id="adrlist"></div><div class="row"><button class="main" id="addadr">新写一份</button></div><p style="margin-bottom:0">或者从这几份草稿改起，理由要换成你自己的：</p><div class="row" id="starters"></div></fieldset>
+<div class="done" data-step="adr"></div>
+</section>
+
+<section class="band alt" id="trap">
+<h2>几个容易掉进去的坑</h2>
+<ul>
+<li><strong>整体重写。</strong>旧代码里那些奇怪的判断，很多是线上事故换来的。重写期间旧系统还要加功能，新的很容易一直追不上。只有很小、行为说得清的系统才值得重写。 <b class="src me">补充</b></li>
+<li><strong>顺手升级。</strong>换编译器、换语言标准、换第三方库，和搬代码分开做。混在一起，出了问题不知道怪谁。 <b class="src me">补充</b></li>
+<li><strong>立一个什么都管的中间人。</strong>书里有一种做法是让模块都经过一个中介来通信 <b class="src">书 11</b>。老系统里它很容易长成新的全局变量。两三个模块之间，直接调用接口就好。 <b class="src me">补充</b></li>
+<li><strong>为了复用硬凑公共库。</strong>共用太多，模块边界就糊了 <b class="src">书 11</b>。<code>common</code> 和 <code>utils</code> 只放不带业务的东西，别让它反过来依赖业务模块。</li>
+<li><strong>怕定错，一直不定。</strong>拖着也有代价。等到再拖下去的损失超过定错的风险时，就该定了。 <b class="src">书 21</b></li>
+<li><strong>只讲技术理由。</strong>要时间、要人时，说清对业务的好处：省钱、上线更快、用户更满意。说不出来，就该怀疑这一刀值不值。 <b class="src">书 21</b></li>
+<li><strong>把指标当目标。</strong>圈复杂度、覆盖率都会被糊弄，没有断言的测试也算覆盖率。 <b class="src">书 6</b></li>
+</ul>
+<div class="row"><button class="main" id="all">复制我填的全部内容（Markdown）</button><span id="state" role="status"></span></div>
+</section>
+<footer class="band"><p><a href="/">← 全部导读</a>　<a href="https://github.com/shakespark/my-book-companion/tree/main/legacy" target="_blank" rel="noopener">GitHub</a>　<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备18057656号-1</a></p></footer>
+<div id="toast" role="status" hidden><span></span><button>撤销</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CODE={"arch": "#!/usr/bin/env python3\n\"\"\"模块依赖检查。用法：\n  python3 arch_check.py arch.rules 源码目录               # 查 #include\n  python3 arch_check.py arch.rules 源码目录 --nm 目标目录  # 再查 .o 之间的符号引用\n  加 --baseline arch.base --update   把现有违规记成旧账\n  加 --baseline arch.base            只有新增违规才报错\narch.rules 的写法（路径相对源码目录，* 可以跨目录）：\n  module net     net/* Socket*\n  allow  session net codec\n\"\"\"\nimport argparse, fnmatch, os, re, subprocess, sys\n\nSRC = ('.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx', '.inl')\nINC = re.compile(r'^[ \\t]*#[ \\t]*include[ \\t]*[\"\u003c]([^\">]+)[\">]', re.M)\nNOTE = re.compile(r'/\\*.*?\\*/|//[^\\n]*', re.S)\n\ndef load_rules(path):\n    mods, allow = {}, {}\n    for n, line in enumerate(open(path, encoding='utf-8'), 1):\n        w = line.split('#')[0].split()\n        if not w:\n            continue\n        if w[0] == 'module' and len(w) >= 3:\n            mods[w[1]] = w[2:]\n        elif w[0] == 'allow' and len(w) >= 2:\n            allow.setdefault(w[1], set()).update(w[2:])\n        else:\n            sys.exit('%s:%d 看不懂这一行：%s' % (path, n, line.strip()))\n    for m in set(allow) | {d for v in allow.values() for d in v}:\n        if m not in mods:\n            sys.exit('allow 里的模块没有定义：' + m)\n    return mods, allow\n\ndef owner(rel, mods):\n    for m, pats in mods.items():\n        if any(fnmatch.fnmatchcase(rel, p) for p in pats):\n            return m\n    return None\n\ndef include_edges(root, mods):\n    files = []\n    for d, _, names in os.walk(root):\n        files += [os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/')\n                  for f in names if f.lower().endswith(SRC)]\n    known, by_name = set(files), {}\n    for f in files:\n        by_name.setdefault(os.path.basename(f), []).append(f)\n    edges, orphans = {}, [f for f in files if owner(f, mods) is None]\n    for f in files:\n        me = owner(f, mods)\n        if me is None:\n            continue\n        # latin-1 不会解码失败，GBK 的老文件也能扫\n        text = NOTE.sub('', open(os.path.join(root, f), encoding='latin-1').read())\n        for inc in INC.findall(text):\n            near = os.path.normpath(os.path.join(os.path.dirname(f), inc)).replace(os.sep, '/')\n            same = [x for x in by_name.get(os.path.basename(inc), []) if x == inc or x.endswith('/' + inc)]\n            hit = near if near in known else inc if inc in known else same[0] if len(same) == 1 else None\n            to = owner(hit, mods) if hit else None\n            if to and to != me:\n                edges.setdefault((me, to), set()).add('%s 包含 %s' % (f, hit))\n    return edges, orphans\n\ndef symbol_edges(objdir, mods):\n    defs, uses = {}, []\n    for d, _, names in os.walk(objdir):\n        for name in names:\n            if not name.endswith('.o'):\n                continue\n            path = os.path.join(d, name)\n            rel = os.path.relpath(path, objdir).replace(os.sep, '/').split('.dir/')[-1][:-2]\n            tries = [rel] if rel.lower().endswith(SRC) else [rel + e for e in SRC]\n            me = next((m for m in (owner(t, mods) for t in tries) if m), None)\n            out = subprocess.run(['nm', '-P', path], stdout=subprocess.PIPE, universal_newlines=True).stdout\n            for line in out.splitlines():\n                sym, kind = line.split()[:2]\n                if kind in 'TDBRCGS':\n                    defs[sym] = (me, rel)\n                elif kind == 'U' and me:\n                    uses.append((me, rel, sym))\n    edges = {}\n    for me, rel, sym in uses:\n        to, where = defs.get(sym, (None, None))\n        if to and to != me:\n            edges.setdefault((me, to), set()).add('%s 引用 %s 里的 %s' % (rel, where, sym))\n    return edges\n\ndef cycles(graph):\n    \"\"\"强连通分量里超过一个模块的，就是互相依赖的一团。\"\"\"\n    def reach(a):\n        seen, todo = set(), [a]\n        while todo:\n            for b in graph.get(todo.pop(), ()):\n                if b not in seen:\n                    seen.add(b)\n                    todo.append(b)\n        return seen\n    r = {m: reach(m) for m in graph}\n    return sorted({tuple(sorted(b for b in r[a] if a in r.get(b, ()))) for a in r if a in r[a]})\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument('rules'); ap.add_argument('src')\n    ap.add_argument('--nm'); ap.add_argument('--baseline'); ap.add_argument('--update', action='store_true')\n    a = ap.parse_args()\n    mods, allow = load_rules(a.rules)\n    edges, orphans = include_edges(a.src, mods)\n    if a.nm:\n        for k, v in symbol_edges(a.nm, mods).items():\n            edges.setdefault(k, set()).update(v)\n    graph = {}\n    for (x, y), why in sorted(edges.items()):\n        graph.setdefault(x, set()).add(y)\n        print('%-4s %s -> %s  %d 处' % ('允许' if y in allow.get(x, ()) else '违规', x, y, len(why)))\n    for c in cycles(graph):\n        print('成环：' + ' , '.join(c))\n    if orphans:\n        print('没归到任何模块的文件 %d 个，例如：%s' % (len(orphans), ' '.join(sorted(orphans)[:5])))\n    bad = {'%s -> %s | %s' % (x, y, w) for (x, y), why in edges.items() if y not in allow.get(x, ()) for w in why}\n    if a.update:\n        if not a.baseline:\n            sys.exit('--update 要和 --baseline 一起用')\n        with open(a.baseline, 'w', encoding='utf-8') as f:\n            f.write(''.join(b + '\\n' for b in sorted(bad)))\n        print('旧账已记下：%d 条' % len(bad))\n        return\n    old = set(open(a.baseline, encoding='utf-8').read().splitlines()) if a.baseline else set()\n    for b in sorted(bad - old):\n        print('新增违规：' + b)\n    if old - bad:\n        print('已还清 %d 条旧账，可以重新 --update' % len(old - bad))\n    sys.exit(1 if bad - old else 0)\n\nif __name__ == '__main__':\n    main()\n", "golden": "#!/bin/sh\n# 用法：golden.sh record|check 程序 用例目录\n# 用例目录里放 *.in，record 生成 *.out，check 拿新结果和 *.out 比\nmode=$1; prog=$2; dir=$3; fail=0\ntmp=$(mktemp) || exit 2\ntrap 'rm -f \"$tmp\"' EXIT\nclean() {  # 抹掉每次都会变的东西：时间、指针地址。按你的输出增减\n  sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2}[ T][0-9:.]+/\u003cTIME>/g; s/0x[0-9a-fA-F]+/\u003cPTR>/g'\n}\nfor in in \"$dir\"/*.in; do\n  { \"$prog\" \u003c \"$in\" 2>&1; echo \"exit=$?\"; } | clean > \"$tmp\"\n  out=\"${in%.in}.out\"\n  if [ \"$mode\" = record ]; then cp \"$tmp\" \"$out\"; echo \"录下 $out\"\n  elif diff -u \"$out\" \"$tmp\"; then echo \"一致 $in\"\n  else echo \"不一致 $in\"; fail=1; fi\ndone\nexit $fail\n", "plugin": "/* plugin_api.h：核心和插件之间唯一的约定，只用 C 的类型 */\n#ifndef PLUGIN_API_H\n#define PLUGIN_API_H\n#include \u003cstddef.h>\n#include \u003cstdint.h>\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n#define PLUGIN_ABI 1\n\ntypedef struct plugin_ctx plugin_ctx;   /* 不透明：核心看不到里面 */\n\ntypedef struct plugin_api {\n    uint32_t abi;            /* 填 PLUGIN_ABI，核心先核对再用 */\n    uint32_t size;           /* 填 sizeof(plugin_api)，以后只在末尾加成员 */\n    const char *name;\n    plugin_ctx *(*create)(const char *config);\n    /* 返回写入 out 的字节数，负数是错误码。out 由调用方分配和释放 */\n    int  (*process)(plugin_ctx *, const uint8_t *in, size_t n, uint8_t *out, size_t cap);\n    void (*destroy)(plugin_ctx *);   /* 谁 create，就由谁的 destroy 释放 */\n} plugin_api;\n\n/* 每个插件只导出这一个符号 */\nconst plugin_api *plugin_entry(void);\n#ifdef __cplusplus\n}\n#endif\n#endif\n", "sw": "// 新旧两份实现藏在同一个接口后面，用配置切换，随时能切回去\n#include \u003ccstdio>\n#include \u003cmemory>\n#include \u003cstring>\n\nstruct Codec {                                   // 接缝：调用方从此只认识它\n    virtual ~Codec() = default;\n    virtual std::string decode(const std::string& in) = 0;\n};\n\nstd::string old_decode(const std::string& in) { return in; }   // 原来的函数，一行不改\n\nstruct OldCodec : Codec {\n    std::string decode(const std::string& in) override { return old_decode(in); }\n};\nstruct NewCodec : Codec {\n    std::string decode(const std::string& in) override { return in; }\n};\nstruct ShadowCodec : Codec {                     // 影子模式：返回旧结果，只对比新结果\n    OldCodec o; NewCodec n;\n    std::string decode(const std::string& in) override {\n        std::string a = o.decode(in);\n        try {\n            if (n.decode(in) != a) std::fprintf(stderr, \"codec 不一致，输入 %zu 字节\\n\", in.size());\n        } catch (...) { std::fprintf(stderr, \"新 codec 抛了异常\\n\"); }\n        return a;\n    }\n};\nstd::unique_ptr\u003cCodec> make_codec(const std::string& mode) {\n    if (mode == \"new\")    return std::unique_ptr\u003cCodec>(new NewCodec);\n    if (mode == \"shadow\") return std::unique_ptr\u003cCodec>(new ShadowCodec);\n    return std::unique_ptr\u003cCodec>(new OldCodec);  // 默认走旧的\n}\n", "deps": "# 单个文件：列出它用到的所有非系统头文件（-I 换成你的）\ng++ -MM -I include src/foo.cpp\n\n# CMake 项目：画出库和程序之间的依赖\ncmake --graphviz=deps.dot -S . -B build && dot -Tsvg deps.dot -o deps.svg", "globals": "# 可写的全局变量和静态变量，一个都别漏\nfind build -name '*.o' -exec nm -A -C --defined-only {} + | grep -E ' [BDbd] '\n\n# 最大的 20 个函数（第二列是字节数，十六进制）\nfind build -name '*.o' -exec nm -C -S --size-sort --defined-only {} + | grep -i ' t ' | sort -k2 | tail -20", "hot": "# git\ngit log --since='1 year ago' --name-only --pretty=format: -- '*.c' '*.cc' '*.cpp' '*.h' '*.hpp' \\\n  | grep . | sort | uniq -c | sort -rn | head -30\n\n# svn（日期自己换）\nsvn log -v -r '{2026-01-01}:HEAD' | grep -E '^ +[AMR] .*\\.(c|cc|cpp|h|hpp)$' \\\n  | awk '{print $2}' | sort | uniq -c | sort -rn | head -30\n\n# 复杂度排行（pip install lizard）\nlizard -s cyclomatic_complexity src | head -40", "use": "# 第一次：看看现状，把现有违规记成旧账\npython3 arch_check.py arch.rules src --nm build --baseline arch.base --update\n\n# 放进每次构建：只有新增违规才失败\npython3 arch_check.py arch.rules src --nm build --baseline arch.base", "san": "# 内存越界、用了已释放的内存、未定义行为\ng++ -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined ...\n\n# 线程抢数据，要单独编一份，不能和上面混用\ng++ -g -O1 -fsanitize=thread ...\n# 如果报 unexpected memory mapping，这样运行：\nsetarch \"$(uname -m)\" -R ./你的测试程序", "flags": "# 列出复杂度超过 15 的函数\nlizard -C 15 -w src\n\n# 动态库默认不导出任何符号，要导出的单独标 __attribute__((visibility(\"default\")))\n# -z defs 让漏掉的依赖在链接时就报错\ng++ -fPIC -shared -fvisibility=hidden -Wl,-z,defs ..."};
+const STEPS=[['goal','定目标',['痛处写成了具体的事','选出三件，每件都有现在的数和想要的数','业务方看过，同意这三件']],
+['survey','摸底',['干净的机器上，一条命令能编出和线上一样的程序','有依赖图，知道哪几块互相咬着','有全局变量清单，知道谁在写','圈出了“常改又复杂”的前十个文件']],
+['shape','选形态',['选定了目标形态，写进一份决定','说得出哪些部分要单独进程，为什么']],
+['mods','划模块',['每个模块一句话说得清','模块之间没有成环','规则文件已放进代码仓库']],
+['cut','逐刀替换',['第一刀走完了录、隔、比、切、拆','每一刀都写了怎么退回去','退回去这件事真的演练过']],
+['guard','守边界',['依赖检查进了每次构建','旧账条数在往下走','测试在内存检查工具下跑过']],
+['adr','记决定',['写下了“为什么不整体重写”','给旧系统补了至少两份旧决定']]];
+const QA=[['reliab','稳定不崩','每月崩溃次数、core 文件数'],['fault','坏一处不牵连别处','挂掉一个模块后，别的功能还能不能用'],['change','好改','一个典型需求要动几个文件、几个模块'],['test','好测','能脱离整机单独测的模块有几个'],['deploy','好发布','改完到上线要多久，退回要多久'],['scale','撑得住量','单机最多多少并发'],['speed','响应快','最慢的 1% 请求要多久，别只看平均'],['mem','省资源','峰值内存，连跑一周涨多少'],['sec','安全','解析外部输入的代码，有几成跑过模糊测试'],['port','能升级','换新编译器、新系统，要改多少处才能编过'],['observe','查得出问题','一次线上问题从发现到定位要多久'],['extend','好加新东西','加一种新协议或新设备要改几处']];
+const QUIZ=[['many','有没有一类东西变体很多，还在不断增加？比如协议、设备、编码格式、客户定制'],['crash','有没有哪一部分容易崩，或者要解析外部输入、包着第三方库，而它挂了不能拖垮别人？'],['pace','有没有哪一部分的容量要求或发布节奏，和其余明显不同？'],['hot','你想拆出去的那部分，和别的部分要频繁交换大块数据，又很在乎延迟吗？'],['ops','现在管得了多个进程吗？自动拉起、监控、日志能对上同一次请求']];
+const CONN=[['名字','函数名、变量名','最轻，编译器会报错。放心留着'],['类型','参数和返回值类型','用明确的类型，少用 void* 和 int 代替一切'],['含义','返回 -1、-2 各代表什么；标志位 0x04 是什么','改成 enum 或具名常量，只在一个头文件里定义'],['位置','连着五个 int 参数；按偏移量读的报文；两边各写一份的结构体','参数收进结构体；报文逐字段读写，别直接拷贝内存'],['算法','两端各写一份校验、加密、编码转换','只留一份实现，两边都调它；或者用同一组用例测两边'],['执行顺序','必须先 init 再 set 再 start，错了也不报','把顺序包进一个函数，或没初始化就直接报错'],['时机','靠 sleep 等另一个线程；加锁顺序只在人脑子里','用条件变量或队列；锁的先后写进注释，并用线程检查工具跑'],['一起变的值','缓冲区指针和长度分开存；内存里和库里各一份状态','收进一个结构体，只准通过函数改'],['同一个对象','多个模块读写同一个全局变量或同一块共享内存','最重。先定唯一的主人，别人通过它的函数读写']];
+const SHAPES=[['模块化单体','方向没定、人手有限、想先把边界理清','一处崩全崩，不能单独扩容（书 11）','一个可执行文件，每个模块编成一个静态库，CMake 里用 PRIVATE 挡住内部头文件'],['核心加插件','变体多、客户定制多，流程大体一样','核心必须稳；接口一旦给出去就难改（书 13）','核心定一个 C 接口；先静态链接，真需要单独发布时再做成 .so'],['按业务拆成几个进程','某部分要单独发布、单独扩容，或崩了不能连累别人','调用会失败、会变慢；协议要管版本；查问题更难（书 9）','几个大块的进程，可以先共用数据库；大块数据可走共享内存，但要想好一边崩了怎么清理'],['维持原样，只立边界','系统快退役，或者只剩小修小补','问题还在，只是不再变坏','只做“录行为”和“拦新增依赖”两件事']];
+const CUTST=['没开始','已录行为','已隔开','影子对比中','已切换','旧代码已删'],ADRST=['提议','已接受','已被取代'];
+const START={'不整体重写':{title:'不整体重写，逐块替换',context:'系统仍在线上使用，并且还要继续加功能。可选的做法：整体重写；逐块替换；维持原样。',decision:'我们逐块替换。每一块都先录下现有行为，再用接口隔开，新旧并存，用配置切换。',alts:'整体重写：很久没有产出，旧代码里隐含的规则容易丢。\n维持原样：已知的痛处不会消失。',cons:'好处：每一步都能上线，也能退回。\n坏处：一段时间里要同时维护新旧两份，总工期可能更长。',check:'每一刀都写明退回办法；切换稳定后限期删掉旧代码。'},'先做模块化单体':{title:'目标形态先做模块化单体',context:'现在依赖很乱，还说不准以后哪些部分需要单独部署。可选的做法：直接拆成多个进程；先在一个程序里划清模块。',decision:'我们先在一个程序里划清模块，只有确实需要崩溃隔离、单独扩容或单独发布的部分，才拆成进程。',alts:'直接拆进程：边界没理清就拆，会得到一堆互相离不开的进程。',cons:'好处：改动小，调试简单，以后能再拆。\n坏处：一个模块写坏内存，整个程序还是会崩。',check:'构建时运行 arch_check.py，不许新增违规依赖。'},'补记一个旧决定':{title:'（补记）为什么多个模块共用一份全局状态',context:'现状：说明哪些模块在读写它，从什么时候开始。当时的原因：问过谁，查到什么；查不到就写查不到。',decision:'现在还成立吗？写“保留”或“改掉”，并说理由。',alts:'',cons:'保留的代价，改掉的代价。',check:''}};
+const EX={goal:{why:'上个月一条格式不对的报文让整个程序崩了两次，所有设备都掉线。\n加一种新设备要改七个文件，每次都要全量回归。',notdo:'不换数据库，不改对外协议。',top:[['fault','一条坏报文，全部掉线','只影响那一台设备'],['extend','改 7 个文件','改 1 个文件'],['reliab','每月 4 次','每月不超过 1 次']]},
+mods:[['net','收发字节，管理连接','net/* Socket*',''],['proto','把字节解析成消息','proto/* Parse*',''],['DataManager','保存设备状态，并且写数据库，还负责告警','data/* DB*','net'],['session','处理一台设备从上线到下线的流程','session/* Device*','net proto DataManager']],
+cuts:[['报文解析换成带边界检查的版本','解析函数，约 800 行，输入输出清楚','配置 codec=old，重启即可',2,2,'影子对比中'],['数据库访问收进一个接口','散在 12 个文件里的 SQL','只搬代码不改行为，退回上个版本',2,1,'没开始'],['主循环从多线程改成事件驱动','线程模型','暂时没有退回办法',3,3,'没开始']]};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const EMPTY={main:()=>({why:'',notdo:'',top:[],ticks:{},quiz:{}}),mods:()=>[],cuts:()=>[],adrs:()=>[]};
+const KEYS=Object.keys(EMPTY),S={};KEYS.forEach(k=>S[k]=EMPTY[k]());
+
+/* 保存：只写这台浏览器的 localStorage。键前缀 lg-，没有加进跨设备同步的白名单，也不加载 /_home/sync.js：
+   这里填的是别人系统的内部情况，默认不该离开这台设备。lg-done-<步骤> 给首页卡片算进度用。 */
+const LK=k=>'lg-'+k,status=t=>$('state').textContent=t;
+KEYS.forEach(k=>{try{const v=JSON.parse(localStorage.getItem(LK(k)));if(v)S[k]=v}catch{}});
+function touch(k){try{localStorage.setItem(LK(k),JSON.stringify(S[k]));if(k=='main')STEPS.forEach(([id,,t])=>t.every((_,i)=>S.main.ticks[id+i])?localStorage.setItem('lg-done-'+id,'1'):localStorage.removeItem('lg-done-'+id));status('已存在这台浏览器里')}catch{status('这个浏览器不让保存，关掉页面就没了，请先复制出来')}}
+addEventListener('storage',e=>{const k=KEYS.find(x=>LK(x)==e.key);if(k&&e.newValue&&!document.activeElement?.closest('fieldset.work')){S[k]=JSON.parse(e.newValue);DRAW[k]()}});
+
+/* 复制 */
+async function clip(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='已复制'}catch{b.textContent='没复制上，请手动选中'}setTimeout(()=>b.textContent=o,1800)}
+function code(id,title,text){$(id).innerHTML=`<div class="code"><div><span>${title}</span><button>复制</button></div><pre tabindex="0"><code>${esc(text)}</code></pre></div>`;$(id).querySelector('button').onclick=e=>clip(text,e.target)}
+code('c1','依赖：编译器自己会列出每个文件包含了谁。图形版用 CMake 的 graphviz 输出',CODE.deps);
+code('c2','全局变量和最大的函数（对着编出来的 .o 跑）',CODE.globals);
+code('c3','最近一年改得最勤的文件；再和复杂度排行对照',CODE.hot);
+code('c4','plugin_api.h',CODE.plugin);code('c5','golden.sh：录下旧行为，改完再比',CODE.golden);code('c6','switch.cpp：新旧并存、影子对比、配置切换',CODE.sw);
+code('c7','怎么用',CODE.use);code('c8','arch_check.py：查包含关系和符号引用，Python 3.6 以上，不用装别的',CODE.arch);
+code('c9','内存和线程检查：平时测试就带着跑',CODE.san);code('c10','复杂度和动态库导出',CODE.flags);
+$('conn').innerHTML=CONN.map(r=>`<tr><td>${r[0]}</td><td data-l="样子">${esc(r[1])}</td><td data-l="改法">${esc(r[2])}</td></tr>`).join('');
+$('shapes').innerHTML=SHAPES.map(r=>`<tr><td>${r[0]}</td><td data-l="适合">${r[1]}</td><td data-l="代价">${r[2]}</td><td data-l="落地">${r[3]}</td></tr>`).join('');
+
+/* 画各张表 */
+function nav(){$('nav').innerHTML=STEPS.map(([id,n,t])=>{const d=t.filter((_,i)=>S.main.ticks[id+i]).length;return`<a href="#${id}">${n}${d?` <b>${d}/${t.length}</b>`:''}</a>`}).join('')+'<a href="#trap">避坑</a>'}
+function ticks(){document.querySelectorAll('.done').forEach(el=>{const id=el.dataset.step,t=STEPS.find(s=>s[0]==id)[2];el.innerHTML='<fieldset class="work" style="border:0;padding:0;margin:0;background:none"><h3 style="color:inherit">做到这些，再往下走</h3>'+t.map((x,i)=>`<label class="tick"><input type="checkbox" id="t-${id}${i}" ${S.main.ticks[id+i]?'checked':''}><span>${x}</span></label>`).join('')+'</fieldset>';el.onchange=e=>{S.main.ticks[e.target.id.slice(2)]=e.target.checked;touch('main');nav()}})}
+function goal(){$('why').value=S.main.why;$('notdo').value=S.main.notdo;const on=S.main.top.map(t=>t.k);
+$('pick').innerHTML=QA.map(([k,n])=>`<label class="tick"><input type="checkbox" id="q-${k}" ${on.includes(k)?'checked':''} ${!on.includes(k)&&on.length>2?'disabled':''}><span>${n}</span></label>`).join('');
+$('top').innerHTML=S.main.top.map((t,i)=>{const q=QA.find(x=>x[0]==t.k);return`<div class="item"><div><strong>${q[1]}</strong><br><span style="color:var(--mut)">可以量：${q[2]}</span></div><label class="s6">现在是多少<input id="now-${t.k}" data-i="${i}" data-f="now" value="${esc(t.now)}"></label><label class="s6">想要多少<input id="want-${t.k}" data-i="${i}" data-f="want" value="${esc(t.want)}"></label></div>`}).join('');$('exgoal').hidden=!!(S.main.why||S.main.top.length)}
+$('why').oninput=$('notdo').oninput=e=>{S.main[e.target.id]=e.target.value;touch('main')};
+$('pick').onchange=e=>{const k=e.target.id.slice(2);S.main.top=e.target.checked?[...S.main.top,{k,now:'',want:''}]:S.main.top.filter(t=>t.k!=k);touch('main');goal();$('q-'+k).focus()};
+$('top').oninput=e=>{S.main.top[e.target.dataset.i][e.target.dataset.f]=e.target.value;touch('main')};
+$('exgoal').onclick=()=>{Object.assign(S.main,{why:EX.goal.why,notdo:EX.goal.notdo,top:EX.goal.top.map(([k,now,want])=>({k,now,want}))});touch('main');goal()};
+function quiz(){const a=S.main.quiz;$('quiz').innerHTML=QUIZ.map(([k,q])=>`<div class="item"><label class="s9" for="z-${k}" style="color:var(--ink);font-size:17px">${q}</label><div class="s3"><select id="z-${k}"><option value="">还没答</option>${['有 / 是','没有 / 否'].map((o,i)=>`<option value="${i?'n':'y'}" ${a[k]==(i?'n':'y')?'selected':''}>${o}</option>`).join('')}</select></div></div>`).join('');verdict()}
+function verdict(){const a=S.main.quiz,n=QUIZ.filter(q=>a[q[0]]).length,r=[];if(!n){$('say').textContent='答了就会在这里给出建议。';return}
+r.push('<strong>主体：模块化单体。</strong>先把边界理清，这是后面一切动作的前提。');
+if(a.many=='y')r.push('<strong>变体多的那一类做成“核心加插件”。</strong>先定接口、静态链接，真要单独发布再做成动态库。');
+if(a.crash=='y'||a.pace=='y'){const w=a.crash=='y'?'容易崩或解析外部输入的那部分':'节奏不同的那部分';
+if(a.ops=='n')r.push(`<strong>${w}值得单独成进程，但先别拆。</strong>先补上自动拉起、监控和能串起来的日志。这之前先在单体里把它隔成模块，用内存检查工具重点跑它。`);
+else if(a.hot=='y')r.push(`<strong>${w}值得单独成进程，但先量一量。</strong>写个小程序测一次来回要多久。撑不住就改成成批交换或共享内存；再不行就留在单体里，重点做内存检查。`);
+else r.push(`<strong>${w}可以单独拆成一个进程。</strong>先在单体里隔成模块，跑稳了再拆。${a.ops?'':'拆之前先确认管得了多个进程。'}${a.hot?'':'也先确认两边交换的数据量不大。'}`)}
+else if(a.crash=='n'&&a.pace=='n')r.push('<strong>目前看不出拆进程的理由。</strong>拆了只会多出网络、版本和运维的麻烦。');
+$('say').innerHTML=r.map(x=>`<p>${x}</p>`).join('')+(n<5?`<p style="color:var(--mut)">还有 ${5-n} 个没答，建议可能会变。</p>`:'')}
+$('quiz').onchange=e=>{S.main.quiz[e.target.id.slice(2)]=e.target.value;touch('main');verdict()};
+
+const words=s=>String(s||'').split(/[\s,，、;；]+/).filter(Boolean);
+function modwarn(m){const w=[];if(m.name&&!/^[A-Za-z0-9_\-]+$/.test(m.name))w.push('名字请用英文、数字、下划线，规则文件要用');if(/(manager|handler|engine|processor|controller|supervisor|util|utils|common|helper)s?$/i.test(m.name))w.push('这个名字说不出它干什么，换成一个动作试试');if(/并且|以及|还负责|还要|同时|另外|此外|，还|、.*、.*、/.test(m.duty))w.push('一句话里有好几件事，想想要不要拆开');if(m.name&&S.mods.filter(x=>x.name==m.name).length>1)w.push('和别的模块重名');
+const un=words(m.deps).filter(d=>!S.mods.some(x=>x.name==d));if(un.length)w.push('依赖里有表上没有的模块：'+un.join('、'));if(words(m.deps).includes(m.name))w.push('不用写依赖自己');return w}
+function loops(){const g={};S.mods.forEach(m=>g[m.name]=words(m.deps));const reach=a=>{const s=new Set,t=[a];while(t.length)for(const b of g[t.pop()]||[])if(!s.has(b)){s.add(b);t.push(b)}return s},r={};Object.keys(g).forEach(a=>r[a]=reach(a));
+return[...new Set(Object.keys(g).filter(a=>r[a].has(a)).map(a=>[...r[a]].filter(b=>r[b]?.has(a)).sort().join('、')))].filter(x=>x.includes('、'))}
+function ruleText(){const ok=S.mods.filter(m=>m.name);return'# 由改造手册的模块表生成。路径相对源码目录，* 可以跨目录\n'+ok.map(m=>`module ${m.name}  ${words(m.files).join(' ')||'这里补上文件'}`).join('\n')+'\n\n'+ok.filter(m=>words(m.deps).length).map(m=>`allow  ${m.name}  ${words(m.deps).join(' ')}`).join('\n')+'\n'}
+function modcheck(){S.mods.forEach(m=>{const e=$('w-'+m.id);if(e)e.textContent=modwarn(m).join('；')});const l=loops();$('modsay').innerHTML=!S.mods.length?'':l.length?l.map(x=>`<p class="warn">成环了：${esc(x)} 互相依赖。通常是其中一方的某个功能放错了地方，或者该抽出一个更底层的模块。</p>`).join(''):'<p class="good">依赖没有成环。</p>';
+if(S.mods.some(m=>m.name)){const p=$('rules').querySelector('code');p?p.textContent=ruleText():code('rules','arch.rules：存进仓库，给依赖检查脚本用',ruleText());$('rules').querySelector('button').onclick=e=>clip(ruleText(),e.target)}else $('rules').innerHTML=''}
+const fld=(l,id,f,v,c,ph='')=>`<label class="${c}">${l}<input id="${f}-${id}" data-id="${id}" data-f="${f}" value="${esc(v)}" placeholder="${ph}"></label>`;
+const area=(l,id,f,v,c)=>`<label class="${c}">${l}<textarea id="${f}-${id}" data-id="${id}" data-f="${f}">${esc(v)}</textarea></label>`;
+const del=id=>`<div class="row" style="margin:0"><button data-del="${id}">删除</button></div>`;
+function mods(){$('modlist').innerHTML=S.mods.map(m=>`<div class="item">${fld('模块名',m.id,'name',m.name,'s3','例如 proto')}${fld('一句话职责',m.id,'duty',m.duty,'s9','例如 把字节解析成消息')}${fld('包含哪些文件（空格分开）',m.id,'files',m.files,'s6','例如 proto/* Parse*')}${fld('允许依赖谁（空格分开）',m.id,'deps',m.deps,'s6','例如 net log')}<p class="warn" id="w-${m.id}"></p>${del(m.id)}</div>`).join('')||'<p>还没有模块。从系统最主要的一条流程开始，一步一个。</p>';$('exmod').hidden=!!S.mods.length;modcheck()}
+const rc=(a,b)=>{const n=a*b;return[n,n<3?'低':n<5?'中':'高',n<3?1:n<5?2:3]};
+function cutsay(c){const[n,w,k]=rc(c.impact,c.like);return`<span class="risk r${k}">${n} · ${w}</span>${k==3?'<p class="warn">先别动。切小一点，或者先补上录行为和退回办法，让分数降下来。</p>':''}${!c.back.trim()?'<p class="warn">还没写怎么退回去。</p>':''}`}
+function sel(l,id,f,v,o,c){return`<label class="${c}">${l}<select id="${f}-${id}" data-id="${id}" data-f="${f}">${o.map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('')}</select></label>`}
+function cuts(){const im=[[1,'1 小麻烦'],[2,'2 影响一部分用户'],[3,'3 全停或丢数据']],li=[[1,'1 不太会'],[2,'2 有可能'],[3,'3 很可能，或说不准']];
+$('cutlist').innerHTML=S.cuts.map(c=>`<div class="item">${fld('换掉什么',c.id,'name',c.name,'s6')}${fld('范围和接缝在哪',c.id,'what',c.what,'s6')}${fld('出事怎么退回去',c.id,'back',c.back,'s6')}${sel('进展',c.id,'status',c.status,CUTST.map(x=>[x,x]),'s6')}${sel('影响',c.id,'impact',c.impact,im,'s4')}${sel('可能性',c.id,'like',c.like,li,'s4')}<div class="s4" id="k-${c.id}">${cutsay(c)}</div>${del(c.id)}</div>`).join('')||'<p>还没有。先写第一刀：不起眼、常改、输入输出清楚的那一块。</p>';$('excut').hidden=!!S.cuts.length;$('sortcut').hidden=S.cuts.length<2}
+const day=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function adrmd(a,i){const s=(h,t)=>t&&t.trim()?`\n## ${h}\n\n${t.trim()}\n`:'';return`# ${i+1}. ${a.title||'未命名'}\n\n日期：${a.date}\n状态：${a.status}${a.by?'，取代它的是 '+a.by:''}\n${s('背景',a.context)}${s('决定',a.decision)}${s('考虑过的其他做法',a.alts)}${s('后果',a.cons)}${s('怎么检查有没有照做',a.check)}`}
+function adrs(){$('adrlist').innerHTML=S.adrs.map((a,i)=>`<details class="item" style="display:block" ${a.open?'open':''} data-open="${a.id}"><summary>${i+1}. <span id="h-${a.id}">${esc(a.title||'未命名')}</span></summary><div class="item" style="border:0">${fld('标题，写决定本身',a.id,'title',a.title,'')}${sel('状态',a.id,'status',a.status,ADRST.map(x=>[x,x]),'s6')}${fld('被哪一份取代（没有就空着）',a.id,'by',a.by,'s6')}${area('背景：什么情况逼你现在做这个决定，有哪些选择',a.id,'context',a.context,'')}${area('决定和理由：用“我们要……”开头',a.id,'decision',a.decision,'')}${area('考虑过的其他做法，为什么没选',a.id,'alts',a.alts,'')}${area('后果：好的坏的都写',a.id,'cons',a.cons,'')}${area('怎么检查有没有照做：脚本查，还是人看',a.id,'check',a.check,'')}<div class="row" style="margin:0"><button class="main" data-copy="${a.id}">复制成 Markdown</button><button data-del="${a.id}">删除</button></div></div></details>`).join('')||'<p>还没有。第一份建议写“为什么不整体重写”。</p>'}
+const DRAW={main(){goal();quiz();ticks();nav()},mods,cuts,adrs};
+function draw(){KEYS.forEach(k=>DRAW[k]())}
+
+/* 列表的增删改 */
+let undo=null;
+function bind(box,k,after){const find=id=>S[k].find(x=>x.id==id);$(box).oninput=e=>{const d=e.target.dataset;if(!d.f)return;const x=find(d.id);x[d.f]=/^(impact|like)$/.test(d.f)?+e.target.value:e.target.value;touch(k);after(x)};
+$(box).onclick=e=>{const d=e.target.dataset;if(d.copy)clip(adrmd(find(d.copy),S.adrs.findIndex(a=>a.id==d.copy)),e.target);if(!d.del)return;const i=S[k].findIndex(x=>x.id==d.del),[x]=S[k].splice(i,1);touch(k);DRAW[k]();undo=()=>{S[k].splice(i,0,x);touch(k);DRAW[k]()};$('toast').firstElementChild.textContent='已删除：'+(x.name||x.title||'空白的一条');$('toast').hidden=false;clearTimeout(bind.t);bind.t=setTimeout(()=>$('toast').hidden=true,8000)}}
+$('toast').lastElementChild.onclick=()=>{undo?.();undo=null;$('toast').hidden=true};
+bind('modlist','mods',modcheck);bind('cutlist','cuts',c=>$('k-'+c.id).innerHTML=cutsay(c));bind('adrlist','adrs',a=>$('h-'+a.id).textContent=a.title||'未命名');
+$('adrlist').addEventListener('toggle',e=>{const a=S.adrs.find(x=>x.id==e.target.dataset.open);if(a)a.open=e.target.open},true);
+const add=(k,x,f)=>{S[k].push({id:uid(),...x});touch(k);DRAW[k]();$(f+'-'+S[k].at(-1).id).focus()};
+$('addmod').onclick=()=>add('mods',{name:'',duty:'',files:'',deps:''},'name');$('addcut').onclick=()=>add('cuts',{name:'',what:'',back:'',impact:2,like:3,status:CUTST[0]},'name');
+const blank={title:'',status:ADRST[0],by:'',context:'',decision:'',alts:'',cons:'',check:''};
+$('addadr').onclick=()=>add('adrs',{...blank,date:day(),open:true},'title');
+$('exmod').onclick=()=>{S.mods=EX.mods.map(([name,duty,files,deps])=>({id:uid(),name,duty,files,deps}));touch('mods');mods()};
+$('excut').onclick=()=>{S.cuts=EX.cuts.map(([name,what,back,impact,like,status])=>({id:uid(),name,what,back,impact,like,status}));touch('cuts');cuts()};
+$('sortcut').onclick=()=>{S.cuts.sort((a,b)=>a.impact*a.like-b.impact*b.like);touch('cuts');cuts()};
+$('starters').innerHTML=Object.keys(START).map((t,i)=>`<button id="st${i}">${t}</button>`).join('');Object.values(START).forEach((v,i)=>$('st'+i).onclick=()=>add('adrs',{...blank,...v,date:day(),open:true},'title'));
+$('all').onclick=e=>{const m=S.main,o=['# 改造记录（'+day()+'）','## 目标',m.why&&'为什么改：\n'+m.why,m.notdo&&'不做：\n'+m.notdo,...m.top.map(t=>`- ${QA.find(q=>q[0]==t.k)[1]}：现在 ${t.now||'没填'}，想要 ${t.want||'没填'}`),'## 进度',...STEPS.map(([id,n,t])=>`${n}\n`+t.map((x,i)=>`- [${m.ticks[id+i]?'x':' '}] ${x}`).join('\n')),'## 形态问答',...QUIZ.map(([k,q])=>`- ${q} ${({y:'是',n:'否'})[m.quiz[k]]||'没答'}`),'## 模块',...S.mods.map(x=>`- ${x.name}：${x.duty}；文件 ${x.files}；依赖 ${x.deps||'无'}`),S.mods.length&&'```\n'+ruleText()+'```','## 切割清单',...S.cuts.map(c=>`- ${c.name}：${c.what}；退回：${c.back||'没写'}；风险 ${rc(c.impact,c.like).slice(0,2).join(' ')}；${c.status}`),'## 决定',...S.adrs.map((a,i)=>adrmd(a,i).replace(/^#/gm,'###'))];clip(o.filter(Boolean).join('\n\n')+'\n',e.target)};
+draw();
+}
+</script></body></html>
