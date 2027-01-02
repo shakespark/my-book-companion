@@ -16,7 +16,7 @@
   代码块用 ``` 围住，缩进照原样。译本 `行内代码`；公式是 LaTeX，复杂的用 $…$；译本的注在文件末尾 `## 译者注`，正文里是 {注K}。
 英文 epub 的代码把 l 和 1、O 和 0 认混了很多（heap(l,n) 应是 heap(1,n)）。只差这几个字符的代码块，按译本（已对过纸书）改正；
 正文里的没改。"""
-import glob, html, os, re, sys, zipfile
+import glob, html, os, re, sys, zipfile, difflib
 from html.parser import HTMLParser
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -103,7 +103,15 @@ key = lambda s: re.sub(r"\s+", "", s).translate(CF)
 ZCODE, log = {}, []
 def fix(code, where):
     z = ZCODE.get(key(code))
-    if z is None: log.append(("DIFF", where, code)); return code.replace("–", "-")
+    if z is None:                                        # 译本改过几个字（或原书有误）：差得少就找最像的一块，只改 l/1、O/0
+        log.append(("DIFF", where, code)); k = key(code)
+        sm = max((difflib.SequenceMatcher(None, k, c, autojunk=False) for c in ZCODE if abs(len(c) - len(k)) < 20 and len(k) > 40),
+                 key=lambda m: m.ratio(), default=None)
+        if sm is None or sm.ratio() < .93: return code.replace("–", "-")
+        zc, out = re.sub(r"\s+", "", ZCODE[sm.b]), list(code); at = [i for i, ch in enumerate(code) if not ch.isspace()]
+        for i, j, n in sm.get_matching_blocks():
+            for d in range(n): out[at[i + d]] = zc[j + d]
+        return "".join(out).replace("–", "-")
     zc, i, out, n = re.sub(r"\s+", "", z), 0, [], 0
     for ch in code:
         if ch.isspace(): out.append(ch); continue
