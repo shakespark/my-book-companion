@@ -1,0 +1,45 @@
+- `01-escalator.jpg` — File:Lobby Escalator, Renaissance Center, Jefferson Avenue, Detroit, MI.jpg — w_lemay — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3ALobby_Escalator%2C_Renaissance_Center%2C_Jefferson_Avenue%2C_Detroit%2C_MI.jpg
+- `01-cvs-1971.jpg` — File:CVS 1971 storefront setup.jpg — Melville Shoe Corporation, photographer not credited — Public domain — https://commons.wikimedia.org/wiki/File%3ACVS_1971_storefront_setup.jpg
+- `01-papa-ginos.jpg` — File:Papa Gino's, Bedford MA.jpg — John Phelan — CC BY 3.0 — https://commons.wikimedia.org/wiki/File%3APapa_Gino%27s%2C_Bedford_MA.jpg
+- `01-milk.jpg` — File:20111019-FNS-RBN-1752 - Flickr - USDAgov.jpg — U.S. Department of Agriculture — Public domain — https://commons.wikimedia.org/wiki/File%3A20111019-FNS-RBN-1752_-_Flickr_-_USDAgov.jpg
+- `01-meter.jpg` — File:Bicycle racks and parking meter, Nashville.JPG — Michael Rivera — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ABicycle_racks_and_parking_meter%2C_Nashville.JPG
+- `01-straws.jpg` — File:Drinking straws made of paper-02ASD.jpg — Asurnipal — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ADrinking_straws_made_of_paper-02ASD.jpg
+- `02-staplers.jpg` — File:2011-365-306 Staplers On Parade (6306848469).jpg — cogdogblog — CC0 — https://commons.wikimedia.org/wiki/File%3A2011-365-306_Staplers_On_Parade_%286306848469%29.jpg
+- `02-tape.jpg` — File:Black tape dispenser.jpg — JesseW — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ABlack_tape_dispenser.jpg
+- `02-locomotive.jpg` — File:Hudson locomotive for the New York Central.jpg — Robert Yarnall Richie — No restrictions — https://commons.wikimedia.org/wiki/File%3AHudson_locomotive_for_the_New_York_Central.jpg
+- `02-shoelaces.jpg` — File:Dark brown Loake Aldwych oxfords.jpg — Nick-D — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ADark_brown_Loake_Aldwych_oxfords.jpg
+- `02-check.jpg` — File:Check with MICR.jpg — SRI International — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ACheck_with_MICR.jpg
+- `03-office.jpg` — File:Informatics General corridor at night.jpg — Jonathan Schilling — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AInformatics_General_corridor_at_night.jpg
+- `03-doorknob.jpg` — File:2010-365-177 The Way In is the Way Out (4736792335).jpg — cogdogblog — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3A2010-365-177_The_Way_In_is_the_Way_Out_%284736792335%29.jpg
+- `03-window-washers.jpg` — File:3 Window Washers - Cleaning the Westlake Center Office Tower.jpg — TriviaKing ( talk )DWS Montag Zen — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3A3_Window_Washers_-_Cleaning_the_Westlake_Center_Office_Tower.jpg
+- `03-smoke-alarm.jpg` — File:Brandalarm.jpg — Apoltix (Christian Rasmussen) — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ABrandalarm.jpg
+- `03-ties.jpg` — File:Neckties.jpg — Menswear Market — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ANeckties.jpg
+- `04-milk-truck.jpg` — File:1950 Divco 11 Milk Truck.jpg — F. D. Richards from Clinton, MI — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3A1950_Divco_11_Milk_Truck.jpg
+- `04-dry-clean-rack.jpg` — File:Dry clean rack.jpg — Simon Law from Montréal, QC, Canada — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3ADry_clean_rack.jpg
+- `04-milk-carton.jpg` — File:1969 - Freemans Milk Carton Ad - Dorney Park - Allentown PA.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3A1969_-_Freemans_Milk_Carton_Ad_-_Dorney_Park_-_Allentown_PA.jpg
+- `04-bonaparte.jpg` — File:Jean Auguste Dominique Ingres, Portrait de Napoléon Bonaparte en premier consul.jpg — Jean-Auguste-Dominique Ingres, 1804 — Public domain — https://commons.wikimedia.org/wiki/File%3AJean_Auguste_Dominique_Ingres%2C_Portrait_de_Napol%C3%A9on_Bonaparte_en_premier_consul.jpg
+- `04-baggage.jpg` — File:BIAL luggage belt 4.jpg — Kprateek88 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ABIAL_luggage_belt_4.jpg
+- `05-stylus.jpg` — File:NadelAufPlatte.JPG — Moehre1992 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ANadelAufPlatte.JPG
+- `05-escalator-repair.jpg` — File:Escalator en reparation gare RER des Halles 1.jpg — Lionel Allorge — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AEscalator_en_reparation_gare_RER_des_Halles_1.jpg
+- `05-sweeper.jpg` — File:Elgin Broom Bear Street Sweeper.jpg — DestinationFearFan — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AElgin_Broom_Bear_Street_Sweeper.jpg
+- `05-postage-meter.jpg` — File:Pitney-Bowes Model M postage meter c. 1920.jpg — Pitney-Bowes — Public domain — https://commons.wikimedia.org/wiki/File%3APitney-Bowes_Model_M_postage_meter_c._1920.jpg
+- `06-cigarette-machine.jpg` — File:Vintage cigarette and stamp vending machines at El Rancho Hotel - U.S. Route 66 - Gallup, NM, New Mexico, USA - 2026 - Daniel Guimaraes Rego, Dan Rego, Daniel G. Rego, Daniel Rego, Daniel Guimarães Rego (1986) 11.jpg — Daniel G. Rego — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AVintage_cigarette_and_stamp_vending_machines_at_El_Rancho_Hotel_-_U.S._Route_66_-_Gallup%2C_NM%2C_New_Mexico%2C_USA_-_2026_-_Daniel_Guimaraes_Rego%2C_Dan_Rego%2C_Daniel_G._Rego%2C_Daniel_Rego%2C_Daniel_Guimar%C3%A3es_Rego_%281986%29_11.jpg
+- `06-flush-valve.jpg` — File:Steel Lever.jpg — Terry Johnston from Grand Rapids, USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ASteel_Lever.jpg
+- `06-snack-machine.jpg` — File:Food vending machine.jpg — Leon Brooks — Public domain — https://commons.wikimedia.org/wiki/File%3AFood_vending_machine.jpg
+- `06-paper-patent.jpg` — File:US 459516 A - patent toilet paper holder illustration.png — Seth Wheeler — Public domain — https://commons.wikimedia.org/wiki/File%3AUS_459516_A_-_patent_toilet_paper_holder_illustration.png
+- `05-grooves.jpg` — File:12in-LP-Vinyl-Record-Macro-Grooves.jpg — Evan-Amos — Public domain — https://commons.wikimedia.org/wiki/File%3A12in-LP-Vinyl-Record-Macro-Grooves.jpg
+- `07-hand-dryer.jpg` — File:World Dryer hand dryer.JPG — Dwight Burdette — CC BY 3.0 — https://commons.wikimedia.org/wiki/File%3AWorld_Dryer_hand_dryer.JPG
+- `07-napkins.jpg` — File:Napkin dispenser.jpg — Peter Kazanjy — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ANapkin_dispenser.jpg
+- `07-towels.jpg` — File:Americana - Paper Towel Dispenser.jpg — nickgraywfu — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AAmericana_-_Paper_Towel_Dispenser.jpg
+- `07-ecology-flag.jpg` — File:First Ecology Flag.jpg — KristenShepherdHampton — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AFirst_Ecology_Flag.jpg
+- `07-pez.jpg` — File:Pez Collection - Flickr - karen.tkr.jpg — Karen from Renton, WA, USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3APez_Collection_-_Flickr_-_karen.tkr.jpg
+- `08-jiffy-pop.jpg`（原图竖排四格，改排成两行两列） — File:JiffyPop.jpg — Stevanspringer — Public domain — https://commons.wikimedia.org/wiki/File%3AJiffyPop.jpg
+- `08-coin-rolls.jpg` — File:Coin wrappers.JPG — Siddharth Patil — CC0 — https://commons.wikimedia.org/wiki/File%3ACoin_wrappers.JPG
+- `07-delaware.jpg` — File:Washington Crossing the Delaware by Emanuel Leutze, MMA-NYC, 1851.jpg — Emanuel Leutze — Public domain — https://commons.wikimedia.org/wiki/File%3AWashington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg
+- `08-popcorn-wagon.jpg` — File:Improved no2 Wagon.jpg — C. Cretors & Co. — Public domain — https://commons.wikimedia.org/wiki/File%3AImproved_no2_Wagon.jpg
+- `08-earplugs.jpg` — File:Types of Earplugs.jpg — Your Best Digs — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ATypes_of_Earplugs.jpg
+- `09-checkout.jpg` — File:Customer divider bar.jpg — Tijmen Stam — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ACustomer_divider_bar.jpg
+- `08-kiwi.jpg`（裁过） — File:Kiwi black boot polish 29 cent (observe).jpg — Rjluna2 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AKiwi_black_boot_polish_29_cent_%28observe%29.jpg
+- `09-penguin.jpg` — File:Penguin Little Black Classics.jpg — Stefan Schäfer, Lich — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3APenguin_Little_Black_Classics.jpg
+- `09-bench.jpg` — File:Famous green benches, St Petesrburg, Florida A.jpg — 作者不详 — Public domain — https://commons.wikimedia.org/wiki/File%3AFamous_green_benches%2C_St_Petesrburg%2C_Florida_A.jpg
+- `09-gibbon.jpg` — File:Decline and Fall of the Roman Empire vol 1 (1777).djvu（扫描件第 575 页，书内页码 549，裁去空白） — Edward Gibbon — Public domain — https://commons.wikimedia.org/wiki/File%3ADecline_and_Fall_of_the_Roman_Empire_vol_1_%281777%29.djvu
